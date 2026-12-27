@@ -48,6 +48,8 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build
 
 Keep each change focused and add tests for any new behaviour.
 
+Changes to the LAYIA format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/0001-rfc-process.md) explains when one is needed and how to propose it.
+
 ## Releasing (maintainers)
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
