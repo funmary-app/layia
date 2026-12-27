@@ -1,19 +1,26 @@
 {
-  "name": "npm-biome-ts",
+  "name": "layia",
   "version": "0.0.0",
-  "private": true,
-  "description": "<package-description>",
-  "keywords": [],
-  "homepage": "<package-git>#readme",
+  "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps",
+  "keywords": [
+    "layia",
+    "floor-plan",
+    "indoor-map",
+    "building",
+    "parser",
+    "plain-text"
+  ],
+  "homepage": "https://github.com/funmary-app/layia#readme",
   "bugs": {
-    "url": "<package-git>/issues"
+    "url": "https://github.com/funmary-app/layia/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+<package-git>.git"
+    "url": "git+https://github.com/funmary-app/layia.git"
   },
-  "license": "<package-license>",
-  "author": "<package-author>",
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "author": "funmary (https://github.com/funmary-app)",
+  "packageManager": "pnpm@12.28.0",
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
@@ -29,7 +36,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE-*"
   ],
   "engines": {
     "node": ">=22"
