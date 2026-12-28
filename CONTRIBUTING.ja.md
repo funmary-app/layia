@@ -77,11 +77,15 @@ README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版
 
 文法やエラーなど、LAYIA の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/ja/0001-rfc-process.md) にあります。
 
+初めて PR を出すと、[ライセンスの条件](./.github/license-agreement.md)への同意を求めるコメントが付きます。リンクから GitHub でログインし、同意してください。メンテナーも対象です。文面が変わらない限り、同意は 1 回で済みます。仕組みは [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) にあります。
+
 ## リリース (メンテナー向け)
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
 ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で npm に公開し、GitHub Release を作ります。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** で設定します。ワークフローのファイルには `release.yml` を指定してください。
+
+バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 
 タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、npm に公開済みのバージョンは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
 
