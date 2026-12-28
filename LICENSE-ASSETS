@@ -1,8 +1,8 @@
-Terms of use for the LAYIA logo and icons
+Terms of use for the Layia logo and icons
 
 Copyright (c) 2026, otoneko. a.k.a. marron., oto-lab, and Funmary (funmary-app)
 
-This document sets the terms of use for the logo and the icons of LAYIA ("the Logo"). The BSD 3-Clause License and the Apache License, Version 2.0, which apply to everything else in this repository, do not apply to the Logo.
+This document sets the terms of use for the logo and the icons of Layia ("the Logo"). The BSD 3-Clause License and the Apache License, Version 2.0, which apply to everything else in this repository, do not apply to the Logo.
 
 1. What this covers
 
@@ -14,16 +14,16 @@ This document sets the terms of use for the logo and the icons of LAYIA ("the Lo
 
 You may use the Logo, unmodified, for these purposes:
 
-- To introduce or write about LAYIA, for example in articles, posts, talks, and links to LAYIA
-- To show that a program, a service, or a document supports or uses LAYIA, including as the icon of .layia files in editors, icon themes, and file managers
+- To introduce or write about Layia, for example in articles, posts, talks, and links to Layia
+- To show that a program, a service, or a document supports or uses Layia, including as the icon of .layia files in editors, icon themes, and file managers
 - To keep a copy in a fork or a mirror of this repository
 
-Changing the size or the file format while keeping the proportions is not a modification. Do not make it look as if the authors of LAYIA made, endorse, or are officially involved in your work.
+Changing the size or the file format while keeping the proportions is not a modification. Do not make it look as if the authors of Layia made, endorse, or are officially involved in your work.
 
 3. What you may not do without permission
 
 - Modify the Logo
-- Use the Logo as the name, the logo, or the main icon of another format, product, service, or organization, including one that is based on LAYIA
+- Use the Logo as the name, the logo, or the main icon of another format, product, service, or organization, including one that is based on Layia
 
 To ask for permission, open an issue in this repository: https://github.com/funmary-app/layia/issues
 

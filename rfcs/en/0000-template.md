@@ -1,4 +1,4 @@
-# LAYIA RFC 0000: Title
+# Layia RFC 0000: Title
 
 **English** | [日本語](../ja/0000-template.md)
 
@@ -21,7 +21,7 @@ Who runs into the problem, in what kind of building, and what goes wrong. Show h
 
 ## Guide
 
-Explain the proposal with examples, as you would teach it to someone writing LAYIA for the first time.
+Explain the proposal with examples, as you would teach it to someone writing Layia for the first time.
 
 ## Specification
 

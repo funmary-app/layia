@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0000: Title
+# Layia RFC 0000: Title
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0000: 題名
+# Layia RFC 0000: 題名
 :::
 
 ::kiritan{switcher}
@@ -53,12 +53,12 @@ Who runs into the problem, in what kind of building, and what goes wrong. Show h
 :::kiritan{locale=en}
 ## Guide
 
-Explain the proposal with examples, as you would teach it to someone writing LAYIA for the first time.
+Explain the proposal with examples, as you would teach it to someone writing Layia for the first time.
 :::
 :::kiritan{locale=ja}
 ## 使い方
 
-初めて LAYIA を書く人に教えるつもりで、例を使って説明する。
+初めて Layia を書く人に教えるつもりで、例を使って説明する。
 :::
 
 :::kiritan{locale=en}

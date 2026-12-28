@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0013: Elevations
+# Layia RFC 0013: Elevations
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0013: 床の高さ
+# Layia RFC 0013: 床の高さ
 :::
 
 ::kiritan{switcher}

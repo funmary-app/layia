@@ -1,4 +1,4 @@
-# LAYIA RFC 0004: 形
+# Layia RFC 0004: 形
 
 [English](../en/0004-shapes.md) | **日本語**
 

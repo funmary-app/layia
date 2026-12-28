@@ -1,4 +1,4 @@
-# LAYIA RFC 0015: 階ごとのファイル
+# Layia RFC 0015: 階ごとのファイル
 
 [English](../en/0015-floor-files.md) | **日本語**
 

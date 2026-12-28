@@ -1,4 +1,4 @@
-# LAYIA RFC 0012: 曲線の壁
+# Layia RFC 0012: 曲線の壁
 
 [English](../en/0012-curves.md) | **日本語**
 
@@ -76,7 +76,7 @@
 
 ## 前例
 
-- AutoCAD の [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) コマンドの Fit は、折れ線を、すべての点を通るなめらかな曲線に変えます。その曲線は、2 つずつの円弧でできています。LAYIA も、点と点の間を 2 つの円弧で結びます。
+- AutoCAD の [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) コマンドの Fit は、折れ線を、すべての点を通るなめらかな曲線に変えます。その曲線は、2 つずつの円弧でできています。Layia も、点と点の間を 2 つの円弧で結びます。
 - SVG では、path の `C` と `Q` のコマンドで、ベジェ曲線を制御点で書きます。
 
 ## 未解決の問題

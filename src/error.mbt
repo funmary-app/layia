@@ -1,5 +1,5 @@
 ///|
-/// A mistake in a LAYIA file. `line` is counted from 1. `file` is the path of the file of a floor, or `None` for the file of the building.
+/// A mistake in a Layia file. `line` is counted from 1. `file` is the path of the file of a floor, or `None` for the file of the building.
 pub(all) suberror LayiaError {
   LayiaError(file~ : String?, line~ : Int32, message~ : String)
 }

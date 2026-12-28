@@ -1,4 +1,4 @@
-# LAYIA RFC 0009: 扉と窓
+# Layia RFC 0009: 扉と窓
 
 [English](../en/0009-doors-and-windows.md) | **日本語**
 
@@ -93,9 +93,9 @@ row at 0,0 each 3x4 .guest-room {
 
 ## 前例
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Opening/index.html) には、線で表す `opening` があります。歩行者用か車用かといった使い手を分類で表し、扉そのものは別の項目で説明します。LAYIA では、どちらも種類で表します。
-- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) は、OpenStreetMap で扉をタグで表します。建物の出入口には、中の扉とは違うタグを付けます。LAYIA では、階の輪郭の上にあるかどうかで見分けられます。
-- [ArchLang](https://github.com/ChanMeng666/archlang) では、扉の場所を、位置、部屋の辺、2 つの部屋の間のどれかで書きます。扉のない開口部には `opening` という文があります。蝶番や開く向きも書けますが、LAYIA では扱いません。
+- [IMDF](https://docs.ogc.org/cs/20-094/Opening/index.html) には、線で表す `opening` があります。歩行者用か車用かといった使い手を分類で表し、扉そのものは別の項目で説明します。Layia では、どちらも種類で表します。
+- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) は、OpenStreetMap で扉をタグで表します。建物の出入口には、中の扉とは違うタグを付けます。Layia では、階の輪郭の上にあるかどうかで見分けられます。
+- [ArchLang](https://github.com/ChanMeng666/archlang) では、扉の場所を、位置、部屋の辺、2 つの部屋の間のどれかで書きます。扉のない開口部には `opening` という文があります。蝶番や開く向きも書けますが、Layia では扱いません。
 
 ## 未解決の問題
 

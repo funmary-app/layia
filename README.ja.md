@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="./assets/logo/svg/logo-transparent.svg" alt="LAYIA" width="360" />
+  <img src="./assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
 </div>
 
-# LAYIA
+# Layia
 
 [English](README.md) | **日本語**
 
 > Layout Annotation for Yards, Interiors and Areas: 建物の案内図を書くためのテキスト形式
 
-LAYIA は /ˈleɪ.i.ə/ と読みます。
+Layia は /ˈleɪ.i.ə/ と読みます。
 
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
@@ -166,4 +166,4 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 
 npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、[THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt) にあります。
 
-[`assets/`](./assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。LAYIA を紹介するときや、`.layia` ファイルのアイコンのように LAYIA への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。
+[`assets/`](./assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。Layia を紹介するときや、`.layia` ファイルのアイコンのように Layia への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。

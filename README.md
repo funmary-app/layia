@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="./assets/logo/svg/logo-transparent.svg" alt="LAYIA" width="360" />
+  <img src="./assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
 </div>
 
-# LAYIA
+# Layia
 
 **English** | [日本語](README.ja.md)
 
 > Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps
 
-LAYIA is pronounced /ˈleɪ.i.ə/.
+Layia is pronounced /ˈleɪ.i.ə/.
 
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
@@ -164,4 +164,4 @@ Licensed under either of the following, at your option:
 
 The npm packages also contain compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt).
 
-The logo and the icons in [`assets/`](./assets) are not under these two licenses. You can use them unmodified to introduce LAYIA or to show that your software supports it, for example as the icon of `.layia` files. Other uses need permission. See [LICENSE-ASSETS](./LICENSE-ASSETS).
+The logo and the icons in [`assets/`](./assets) are not under these two licenses. You can use them unmodified to introduce Layia or to show that your software supports it, for example as the icon of `.layia` files. Other uses need permission. See [LICENSE-ASSETS](./LICENSE-ASSETS).

@@ -1,4 +1,4 @@
-# LAYIA RFC 0006: Floors
+# Layia RFC 0006: Floors
 
 **English** | [日本語](../ja/0006-floors.md)
 

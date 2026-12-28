@@ -1,4 +1,4 @@
-The JavaScript and WebAssembly files of LAYIA contain compiled code of the MoonBit standard library, which has its own license:
+The JavaScript and WebAssembly files of Layia contain compiled code of the MoonBit standard library, which has its own license:
 
 moonbitlang/core 1.0.0-rc3+59b6157b9
 https://github.com/moonbitlang/core

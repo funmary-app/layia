@@ -1,4 +1,4 @@
-# LAYIA RFC 0013: 床の高さ
+# Layia RFC 0013: 床の高さ
 
 [English](../en/0013-elevations.md) | **日本語**
 

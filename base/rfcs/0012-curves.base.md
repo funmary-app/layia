@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0012: Curved walls
+# Layia RFC 0012: Curved walls
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0012: 曲線の壁
+# Layia RFC 0012: 曲線の壁
 :::
 
 ::kiritan{switcher}
@@ -184,13 +184,13 @@ Results do not get a new kind of side. A curve consists of arcs, so programs tha
 :::kiritan{locale=en}
 ## Prior art
 
-- In AutoCAD, the Fit option of the [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) command turns a line with corners into a smooth curve through all of its points, made of pairs of arcs. LAYIA also joins each pair of points with two arcs.
+- In AutoCAD, the Fit option of the [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) command turns a line with corners into a smooth curve through all of its points, made of pairs of arcs. Layia also joins each pair of points with two arcs.
 - SVG describes curves with Bézier control points, in the commands `C` and `Q` of a path.
 :::
 :::kiritan{locale=ja}
 ## 前例
 
-- AutoCAD の [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) コマンドの Fit は、折れ線を、すべての点を通るなめらかな曲線に変えます。その曲線は、2 つずつの円弧でできています。LAYIA も、点と点の間を 2 つの円弧で結びます。
+- AutoCAD の [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) コマンドの Fit は、折れ線を、すべての点を通るなめらかな曲線に変えます。その曲線は、2 つずつの円弧でできています。Layia も、点と点の間を 2 つの円弧で結びます。
 - SVG では、path の `C` と `Q` のコマンドで、ベジェ曲線を制御点で書きます。
 :::
 

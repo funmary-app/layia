@@ -1,4 +1,4 @@
-# LAYIA RFC 0011: Links to other buildings
+# Layia RFC 0011: Links to other buildings
 
 **English** | [日本語](../ja/0011-links-to-other-buildings.md)
 
@@ -15,7 +15,7 @@ This RFC adds the key `link` to rooms. It names the file of another building, an
 
 ## Motivation
 
-Buildings on a campus, a hospital site, or in a shopping district are often connected by bridges and tunnels. On the campus map that LAYIA started from, a corridor leads from floor 2 of one building to floor 3 of another. The same level has a different number in each building.
+Buildings on a campus, a hospital site, or in a shopping district are often connected by bridges and tunnels. On the campus map that Layia started from, a corridor leads from floor 2 of one building to floor 3 of another. The same level has a different number in each building.
 
 Today such a place can only be a point with a name, such as `[To the main building]`. A program cannot open the right floor of the other map when someone selects it, and a way ends there.
 
@@ -84,7 +84,7 @@ All files keep their meaning. `link` was an error before.
 
 ## Prior art
 
-- HTML links to a place in another page with a relative address and an ID, as in `main.html#bridge`. LAYIA uses the same idea, with the floor in between.
+- HTML links to a place in another page with a relative address and an ID, as in `main.html#bridge`. Layia uses the same idea, with the floor in between.
 - In [IMDF](https://docs.ogc.org/cs/20-094/), one archive describes a venue that can contain several buildings, so no links between files are needed.
 
 ## Unresolved questions

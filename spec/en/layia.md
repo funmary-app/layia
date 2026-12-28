@@ -1,4 +1,4 @@
-# The LAYIA format
+# The Layia format
 
 **English** | [日本語](../ja/layia.md)
 
@@ -549,7 +549,7 @@ A `style` contains CSS for programs that draw the map, or names a file with it. 
 
 - A `style` is written in the file, not inside a floor. It can come before or after the floors.
 - After `from` comes the [path](#paths) of a CSS file as a string. A program MUST NOT use a CSS file that no `style` names, even if it is in the same folder.
-- The text between `{` and `}` is CSS, not LAYIA. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
+- The text between `{` and `}` is CSS, not Layia. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
 - The `{` is closed by the first `}` that is not escaped with a `\` and is not in a string, a comment, or another pair of braces of the CSS.
 - A string or a comment in the CSS that is not closed is an error, and a string can only continue on the next line after a `\`. A parser does not look for other mistakes in the CSS.
 - A file can have several `style` statements. They count as one style sheet, in the order of the file.

@@ -1,4 +1,4 @@
-# LAYIA RFC 0008: Versions and extensions
+# Layia RFC 0008: Versions and extensions
 
 **English** | [日本語](../ja/0008-versions-and-extensions.md)
 
@@ -17,7 +17,7 @@ This RFC says when the number after `format` goes up, which versions a parser re
 
 RFC 0003 requires `format` in every file, but does not say what a new number means. Without a rule, an author cannot know whether a file will still be readable in a few years, and a program cannot know which number to write.
 
-JSON shows what happens when a format cannot grow: JSON5, JSONC, and others added comments in different ways, and each needs its own parser. LAYIA needs one way to change, and one place for information that belongs to a single program.
+JSON shows what happens when a format cannot grow: JSON5, JSONC, and others added comments in different ways, and each needs its own parser. Layia needs one way to change, and one place for information that belongs to a single program.
 
 ## Guide
 
@@ -71,7 +71,7 @@ No file in version 0 changes its meaning. When version 1 is released, files with
 
 ## Prior art
 
-- HTTP headers, email headers, and media types used an `X-` prefix for private names. RFC 6648 advises against it for new protocols, because names with the prefix became so common that they could not be renamed when they became standard. LAYIA accepts this problem: a standard key gets a new name without `x-`, and a file needs a new `format` to use it anyway.
+- HTTP headers, email headers, and media types used an `X-` prefix for private names. RFC 6648 advises against it for new protocols, because names with the prefix became so common that they could not be renamed when they became standard. Layia accepts this problem: a standard key gets a new name without `x-`, and a file needs a new `format` to use it anyway.
 - Compose files and OpenAPI documents also allow keys that start with `x-` for information of other programs.
 
 ## Unresolved questions

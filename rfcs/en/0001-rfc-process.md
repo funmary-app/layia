@@ -1,4 +1,4 @@
-# LAYIA RFC 0001: The RFC process
+# Layia RFC 0001: The RFC process
 
 **English** | [日本語](../ja/0001-rfc-process.md)
 
@@ -11,11 +11,11 @@
 
 ## Summary
 
-Changes to the LAYIA format are proposed, decided, and recorded as RFCs in this repository. This document defines which changes need an RFC, how one moves from proposal to decision, and how RFCs relate to the specification and the conformance tests.
+Changes to the Layia format are proposed, decided, and recorded as RFCs in this repository. This document defines which changes need an RFC, how one moves from proposal to decision, and how RFCs relate to the specification and the conformance tests.
 
 ## Motivation
 
-LAYIA is meant to stay one format. JSON split into variants such as JSONC and JSON5, and a file written for one of them may not open in a tool made for another. To avoid the same outcome, every parser author needs a single specification to follow, and everyone who wants a change needs one place to propose it.
+Layia is meant to stay one format. JSON split into variants such as JSONC and JSON5, and a file written for one of them may not open in a tool made for another. To avoid the same outcome, every parser author needs a single specification to follow, and everyone who wants a change needs one place to propose it.
 
 The reasons behind a decision matter as much as the decision. Without a record, the same proposal comes back and the same discussion starts over.
 
@@ -23,13 +23,13 @@ The reasons behind a decision matter as much as the decision. Without a record, 
 
 | Location | Role |
 | --- | --- |
-| `spec/` | The current specification. Reading it is enough to write LAYIA or implement a parser. |
+| `spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
 | `rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
 | `tests/` | Conformance tests: inputs paired with their expected results. |
 
 These directories are created when the first RFC needs them. If an accepted RFC and the specification disagree, the specification is correct.
 
-These documents are not IETF RFCs. Refer to them as "LAYIA RFC 0002", not "RFC 0002", wherever the two could be confused.
+These documents are not IETF RFCs. Refer to them as "Layia RFC 0002", not "RFC 0002", wherever the two could be confused.
 
 ## When an RFC is needed
 
@@ -50,7 +50,7 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 
 ## Process
 
-1. Optionally, open an issue to find out whether the idea fits LAYIA before writing a full proposal.
+1. Optionally, open an issue to find out whether the idea fits Layia before writing a full proposal.
 2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
 3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
 4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.

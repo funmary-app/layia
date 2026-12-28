@@ -1,4 +1,4 @@
-# LAYIA RFC 0003: Core syntax
+# Layia RFC 0003: Core syntax
 
 **English** | [日本語](../ja/0003-core-syntax.md)
 
@@ -11,11 +11,11 @@
 
 ## Summary
 
-This RFC defines how a LAYIA file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
 
 ## Motivation
 
-RFC 0002 says what LAYIA is for, but nothing can be written yet. Someone who wants to describe a small library needs to name its floors and rooms, say where they are, and add a description for people who cannot see the map. Every later RFC adds to this base, so it has to settle the questions that affect all of them: how a statement ends, how contents are grouped, and what happens to a mistake.
+RFC 0002 says what Layia is for, but nothing can be written yet. Someone who wants to describe a small library needs to name its floors and rooms, say where they are, and add a description for people who cannot see the map. Every later RFC adds to this base, so it has to settle the questions that affect all of them: how a statement ends, how contents are grouped, and what happens to a mistake.
 
 ## Guide
 
@@ -73,7 +73,7 @@ The braces favor clear structure over the second goal, little effort to write. T
 
 ## Compatibility
 
-There are no earlier LAYIA files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
+There are no earlier Layia files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
 
 ## Drawbacks
 
@@ -96,10 +96,10 @@ There are no earlier LAYIA files. Files in format version 0 may stop working whe
 
 ## Prior art
 
-- [KDL](https://kdl.dev/) also uses statements that end at a line break or `;`, children in braces, and `//` comments. LAYIA has a fixed set of statements instead of general nodes.
-- CSS writes IDs as `#id` and classes as `.class`. LAYIA uses both in the same way, so a program that draws the map can use kinds as CSS classes.
-- SVG and CSS count X to the right and Y downward. LAYIA does the same.
-- JSON has no comments, and variants such as JSONC and JSON5 add them. LAYIA includes comments from the start.
+- [KDL](https://kdl.dev/) also uses statements that end at a line break or `;`, children in braces, and `//` comments. Layia has a fixed set of statements instead of general nodes.
+- CSS writes IDs as `#id` and classes as `.class`. Layia uses both in the same way, so a program that draws the map can use kinds as CSS classes.
+- SVG and CSS count X to the right and Y downward. Layia does the same.
+- JSON has no comments, and variants such as JSONC and JSON5 add them. Layia includes comments from the start.
 
 ## Unresolved questions
 

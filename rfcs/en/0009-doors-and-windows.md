@@ -1,4 +1,4 @@
-# LAYIA RFC 0009: Doors and windows
+# Layia RFC 0009: Doors and windows
 
 **English** | [日本語](../ja/0009-doors-and-windows.md)
 
@@ -93,9 +93,9 @@ All files keep their meaning. `door` and `window` were errors before, so parsers
 
 ## Prior art
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Opening/index.html) has a feature called `opening`, which is a line. Its category says who uses it, such as pedestrians or cars, and a separate property describes the door. LAYIA uses kinds for both.
-- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) tags doors in OpenStreetMap, and entrances to the building differently from doors inside it. In LAYIA, the outline of the floor shows the difference.
-- [ArchLang](https://github.com/ChanMeng666/archlang) places a door at a position, on a side of a room, or between two rooms, and has a statement `opening` for one without a door. It also covers hinges and the direction in which a door swings, which LAYIA leaves out.
+- [IMDF](https://docs.ogc.org/cs/20-094/Opening/index.html) has a feature called `opening`, which is a line. Its category says who uses it, such as pedestrians or cars, and a separate property describes the door. Layia uses kinds for both.
+- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) tags doors in OpenStreetMap, and entrances to the building differently from doors inside it. In Layia, the outline of the floor shows the difference.
+- [ArchLang](https://github.com/ChanMeng666/archlang) places a door at a position, on a side of a room, or between two rooms, and has a statement `opening` for one without a door. It also covers hinges and the direction in which a door swings, which Layia leaves out.
 
 ## Unresolved questions
 

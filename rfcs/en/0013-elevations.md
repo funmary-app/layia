@@ -1,4 +1,4 @@
-# LAYIA RFC 0013: Elevations
+# Layia RFC 0013: Elevations
 
 **English** | [日本語](../ja/0013-elevations.md)
 

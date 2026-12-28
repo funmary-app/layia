@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0014: Names in several languages
+# Layia RFC 0014: Names in several languages
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0014: 複数の言語での名前
+# Layia RFC 0014: 複数の言語での名前
 :::
 
 ::kiritan{switcher}
@@ -176,12 +176,12 @@ All files keep their meaning. The new keys were errors before.
 ## Alternatives
 
 - **Use the tag alone as the key, as in `en: "Library"`.** This is shorter, but does not say whether it translates the name or `alt`. Every new key of the format could also collide with a language.
-- **Write `name:en`, as OpenStreetMap does.** In LAYIA, the `:` ends the key.
+- **Write `name:en`, as OpenStreetMap does.** In Layia, the `:` ends the key.
 - **Put all languages into the brackets, as in `[ja: 図書館, en: Library]`.** Names would need more characters with a special meaning, and lines would get long.
 - **Collect the translations at the end of the file or in a file of their own.** This suits translators, and the plan stays short. Every room with a translation would need an ID, though, and a renamed room would keep its old translation, because nobody sees the two together.
 - **Require `language` in files with translations.** Programs would always know the language. But a file with an English name for each room is already useful without it.
 - **Check that a language exists.** The registry changes, so an old parser would refuse new languages.
-- **Accept uppercase letters, as in `zh-Hant`.** This is the usual style, but keys are written in lowercase in LAYIA, and one tag would have several spellings.
+- **Accept uppercase letters, as in `zh-Hant`.** This is the usual style, but keys are written in lowercase in Layia, and one tag would have several spellings.
 - **Translate `alias` too.** Search works better if it looks at the words of all languages at once.
 - **Do nothing.** Programs could agree on keys such as `x-name-en`, but each would choose its own.
 :::
@@ -189,12 +189,12 @@ All files keep their meaning. The new keys were errors before.
 ## ほかの案
 
 - **`en: "Library"` のように、タグだけをキーにする。** 短く書けます。しかし、名前の翻訳か `alt` の翻訳かが分かりません。形式に新しいキーを足すたびに、どこかの言語とぶつかるおそれもあります。
-- **OpenStreetMap のように `name:en` と書く。** LAYIA では、`:` でキーが終わります。
+- **OpenStreetMap のように `name:en` と書く。** Layia では、`:` でキーが終わります。
 - **`[ja: 図書館, en: Library]` のように、角括弧の中に並べる。** 名前の中で特別な意味を持つ文字が増えます。行も長くなります。
 - **翻訳をファイルの最後や、別のファイルにまとめる。** 翻訳する人には扱いやすく、間取りも短いままです。しかし、翻訳のあるすべての部屋に ID が要ります。名前と翻訳が離れているので、部屋の名前を変えたときに古い翻訳が残りやすくなります。
 - **翻訳のあるファイルでは `language` を必須にする。** プログラムは必ず言語が分かります。しかし、部屋に英語名を足しただけのファイルも、それだけで役に立ちます。
 - **実際にある言語かを確かめる。** 言語の登録簿は変わるので、古いパーサーが新しい言語を断ることになります。
-- **`zh-Hant` のような大文字も認める。** タグの書き方としては一般的です。しかし、LAYIA のキーは小文字です。同じタグに何通りもの書き方ができてしまいます。
+- **`zh-Hant` のような大文字も認める。** タグの書き方としては一般的です。しかし、Layia のキーは小文字です。同じタグに何通りもの書き方ができてしまいます。
 - **`alias` も翻訳できるようにする。** 検索では、すべての言語の言葉を一度に調べるほうが見つけやすくなります。
 - **何もしない。** `x-name-en` のようなキーを使えますが、プログラムごとに違うキーになります。
 :::
