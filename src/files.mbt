@@ -85,14 +85,16 @@ fn FloorFiles::contents(
     return statements
   }
   guard self.texts.get(path) is Some(text) else {
-    reject(
-      line,
-      "the text of \"\{path}\" is missing; pass it together with the text of this file",
-    )
+    reject(line, missing_text(path))
   }
   let statements = in_file(Some(path), () => read_file(text))[1:].to_owned()
   self.read[path] = statements
   statements
+}
+
+///|
+fn missing_text(path : String) -> String {
+  "the text of \"\{path}\" is missing; pass it together with the text of this file"
 }
 
 ///|

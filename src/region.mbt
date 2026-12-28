@@ -171,22 +171,24 @@ fn Region::new(parts : Array[Loop], cuts : Array[Loop]) -> Region {
 ///|
 /// An edge between two heights where no edges cross.
 priv struct Crossing {
+  /// In the middle between the two heights.
   x : Double
+  edge : Edge
   /// The index of its loop among all loops of the sweep.
   owner : Int32
   is_downward : Bool
 }
 
 ///|
-/// Cuts the plane into horizontal strips in which no edges cross, and calls `visit` with the edges from left to right and the height of the strip.
+/// Cuts the plane into horizontal strips in which no edges cross, and calls `visit` with the edges from left to right and the top and the bottom of the strip.
 ///
-/// The area between two neighboring edges in a strip is the height times their distance in the middle.
+/// The area between two neighboring edges in a strip is its height times their distance in the middle.
 fn Effort::sweep(
   self : Effort,
   loops : Array[Loop],
   top : Double,
   bottom : Double,
-  visit : (Array[Crossing], Double) -> Unit,
+  visit : (Array[Crossing], Double, Double) -> Unit,
 ) -> Unit raise LayiaError {
   let waiting = []
   let heights = [top, bottom]
@@ -232,11 +234,12 @@ fn Effort::sweep(
       let middle = (from + to) / 2
       let crossings = active.map(item => {
         x: item.0.x_at(middle),
+        edge: item.0,
         owner: item.1,
         is_downward: item.0.is_downward,
       })
       crossings.sort_by((a, b) => a.x.compare(b.x))
-      visit(crossings, to - from)
+      visit(crossings, from, to)
       from = to
     }
   }
@@ -306,9 +309,7 @@ fn Effort::shared_area(
 }
 
 ///|
-/// Returns the area between two heights where `is_counted` holds. It asks for groups of regions by their number.
-///
-/// `groups` has the number of the group of each region, and a group can be empty. A place is inside a group if it is inside at least one of its regions.
+/// Returns the area between two heights where `is_counted` holds, as in `strips_where`.
 fn Effort::area_where(
   self : Effort,
   regions : Array[Region],
@@ -317,6 +318,43 @@ fn Effort::area_where(
   bottom : Double,
   is_counted : ((Int32) -> Bool) -> Bool,
 ) -> Double raise LayiaError {
+  let mut area = 0.0
+  self.strips_where(regions, groups, top, bottom, is_counted, strip => {
+    for span in strip.spans {
+      area += (span.right.x - span.left.x) * (strip.bottom - strip.top)
+    }
+  })
+  area
+}
+
+///|
+/// A horizontal strip in which no edges cross.
+priv struct Strip {
+  top : Double
+  bottom : Double
+  /// From left to right. They do not touch each other.
+  spans : Array[Span]
+}
+
+///|
+priv struct Span {
+  left : Crossing
+  mut right : Crossing
+}
+
+///|
+/// Calls `visit` for each strip between two heights, with the spans where `is_counted` holds. It asks for groups of regions by their number.
+///
+/// `groups` has the number of the group of each region, and a group can be empty. A place is inside a group if it is inside at least one of its regions.
+fn Effort::strips_where(
+  self : Effort,
+  regions : Array[Region],
+  groups : Array[Int32],
+  top : Double,
+  bottom : Double,
+  is_counted : ((Int32) -> Bool) -> Bool,
+  visit : (Strip) -> Unit,
+) -> Unit raise LayiaError {
   let loops = []
   // For each loop, the index of its region and whether it is a cut.
   let roles = []
@@ -330,20 +368,29 @@ fn Effort::area_where(
       roles.push((index, true))
     }
   }
-  let mut area = 0.0
   let group_count = groups.fold(init=0, (count, group) => count.max(group + 1))
-  self.sweep(loops, top, bottom, (crossings, height) => {
+  self.sweep(loops, top, bottom, (crossings, top, bottom) => {
     let is_inside = Array::make(loops.length(), false)
     let parts = Array::make(regions.length(), 0)
     let cuts = Array::make(regions.length(), 0)
     // For each group, how many of its regions the place is inside.
     let depths = Array::make(group_count, 0)
-    let mut left = 0.0
+    let spans : Array[Span] = []
+    let mut previous : Crossing? = None
+    let mut touches_span = false
     for crossing in crossings {
-      if is_counted(group => depths.get(group) is Some(1..<_)) {
-        area += (crossing.x - left) * height
+      if previous is Some(left) &&
+        is_counted(group => depths.get(group) is Some(1..<_)) {
+        if touches_span {
+          spans[spans.length() - 1].right = crossing
+        } else {
+          spans.push({ left, right: crossing, })
+        }
+        touches_span = true
+      } else {
+        touches_span = false
       }
-      left = crossing.x
+      previous = Some(crossing)
       let owner = crossing.owner
       is_inside[owner] = !is_inside[owner]
       let (region, is_cut) = roles[owner]
@@ -355,8 +402,8 @@ fn Effort::area_where(
         depths[groups[region]] += if is_now_inside { 1 } else { -1 }
       }
     }
+    visit({ top, bottom, spans, })
   })
-  area
 }
 
 ///|
@@ -366,7 +413,8 @@ fn Effort::crosses_itself(self : Effort, shape : Loop) -> Bool raise LayiaError 
   let mut once_counterclockwise = 0.0
   let mut total = 0.0
   let { top, bottom, .. } = shape.bounds
-  self.sweep([shape], top, bottom, (crossings, height) => {
+  self.sweep([shape], top, bottom, (crossings, from, to) => {
+    let height = to - from
     let mut turns = 0
     let mut left = 0.0
     for crossing in crossings {
@@ -395,9 +443,10 @@ fn is_noticeable(area : Double, whole : Double) -> Bool {
 }
 
 ///|
-/// How much work a check has done.
+/// How much work has been done.
 priv struct Effort {
   mut spent : Int32
+  limit : Int32
   mut line : Int32
 }
 
@@ -408,7 +457,7 @@ const MAX_EFFORT = 10_000_000
 /// A file could contain shapes that keep a program busy for hours, so the work has a limit.
 fn Effort::spend(self : Effort, amount : Int32) -> Unit raise LayiaError {
   self.spent += amount
-  if self.spent > MAX_EFFORT {
+  if self.spent > self.limit {
     reject(self.line, "the shapes in this file take too long to check")
   }
 }

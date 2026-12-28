@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { check } from './check'
+import { draw } from './draw'
 import { parse } from './parse'
 
 const tooLong = 'the shapes in this file take too long to check'
@@ -32,11 +33,22 @@ describe('files that would keep a program busy', () => {
   )
 
   it(
+    'are errors in draw if they have too many shapes in one place',
+    () => {
+      const shapes = times(20_000, 'add at 0,0 4x4 round').join('\n')
+      expect(() => draw(inFloor('1', [`[] at 0,0 4x4 {\n${shapes}\n}`]))).toThrow(tooLong)
+    },
+    timeout,
+  )
+
+  it(
     'do not include a tower with many columns',
     () => {
       const columns = Array.from({ length: 110 }, (_, index) => `[] at ${index * 2},0 1x1 round`)
       const room = '[Lobby] at 0,9 4x4 { door at 4,2 }'
-      expect(check(inFloor('1..100', [...columns, room]))).toEqual([])
+      const source = inFloor('1..100', [...columns, room])
+      expect(check(source)).toEqual([])
+      expect(draw(source)).toHaveLength(100)
     },
     timeout,
   )

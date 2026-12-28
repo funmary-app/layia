@@ -76,6 +76,16 @@ pub fn check(
 }
 
 ///|
+#export_name("draw")
+pub fn draw(
+  source : String,
+  paths : FixedArray[String],
+  texts : FixedArray[String],
+) -> JsValue {
+  convert(@plain.draw(source, files(paths, texts)))
+}
+
+///|
 #export_name("listFiles")
 pub fn list_files(source : String) -> JsValue {
   convert(@plain.list_files(source))

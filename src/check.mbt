@@ -49,7 +49,7 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
     reported: Map([]),
     file: None,
     files: Map([(None, 0)]),
-    effort: { spent: 0, line: 1, },
+    effort: { spent: 0, limit: MAX_EFFORT, line: 1, },
   }
   let mut checked = (0, None)
   for floor in building.floors {

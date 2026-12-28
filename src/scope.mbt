@@ -26,7 +26,7 @@ fn Scope::new(files : Map[String, String]) -> Scope {
     ids: Map([]),
     files: { texts: files, read: Map([]), },
     total: { statements: 0, characters: 0.0, },
-    effort: { spent: 0, line: 1, },
+    effort: { spent: 0, limit: MAX_EFFORT, line: 1, },
   }
 }
 
