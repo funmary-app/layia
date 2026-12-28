@@ -1,6 +1,10 @@
 # layia
 
+**English** | [日本語](README.ja.md)
+
 > Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps
+
+LAYIA is pronounced /ˈleɪ.i.ə/.
 
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)

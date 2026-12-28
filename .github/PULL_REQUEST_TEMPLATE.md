@@ -31,4 +31,5 @@ closes
 - [ ] Run `pnpm run check` (lint & format)
 - [ ] Run `pnpm run test` (functions test)
 - [ ] Run `pnpm run build` (`dist/`)
+- [ ] Run `pnpm run docs:check` (generated documents)
 - [ ] (optional) Run `pnpm run test:coverage` and check nothing new went uncovered

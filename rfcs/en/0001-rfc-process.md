@@ -1,5 +1,7 @@
 # LAYIA RFC 0001: The RFC process
 
+**English** | [日本語](../ja/0001-rfc-process.md)
+
 - Status: Accepted
 - Created: 2026-12-28
 - Format version: none
@@ -49,8 +51,8 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 ## Process
 
 1. Optionally, open an issue to find out whether the idea fits LAYIA before writing a full proposal.
-2. Copy [`0000-template.md`](./0000-template.md) to `rfcs/NNNN-short-title.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
-3. Open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
+2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
+3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
 4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
 5. The maintainer decides, and states the reason on the pull request.
 
@@ -58,7 +60,7 @@ An accepted RFC is merged with the status Accepted. A rejected RFC is merged wit
 
 The maintainer is [otoneko.](https://github.com/otnc) There is no fixed discussion period.
 
-RFCs are written in English.
+RFCs are published in English and Japanese. If the two disagree, the English version is correct. An author may write only one of them, and the maintainer adds the other before merging.
 
 ## Status
 
@@ -77,6 +79,8 @@ An RFC that does not change the format, such as this one, stays Accepted.
 Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
 
 Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and broken links change. Anything else needs a new RFC. An RFC that stays Accepted because it does not change the format follows the same rule from the time it is accepted.
+
+Until this repository is public, there is one exception: the maintainer may edit an accepted RFC directly. The pull request explains the reason.
 
 ## Drawbacks
 
