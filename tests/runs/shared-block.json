@@ -1,0 +1,31 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "A",
+            "at": [0, 0],
+            "kinds": ["shop"],
+            "alt": "Closed on Mondays",
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+            "cuts": [[[0, 0], [1, 0], [1, 1], [0, 1]]],
+            "rooms": [{ "name": "Till", "at": [3, 3], "parts": [[[3, 3], [4, 3], [4, 4], [3, 4]]] }],
+            "custom": { "x-rent": 100 }
+          },
+          {
+            "name": "B",
+            "at": [4, 0],
+            "kinds": ["shop"],
+            "alt": "Closed on Mondays",
+            "parts": [[[4, 0], [8, 0], [8, 4], [4, 4]]],
+            "cuts": [[[4, 0], [5, 0], [5, 1], [4, 1]]],
+            "rooms": [{ "name": "Till", "at": [7, 3], "parts": [[[7, 3], [8, 3], [8, 4], [7, 4]]] }],
+            "custom": { "x-rent": 100 }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "A",
+            "at": [1, 2],
+            "kinds": ["shop"],
+            "parts": [
+              [
+                [5, 2],
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [9, 6] },
+                [7, 6],
+                { "arc": [2, 2], "turn": 0, "clockwise": false, "to": [5, 4] }
+              ]
+            ]
+          },
+          {
+            "name": "B",
+            "at": [1, 2],
+            "kinds": ["cafe"],
+            "parts": [
+              [
+                [9, 6],
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [1, 6] },
+                [3, 6],
+                { "arc": [2, 2], "turn": 0, "clockwise": false, "to": [7, 6] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

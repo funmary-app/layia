@@ -1,0 +1,31 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Wing",
+            "at": [10, 0],
+            "parts": [[[10, 0], [10, 8], [2, 8], [2, 0]]],
+            "rooms": [
+              {
+                "name": "A",
+                "at": [10, 0],
+                "parts": [
+                  [
+                    [10, 4],
+                    { "arc": [4, 4], "turn": 90, "clockwise": true, "to": [6, 8] },
+                    [6, 6],
+                    { "arc": [2, 2], "turn": 90, "clockwise": false, "to": [8, 4] }
+                  ]
+                ],
+                "rooms": [{ "name": "Desk", "at": [9, 4], "parts": [[[9, 4], [9, 5], [8, 5], [8, 4]]] }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

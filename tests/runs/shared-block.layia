@@ -1,0 +1,12 @@
+format: 0
+
+floor 1 {
+  row at 0,0 each 4x4 {
+    [A] [B] .shop {
+      alt: "Closed on Mondays"
+      x-rent: 100
+      cut at 0,0 1x1
+      [Till] at 3,3 1x1
+    }
+  }
+}

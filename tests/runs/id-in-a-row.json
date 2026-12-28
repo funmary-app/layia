@@ -1,0 +1,26 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Stairs",
+            "at": [0, 0],
+            "id": "st",
+            "kinds": ["stairs"],
+            "parts": [[[0, 0], [2, 0], [2, 2], [0, 2]]]
+          },
+          {
+            "name": "",
+            "at": [2, 0],
+            "id": "ev",
+            "kinds": ["elevator"],
+            "alias": ["Lift"],
+            "parts": [[[2, 0], [4, 0], [4, 2], [2, 2]]]
+          }
+        ]
+      }
+    ]
+  }
+}

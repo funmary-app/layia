@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  row at 0,0 each 2x2 {
+    [A]
+    cut at 0,0 1x1
+  }
+}

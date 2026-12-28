@@ -1,9 +1,5 @@
 ///|
-/// Reads `at X,Y turn ANGLE`. The second result tells whether the turn is written.
-fn Elements::take_place(
-  self : Elements,
-  outer : Frame,
-) -> (Frame, Bool) raise LayiaError {
+fn Elements::take_position(self : Elements) -> Point raise LayiaError {
   if !self.take_keyword("at") {
     reject(self.line, "write the position, such as at 0,0")
   }
@@ -11,16 +7,28 @@ fn Elements::take_place(
     text => numbers(text, ','),
     "a position without spaces after at, such as at 0,0",
   )
+  { x, y, }
+}
+
+///|
+/// Reads `at X,Y turn ANGLE`. The second result tells whether the turn is written.
+fn Elements::take_place(
+  self : Elements,
+  outer : Frame,
+) -> (Frame, Bool) raise LayiaError {
+  let { x, y, } = self.take_position()
   let turned = self.take_keyword("turn")
   let turn = if turned {
-    self.require(
-      text => text.strip_suffix("deg").bind(number),
-      "an angle after turn, such as turn 30deg",
-    )
+    self.require(angle, "an angle after turn, such as turn 30deg")
   } else {
     0
   }
   ({ origin: outer.locate(x, y), turn: outer.turn + turn, }, turned)
+}
+
+///|
+fn angle(text : StringView) -> Double? {
+  text.strip_suffix("deg").bind(number)
 }
 
 ///|
@@ -31,19 +39,42 @@ fn Elements::take_shape(
   if self.take_keyword("shape") {
     return Some(self.take_polygon(frame))
   }
-  guard self.take(text => numbers(text, 'x')) is Some((width, height)) else {
-    return None
+  self.take_size().map(size => size.path(frame))
+}
+
+///|
+priv struct Size {
+  width : Double
+  height : Double
+  is_round : Bool
+}
+
+///|
+fn Size::path(self : Size, frame : Frame) -> Path {
+  if self.is_round {
+    ellipse(frame, self.width, self.height)
+  } else {
+    rectangle(frame, self.width, self.height)
   }
-  if width <= 0 || height <= 0 {
-    reject(self.line, "the width and the height must be greater than 0")
+}
+
+///|
+/// Reads `WIDTHxHEIGHT` or `WIDTHxHEIGHT round`.
+fn Elements::take_size(self : Elements) -> Size? raise LayiaError {
+  guard self.take(text => numbers(text, 'x')) is Some(size) else { None }
+  reject_empty_size(size, self.line)
+  let (width, height) = size
+  Some({ width, height, is_round: self.take_keyword("round"), })
+}
+
+///|
+fn reject_empty_size(
+  size : (Double, Double),
+  line : Int32,
+) -> Unit raise LayiaError {
+  if size.0 <= 0 || size.1 <= 0 {
+    reject(line, "the width and the height must be greater than 0")
   }
-  Some(
-    if self.take_keyword("round") {
-      ellipse(frame, width, height)
-    } else {
-      rectangle(frame, width, height)
-    },
-  )
 }
 
 ///|

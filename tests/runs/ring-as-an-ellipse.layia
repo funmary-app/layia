@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  ring at 0,0 20x10 inner 10x4 each 30deg { [A] }
+}

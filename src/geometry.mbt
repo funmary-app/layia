@@ -118,3 +118,43 @@ fn Point::is_on_line(self : Point, from : Point, to : Point) -> Bool {
   let cross = line.x * point.y - line.y * point.x
   cross.abs() < TOLERANCE * line.length() || line.length() < TOLERANCE
 }
+
+///|
+/// Returns the part of a ring from `start` over `sweep` degrees, counted clockwise from the top. Without a hole, it is a slice that ends in the center.
+fn sector(
+  frame : Frame,
+  size : (Double, Double),
+  hole : (Double, Double)?,
+  start : Double,
+  sweep : Double,
+) -> Path {
+  let end = start + sweep
+  // An arc covers at most half of its ellipse.
+  let stops = if sweep > 180.0 + TOLERANCE {
+    [start, start + sweep / 2, end]
+  } else {
+    [start, end]
+  }
+  let radii_of = (size : (Double, Double)) => { x: size.0 / 2, y: size.1 / 2, }
+  let point_at = (radii : Point, degrees : Double) => {
+    let (cos, sin) = unit_vector(degrees)
+    frame.locate(size.0 / 2 + radii.x * sin, size.1 / 2 - radii.y * cos)
+  }
+  let outer = radii_of(size)
+  let sides = stops[1:].map(degrees => {
+    to: point_at(outer, degrees),
+    arc: Some({ radii: outer, turn: frame.turn, clockwise: true, }),
+  })
+  match hole {
+    None => sides.push({ to: frame.locate(size.0 / 2, size.1 / 2), arc: None, })
+    Some(hole) => {
+      let inner = radii_of(hole)
+      let arc = Some({ radii: inner, turn: frame.turn, clockwise: false, })
+      sides.push({ to: point_at(inner, end), arc: None, })
+      for degrees in stops[:stops.length() - 1].rev() {
+        sides.push({ to: point_at(inner, degrees), arc, })
+      }
+    }
+  }
+  { start: point_at(outer, start), sides, }
+}

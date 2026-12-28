@@ -32,14 +32,15 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     }
     true
   })
-  let floors : Array[Floor] = []
-  for statement in others {
-    let floor = read_floor(statement)
-    if floors.iter().any(other => other.label == floor.label) {
+  let labels = Map([])
+  let total = Ref(0)
+  let floors = others.map(statement => {
+    let floor = Scope::{ ids: Map([]), total, }.read_floor(statement)
+    if !is_new(labels, floor.label) {
       reject(floor.line, "floor \{floor.label} appears twice")
     }
-    floors.push(floor)
-  }
+    floor
+  })
   { name, unit, floors, custom, }
 }
 
@@ -73,8 +74,15 @@ fn check_format(source : StringView) -> Unit raise LayiaError {
 }
 
 ///|
-fn read_floor(statement : Statement) -> Floor raise LayiaError {
+let floor_frame : Frame = { origin: { x: 0, y: 0, }, turn: 0, }
+
+///|
+fn Scope::read_floor(
+  self : Scope,
+  statement : Statement,
+) -> Floor raise LayiaError {
   let line = statement.line
+  self.count(1, line)
   let elements = statement.elements("floor LABEL [NAME]")
   if !elements.take_keyword("floor") {
     reject(line, "only properties and floors can be written here")
@@ -94,29 +102,28 @@ fn read_floor(statement : Statement) -> Floor raise LayiaError {
   )
   let outlines = []
   let rooms = []
-  let ids = []
   for inner in others {
     if inner.keyword() == "outline" {
-      outlines.push(read_outline(inner))
+      outlines.push(self.read_outline(inner))
     } else {
-      rooms.push(read_room(inner, floor_frame, ids))
+      self.read_rooms(inner, floor_frame, rooms)
     }
   }
   { label, name, outlines, rooms, custom, line, }
 }
 
 ///|
-let floor_frame : Frame = { origin: { x: 0, y: 0, }, turn: 0, }
-
-///|
-fn read_outline(statement : Statement) -> Outline raise LayiaError {
-  let (frame, path) = read_piece(statement, floor_frame)
+fn Scope::read_outline(
+  self : Scope,
+  statement : Statement,
+) -> Outline raise LayiaError {
+  let (frame, path) = self.read_piece(statement, floor_frame)
   let parts = [path]
   let cuts = []
   for inner in statement.block.unwrap_or([]) {
     match inner.keyword() {
-      "add" => parts.push(read_inner_piece(inner, frame))
-      "cut" => cuts.push(read_inner_piece(inner, frame))
+      "add" => parts.push(self.read_inner_piece(inner, frame))
+      "cut" => cuts.push(self.read_inner_piece(inner, frame))
       _ => reject(inner.line, "an outline can only contain add and cut")
     }
   }
@@ -125,10 +132,12 @@ fn read_outline(statement : Statement) -> Outline raise LayiaError {
 
 ///|
 /// Reads the position and the shape of an `outline`, an `add`, or a `cut`.
-fn read_piece(
+fn Scope::read_piece(
+  self : Scope,
   statement : Statement,
   outer : Frame,
 ) -> (Frame, Path) raise LayiaError {
+  self.count(1, statement.line)
   let keyword = statement.keyword()
   let elements = statement.elements("\{keyword} at X,Y turn ANGLE SHAPE")
   ignore(elements.take_keyword(keyword))
@@ -142,26 +151,46 @@ fn read_piece(
 }
 
 ///|
-fn read_inner_piece(
+fn Scope::read_inner_piece(
+  self : Scope,
   statement : Statement,
   outer : Frame,
 ) -> Path raise LayiaError {
   if statement.block is Some(_) {
     reject(statement.line, "\{statement.keyword()} cannot have a block")
   }
-  read_piece(statement, outer).1
+  self.read_piece(statement, outer).1
 }
 
 ///|
-fn read_room(
+/// Reads a room or a run of rooms, and adds the result to `rooms`.
+fn Scope::read_rooms(
+  self : Scope,
   statement : Statement,
   outer : Frame,
-  ids : Array[String],
+  rooms : Array[Room],
+) -> Unit raise LayiaError {
+  match statement.keyword() {
+    "row" | "column" => self.read_row(statement, outer, rooms)
+    "ring" => self.read_ring(statement, outer, rooms)
+    _ => rooms.push(self.read_room(statement, outer))
+  }
+}
+
+///|
+fn Scope::read_room(
+  self : Scope,
+  statement : Statement,
+  outer : Frame,
 ) -> Room raise LayiaError {
   let line = statement.line
+  self.count(1, line)
   let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
   guard elements.take_name() is Some(name) else {
     reject(line, "a room starts with its name, such as [Lobby]")
+  }
+  if elements.unread is [Name(_), ..] {
+    reject(line, "several rooms on one line need a row, a column, or a ring")
   }
   let id = elements.take(text => prefixed_word(text, '#'))
   let (frame, turned) = elements.take_place(outer)
@@ -171,13 +200,30 @@ fn read_room(
   if turned && path is None {
     reject(line, "a point cannot be turned; give it a shape")
   }
-  if id is Some(id) {
-    if ids.contains(id) {
-      reject(line, "#\{id} is already used on this floor")
-    }
-    ids.push(id)
-  }
+  self.read_contents_of_room(statement, frame, { name, id, kinds, path, })
+}
 
+///|
+/// The line of a room, after its position and shape are known.
+priv struct RoomHeader {
+  name : String
+  id : String?
+  kinds : Array[String]
+  path : Path?
+}
+
+///|
+fn Scope::read_contents_of_room(
+  self : Scope,
+  statement : Statement,
+  frame : Frame,
+  header : RoomHeader,
+) -> Room raise LayiaError {
+  let line = statement.line
+  let { name, id, kinds, path, } = header
+  if id is Some(id) && !is_new(self.ids, id) {
+    reject(line, "#\{id} is already used on this floor")
+  }
   let mut alt = None
   let mut alias_ = []
   let { custom, others, } = read_contents(
@@ -200,22 +246,11 @@ fn read_room(
   let rooms = []
   for inner in others {
     match inner.keyword() {
-      "add" => parts.push(read_inner_piece(inner, frame))
-      "cut" => cuts.push(read_inner_piece(inner, frame))
-      _ => rooms.push(read_room(inner, frame, ids))
+      "add" => parts.push(self.read_inner_piece(inner, frame))
+      "cut" => cuts.push(self.read_inner_piece(inner, frame))
+      _ => self.read_rooms(inner, frame, rooms)
     }
   }
-  {
-    name,
-    id,
-    kinds,
-    alt,
-    alias_,
-    at: frame.origin,
-    parts,
-    cuts,
-    rooms,
-    custom,
-    line,
-  }
+  let at = frame.origin
+  { name, id, kinds, alt, alias_, at, parts, cuts, rooms, custom, line, }
 }
