@@ -1,6 +1,6 @@
 # LAYIA RFC 0002: 目標と範囲
 
-[English](0002-goals-and-scope.md) | **日本語**
+[English](../en/0002-goals-and-scope.md) | **日本語**
 
 - 状態: Draft
 - 作成日: 2026-12-28
