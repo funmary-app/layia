@@ -1,0 +1,1 @@
+{ "result": { "floors": [{ "label": "1", "level": 1, "rooms": [{ "name": "A", "id": "layia", "kinds": ["layias", "my-layia"], "at": [0, 0], "between": ["floor"] }] }] } }

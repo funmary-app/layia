@@ -63,18 +63,19 @@ const MAX_DEPTH = 64
 fn read_statements(
   source : StringView,
 ) -> (Array[Statement], Array[Comment]) raise LayiaError {
-  reject_control_characters(source)
   let rest = match source {
     ['\u{FEFF}', .. rest] => rest
     _ => source
   }
+  reject_unusable_characters(rest)
   let reader = { rest, line: 1, comments: [], }
   let statements = reader.read_block(depth=0, opened_at=None)
   (statements, reader.comments)
 }
 
 ///|
-fn reject_control_characters(source : StringView) -> Unit raise LayiaError {
+/// Raises an error for characters that cannot be seen and that programs treat in different ways. For some of them an editor starts a new line, and others cannot be part of an SVG file.
+fn reject_unusable_characters(source : StringView) -> Unit raise LayiaError {
   let mut line = 1
   for rest = source {
     match rest {
@@ -84,8 +85,22 @@ fn reject_control_characters(source : StringView) -> Unit raise LayiaError {
         continue rest
       }
       ['\t', .. rest] => continue rest
-      ['\u{0}'..<='\u{1F}' | '\u{7F}', ..] =>
-        reject(line, "control characters cannot be used")
+      [
+        '\u{0}'..<='\u{1F}'
+        | '\u{7F}'..<='\u{9F}'
+        | '\u{2028}'
+        | '\u{2029}'
+        | '\u{FEFF}'
+        | '\u{FFFE}'
+        | '\u{FFFF}' as character,
+        ..,
+      ] => {
+        let code = character.to_int().to_string(radix=16).to_upper()
+        reject(
+          line,
+          "this line contains the invisible character U+\{code.pad_start(4, '0')}, which cannot be used",
+        )
+      }
       [_, .. rest] => continue rest
     }
   }

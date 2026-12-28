@@ -41,7 +41,7 @@ fn Scope::read_floor_header(
 }
 
 ///|
-/// Reads one floor, or several floors with the same plan, and adds them to `floors` and their indexes there to `numbers`.
+/// Reads one floor, or several floors with the same plan, and adds them to `floors` and their indexes there to `numbers`, by their labels in lowercase.
 fn Scope::read_floors(
   self : Scope,
   statement : Statement,
@@ -60,10 +60,18 @@ fn Scope::read_floors(
   // With {floor} in the path, every floor has a file and a plan of its own.
   let is_shared = files is [first, second, ..] && first == second
   for index, label in labels {
-    if numbers.contains(label) {
-      reject(line, "floor \{label} appears twice")
+    if numbers.get(label.to_lower()) is Some(number) {
+      let other = floors[number].label
+      reject(
+        line,
+        if other == label {
+          "floor \{label} appears twice"
+        } else {
+          "floor \{other} and floor \{label} differ only in uppercase and lowercase, so their files could have the same name"
+        },
+      )
     }
-    numbers[label] = floors.length()
+    numbers[label.to_lower()] = floors.length()
     let contents = match files[index] {
       Some(path) => self.files.contents(path, line)
       None => statement.block.unwrap_or([])

@@ -33,7 +33,7 @@ fn Scope::read_opening(
     keyword.to_owned(),
     property => {
       match property.key {
-        "alt" => alt = Some(property.text())
+        "alt" => alt = Some(property.filled_text())
         "allow" => allow = property.warning_codes()
         "pass" if keyword == "door" =>
           pass = Some(property.pass(property.text(), [Blocked, In, Out]))

@@ -202,16 +202,16 @@ describe('layia draw', () => {
     expect(existsSync('out')).toBe(false)
   })
 
-  it.each([
-    ['floors', ['main.layia']],
-    ['buildings', ['main.layia', 'floors/MAIN.layia']],
-  ])('does not write two %s to the same file', (_, files) => {
+  it('does not write two buildings to the same file', () => {
     writeFileSync('main.layia', 'format: 0\nfloor A { level: 1 }\n')
-    if (files.length === 1) {
-      writeFileSync('main.layia', 'format: 0\nfloor A { level: 1 }\nfloor a { level: 2 }\n')
-    }
     writeFileSync('floors/MAIN.layia', 'format: 0\nfloor a { level: 2 }\n')
-    const { errors, hasProblem } = runWith(['draw', '--output', 'out', ...files])
+    const { errors, hasProblem } = runWith([
+      'draw',
+      '--output',
+      'out',
+      'main.layia',
+      'floors/MAIN.layia',
+    ])
     expect(errors).toMatch(/: error: two drawings would be written to /)
     expect(hasProblem).toBe(true)
   })
