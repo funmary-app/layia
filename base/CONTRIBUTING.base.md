@@ -8,12 +8,12 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-Thanks for your interest in improving layia!
+Thanks for your interest in improving LAYIA!
 This guide gets you set up and explains how the project is put together.
 If anything here is unclear, opening an issue to ask is welcome.
 :::
 :::kiritan{locale=ja}
-layia の改善に関心を持ってくださり、ありがとうございます。このガイドでは、開発の準備のしかたと、プロジェクトの構成を説明します。分かりにくいところがあれば、Issue で気軽に質問してください。
+LAYIA の改善に関心を持ってくださり、ありがとうございます。このガイドでは、開発の準備のしかたと、プロジェクトの構成を説明します。分かりにくいところがあれば、Issue で気軽に質問してください。
 :::
 
 :::kiritan{locale=en}
