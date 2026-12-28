@@ -41,7 +41,7 @@ written wrong.
 /** The command itself is written wrong. */
 export class UsageError extends Error {}
 
-/** A file cannot be read. */
+/** A file cannot be read or written. */
 class FileError extends Error {}
 
 type Outcome = { output: string; errors: string; hasProblem: boolean }
@@ -50,6 +50,15 @@ const success = { output: '', errors: '', hasProblem: false }
 
 /** Keeps a byte order mark, because `format` removes it. A replaced character would be lost when the file is written. */
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+
+const attempt = <T>(path: string, access: () => T) => {
+  try {
+    return access()
+  } catch (cause) {
+    const { message } = cause as Error
+    throw new FileError(`${path}: error: ${message}`, { cause })
+  }
+}
 
 const isInside = (folder: string, path: string) => {
   const way = relative(folder, path)
@@ -70,14 +79,8 @@ const parseOptions = <T extends ParseArgsOptionsConfig>(args: string[], options:
 }
 
 const createCommands = (readStandardInput: () => Uint8Array) => {
-  const read = (path: string) => {
-    try {
-      return decoder.decode(path === '-' ? readStandardInput() : readFileSync(path))
-    } catch (cause) {
-      const { message } = cause as Error
-      throw new FileError(`${path}: error: ${message}`, { cause })
-    }
-  }
+  const read = (path: string) =>
+    attempt(path, () => decoder.decode(path === '-' ? readStandardInput() : readFileSync(path)))
 
   const readPart = (path: string, file: string) => {
     const part = join(dirname(path), file)
@@ -108,6 +111,9 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     work: (path: string) => Outcome,
   ) => {
     if (files.length === 0) throw new UsageError('name at least one file')
+    if (files.indexOf('-') !== files.lastIndexOf('-')) {
+      throw new UsageError('the standard input can only be read once')
+    }
     const outcomes = files.map((path): Outcome => {
       const report = (line: string) => ({ ...success, [stream]: `${line}\n`, hasProblem: true })
       try {
@@ -152,7 +158,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
         if (path === '-' && !onlyChecks) return { ...success, output: formatted }
         if (formatted === source) return success
         if (onlyChecks) return { ...success, output: `${path}: not formatted\n`, hasProblem: true }
-        writeFileSync(path, formatted)
+        attempt(path, () => writeFileSync(path, formatted))
         return { ...success, output: `${path}: formatted\n` }
       }),
 
@@ -170,8 +176,10 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
           written.add(target.toLowerCase())
           return { target, svg }
         })
-        mkdirSync(folder, { recursive: true })
-        for (const { target, svg } of drawings) writeFileSync(target, svg)
+        attempt(path, () => {
+          mkdirSync(folder, { recursive: true })
+          for (const { target, svg } of drawings) writeFileSync(target, svg)
+        })
         return { ...success, output: drawings.map(({ target }) => `${target}: drawn\n`).join('') }
       })
     },
@@ -200,6 +208,7 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
     case 'draw': {
       const { values, positionals } = parseOptions(args, { output: { type: 'string' } })
       if (values.help) return showHelp
+      if (values.output === '') throw new UsageError('name a folder after --output')
       return commands.draw(positionals, { folder: values.output ?? '.' })
     }
     case '-h':

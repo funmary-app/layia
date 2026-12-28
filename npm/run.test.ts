@@ -216,6 +216,18 @@ describe('layia draw', () => {
     expect(hasProblem).toBe(true)
   })
 
+  it.each([
+    ['the folder is a file', ['--output', 'main.layia']],
+    ['the name of a drawing is taken by a folder', []],
+  ])('reports that it cannot write if %s', (_, options) => {
+    writeFileSync('main.layia', 'format: 0\nfloor 1\n')
+    mkdirSync('main-1.svg')
+    const { output, errors, hasProblem } = runWith(['draw', ...options, 'main.layia'])
+    expect(output).toBe('')
+    expect(errors).toMatch(/^main\.layia: error: .+\n$/)
+    expect(hasProblem).toBe(true)
+  })
+
   it('draws the file of a floor on its own', () => {
     writeFileSync('ground.layia', 'format: 0\n[Lobby] at 0,0 9x9\n')
     expect(runWith(['draw', 'ground.layia']).output).toBe('ground.svg: drawn\n')
@@ -241,6 +253,8 @@ describe('layia', () => {
     ['an unknown command', ['lint', 'main.layia']],
     ['no file', ['check']],
     ['an option of another command', ['check', '--check', 'main.layia']],
+    ['the standard input twice', ['check', '-', '-']],
+    ['an empty folder', ['draw', '--output=', 'main.layia']],
   ])('rejects %s', (_, args) => {
     expect(() => runWith(args)).toThrow(UsageError)
   })
