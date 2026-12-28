@@ -40,9 +40,16 @@ pub fn list_files(source : StringView) -> Array[String] raise LayiaError {
 ///|
 /// Reads the statements of a file. The first one is always `format: 0`.
 fn read_file(source : StringView) -> Array[Statement] raise LayiaError {
+  read_file_with_comments(source).0
+}
+
+///|
+fn read_file_with_comments(
+  source : StringView,
+) -> (Array[Statement], Array[Comment]) raise LayiaError {
   reject_lone_surrogates(source)
   check_format(source)
-  let statements = read_statements(source)
+  let (statements, comments) = read_statements(source)
   guard statements is [first, ..] else {
     reject(1, "start the file with format: 0")
   }
@@ -56,7 +63,7 @@ fn read_file(source : StringView) -> Array[Statement] raise LayiaError {
   if first.block is Some(_) {
     reject(first.line, "format cannot have a block")
   }
-  statements
+  (statements, comments)
 }
 
 ///|

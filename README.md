@@ -54,6 +54,15 @@ for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
 
 If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./spec/en/layia.md#intended-warnings) in the specification.
 
+`format` writes a file again in the [canonical style](./spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
+```
+
 The floors of a large building can have files of their own, as in `floor 1 from "1.layia"`. `listFiles` returns their paths, and `parse` and `check` take their texts:
 
 ```ts

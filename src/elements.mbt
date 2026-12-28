@@ -11,10 +11,15 @@ fn Statement::elements(
   self : Statement,
   order : String,
 ) -> Elements raise LayiaError {
+  self.reject_crowded()
+  { line: self.line, order, unread: self.tokens[:], }
+}
+
+///|
+fn Statement::reject_crowded(self : Statement) -> Unit raise LayiaError {
   if self.crowded is Some(token) {
     reject(self.line, "put a space before \{token.show()}")
   }
-  { line: self.line, order, unread: self.tokens[:], }
 }
 
 ///|

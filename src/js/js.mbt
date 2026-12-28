@@ -80,3 +80,9 @@ pub fn check(
 pub fn list_files(source : String) -> JsValue {
   convert(@plain.list_files(source))
 }
+
+///|
+#export_name("format")
+pub fn format(source : String) -> JsValue {
+  convert(@plain.format(source))
+}

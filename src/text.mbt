@@ -1,4 +1,7 @@
 ///|
+const UNKNOWN_PLACEHOLDER = "write { as \\{; {floor} is the only placeholder"
+
+///|
 /// Turns the written text of a string into what it stands for.
 fn Scope::resolve_text(
   self : Scope,
@@ -17,8 +20,7 @@ fn Scope::resolve_text(
         text.write_string(floor)
         continue rest
       }
-      ['{', ..] =>
-        reject(line, "write { as \\{; {floor} is the only placeholder")
+      ['{', ..] => reject(line, UNKNOWN_PLACEHOLDER)
       ['\\', character, .. rest] | [character, .. rest] => {
         text.write_char(character)
         continue rest

@@ -104,12 +104,18 @@ fn Property::length(self : Property) -> Double raise LayiaError {
 
 ///|
 fn Statement::property(self : Statement, scope : Scope) -> Property? {
+  guard self.key_and_value() is Some((key, value)) else { None }
+  Some({ scope, key, line: self.line, value, })
+}
+
+///|
+fn Statement::key_and_value(self : Statement) -> (String, Array[Token])? {
   guard self.tokens is [Word(text), .. rest] else { None }
   guard split(text, ':') is Some((key, value)) else { None }
   guard word(key) is Some(key) else { None }
   let tokens = if value.is_empty() { [] } else { [Word(value)] }
   tokens.append(rest)
-  Some({ scope, key, line: self.line, value: tokens, })
+  Some((key, tokens))
 }
 
 ///|

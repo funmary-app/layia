@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { check } from './check'
 import { readFilesOf, readTest, tests } from './conformance-tests'
 import { LayiaError } from './error'
+import { format } from './format'
 import { listFiles } from './list-files'
 import { parse } from './parse'
 
@@ -13,6 +14,7 @@ type Exports = {
   parse: () => number
   check: () => number
   list_files: () => number
+  format: () => number
   outcome: () => number
 }
 
@@ -25,7 +27,7 @@ const file = new URL('../_build/wasm/release/build/wasm/wasm.wasm', import.meta.
 const { instance } = await WebAssembly.instantiate(readFileSync(file))
 const wasm = instance.exports as Exports
 
-type Name = 'parse' | 'check' | 'list_files'
+type Name = 'parse' | 'check' | 'list_files' | 'format'
 
 /** The path and the text of the file of a floor. */
 type FloorFile = [path: string, text: Uint8Array]
@@ -48,6 +50,7 @@ const runWithWasm = (name: Name, text: Uint8Array, files: FloorFile[] = []): unk
 const runWithJavaScript = (name: Name, source: string, files: Map<string, string>) => {
   try {
     if (name === 'list_files') return { files: listFiles(source) }
+    if (name === 'format') return { formatted: format(source) }
     return name === 'parse'
       ? { building: parse(source, files) }
       : { warnings: check(source, files) }
@@ -75,7 +78,7 @@ describe('the WebAssembly build', () => {
       const text = readTest(path)
       const files = readFilesOf(path)
       const decoded = new Map(files.map(({ file, text }) => [file, text.toString('utf8')]))
-      for (const name of ['parse', 'check', 'list_files'] as const) {
+      for (const name of ['parse', 'check', 'list_files', 'format'] as const) {
         expect(
           runWithWasm(
             name,

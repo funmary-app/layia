@@ -1154,7 +1154,7 @@ A file is valid if nothing in it is an error. Warnings make no difference.
 
 - A **parser** reads files. It MUST report an error for a file that is not valid, and MUST NOT report one for a valid file, except as described in [Limits](#limits). What it says about the contents of a file MUST agree with this specification. It does not have to offer all of the contents.
 - A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification, except [intended ones](#intended-warnings), and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
-- A **formatter** is a parser that writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style).
+- A **formatter** writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style). A formatter can work on one file at a time, such as a floor file without its building. It MUST report an error if it cannot split the file into statements and blocks. It does not have to report other errors, but a file that is not valid MUST NOT become valid.
 
 Each of them gives the expected outcome for all [conformance tests](#conformance-tests) that apply to it. The tests cannot cover everything, so passing them is not enough. If a test and this document disagree, this document is correct.
 :::
@@ -1222,7 +1222,7 @@ floor 1 {
 
 - **パーサー**はファイルを読むプログラムです。正しくないファイルではエラーを知らせなければならず (MUST)、正しいファイルでエラーを出してはなりません (MUST NOT)。例外は「[上限](#上限)」にあるものだけです。ファイルの内容として伝えることは、この仕様と一致しなければなりません (MUST)。内容のすべてを伝えなくてもかまいません。
 - **検査ツール**は、警告も知らせるパーサーです。この仕様にある警告を、`allow` で[止めたもの](#警告を止める)を除いて、知らせなければなりません (MUST)。ほかの警告も出すときは、`x-` で始まるコードを付けなければなりません (MUST)。時間がかかりすぎるために検査をやめたときは、そのことを知らせなければなりません (MUST)。
-- **整形ツール**は、ファイルを書き直すパーサーです。書き直したファイルの内容とコメントは、元のファイルと同じでなければなりません (MUST)。書き方は「[標準の書き方](#標準の書き方)」に従うべきです (SHOULD)。
+- **整形ツール**は、ファイルを書き直すプログラムです。書き直したファイルの内容とコメントは、元のファイルと同じでなければなりません (MUST)。書き方は「[標準の書き方](#標準の書き方)」に従うべきです (SHOULD)。建物のファイルなしで階のファイルだけを整えるように、1 つのファイルだけを扱ってもかまいません。ファイルを文とブロックに分けられないときは、エラーを知らせなければなりません (MUST)。ほかのエラーは知らせなくてもかまいませんが、正しくないファイルを正しいファイルに変えてはなりません (MUST NOT)。
 
 どのプログラムも、自分に当てはまる[適合テスト](#適合テスト)のすべてで、期待どおりの結果を出します。ただし、テストですべてを確かめることはできないので、テストに通るだけでは十分ではありません。テストとこの文書が食い違うときは、この文書が正しいものとします。
 :::
@@ -1236,9 +1236,12 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - A block that contains one statement is on one line: `{ alt: "Staff only" }`. If the block contains more statements or a comment, or if its only statement has a block of its own, it takes several lines. The length of the line makes no difference. An empty block is removed.
 - The `;` at the end of a line is removed.
 - Strings use `"`. A string that contains `"` but not `'` uses `'` instead, so that it needs no `\`.
-- A `\` that is not needed is removed.
+- A `\` that is not needed is removed. In a name, `\.` beside another `.` stays, so that it does not look like a range.
+- Spaces at the start and the end of a name are removed.
+- `"up"` comes before `"down"` in `pass`.
 - Parts of a statement are separated by one space. There is one space after `:` and after the `,` between strings, and two spaces before a comment that follows something else on the line.
-- Comments and single blank lines stay. Several blank lines in a row become one.
+- Comments and single blank lines stay. Several blank lines in a row become one. Blank lines at the start and the end of a file or a block are removed.
+- Each line ends with a line feed, without spaces before it, and the file does not start with a byte order mark.
 :::
 :::kiritan{locale=ja}
 ## 標準の書き方
@@ -1249,9 +1252,12 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - 中身の文が 1 つのブロックは、`{ alt: "Staff only" }` のように 1 行に書きます。文が 2 つ以上あるとき、コメントがあるとき、1 つだけの文がさらにブロックを持つときは、複数の行に分けます。行の長さでは変わりません。空のブロックは取り除きます。
 - 行の終わりの `;` は取り除きます。
 - 文字列は `"` で囲みます。`"` を含み `'` を含まない文字列は、`\` が要らないように `'` で囲みます。
-- 必要のない `\` は取り除きます。
+- 必要のない `\` は取り除きます。ただし、名前の中で別の `.` と隣り合う `\.` は、連番と見間違えないように残します。
+- 名前の先頭と末尾の空白は取り除きます。
+- `pass` では、`"up"` を `"down"` より先に書きます。
 - 文の要素は 1 つの空白で区切ります。`:` の後ろと、文字列を区切る `,` の後ろには空白を 1 つ、行の途中から始まるコメントの前には空白を 2 つ置きます。
-- コメントと 1 行の空行は残します。続いた空行は 1 行にまとめます。
+- コメントと 1 行の空行は残します。続いた空行は 1 行にまとめます。ファイルとブロックの最初と最後の空行は取り除きます。
+- どの行も改行 (LF) で終わり、その前に空白を残しません。ファイルの先頭に BOM は付けません。
 :::
 
 :::kiritan{locale=en}
