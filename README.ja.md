@@ -186,6 +186,8 @@ npx layia draw --output drawings museum.layia
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
 
+`migrate` は、[非推奨になった](./spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+
 ### エディターで使う
 
 どのエディターでも、エラーと警告の表示、整形、色付け、地図のプレビューができます。

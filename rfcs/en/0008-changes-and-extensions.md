@@ -40,7 +40,7 @@ If a part of the format has to go, it is deprecated first. Suppose that `alias` 
 
 This RFC adds the sections "Changes to the format" and "Extensions" to the [specification](../../spec/en/layia.md).
 
-The command `layia migrate` does not exist yet, because nothing is deprecated. It comes with the first RFC that deprecates something. That RFC also says how the command rewrites it.
+The command `layia migrate` exists from the start, but leaves every file as it is, because nothing is deprecated. An RFC that deprecates something also says how the command rewrites it.
 
 ### Test cases
 

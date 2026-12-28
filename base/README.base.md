@@ -281,11 +281,15 @@ npx layia draw --output drawings museum.layia
 `check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
+
+`migrate` replaces [deprecated](./spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 :::
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
+
+`migrate` は、[非推奨になった](./spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 :::
 
 :::kiritan{locale=en}
