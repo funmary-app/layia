@@ -1,0 +1,35 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Corridor",
+            "at": [0, 0],
+            "parts": [
+              [
+                [4, 0],
+                {
+                  "arc": [4, 4],
+                  "turn": 0,
+                  "clockwise": true,
+                  "to": [6.82842712474619, 6.82842712474619]
+                },
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [0, 4] },
+                [2, 4],
+                {
+                  "arc": [2, 2],
+                  "turn": 0,
+                  "clockwise": false,
+                  "to": [5.414213562373095, 5.414213562373095]
+                },
+                { "arc": [2, 2], "turn": 0, "clockwise": false, "to": [4, 2] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

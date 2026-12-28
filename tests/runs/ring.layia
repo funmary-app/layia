@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  ring at 1,2 8x8 inner 4x4 each 90deg .shop {
+    [A]
+    [B] 180deg .cafe
+  }
+}

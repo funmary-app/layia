@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  row at 0,2 each 3x5 .guest-room {
+    [101] [102]
+    [103] 4x6 .suite
+    [104]
+  }
+}

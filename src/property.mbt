@@ -83,24 +83,25 @@ priv struct Contents {
 /// Separates the properties at the start of a block from the statements after them.
 ///
 /// `read` returns whether it knows the key.
-fn read_contents(
+fn Scope::read_contents(
+  self : Scope,
   statements : Array[Statement],
   place : String,
   read : (Property) -> Bool raise LayiaError,
 ) -> Contents raise LayiaError {
   let custom = []
   let others = []
-  let seen : Array[String] = []
+  let seen = Map([])
   for statement in statements {
     guard statement.property() is Some(property) else {
       others.push(statement)
       continue
     }
+    self.count(1, statement.line)
     let { key, line, value, } = property
-    if seen.contains(key) {
+    if !is_new(seen, key) {
       reject(line, "\{key} appears twice")
     }
-    seen.push(key)
     if statement.block is Some(_) {
       reject(line, "\{key} cannot have a block")
     }

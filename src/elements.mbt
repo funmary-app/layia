@@ -55,8 +55,9 @@ fn Elements::take_name(self : Elements) -> String? raise LayiaError {
 ///|
 fn Elements::take_kinds(self : Elements) -> Array[String] raise LayiaError {
   let kinds = []
+  let seen = Map([])
   while self.take(text => prefixed_word(text, '.')) is Some(kind) {
-    if kinds.contains(kind) {
+    if !is_new(seen, kind) {
       reject(self.line, ".\{kind} appears twice")
     }
     kinds.push(kind)

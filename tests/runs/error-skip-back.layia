@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  row at 2,0 each 3x4 {
+    [A]
+    skip to 4
+    [B]
+  }
+}

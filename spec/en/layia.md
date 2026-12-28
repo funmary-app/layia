@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/layia.md)
 
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, and their shapes so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, their shapes, and runs of rooms so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
 
 If this document and its Japanese version disagree, this document is correct.
 
@@ -40,11 +40,11 @@ floor B1 [Basement] {
 
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `add`, or `cut`.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, or `row`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor, a room, or an outline can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
+- A floor, a room, an outline, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
 - In the file and in every block, properties come before all other statements.
@@ -81,7 +81,7 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 - In a name, `]` and `\` are written as `\]` and `\\`.
 - In a string, the quotation mark that surrounds it and `\` are written with a `\` before them.
 - In both, `{` is written as `\{`. A `{` without a `\` is reserved for placeholders and is an error.
-- In a name, two dots in a row are written as `\.\.`. Two dots without a `\` are reserved for ranges and are an error.
+- In a name, two dots in a row are written as `\.\.`. Two dots without a `\` form a [range](#ranges), and are an error anywhere else.
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
 
@@ -134,7 +134,7 @@ The parts are always in this order. Another order is an error, and the message S
 | `.KIND` | No | A word for the kind of room. A room can have several different kinds, each with its own `.`. |
 
 - There is no space around the `,` or the `x`, or after the `#` or the `.`.
-- Rooms are written in the block of a floor or of another room. The block of a point can only contain properties.
+- Rooms are written in the block of a floor or of another room, either one by one or in a [run](#runs-of-rooms). The block of a point can only contain properties.
 - X and Y count from the origin of the floor. In the block of a room, they count from the position of that room. If the room is turned, everything in its block turns with it.
 - The same ID cannot be used twice on one floor, including the rooms inside other rooms. The same ID on several floors stands for one thing that continues across them, such as a staircase.
 - Any word can be a kind. An unknown kind is not an error.
@@ -191,6 +191,70 @@ floor 1 {
 
 An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `add` and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 
+## Runs of rooms
+
+```text
+row at 0,0 each 3x5 .guest-room {
+  [101..108]
+  skip to 30
+  [109] 4x5 .suite { alt: "Corner suite" }
+}
+```
+
+A run places rooms one after another, so that they need no positions of their own. There are three kinds. All of them are written in the block of a floor or a room, but not in another run.
+
+| Run | Places the rooms |
+| --- | --- |
+| `row at X,Y each SIZE .KIND { ... }` | From left to right. The top left corner of the first room is at X,Y. |
+| `column at X,Y each SIZE .KIND { ... }` | From top to bottom. The top left corner of the first room is at X,Y. |
+| `ring at X,Y WIDTHxHEIGHT inner WIDTHxHEIGHT each ANGLE .KIND { ... }` | Clockwise in a ring, starting at the top |
+
+The parts are always in this order. Only `at` is required, and the size of a `ring`. The block contains only rooms and `skip`.
+
+A room in a run is written as `[NAME] #ID SIZE .KIND { ... }`:
+
+- SIZE is `3x5` or `3x5 round`, as in [Shapes](#shapes). In a ring, it is an angle greater than 0 instead, such as `30deg`.
+- Without a size, the room has the size after `each`. One of the two is required.
+- Without a kind, the room has the kinds of the run. If the room has any kind, it does not get the ones of the run.
+- Several names can be written before the other parts, as in `[A] [B] 3x4 .office`. Each of them is a room, and all of them have the same size, kinds, and block. An ID can only be written after a single name.
+- The position of a room is the top left corner of its rectangle, and the position of the ring for a room in a ring. Positions in its block count from there.
+
+The rooms of a run belong to the floor or room whose block contains the run, in the order of the file. The run itself is not part of the result.
+
+### Leaving a space
+
+`skip to` moves the place where the next room starts.
+
+- In a `row` it is followed by an X, and in a `column` by a Y. Both count like the position of the run itself, not from the start of the run.
+- In a `ring` it is followed by an angle, counted clockwise from the top and at most `360deg`.
+- It cannot go back to a place that the run has already passed.
+- It has no block.
+
+### Rings
+
+```text
+ring at 0,0 40x40 inner 20x20 each 30deg .shop {
+  [Tickets]
+  skip to 90deg
+  [Books] [Coffee] 45deg
+}
+```
+
+- The first size is the rectangle that the outer circle or ellipse fits in. `at` is the top left corner of this rectangle.
+- `inner` is the size of the hole, which has the same center. It is greater than 0 and smaller than the first size in both directions. Without `inner`, the rooms reach the center.
+- The rooms together, including the spaces between them, cover at most `360deg`.
+- In an ellipse, angles are measured on a circle that is then stretched to the size of the ring. The point at an angle A is `X = CX + RX * sin A`, `Y = CY - RY * cos A`, where CX,CY is the center and RX and RY are half of the width and the height.
+
+### Ranges
+
+In a run, `[101..108]` stands for the eight names `[101]` to `[108]`.
+
+- Both ends consist of the same text followed by 1 to 9 digits, as in `[Room A-1..Room A-12]`. The text can be empty. It is compared as it is written, before any `\` is removed.
+- If the first number is larger, the names count down.
+- If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every name gets that many.
+- There is no space next to the `..`.
+- A file has at most 100,000 properties, floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts, and so does everything in its block. A file with more is an error on the line where the number is exceeded.
+
 ## Errors
 
 Anything that does not follow this specification is an error. A parser MUST report an error with the number of the line it is on, counted from 1, and MUST NOT present the file as valid. It MAY report more than one error.
@@ -246,7 +310,8 @@ A path is a list that starts with a point. Each item after it is the end of the 
 - The path of a rectangle starts at the top left corner and goes clockwise, as seen before any `turn`.
 - The path of a circle or an ellipse starts at the top, as seen before any `turn`, and consists of two arcs clockwise.
 - The path of a polygon has the points in the order of the file. If the last side is a straight line, it is left out.
-- An arc is `{ "arc": [RX, RY], "turn": ANGLE, "clockwise": BOOLEAN, "to": [X, Y] }`. RX and RY are the radii of its ellipse, and ANGLE is how far the ellipse is turned, in degrees, by all the turns around it. An arc longer than half of its circle is split into two equal arcs, so that every arc in a result is at most half a circle or ellipse.
+- The path of a room in a ring starts at the outer end of the side where the room begins, follows the outer arc clockwise, goes to the inner arc or the center, and follows the inner arc back.
+- An arc is `{ "arc": [RX, RY], "turn": ANGLE, "clockwise": BOOLEAN, "to": [X, Y] }`. RX and RY are the radii of its ellipse, and ANGLE is how far the ellipse is turned, in degrees, by all the turns around it. An arc longer than half of its circle or ellipse is split into two equal arcs, so that every arc in a result is at most half a circle or ellipse.
 
 Numbers in a result are correct if they differ from the expected ones by less than 0.000001.
 
@@ -262,16 +327,26 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / outline / room / piece
+statement  = property / floor / outline / room / piece / run / ring
+           / run-room / skip
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP label [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
 room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
              *(1*WSP "." word) [*WSP block]
+run        = (%s"row" / %s"column") 1*WSP %s"at" 1*WSP point
+             [1*WSP %s"each" 1*WSP size] *(1*WSP "." word) [*WSP block]
+ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent
+             [1*WSP %s"inner" 1*WSP extent] [1*WSP %s"each" 1*WSP angle]
+             *(1*WSP "." word) [*WSP block]
+run-room   = name *(1*WSP name) [1*WSP "#" word] [1*WSP (size / angle)]
+             *(1*WSP "." word) [*WSP block]
+skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
-shape      = number %s"x" number [1*WSP %s"round"]
-           / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+shape      = size / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+size       = extent [1*WSP %s"round"]
+extent     = number %s"x" number
 point      = number "," number
 angle      = number %s"deg"
 block      = "{" statements "}"

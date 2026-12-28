@@ -19,7 +19,10 @@ fn resolve_name(written : StringView, line : Int32) -> String raise LayiaError {
   for rest = written {
     match rest {
       [] => break
-      ['.', '.', ..] => reject(line, "write .. as \\.\\. in a name")
+      ['.', '.', ..] =>
+        reject(
+          line, "a range such as [101..108] can only be used in a row, a column, or a ring; otherwise write .. as \\.\\.",
+        )
       ['\\', _, .. rest] | [_, .. rest] => continue rest
     }
   }

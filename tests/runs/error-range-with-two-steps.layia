@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  row at 0,0 each 1x1 {
+    [1..2..3]
+  }
+}

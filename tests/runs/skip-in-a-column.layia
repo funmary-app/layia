@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  column at 5,-10 each 3x4 {
+    skip to -8.5
+    [A]
+    skip to 0; [B]
+  }
+}

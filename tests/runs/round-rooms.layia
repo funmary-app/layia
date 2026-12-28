@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  row at 0,0 each 4x4 round {
+    [A]
+    [B] 2x2
+    [C] 3x4 round
+  }
+}
