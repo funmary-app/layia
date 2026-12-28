@@ -253,7 +253,7 @@ In a run, `[101..108]` stands for the eight names `[101]` to `[108]`.
 - If the first number is larger, the names count down.
 - If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every name gets that many.
 - There is no space next to the `..`.
-- A file has at most 100,000 floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts. A file with more is an error on the line where the number is exceeded.
+- A file has at most 100,000 properties, floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts, and so does everything in its block. A file with more is an error on the line where the number is exceeded.
 
 ## Errors
 

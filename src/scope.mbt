@@ -6,7 +6,7 @@ const MAX_ELEMENTS = 100_000
 /// What the statements of one floor share.
 priv struct Scope {
   ids : Map[String, Unit]
-  /// The floors, rooms, and shapes in the file so far.
+  /// The properties, floors, rooms, and shapes in the file so far.
   total : Ref[Int32]
 }
 
@@ -20,7 +20,7 @@ fn Scope::count(
   if self.total.val > MAX_ELEMENTS {
     reject(
       line,
-      "a file can contain \{MAX_ELEMENTS} floors, rooms, and shapes at most",
+      "a file can contain \{MAX_ELEMENTS} properties, floors, rooms, and shapes at most",
     )
   }
 }

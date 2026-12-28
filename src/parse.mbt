@@ -18,9 +18,10 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
   guard first.property() is Some({ key: "format", .. }) else {
     reject(first.line, "start the file with format: 0")
   }
+  let scope = Scope::{ ids: Map([]), total: Ref(0), }
   let mut name = None
   let mut unit = None
-  let { custom, others, } = read_contents(statements, "file", property => {
+  let { custom, others, } = scope.read_contents(statements, "file", property => {
     match property.key {
       "format" =>
         if property.number() != 0.0 {
@@ -33,9 +34,8 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     true
   })
   let labels = Map([])
-  let total = Ref(0)
   let floors = others.map(statement => {
-    let floor = Scope::{ ids: Map([]), total, }.read_floor(statement)
+    let floor = { ..scope, ids: Map([]), }.read_floor(statement)
     if !is_new(labels, floor.label) {
       reject(floor.line, "floor \{floor.label} appears twice")
     }
@@ -95,7 +95,7 @@ fn Scope::read_floor(
   if name is Some("") {
     reject(line, "the name of a floor cannot be empty")
   }
-  let { custom, others, } = read_contents(
+  let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "floor",
     _ => false,
@@ -226,7 +226,7 @@ fn Scope::read_contents_of_room(
   }
   let mut alt = None
   let mut alias_ = []
-  let { custom, others, } = read_contents(
+  let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "room",
     property => {

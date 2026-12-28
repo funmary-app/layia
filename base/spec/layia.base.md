@@ -518,7 +518,7 @@ In a run, `[101..108]` stands for the eight names `[101]` to `[108]`.
 - If the first number is larger, the names count down.
 - If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every name gets that many.
 - There is no space next to the `..`.
-- A file has at most 100,000 floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts. A file with more is an error on the line where the number is exceeded.
+- A file has at most 100,000 properties, floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts, and so does everything in its block. A file with more is an error on the line where the number is exceeded.
 :::
 :::kiritan{locale=ja}
 ### 連番
@@ -529,7 +529,7 @@ In a run, `[101..108]` stands for the eight names `[101]` to `[108]`.
 - 1 つ目の数のほうが大きければ、減っていく順になります。
 - `[E01..E12]` のように数の先頭に余分な 0 があるときは、両端の桁数をそろえます。名前の数字も、すべてその桁数になります。
 - `..` の隣に空白は書けません。
-- 1 つのファイルに書ける階、部屋、`outline`、`add`、`cut` は、合わせて 100,000 個までです。連番の部屋も 1 つずつ数えます。超えると、超えた行のエラーになります。
+- 1 つのファイルに書ける情報、階、部屋、`outline`、`add`、`cut` は、合わせて 100,000 個までです。連番の部屋も、そのブロックの中身も、1 つずつ数えます。超えると、超えた行のエラーになります。
 :::
 
 :::kiritan{locale=en}

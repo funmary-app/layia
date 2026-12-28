@@ -83,7 +83,8 @@ priv struct Contents {
 /// Separates the properties at the start of a block from the statements after them.
 ///
 /// `read` returns whether it knows the key.
-fn read_contents(
+fn Scope::read_contents(
+  self : Scope,
   statements : Array[Statement],
   place : String,
   read : (Property) -> Bool raise LayiaError,
@@ -96,6 +97,7 @@ fn read_contents(
       others.push(statement)
       continue
     }
+    self.count(1, statement.line)
     let { key, line, value, } = property
     if !is_new(seen, key) {
       reject(line, "\{key} appears twice")
