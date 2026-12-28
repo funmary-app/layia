@@ -29,7 +29,9 @@ closes
 - [ ] Check if duplicate PR(s) already exist.
 - [ ] Read `CONTRIBUTING.md` (rules)
 - [ ] Run `pnpm run check` (lint & format)
+- [ ] Run `pnpm run typecheck` (types)
 - [ ] Run `pnpm run test` (functions test)
 - [ ] Run `pnpm run build` (`dist/`)
+- [ ] Run `pnpm run package:check` after the build (contents of the npm package)
 - [ ] Run `pnpm run docs:check` (generated documents)
 - [ ] (optional) Run `pnpm run test:coverage` and check nothing new went uncovered

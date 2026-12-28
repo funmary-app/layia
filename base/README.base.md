@@ -85,6 +85,13 @@ for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
 ```
 
 :::kiritan{locale=en}
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./spec/en/layia.md#intended-warnings) in the specification.
+:::
+:::kiritan{locale=ja}
+わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./spec/ja/layia.md#警告を止める)」にあります。
+:::
+
+:::kiritan{locale=en}
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]

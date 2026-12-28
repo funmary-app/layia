@@ -60,6 +60,9 @@ jobs:
       - env:
           PACKAGE_MANAGER: ${{ steps.retry-install.outputs.manager || steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run build'
+      - env:
+          PACKAGE_MANAGER: ${{ steps.retry-install.outputs.manager || steps.install.outputs.manager }}
+        run: '"$PACKAGE_MANAGER" run package:check'
       - if: steps.version.outputs.retry == 'false'
         env:
           TAG: ${{ steps.version.outputs.tag }}

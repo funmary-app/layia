@@ -71,6 +71,8 @@ describe('error messages', () => {
 describe('text that is not valid Unicode', () => {
   it.each([
     ['a name', onFloor('[\uD83D] at 0,0')],
+    ['a name with two first halves', onFloor('[\uD83D\uD83D] at 0,0')],
+    ['a name with a first half before a character', onFloor('[\uD83D\uD83D\uDE00] at 0,0')],
     ['a string', onFloor('[A] at 0,0 { alt: "\uDE00" }')],
     ['a word', onFloor('[A] at 0,0 .\uD83D')],
     ['a comment', onFloor('// \uDE00\uD83D')],

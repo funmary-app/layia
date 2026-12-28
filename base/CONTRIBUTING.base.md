@@ -97,7 +97,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 Before opening a pull request, make sure the full set passes:
 
 ```sh
-pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run docs:check
+pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run package:check && pnpm run docs:check
 ```
 :::
 :::kiritan{locale=ja}
@@ -123,7 +123,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 PR を出す前に、次の検査がすべて通ることを確かめてください。
 
 ```sh
-pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run docs:check
+pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run package:check && pnpm run docs:check
 ```
 :::
 

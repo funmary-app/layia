@@ -184,6 +184,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
+- The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
 - [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
 :::
 :::kiritan{locale=ja}
@@ -204,6 +205,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
+- 1 つの `alias` や `allow` に、同じ文字列を 2 回書くとエラーです。`\` と [`{floor}`](#同じ間取りの階) を置き換えたあとの文字列で比べます。
 - `x-` で始まるキーは「[拡張](#拡張)」で、`format` は「[バージョン](#バージョン)」で説明します。
 :::
 
