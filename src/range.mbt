@@ -36,9 +36,13 @@ fn Range::length(self : Range) -> Int32 {
 fn Range::names(self : Range) -> Array[String] {
   let step = if self.first <= self.last { 1 } else { -1 }
   Array::makei(self.length(), index => {
-    let number = (self.first + index * step).to_string()
-    "\{self.prefix}\{number.pad_start(self.digits, '0')}"
+    "\{self.prefix}\{self.written_number(self.first + index * step)}"
   })
+}
+
+///|
+fn Range::written_number(self : Range, number : Int32) -> String {
+  number.to_string().pad_start(self.digits, '0')
 }
 
 ///|
@@ -54,6 +58,21 @@ fn Scope::expand_name(
     names.push(self.resolve_name(written, line))
     return
   }
+  let range = read_range_at(index, written, line)
+  self.count_further(range.length(), names, line)
+  self.count_text(range.length(), range.prefix.length(), line)
+  for name in range.names() {
+    names.push(self.resolve_name(name, line))
+  }
+}
+
+///|
+/// Reads a name that has the dots of a range at `index`.
+fn read_range_at(
+  index : Int32,
+  written : StringView,
+  line : Int32,
+) -> Range raise LayiaError {
   let first = written.exact_view(end=index).trim_start_by(is_blank)
   let last = written.exact_view(start=index + 2).trim_end_by(is_blank)
   guard read_range(first, last) is Some(range) else {
@@ -61,11 +80,7 @@ fn Scope::expand_name(
       line, "write a range as [101..108] or [A-01..A-12], or write .. as \\.\\.",
     )
   }
-  self.count_further(range.length(), names, line)
-  self.count_text(range.length(), range.prefix.length(), line)
-  for name in range.names() {
-    names.push(self.resolve_name(name, line))
-  }
+  range
 }
 
 ///|

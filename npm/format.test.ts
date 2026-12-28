@@ -119,6 +119,20 @@ floor 1 {
 `,
     ],
     [
+      'writes both ends of a range in the same way',
+      String.raw`format: 0
+floor 1 { row at 0,0 each 1x1 { [\.1..\.3]; [A\-1..A\-3]; [.4...6] } }`,
+      String.raw`format: 0
+floor 1 {
+  row at 0,0 each 1x1 {
+    [\.1..\.3]
+    [A-1..A-3]
+    [.4...6]
+  }
+}
+`,
+    ],
+    [
       'puts a space after the comma between strings',
       floor('[A] at 0,0 { allow:"add-apart","cut-misses" ,  "x-a" }'),
       'format: 0\nfloor 1 {\n  [A] at 0,0 { allow: "add-apart", "cut-misses", "x-a" }\n}\n',
@@ -143,6 +157,14 @@ floor 1 {
       String.raw`format: 0
 floor 1 {
   [{floor\}] at 0,0
+}`,
+      3,
+    ],
+    [
+      'a range with ends that only differ in a \\',
+      String.raw`format: 0
+floor 1 {
+  row at 0,0 { [A\-1..A-3] 1x1 }
 }`,
       3,
     ],
