@@ -178,6 +178,8 @@ An RFC that does not change the format, such as this one, stays Accepted.
 Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
 
 Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and broken links change. Anything else needs a new RFC. An RFC that stays Accepted because it does not change the format follows the same rule from the time it is accepted.
+
+Until this repository is public, there is one exception: the maintainer may edit an accepted RFC directly. The pull request explains the reason.
 :::
 :::kiritan{locale=ja}
 ## 採用した RFC の変更
@@ -185,6 +187,8 @@ Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and
 提案を実装すると、間違いが見つかることがよくあります。Accepted の RFC は、Implemented になるまでは PR で訂正できます。その PR では `spec/` と `tests/` も直し、何が間違っていたのかを説明します。RFC の中心となる考えを変えるときは、新しい RFC を出します。
 
 Implemented、Rejected、Superseded になった RFC では、冒頭の情報、誤字、切れたリンクだけを直します。それ以外の変更には新しい RFC が必要です。形式を変えないために Accepted のままになる RFC には、採用した時点から同じ決まりを当てはめます。
+
+このリポジトリを公開するまでは、例外として、メンテナーが採用済みの RFC を直接直せます。理由は PR に書きます。
 :::
 
 :::kiritan{locale=en}

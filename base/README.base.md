@@ -4,9 +4,13 @@
 
 :::kiritan{locale=en}
 > Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps
+
+LAYIA is pronounced /ˈleɪ.i.ə/.
 :::
 :::kiritan{locale=ja}
 > Layout Annotation for Yards, Interiors and Areas: 建物の案内図を書くためのテキスト形式
+
+LAYIA は /ˈleɪ.i.ə/ と読みます。
 :::
 
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)

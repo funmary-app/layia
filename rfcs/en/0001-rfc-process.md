@@ -80,6 +80,8 @@ Implementing a proposal often reveals mistakes in it. While an RFC is Accepted a
 
 Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and broken links change. Anything else needs a new RFC. An RFC that stays Accepted because it does not change the format follows the same rule from the time it is accepted.
 
+Until this repository is public, there is one exception: the maintainer may edit an accepted RFC directly. The pull request explains the reason.
+
 ## Drawbacks
 
 - Writing an RFC, the specification, and tests takes longer than changing the parser. This slows down small changes to the format.
