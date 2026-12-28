@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./assets/logo/svg/logo-transparent.svg" alt="LAYIA" width="360" />
+</div>
+
 # LAYIA
 
 ::kiritan{switcher}
@@ -250,7 +254,11 @@ Licensed under either of the following, at your option:
 
 :::kiritan{locale=en}
 The npm packages also contain compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt).
+
+The logo and the icons in [`assets/`](./assets) are not under these two licenses. You can use them unmodified to introduce LAYIA or to show that your software supports it, for example as the icon of `.layia` files. Other uses need permission. See [LICENSE-ASSETS](./LICENSE-ASSETS).
 :::
 :::kiritan{locale=ja}
 npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、[THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt) にあります。
+
+[`assets/`](./assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。LAYIA を紹介するときや、`.layia` ファイルのアイコンのように LAYIA への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。
 :::
