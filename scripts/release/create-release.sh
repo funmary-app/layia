@@ -9,4 +9,5 @@ flags=(--verify-tag --generate-notes)
 if [[ $PRERELEASE == true ]]; then
   flags+=(--prerelease)
 fi
-gh release create "$TAG" "${flags[@]}"
+# The module contains code of others, so their licenses have to come with it.
+gh release create "$TAG" dist-wasm/layia.wasm THIRD-PARTY-LICENSES.txt "${flags[@]}"
