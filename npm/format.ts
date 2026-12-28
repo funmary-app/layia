@@ -1,7 +1,5 @@
 import { format as formatToOutcome } from '../_build/js/release/build/js/js.js'
-import { LayiaError, type Mistake } from './error'
-
-type Outcome = { formatted: string } | { error: Mistake }
+import { callParser } from './call-parser'
 
 /**
  * Writes the text of a `.layia` file again in the canonical style of the specification. The contents and the comments stay the same.
@@ -17,8 +15,5 @@ type Outcome = { formatted: string } | { error: Mistake }
  * //   [Lobby] at 0,0 8x4 { alt: "Entrance" }
  * // }
  */
-export const format = (source: string) => {
-  const outcome: Outcome = formatToOutcome(source)
-  if ('error' in outcome) throw new LayiaError(outcome.error)
-  return outcome.formatted
-}
+export const format = (source: string) =>
+  callParser<{ formatted: string }>(formatToOutcome, source).formatted

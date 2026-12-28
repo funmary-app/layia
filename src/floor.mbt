@@ -41,11 +41,11 @@ fn Scope::read_floor_header(
 }
 
 ///|
-/// Reads one floor, or several floors with the same plan, and adds them to `floors`.
+/// Reads one floor, or several floors with the same plan, and adds them to `floors` and their indexes there to `numbers`.
 fn Scope::read_floors(
   self : Scope,
   statement : Statement,
-  seen : Map[String, Unit],
+  numbers : Map[String, Int32],
   floors : Array[Floor],
 ) -> Unit raise LayiaError {
   let line = statement.line
@@ -60,9 +60,10 @@ fn Scope::read_floors(
   // With {floor} in the path, every floor has a file and a plan of its own.
   let is_shared = files is [first, second, ..] && first == second
   for index, label in labels {
-    if !is_new(seen, label) {
+    if numbers.contains(label) {
       reject(line, "floor \{label} appears twice")
     }
+    numbers[label] = floors.length()
     let contents = match files[index] {
       Some(path) => self.files.contents(path, line)
       None => statement.block.unwrap_or([])
@@ -165,7 +166,7 @@ fn Scope::read_floor(
 fn level_of(label : String) -> Double? {
   let (sign, digits) = match label {
     ['B' | '-', .. digits] => (-1, digits)
-    _ => (1, label[:])
+    _ => (1, label)
   }
   guard split_number(digits) is Some(("", digits)) else { None }
   Some((sign * integer(digits)).to_double())

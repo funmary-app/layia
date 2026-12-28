@@ -66,6 +66,7 @@ pub(all) enum Pass {
 }
 
 ///|
+/// Returns the value as it is written in a file.
 pub fn Pass::name(self : Pass) -> String {
   match self {
     Blocked => "none"
@@ -155,6 +156,7 @@ pub(all) struct Room {
 }
 
 ///|
+/// A floor with everything on it.
 pub(all) struct Floor {
   label : String
   /// Orders the floors. A higher floor has a larger number.
@@ -209,6 +211,7 @@ pub(all) struct Style {
 }
 
 ///|
+/// Where the CSS of a `style` is.
 pub(all) enum StyleSource {
   /// The text between the braces, in which every line ends with a line feed.
   Css(String)
@@ -217,6 +220,7 @@ pub(all) enum StyleSource {
 }
 
 ///|
+/// Everything that a file says about a building, with every range and shared plan written out.
 pub(all) struct Building {
   /// The language tag of all names and texts without one of their own.
   language : String?

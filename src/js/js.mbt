@@ -56,6 +56,7 @@ fn files(
 }
 
 ///|
+/// Reads the file of a building.
 #export_name("parse")
 pub fn parse(
   source : String,
@@ -66,6 +67,7 @@ pub fn parse(
 }
 
 ///|
+/// Finds what is probably a mistake.
 #export_name("check")
 pub fn check(
   source : String,
@@ -76,6 +78,7 @@ pub fn check(
 }
 
 ///|
+/// Draws a map of each floor.
 #export_name("draw")
 pub fn draw(
   source : String,
@@ -86,12 +89,14 @@ pub fn draw(
 }
 
 ///|
+/// Lists the files of floors and the CSS files that belong to a building.
 #export_name("listFiles")
 pub fn list_files(source : String) -> JsValue {
   convert(@plain.list_files(source))
 }
 
 ///|
+/// Writes a file again in the canonical style.
 #export_name("format")
 pub fn format(source : String) -> JsValue {
   convert(@plain.format(source))

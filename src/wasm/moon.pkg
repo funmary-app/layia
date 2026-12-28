@@ -10,3 +10,5 @@ supported_targets = "wasm"
 options(
   link: { "wasm": { "export-memory-name": "memory" } },
 )
+
+warnings = "+missing_doc+unnecessary_view_op"

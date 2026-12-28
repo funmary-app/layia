@@ -4,6 +4,7 @@ fn Scope::read_route(
   self : Scope,
   statement : Statement,
   floors : Array[Floor],
+  numbers : Map[String, Int32],
   ids : Array[Map[String, Array[Int32]]],
 ) -> Route raise LayiaError {
   let line = statement.line
@@ -20,7 +21,7 @@ fn Scope::read_route(
   while elements.take(written_stop) is Some((label, id)) {
     let floor = match (label, stops) {
       (Some(label), _) =>
-        match floors.search_by(floor => floor.label == label) {
+        match numbers.get(label) {
           Some(floor) => floor
           None => reject(line, "there is no floor \{label}")
         }

@@ -8,7 +8,7 @@ const toDiagnostic = (range: vscode.Range, { code, message }: Problem) => {
   const severity = vscode.DiagnosticSeverity[code ? 'Warning' : 'Error']
   const diagnostic = new vscode.Diagnostic(range, message, severity)
   diagnostic.source = 'layia'
-  diagnostic.code = code
+  if (code) diagnostic.code = code
   return diagnostic
 }
 

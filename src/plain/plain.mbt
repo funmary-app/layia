@@ -12,63 +12,60 @@ pub(all) enum Plain {
 }
 
 ///|
-/// Returns `{ building }`, or `{ error: { file, line, message } }` if a file has a mistake. The `file` is only there for the file of a floor.
+/// Returns a record with what `read` returns, or `{ error: { file, line, message } }` if a file has a mistake. The `file` is only there for the file of a floor.
+fn outcome(key : String, read : () -> Plain raise @layia.LayiaError) -> Plain {
+  Record([(key, read())]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
+  }
+}
+
+///|
+/// Returns `{ building }` or `{ error }`.
 pub fn parse(source : StringView, files : Map[String, String]) -> Plain {
-  Record([("building", building(@layia.parse(source, files~)))]) catch {
-    LayiaError(file~, line~, message~) => error(file, line, message)
-  }
+  outcome("building", () => building(@layia.parse(source, files~)))
 }
 
 ///|
-/// Returns `{ warnings }`, or an error like `parse`.
+/// Returns `{ warnings }` or `{ error }`.
 pub fn check(source : StringView, files : Map[String, String]) -> Plain {
-  Record([
-    ("warnings", List(@layia.check(@layia.parse(source, files~)).map(warning))),
-  ]) catch {
-    LayiaError(file~, line~, message~) => error(file, line, message)
-  }
+  outcome("warnings", () => {
+    List(@layia.check(@layia.parse(source, files~)).map(warning))
+  })
 }
 
 ///|
-/// Returns `{ files }`, or an error like `parse`.
+/// Returns `{ files }` or `{ error }`.
 pub fn list_files(source : StringView) -> Plain {
-  Record([("files", texts(@layia.list_files(source)))]) catch {
-    LayiaError(file~, line~, message~) => error(file, line, message)
-  }
+  outcome("files", () => texts(@layia.list_files(source)))
 }
 
 ///|
-/// Returns `{ formatted }`, or an error like `parse`.
+/// Returns `{ formatted }` or `{ error }`.
 pub fn format(source : StringView) -> Plain {
-  Record([("formatted", Text(@layia.format(source)))]) catch {
-    LayiaError(file~, line~, message~) => error(file, line, message)
-  }
+  outcome("formatted", () => Text(@layia.format(source)))
 }
 
 ///|
-/// Returns `{ drawings }`, or an error like `parse`.
+/// Returns `{ drawings }` or `{ error }`.
 pub fn draw(source : StringView, files : Map[String, String]) -> Plain {
-  Record([
-    (
-      "drawings",
-      List(
-        @layia.draw(@layia.parse(source, files~), files~).map(drawing => {
-          Record(
-            [
-              ("label", Text(drawing.label)),
-              ..optional("name", drawing.name),
-              ("svg", Text(drawing.svg)),
-            ],
-          )
-        }),
-      ),
-    ),
-  ]) catch {
-    LayiaError(file~, line~, message~) => error(file, line, message)
-  }
+  outcome("drawings", () => {
+    List(@layia.draw(@layia.parse(source, files~), files~).map(drawing))
+  })
 }
 
 ///|
+fn drawing(drawing : @layia.Drawing) -> Plain {
+  Record(
+    [
+      ("label", Text(drawing.label)),
+      ..optional("name", drawing.name),
+      ("svg", Text(drawing.svg)),
+    ],
+  )
+}
+
+///|
+/// Returns `{ error: { file, line, message } }`, in the same form as a mistake that the parser finds.
 pub fn error(file : String?, line : Int32, message : String) -> Plain {
   Record([
     (

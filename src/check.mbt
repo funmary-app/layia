@@ -107,6 +107,7 @@ fn Checker::warn(
 }
 
 ///|
+/// Returns the code from the specification, such as `rooms-overlap`.
 pub fn WarningCode::name(self : WarningCode) -> String {
   match self {
     RoomsOverlap => "rooms-overlap"
