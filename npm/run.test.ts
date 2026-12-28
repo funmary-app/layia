@@ -141,7 +141,7 @@ describe('layia format', () => {
 
   it.each([
     ['is broken', Buffer.from('format: 0\nfloor 1 {'), 'a.layia:2: error: '],
-    ['is not UTF-8', Buffer.from([0x66, 0x90]), 'a.layia: error: '],
+    ['is not UTF-8', Buffer.from([0x66, 0x0a, 0xe3, 0x81, 0x0a, 0x90]), 'a.layia:2: error: '],
   ])('leaves a file alone if it %s', (_, content, message) => {
     writeFileSync('a.layia', content)
     const { output, errors, hasProblem } = runWith(['format', 'a.layia'])
