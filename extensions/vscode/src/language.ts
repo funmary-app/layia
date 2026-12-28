@@ -1,23 +1,36 @@
 import * as vscode from 'vscode'
 import { format, LayiaError, parse, type Room } from '../../../npm'
-import { wrapFloorFile } from '../../../npm/floor-file'
-import { lineRange, resolvePath } from './documents'
+import { lineRange, readerFor, resolvePath } from './documents'
+import { readSources } from './problems'
 import { type Scan, scan } from './scan'
 import { findKindsAndIds, warningCodes } from './words'
 
-const ifReadable = <T>(read: () => T): T | undefined => {
+/** The file has a mistake while someone is typing, which the diagnostics already show. */
+const ignoreMistake = (error: unknown) => {
+  if (!(error instanceof LayiaError)) throw error
+  return undefined
+}
+
+const tryToFormat = (text: string) => {
   try {
-    return read()
+    return format(text)
   } catch (error) {
-    if (error instanceof LayiaError) return undefined
-    throw error
+    return ignoreMistake(error)
   }
+}
+
+const readBuilding = async (document: vscode.TextDocument) => {
+  const { source, files, isFloorFile } = await readSources(
+    document.getText(),
+    readerFor(document.uri),
+  )
+  return { building: parse(source, files), isFloorFile }
 }
 
 const formatter: vscode.DocumentFormattingEditProvider = {
   provideDocumentFormattingEdits: (document) => {
     const text = document.getText()
-    const formatted = ifReadable(() => format(text))
+    const formatted = tryToFormat(text)
     if (formatted === undefined || formatted === text) return []
     const end = document.lineAt(document.lineCount - 1).range.end
     return [vscode.TextEdit.replace(new vscode.Range(0, 0, end.line, end.character), formatted)]
@@ -64,12 +77,11 @@ const links: vscode.DocumentLinkProvider = {
 }
 
 const symbols: vscode.DocumentSymbolProvider = {
-  provideDocumentSymbols: (document) => {
-    const text = document.getText()
-    const { blocks } = scan(text)
-    const wrapped = wrapFloorFile(text)
-    const { source, files } = wrapped ?? withoutFloorFiles(text)
-    const floors = ifReadable(() => parse(source, files))?.floors ?? []
+  provideDocumentSymbols: async (document) => {
+    const { blocks } = scan(document.getText())
+    const read = await readBuilding(document).catch(ignoreMistake)
+    if (!read) return []
+    const { floors } = read.building
     const rooms = (all: Room[], outer?: vscode.Range): vscode.DocumentSymbol[] =>
       all.map(({ name, id, kinds, line, rooms: inner }) => {
         const range = blockRange(document, blocks, line, outer)
@@ -84,26 +96,17 @@ const symbols: vscode.DocumentSymbolProvider = {
         symbol.children = rooms(inner, range)
         return symbol
       })
-    if (wrapped) return rooms(floors[0]?.rooms ?? [])
+    if (read.isFloorFile) return rooms(floors[0]?.rooms ?? [])
     return floors.map(({ label, name, line, file, rooms: inner }) => {
       const range = blockRange(document, blocks, line)
       const selection = lineRange(document, line).intersection(range) ?? range
       const { Namespace } = vscode.SymbolKind
       const symbol = new vscode.DocumentSymbol(label, name ?? '', Namespace, range, selection)
+      // The rooms in the file of a floor have no place in this document.
       if (file === undefined) symbol.children = rooms(inner, range)
       return symbol
     })
   },
-}
-
-/** The outline of an editor only shows one file, so the files of floors count as empty. */
-const withoutFloorFiles = (source: string) => {
-  const paths = [...source.matchAll(/\bfrom\s+["']([^"'\\\n]+)["']/g)].map(([, path = '']) => path)
-  const labels = [...source.matchAll(/^\s*floor\s+(\S+)/gm)].map(([, label = '']) => label)
-  const names = paths.flatMap((path) =>
-    path.includes('{floor}') ? labels.map((label) => path.replaceAll('{floor}', label)) : [path],
-  )
-  return { source, files: new Map(names.map((path) => [path, 'format: 0'])) }
 }
 
 /** Returns the range from the start of a line to the end of the block that starts on it. */
