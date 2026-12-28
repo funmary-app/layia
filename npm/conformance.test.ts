@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Area, Building, Floor, Path, Room } from './building'
+import { check } from './check'
 import { LayiaError } from './error'
 import { parse } from './parse'
 
@@ -62,9 +63,18 @@ const showBuilding = (building: Building) =>
     custom: customOf(building),
   })
 
-const outcomeOf = (source: string) => {
+const byLineAndCode = (a: { line: number; code: string }, b: { line: number; code: string }) =>
+  a.line - b.line || a.code.localeCompare(b.code)
+
+const outcomeOf = (source: string, expectsWarnings: boolean) => {
   try {
-    return { result: showBuilding(parse(source)) }
+    return expectsWarnings
+      ? {
+          warnings: check(source)
+            .map(({ line, code }) => ({ line, code }))
+            .sort(byLineAndCode),
+        }
+      : { result: showBuilding(parse(source)) }
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
     return { error: { line: error.line } }
@@ -81,7 +91,8 @@ describe('conformance tests', () => {
 
   it.each(inputs)('%s', (path) => {
     const source = readFileSync(new URL(path, tests), 'utf8')
-    const expected = readFileSync(new URL(path.replace(/layia$/, 'json'), tests), 'utf8')
-    expect(outcomeOf(source)).toEqual(JSON.parse(expected, withTolerance))
+    const json = readFileSync(new URL(path.replace(/layia$/, 'json'), tests), 'utf8')
+    const expected = JSON.parse(json, withTolerance)
+    expect(outcomeOf(source, 'warnings' in expected)).toEqual(expected)
   })
 })

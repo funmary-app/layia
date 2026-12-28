@@ -622,6 +622,35 @@ Anything that does not follow this specification is an error. A parser MUST repo
 | Anything else | The line where the mistake is |
 
 The wording of messages is not specified.
+
+## Warnings
+
+A warning is about something that is valid but probably a mistake. It has one of these codes, and the number of a line:
+
+| Code | Condition | Line |
+| --- | --- | --- |
+| `rooms-overlap` | Two rooms in the same block share a place. | The room that comes later |
+| `room-outside` | A room is not completely inside the room whose block it is in. | The inner room |
+| `cut-misses` | A `cut` has nothing in common with the shape and the `add` statements of its room or outline. | The `cut` |
+| `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
+| `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
+
+- Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
+- An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
+- For `add-apart`, a part stands for the smallest rectangle around it with horizontal and vertical sides. Two parts touch if their rectangles have at least one point in common.
+- A point does not overlap anything. It is outside a room if it is outside the smallest rectangle around the whole shape of that room, including every `add`, with horizontal and vertical sides.
+- Being outside the outline of a floor causes no warning.
+- One warning for each line and code is enough.
+
+## Conformance
+
+A file is valid if nothing in it is an error. Warnings make no difference.
+
+- A **parser** reads files. It MUST report an error for a file that is not valid, and MUST NOT report one for a valid file, except as described in [Limits](#limits). What it says about the contents of a file MUST agree with this specification. It does not have to offer all of the contents.
+- A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
+- A **formatter** is a parser that writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style).
+
+Each of them gives the expected outcome for all [conformance tests](#conformance-tests) that apply to it. The tests cannot cover everything, so passing them is not enough. If a test and this document disagree, this document is correct.
 :::
 :::kiritan{locale=ja}
 ## エラー
@@ -637,6 +666,35 @@ The wording of messages is not specified.
 | そのほか | 間違いのある行 |
 
 メッセージの文面は定めません。
+
+## 警告
+
+警告は、書き方は正しくても、間違いの疑いが強いところを知らせるものです。次のどれかのコードと、行番号を付けます。
+
+| コード | 条件 | 行 |
+| --- | --- | --- |
+| `rooms-overlap` | 同じブロックの 2 つの部屋が重なっている。 | 後に書いた部屋 |
+| `room-outside` | 部屋の一部か全部が、その部屋を書いたブロックの部屋からはみ出している。 | 中の部屋 |
+| `cut-misses` | `cut` が、部屋や階の輪郭自身の形にも `add` にも重なっていない。 | `cut` |
+| `add-apart` | `add` が、同じ部屋や階の輪郭のほかの部分に接していない。 | `add` |
+| `sides-cross` | 多角形の辺どうしが交わり、2 重に囲まれた場所か、逆向きに囲まれた場所ができている。 | 多角形のある文 |
+
+- 壁を共有するだけの部屋は、重なっているとはみなしません。並びの中の部屋は、並びを書いたブロックの部屋として扱います。
+- 面積が 0.1% を超えるときだけ警告します。比べる相手は、小さいほうの部屋、中の部屋、`cut`、多角形の辺が囲む全体です。円弧の計算方法はプログラムによって違ってもよいので、この境目の近くでは結果が分かれることがあります。
+- `add-apart` では、それぞれの部分を、水平と垂直の辺でちょうど囲む長方形に置き換えて調べます。長方形どうしに共通の点が 1 つでもあれば、接しているとみなします。
+- 点は、何とも重なりません。`add` も含めた部屋の形全体を、水平と垂直の辺でちょうど囲む長方形の外にあるときに、はみ出しているとみなします。
+- 階の輪郭からはみ出しても、警告はしません。
+- 同じ行の同じコードの警告は、1 つで十分です。
+
+## 適合の条件
+
+エラーになるところが 1 つもないファイルを、正しいファイルとします。警告があってもかまいません。
+
+- **パーサー**はファイルを読むプログラムです。正しくないファイルではエラーを知らせなければならず (MUST)、正しいファイルでエラーを出してはなりません (MUST NOT)。例外は「[上限](#上限)」にあるものだけです。ファイルの内容として伝えることは、この仕様と一致しなければなりません (MUST)。内容のすべてを伝えなくてもかまいません。
+- **検査ツール**は、警告も知らせるパーサーです。この仕様にある警告を知らせなければなりません (MUST)。ほかの警告も出すときは、`x-` で始まるコードを付けなければなりません (MUST)。時間がかかりすぎるために検査をやめたときは、そのことを知らせなければなりません (MUST)。
+- **整形ツール**は、ファイルを書き直すパーサーです。書き直したファイルの内容とコメントは、元のファイルと同じでなければなりません (MUST)。書き方は「[標準の書き方](#標準の書き方)」に従うべきです (SHOULD)。
+
+どのプログラムも、自分に当てはまる[適合テスト](#適合テスト)のすべてで、期待どおりの結果を出します。ただし、テストですべてを確かめることはできないので、テストに通るだけでは十分ではありません。テストとこの文書が食い違うときは、この文書が正しいものとします。
 :::
 
 :::kiritan{locale=en}
@@ -673,6 +731,7 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 
 - `{ "error": { "line": 4 } }` means that the parser reports an error on that line.
 - `{ "result": ... }` means that the file is valid and has these contents. The shape of this JSON is only for the tests. A parser can offer its results in any form.
+- `{ "warnings": [{ "line": 4, "code": "rooms-overlap" }] }` means that the file is valid and causes exactly these warnings. They are in the order of their lines and, on the same line, in the alphabetical order of their codes. The other tests do not say whether a file causes warnings.
 
 In a result, a key that is missing means that the file does not say anything about it.
 
@@ -708,6 +767,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 
 - `{ "error": { "line": 4 } }` は、パーサーがその行のエラーを知らせることを表します。
 - `{ "result": ... }` は、ファイルが正しく、その内容を持つことを表します。この JSON の形はテストだけのもので、パーサーはどんな形で結果を返してもかまいません。
+- `{ "warnings": [{ "line": 4, "code": "rooms-overlap" }] }` は、ファイルが正しく、ちょうどこれらの警告が出ることを表します。行の順に並べ、同じ行ではコードのアルファベット順に並べます。ほかのテストでは、警告が出るかどうかを示しません。
 
 結果にないキーは、そのことがファイルに書かれていないという意味です。
 

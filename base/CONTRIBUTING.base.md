@@ -56,7 +56,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `npm/` | The entry point of the npm package and its types, in TypeScript |
 | `tests/` | The conformance tests of the format |
 
-A change to the result needs the same change in `src/plain/` and in `npm/building.ts`, because the types are written by hand.
+A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
 :::
 :::kiritan{locale=ja}
 ## プロジェクトの構成
@@ -71,7 +71,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `npm/` | TypeScript で書いた、npm パッケージのエントリーポイントと型 |
 | `tests/` | 形式の適合テスト |
 
-型は手で書いているので、結果の形を変えるときは `src/plain/` と `npm/building.ts` の両方を直してください。
+型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
 :::
 
 :::kiritan{locale=en}

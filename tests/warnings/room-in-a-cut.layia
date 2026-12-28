@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  [Gallery] at 0,0 9x9 {
+    cut at 3,3 3x3
+    [Garden] at 3,3 3x3
+  }
+}

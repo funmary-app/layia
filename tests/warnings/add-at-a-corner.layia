@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  [Hall] at 0,0 4x4 {
+    add at 4,4 2x2
+  }
+}

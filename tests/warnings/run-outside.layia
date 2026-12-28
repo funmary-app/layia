@@ -1,0 +1,10 @@
+format: 0
+
+floor 1 {
+  [Wing] at 0,0 10x4 {
+    row at 0,0 each 3x4 {
+      [1..3]
+      [4]
+    }
+  }
+}

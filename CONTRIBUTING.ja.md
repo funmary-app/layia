@@ -28,7 +28,7 @@ pnpm install
 | `npm/` | TypeScript で書いた、npm パッケージのエントリーポイントと型 |
 | `tests/` | 形式の適合テスト |
 
-型は手で書いているので、結果の形を変えるときは `src/plain/` と `npm/building.ts` の両方を直してください。
+型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
 
 ## スクリプト
 

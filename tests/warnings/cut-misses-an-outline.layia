@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  outline at 0,0 4x4 {
+    cut at 4,4 1x1
+  }
+  outline at 4,0 9x9
+}

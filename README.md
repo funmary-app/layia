@@ -42,6 +42,16 @@ const building = parse(readFileSync('library.layia', 'utf8'))
 building.floors[0].rooms[0].name // 'Reading room'
 ```
 
+A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
@@ -71,10 +81,11 @@ def parse(text):
 | --- | --- |
 | `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
+| `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
 | `outcome()` | Returns the address of the outcome |
 | `memory` | The memory that both addresses are in |
 
-The outcome is JSON in UTF-8. It is `{ "building": ... }` with the same contents as in JavaScript, or `{ "error": { "line": 4, "message": "..." } }` if there is a mistake.
+The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`. If there is a mistake, both give `{ "error": { "line": 4, "message": "..." } }`.
 
 ## Requirements
 

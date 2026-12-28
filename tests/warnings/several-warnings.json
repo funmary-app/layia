@@ -1,0 +1,9 @@
+{
+  "warnings": [
+    { "line": 5, "code": "add-apart" },
+    { "line": 5, "code": "cut-misses" },
+    { "line": 5, "code": "room-outside" },
+    { "line": 7, "code": "rooms-overlap" },
+    { "line": 7, "code": "sides-cross" }
+  ]
+}
