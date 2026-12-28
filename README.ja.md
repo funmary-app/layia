@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./assets/logo/svg/logo-transparent.svg" alt="LAYIA" width="360" />
+</div>
+
 # LAYIA
 
 [English](README.md) | **日本語**
@@ -133,3 +137,5 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 - [Apache License, Version 2.0](./LICENSE-APACHE)
 
 npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、[THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt) にあります。
+
+[`assets/`](./assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。LAYIA を紹介するときや、`.layia` ファイルのアイコンのように LAYIA への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。

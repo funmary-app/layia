@@ -30,6 +30,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `wasm/` | The README of the `@layia/wasm` package |
 | `tests/` | The conformance tests of the format |
+| `assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
 A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
 
@@ -96,4 +97,4 @@ To resume after the tag was pushed, dispatch the workflow with the latest tag as
 
 ## License
 
-By contributing, you agree that your contributions are licensed under both the [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) and the [Apache License, Version 2.0](./LICENSE-APACHE), so that users can choose either one.
+By contributing, you agree that your contributions are licensed under both the [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) and the [Apache License, Version 2.0](./LICENSE-APACHE), so that users can choose either one. The logo and the icons are the exception: changes to them are under the terms of [LICENSE-ASSETS](./LICENSE-ASSETS).

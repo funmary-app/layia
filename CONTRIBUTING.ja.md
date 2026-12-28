@@ -28,6 +28,7 @@ pnpm install
 | `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
+| `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
 
@@ -93,4 +94,4 @@ README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版
 
 ## ライセンス
 
-貢献したコードや文書は、[BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](./LICENSE-APACHE) の両方で提供することに同意したものとします。利用者は、どちらか一方を選んで使えます。
+貢献したコードや文書は、[BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](./LICENSE-APACHE) の両方で提供することに同意したものとします。利用者は、どちらか一方を選んで使えます。ただし、ロゴとアイコンへの変更には [LICENSE-ASSETS](./LICENSE-ASSETS) の条件を適用します。

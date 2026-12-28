@@ -1,0 +1,36 @@
+Terms of use for the LAYIA logo and icons
+
+Copyright (c) 2026, otoneko. a.k.a. marron., oto-lab, and Funmary (funmary-app)
+
+This document sets the terms of use for the logo and the icons of LAYIA ("the Logo"). The BSD 3-Clause License and the Apache License, Version 2.0, which apply to everything else in this repository, do not apply to the Logo.
+
+1. What this covers
+
+- The images in the assets/ folder of this repository, including past versions
+- Copies of the Logo in other places
+- Anything made by exporting, resizing, cropping, or otherwise processing them
+
+2. What you may do without permission
+
+You may use the Logo, unmodified, for these purposes:
+
+- To introduce or write about LAYIA, for example in articles, posts, talks, and links to LAYIA
+- To show that a program, a service, or a document supports or uses LAYIA, including as the icon of .layia files in editors, icon themes, and file managers
+- To keep a copy in a fork or a mirror of this repository
+
+Changing the size or the file format while keeping the proportions is not a modification. Do not make it look as if the authors of LAYIA made, endorse, or are officially involved in your work.
+
+3. What you may not do without permission
+
+- Modify the Logo
+- Use the Logo as the name, the logo, or the main icon of another format, product, service, or organization, including one that is based on LAYIA
+
+To ask for permission, open an issue in this repository: https://github.com/funmary-app/layia/issues
+
+4. Lettering
+
+The lettering is an outline of the typeface Hurricane, which is under the SIL Open Font License, Version 1.1. The license of the typeface does not affect these terms.
+
+5. No warranty
+
+The Logo is provided as is, without warranty of any kind.
