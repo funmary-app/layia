@@ -160,12 +160,22 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 
 :::kiritan{locale=en}
 ## Features
+
+- **Rooms of any shape.** Rectangles, circles, arcs, and polygons can be turned, added together, and cut out.
+- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
+- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
+- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
+- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
 :::
 :::kiritan{locale=ja}
 ## 特徴
-:::
 
-<!-- Some description ... -->
+- **部屋の形が自由:** 長方形、円、円弧、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
+- **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
+- **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
+- **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
+- **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
+:::
 
 :::kiritan{locale=en}
 ## Contributing
