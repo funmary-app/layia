@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  [Hall] at 0,0 4x4 {
+    cut at 5,1 1x1
+    add at 4,0 4x4
+  }
+}

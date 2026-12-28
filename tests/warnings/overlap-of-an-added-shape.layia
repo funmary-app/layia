@@ -1,0 +1,6 @@
+format: 0
+
+floor 1 {
+  [A] at 0,0 2x2 { add at 2,0 6x1 }
+  [B] at 6,0 2x2
+}

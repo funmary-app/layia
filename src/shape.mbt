@@ -39,7 +39,7 @@ fn Elements::take_shape(
   if self.take_keyword("shape") {
     return Some(self.take_polygon(frame))
   }
-  self.take_size().map(size => size.path(frame))
+  self.take_size().map(size => size.path(frame, self.line))
 }
 
 ///|
@@ -50,11 +50,11 @@ priv struct Size {
 }
 
 ///|
-fn Size::path(self : Size, frame : Frame) -> Path {
+fn Size::path(self : Size, frame : Frame, line : Int32) -> Path {
   if self.is_round {
-    ellipse(frame, self.width, self.height)
+    ellipse(frame, self.width, self.height, line)
   } else {
-    rectangle(frame, self.width, self.height)
+    rectangle(frame, self.width, self.height, line)
   }
 }
 
@@ -144,5 +144,5 @@ fn Elements::take_polygon(
     .all(other => other.point.is_on_line(first.point, second.point)) {
     reject(self.line, "the points of a shape cannot all be on one line")
   }
-  { start: frame.locate(first.point.x, first.point.y), sides, }
+  { line: self.line, start: frame.locate(first.point.x, first.point.y), sides, }
 }

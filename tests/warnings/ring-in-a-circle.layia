@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  [Arena] at 0,0 40x40 round {
+    ring at 0,0 40x40 inner 39x39 each 4.5deg { [1..80] }
+  }
+}

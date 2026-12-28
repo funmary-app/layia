@@ -47,3 +47,9 @@ fn values(entries : Array[(String, @plain.Plain)]) -> FixedArray[JsValue] {
 pub fn parse(source : String) -> JsValue {
   convert(@plain.parse(source))
 }
+
+///|
+#export_name("check")
+pub fn check(source : String) -> JsValue {
+  convert(@plain.check(source))
+}

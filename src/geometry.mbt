@@ -31,8 +31,14 @@ fn unit_vector(degrees : Double) -> (Double, Double) {
 }
 
 ///|
-fn rectangle(frame : Frame, width : Double, height : Double) -> Path {
+fn rectangle(
+  frame : Frame,
+  width : Double,
+  height : Double,
+  line : Int32,
+) -> Path {
   {
+    line,
     start: frame.origin,
     sides: [
       { to: frame.locate(width, 0), arc: None, },
@@ -43,7 +49,12 @@ fn rectangle(frame : Frame, width : Double, height : Double) -> Path {
 }
 
 ///|
-fn ellipse(frame : Frame, width : Double, height : Double) -> Path {
+fn ellipse(
+  frame : Frame,
+  width : Double,
+  height : Double,
+  line : Int32,
+) -> Path {
   let top = frame.locate(width / 2, 0)
   let arc = Some({
     radii: { x: width / 2, y: height / 2, },
@@ -51,6 +62,7 @@ fn ellipse(frame : Frame, width : Double, height : Double) -> Path {
     clockwise: true,
   })
   {
+    line,
     start: top,
     sides: [{ to: frame.locate(width / 2, height), arc, }, { to: top, arc, }],
   }
@@ -127,6 +139,7 @@ fn sector(
   hole : (Double, Double)?,
   start : Double,
   sweep : Double,
+  line : Int32,
 ) -> Path {
   let end = start + sweep
   // An arc covers at most half of its ellipse.
@@ -156,5 +169,5 @@ fn sector(
       }
     }
   }
-  { start: point_at(outer, start), sides, }
+  { line, start: point_at(outer, start), sides, }
 }

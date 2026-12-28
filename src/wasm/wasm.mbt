@@ -28,25 +28,29 @@ pub fn allocate_source(length : Int32) -> Int32 {
 /// Parses the text at `source` and returns the length of the outcome in bytes.
 #export_name("parse")
 pub fn parse() -> Int32 {
+  keep_outcome(@plain.parse)
+}
+
+///|
+/// Checks the text at `source` and returns the length of the outcome in bytes.
+#export_name("check")
+pub fn check() -> Int32 {
+  keep_outcome(@plain.check)
+}
+
+///|
+fn keep_outcome(read : (StringView) -> @plain.Plain) -> Int32 {
   let bytes = Bytes::from_array(source.val)
-  let plain = @plain.parse(@utf8.decode(bytes)) catch {
+  let plain = read(@utf8.decode(bytes)) catch {
     _ =>
-      Record([
-        (
-          "error",
-          Record([
-            ("line", Number(first_malformed_line(bytes).to_double())),
-            ("message", Text("this line is not valid UTF-8")),
-          ]),
-        ),
-      ])
+      @plain.error(first_malformed_line(bytes), "this line is not valid UTF-8")
   }
   outcome.val = @utf8.encode(to_json(plain).stringify())
   outcome.val.length()
 }
 
 ///|
-/// Returns the address of the outcome, which is JSON in UTF-8. The next call of `source` or `parse` may overwrite it.
+/// Returns the address of the outcome, which is JSON in UTF-8. The next call of another function may overwrite it.
 #export_name("outcome")
 pub fn outcome_address() -> Int32 {
   address_of_outcome(outcome.val)

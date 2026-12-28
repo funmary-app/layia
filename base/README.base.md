@@ -70,6 +70,21 @@ building.floors[0].rooms[0].name // 'Reading room'
 ```
 
 :::kiritan{locale=en}
+A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
+:::
+:::kiritan{locale=ja}
+2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
+:::
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
+:::kiritan{locale=en}
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
@@ -114,20 +129,22 @@ def parse(text):
 | --- | --- |
 | `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
+| `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
 | `outcome()` | Returns the address of the outcome |
 | `memory` | The memory that both addresses are in |
 
-The outcome is JSON in UTF-8. It is `{ "building": ... }` with the same contents as in JavaScript, or `{ "error": { "line": 4, "message": "..." } }` if there is a mistake.
+The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`. If there is a mistake, both give `{ "error": { "line": 4, "message": "..." } }`.
 :::
 :::kiritan{locale=ja}
 | エクスポート | 内容 |
 | --- | --- |
 | `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
+| `check()` | テキストを検査し、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
 | `memory` | 2 つのアドレスが指すメモリ |
 
-結果は UTF-8 の JSON です。JavaScript と同じ内容の `{ "building": ... }` か、間違いがあれば `{ "error": { "line": 4, "message": "..." } }` になります。
+結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }` になります。間違いがあれば、どちらも `{ "error": { "line": 4, "message": "..." } }` になります。
 :::
 
 :::kiritan{locale=en}

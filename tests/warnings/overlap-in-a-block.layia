@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  [Hall] at 5,5 9x9 {
+    [A] at 0,0 4x4
+    [B] at 2,2 4x4
+  }
+}

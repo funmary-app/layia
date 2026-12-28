@@ -30,7 +30,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `npm/` | The entry point of the npm package and its types, in TypeScript |
 | `tests/` | The conformance tests of the format |
 
-A change to the result needs the same change in `src/plain/` and in `npm/building.ts`, because the types are written by hand.
+A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
 
 ## Scripts
 

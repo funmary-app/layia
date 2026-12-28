@@ -15,11 +15,30 @@ pub(all) enum Plain {
 /// Returns `{ building }`, or `{ error: { line, message } }` if the file has a mistake.
 pub fn parse(source : StringView) -> Plain {
   Record([("building", building(@layia.parse(source)))]) catch {
-    LayiaError(line~, message~) =>
-      Record([
-        ("error", Record([("line", int(line)), ("message", Text(message))])),
-      ])
+    LayiaError(line~, message~) => error(line, message)
   }
+}
+
+///|
+/// Returns `{ warnings }`, or `{ error: { line, message } }` if the file has a mistake.
+pub fn check(source : StringView) -> Plain {
+  Record([("warnings", List(@layia.check(@layia.parse(source)).map(warning)))]) catch {
+    LayiaError(line~, message~) => error(line, message)
+  }
+}
+
+///|
+pub fn error(line : Int32, message : String) -> Plain {
+  Record([("error", Record([("line", int(line)), ("message", Text(message))]))])
+}
+
+///|
+fn warning(warning : @layia.Warning) -> Plain {
+  Record([
+    ("line", int(warning.line)),
+    ("code", Text(warning.code.name())),
+    ("message", Text(warning.message)),
+  ])
 }
 
 ///|
@@ -89,6 +108,7 @@ fn paths(paths : Array[@layia.Path]) -> Plain {
       Record([
         ("start", point(path.start)),
         ("sides", List(path.sides.map(side))),
+        ("line", int(path.line)),
       ])
     }),
   )

@@ -133,7 +133,7 @@ fn Scope::read_row(
           name,
           id,
           kinds,
-          path: Some(size.path(frame)),
+          path: Some(size.path(frame, inner.line)),
         }),
       )
       position += if is_row { size.width } else { size.height }
@@ -208,7 +208,7 @@ fn Scope::read_ring(
           name,
           id,
           kinds,
-          path: Some(sector(frame, size, hole, position, sweep)),
+          path: Some(sector(frame, size, hole, position, sweep, inner.line)),
         }),
       )
       position += sweep

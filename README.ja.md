@@ -42,6 +42,16 @@ const building = parse(readFileSync('library.layia', 'utf8'))
 building.floors[0].rooms[0].name // 'Reading room'
 ```
 
+2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]
@@ -71,10 +81,11 @@ def parse(text):
 | --- | --- |
 | `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
+| `check()` | テキストを検査し、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
 | `memory` | 2 つのアドレスが指すメモリ |
 
-結果は UTF-8 の JSON です。JavaScript と同じ内容の `{ "building": ... }` か、間違いがあれば `{ "error": { "line": 4, "message": "..." } }` になります。
+結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }` になります。間違いがあれば、どちらも `{ "error": { "line": 4, "message": "..." } }` になります。
 
 ## 動作環境
 

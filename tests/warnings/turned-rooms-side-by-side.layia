@@ -1,0 +1,6 @@
+format: 0
+
+floor 1 {
+  [A] at 5,5 turn 30deg 4x4
+  [B] at 5,5 turn 120deg 4x4
+}

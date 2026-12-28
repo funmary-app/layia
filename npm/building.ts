@@ -2,7 +2,7 @@
 export type Point = readonly [x: number, y: number]
 
 /** A closed outline. A straight line closes it if the last side does not end at `start`. */
-export type Path = { start: Point; sides: Side[] }
+export type Path = { start: Point; sides: Side[]; line: number }
 
 /** A straight line to `to`, or an arc if `arc` is present. */
 export type Side = { to: Point; arc?: Arc }

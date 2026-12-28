@@ -8,6 +8,7 @@ pub(all) struct Point {
 ///|
 /// A closed outline. A straight line closes it if the last side does not end at `start`.
 pub(all) struct Path {
+  line : Int32
   start : Point
   sides : Array[Side]
 }

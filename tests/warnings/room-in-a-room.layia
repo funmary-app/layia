@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  [Hall] at 0,0 9x9 {
+    [Desk] at 0,0 2x2
+  }
+}
