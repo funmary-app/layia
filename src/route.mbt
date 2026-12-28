@@ -43,7 +43,9 @@ fn Scope::read_route(
   guard stops is [_, _, ..] else {
     reject(line, "a route needs at least 2 stops, such as 1#hall 2#cafe")
   }
+  let names = Translations::new("name")
   let mut alt = None
+  let alts = Translations::new("alt")
   let mut allow = []
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
@@ -52,7 +54,7 @@ fn Scope::read_route(
       match property.key {
         "alt" => alt = Some(property.text())
         "allow" => allow = property.warning_codes()
-        _ => return false
+        _ => return names.read(property) || alts.read(property)
       }
       true
     },
@@ -60,7 +62,9 @@ fn Scope::read_route(
   if others is [inner, ..] {
     reject(inner.line, "a route can only contain properties")
   }
-  { name, stops, kinds, alt, allow, custom, line, }
+  let names = names.finish(Some(name), self.language)
+  let alts = alts.finish(alt, self.language)
+  { name, names, stops, kinds, alt, alts, allow, custom, line, }
 }
 
 ///|

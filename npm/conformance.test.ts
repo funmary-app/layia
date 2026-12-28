@@ -15,8 +15,8 @@ const compact = (entries: Record<string, unknown>) =>
     ),
   )
 
-const customOf = ({ custom }: Building | Floor | Room | Opening | Route) =>
-  custom.size > 0 ? Object.fromEntries(custom) : undefined
+const entriesOf = (map: Map<string, string | number>) =>
+  map.size > 0 ? Object.fromEntries(map) : undefined
 
 const showPath = ({ start, sides }: Path) => [
   start,
@@ -36,10 +36,11 @@ const showOpening = (opening: Opening) => ({
     to: opening.to,
     kinds: opening.kinds,
     alt: opening.alt,
+    alts: entriesOf(opening.alts),
     allow: opening.allow,
     pass: opening.pass,
     between: opening.between,
-    custom: customOf(opening),
+    custom: entriesOf(opening.custom),
   }),
 })
 
@@ -47,9 +48,11 @@ const showRoom = (room: Room): unknown => ({
   name: room.name,
   at: room.at,
   ...compact({
+    names: entriesOf(room.names),
     id: room.id,
     kinds: room.kinds,
     alt: room.alt,
+    alts: entriesOf(room.alts),
     alias: room.alias,
     allow: room.allow,
     pass: room.pass,
@@ -60,7 +63,7 @@ const showRoom = (room: Room): unknown => ({
     rooms: room.rooms.map(showRoom),
     doors: room.doors.map(showOpening),
     windows: room.windows.map(showOpening),
-    custom: customOf(room),
+    custom: entriesOf(room.custom),
   }),
 })
 
@@ -69,13 +72,14 @@ const showFloor = (floor: Floor) => ({
   level: floor.level,
   ...compact({
     name: floor.name,
+    names: entriesOf(floor.names),
     outlines: floor.outlines.map((outline) =>
       compact({ allow: outline.allow, ...showArea(outline) }),
     ),
     rooms: floor.rooms.map(showRoom),
     doors: floor.doors.map(showOpening),
     windows: floor.windows.map(showOpening),
-    custom: customOf(floor),
+    custom: entriesOf(floor.custom),
   }),
 })
 
@@ -83,20 +87,24 @@ const showRoute = (route: Route) => ({
   name: route.name,
   stops: route.stops,
   ...compact({
+    names: entriesOf(route.names),
     kinds: route.kinds,
     alt: route.alt,
+    alts: entriesOf(route.alts),
     allow: route.allow,
-    custom: customOf(route),
+    custom: entriesOf(route.custom),
   }),
 })
 
 const showBuilding = (building: Building) =>
   compact({
+    language: building.language,
     building: building.name,
+    names: entriesOf(building.names),
     unit: building.unit,
     floors: building.floors.map(showFloor),
     routes: building.routes.map(showRoute),
-    custom: customOf(building),
+    custom: entriesOf(building.custom),
   })
 
 const byLineAndCode = (a: { line: number; code: string }, b: { line: number; code: string }) =>

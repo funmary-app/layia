@@ -10,6 +10,8 @@ const MAX_CHARACTERS = 10_000_000.0
 priv struct Scope {
   /// The label of the floor, which `{floor}` stands for. `None` outside floors.
   floor : String?
+  /// The language of the file, if its header says it.
+  language : String?
   ids : Map[String, Unit]
   total : Total
   effort : Effort

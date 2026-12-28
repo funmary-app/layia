@@ -1,0 +1,30 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "男子トイレ",
+            "at": [0, 0],
+            "parts": [[[0, 0], [3, 0], [3, 4], [0, 4]]],
+            "names": { "en": "Men's toilet" }
+          },
+          {
+            "name": "講義室",
+            "at": [3, 0],
+            "parts": [[[3, 0], [6, 0], [6, 4], [3, 4]]],
+            "names": { "en": "Lecture hall" }
+          },
+          {
+            "name": "講義室",
+            "at": [6, 0],
+            "parts": [[[6, 0], [9, 0], [9, 4], [6, 4]]],
+            "names": { "en": "Lecture hall" }
+          }
+        ]
+      }
+    ]
+  }
+}

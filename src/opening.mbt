@@ -25,6 +25,7 @@ fn Scope::read_opening(
   let kinds = elements.take_kinds()
   elements.finish()
   let mut alt = None
+  let alts = Translations::new("alt")
   let mut allow = []
   let mut pass = None
   let { custom, others, } = self.read_contents(
@@ -36,7 +37,7 @@ fn Scope::read_opening(
         "allow" => allow = property.warning_codes()
         "pass" if keyword == "door" =>
           pass = Some(property.pass([Blocked, In, Out]))
-        _ => return false
+        _ => return alts.read(property)
       }
       true
     },
@@ -45,7 +46,8 @@ fn Scope::read_opening(
     reject(inner.line, "a \{keyword} can only contain properties")
   }
   let at = outer.locate(start.x, start.y)
-  { at, to: end, kinds, alt, allow, pass, between: [], custom, line, }
+  let alts = alts.finish(alt, self.language)
+  { at, to: end, kinds, alt, alts, allow, pass, between: [], custom, line, }
 }
 
 ///|

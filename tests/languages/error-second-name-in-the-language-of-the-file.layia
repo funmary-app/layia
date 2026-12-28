@@ -1,0 +1,8 @@
+format: 0
+language: "ja"
+floor 1 {
+  [図書館] at 0,0 4x3 {
+    name-en: "Library"
+    name-ja: "図書館"
+  }
+}

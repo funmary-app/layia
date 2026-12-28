@@ -18,6 +18,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
   }
   let scope = Scope::{
     floor: None,
+    language: None,
     ids: Map([]),
     total: { statements: 0, characters: 0.0, },
     effort: { spent: 0, line: 1, },
@@ -26,6 +27,8 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     reject(first.line, "start the file with format: 0")
   }
   let mut name = None
+  let names = Translations::new("building")
+  let mut language = None
   let mut unit = None
   let { custom, others, } = scope.read_contents(statements, "file", property => {
     match property.key {
@@ -34,11 +37,14 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
           reject(property.line, "write format: 0")
         }
       "building" => name = Some(property.text())
+      "language" => language = Some(property.language())
       "unit" => unit = Some(property.length())
-      _ => return false
+      _ => return names.read(property)
     }
     true
   })
+  let names = names.finish(name, language)
+  let scope = { ..scope, language, }
   let labels = Map([])
   let floors = []
   let written_routes = []
@@ -60,7 +66,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
       routes.push(scope.read_route(statement, floors, ids))
     }
   }
-  { name, unit, floors, routes, custom, }
+  { language, name, names, unit, floors, routes, custom, }
 }
 
 ///|
@@ -220,7 +226,9 @@ fn Scope::read_contents_of_room(
   if id is Some(id) && !is_new(self.ids, id) {
     reject(line, "#\{id} is already used on this floor")
   }
+  let names = Translations::new("name")
   let mut alt = None
+  let alts = Translations::new("alt")
   let mut alias_ = []
   let mut allow = []
   let mut pass = None
@@ -240,7 +248,7 @@ fn Scope::read_contents_of_room(
             property.line,
             "write elevation without a colon, such as elevation 0.6",
           )
-        _ => return false
+        _ => return names.read(property) || alts.read(property)
       }
       true
     },
@@ -275,9 +283,11 @@ fn Scope::read_contents_of_room(
   let at = frame.origin
   {
     name,
+    names: names.finish(Some(name), self.language),
     id,
     kinds,
     alt,
+    alts: alts.finish(alt, self.language),
     alias_,
     allow,
     pass,

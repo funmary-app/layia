@@ -1,0 +1,17 @@
+format: 0
+language: "ja"
+building: "本部棟"
+building-en: "Main Building"
+building-zh-hant: "本部大樓"
+floor 1 [1階] {
+  name-en: "First floor"
+  [図書館] #library at 0,0 4x3 {
+    name-en: "Library"
+    name-fr: "Bibliothèque"
+    alt: "入口は東側"
+    alt-en: "The entrance is on the east side"
+  }
+  [受付] #desk at 6,1 { name-en: "Reception" }
+  door at 4,1 { alt: "自動ドア"; alt-en: "Automatic door" }
+}
+route [見学] 1#desk #library { name-en: "Visit"; alt: "約5分"; alt-en: "About 5 minutes" }

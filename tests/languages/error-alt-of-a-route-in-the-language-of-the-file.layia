@@ -1,0 +1,7 @@
+format: 0
+language: "ja"
+floor 1 {
+  [A] #a at 0,0 4x3
+  [B] #b at 4,0 4x3
+}
+route [見学] 1#a #b { alt: "5分"; alt-ja: "5分" }

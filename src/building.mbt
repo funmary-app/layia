@@ -83,6 +83,8 @@ pub(all) struct Opening {
   to : Point?
   kinds : Array[String]
   alt : String?
+  /// `alt` in other languages, each with its language tag.
+  alts : Array[(String, String)]
   /// The codes of the warnings that are intended.
   allow : Array[String]
   /// `Blocked`, `In`, or `Out`. Always `None` for a window.
@@ -123,9 +125,13 @@ pub(all) struct Elevation {
 pub(all) struct Room {
   /// Empty for a room without a name.
   name : String
+  /// The name in other languages, each with its language tag.
+  names : Array[(String, String)]
   id : String?
   kinds : Array[String]
   alt : String?
+  /// `alt` in other languages, each with its language tag.
+  alts : Array[(String, String)]
   alias_ : Array[String]
   /// The codes of the warnings that are intended. They do not apply to `rooms`.
   allow : Array[String]
@@ -153,6 +159,8 @@ pub(all) struct Floor {
   /// Orders the floors. A higher floor has a larger number.
   level : Double
   name : String?
+  /// The name in other languages, each with its language tag.
+  names : Array[(String, String)]
   /// The shape of the floor itself. Outlines that overlap form one shape.
   outlines : Array[Outline]
   rooms : Array[Room]
@@ -175,10 +183,14 @@ pub(all) struct Stop {
 /// A route that the author recommends, such as a tour. The way between two stops is not part of it.
 pub(all) struct Route {
   name : String
+  /// The name in other languages, each with its language tag.
+  names : Array[(String, String)]
   /// At least two.
   stops : Array[Stop]
   kinds : Array[String]
   alt : String?
+  /// `alt` in other languages, each with its language tag.
+  alts : Array[(String, String)]
   /// The codes of the warnings that are intended.
   allow : Array[String]
   custom : Array[(String, Custom)]
@@ -187,7 +199,11 @@ pub(all) struct Route {
 
 ///|
 pub(all) struct Building {
+  /// The language tag of all names and texts without one of their own.
+  language : String?
   name : String?
+  /// The name in other languages, each with its language tag.
+  names : Array[(String, String)]
   /// The length of 1 in meters. Without it, the file only gives proportions.
   unit : Double?
   floors : Array[Floor]

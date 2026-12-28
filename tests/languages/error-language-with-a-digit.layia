@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [図書館] at 0,0 4x3 { name-e1: "Library" }
+}

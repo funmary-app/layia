@@ -95,6 +95,10 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | --- | --- | --- | --- |
 | `format` | File | `0` | The format version. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
+| `language` | File | String | The language of the names and descriptions, such as `"en"`. See [Languages](#languages). |
+| `building-LANGUAGE` | File | String | The name of the building in another language. |
+| `name-LANGUAGE` | Floor, room, route | String | The name in another language. |
+| `alt-LANGUAGE` | Room, door, window, route | String | The `alt` in another language. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
 | `alt` | Room, door, window, route | String | A description for people who cannot see the map. |
@@ -435,6 +439,35 @@ A `route` is written in the file, not inside a floor. It can come before the flo
 - A route can have several different kinds. Its block contains only properties.
 - A route does not say how to get from one stop to the next. That follows from the [ways through the building](#ways-through-the-building).
 
+## Languages
+
+```text
+format: 0
+language: "ja"
+building: "本部棟"
+building-en: "Main Building"
+floor 1 [1階] {
+  name-en: "First floor"
+  [図書館] at 0,0 4x3 { name-en: "Library"; name-zh-hant: "圖書館" }
+}
+```
+
+`language` in the file header says in which language the names and descriptions in the file are. Names and descriptions in other languages have keys that end with a language tag:
+
+- `building-en` in the file header is the name of the building in English.
+- `name-en` in the block of a floor, a room, or a route is its name in English.
+- `alt-en` is its `alt` in English. It can be used wherever `alt` can.
+
+These rules apply:
+
+- A language tag has the form of [BCP 47](https://www.rfc-editor.org/info/bcp47), such as `en`, `zh-hant`, or `pt-br`, and is written in lowercase: two or three letters, then any number of parts that start with `-` and have one to eight letters and digits. A parser does not check whether the language exists.
+- A translation needs the text that it translates, so `name-en` is an error for a room with an empty name or a floor without one, and `alt-en` is an error without `alt`.
+- A translation into the language of the file is an error. It is also an error if a translation is empty or contains only spaces and tabs.
+- `{floor}` works as in other strings.
+- If a text is not available in the language that a person wants, a program SHOULD look for a translation with a shorter tag, such as `pt` for `pt-br`, and otherwise use the text without a tag.
+
+`alias` has no translations. It can contain words in any language.
+
 ## Links to other buildings
 
 ```text
@@ -578,7 +611,9 @@ In a result, a key that is missing means that the file does not say anything abo
 
 | Key | Where | Value |
 | --- | --- | --- |
+| `language` | File | The language tag of the file |
 | `building` | File | The name of the building |
+| `names`, `alts` | File, floor, room, door, window, route | The translations of the name and of `alt`, with the language tags as keys: `{ "en": "Library" }`. Doors and windows only have `alts`, and files and floors only `names` |
 | `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |

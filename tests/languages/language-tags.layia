@@ -1,0 +1,11 @@
+format: 0
+language: "sr-latn-rs"
+floor 1 {
+  [Biblioteka] at 0,0 4x3 {
+    name-fil: "0"
+    name-es-419: "1"
+    name-de-ch-1996: "2"
+    name-ca-valencia: "3"
+    name-sr-cyrl: "4"
+  }
+}
