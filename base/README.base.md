@@ -219,6 +219,61 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 :::
 
 :::kiritan{locale=en}
+### Editors
+
+All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.
+
+| Editor | Install |
+| --- | --- |
+| Visual Studio Code | [`layia.layia`](https://marketplace.visualstudio.com/items?itemName=layia.layia) from the Marketplace |
+| VSCodium and other editors based on it | [`layia.layia`](https://open-vsx.org/extension/layia/layia) from Open VSX |
+| Vim 9.1, Neovim 0.10, or newer | `funmary-app/layia` with a plugin manager |
+
+The plugin for Vim and Neovim is at the root of this repository, so no plugin manager needs more than its name:
+
+| Plugin manager | Editor | Install |
+| --- | --- | --- |
+| [lazy.nvim](https://github.com/folke/lazy.nvim) | Neovim | `{ "funmary-app/layia" }` |
+| `vim.pack` | Neovim 0.12 or newer | `vim.pack.add({ "https://github.com/funmary-app/layia" })` |
+| [mini.deps](https://github.com/echasnovski/mini.deps) | Neovim | `MiniDeps.add("funmary-app/layia")` |
+| [packer.nvim](https://github.com/wbthomason/packer.nvim) | Neovim | `use("funmary-app/layia")` |
+| [paq-nvim](https://github.com/savq/paq-nvim) | Neovim | `"funmary-app/layia",` |
+| [vim-plug](https://github.com/junegunn/vim-plug) | Vim, Neovim | `Plug 'funmary-app/layia'` |
+| [dein.vim](https://github.com/Shougo/dein.vim) | Vim, Neovim | `call dein#add('funmary-app/layia')` |
+| [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim, Neovim | `Jetpack 'funmary-app/layia'` |
+| None (`:help packages`) | Vim, Neovim | `git clone` into `~/.vim/pack/plugins/start/` |
+
+It runs the command line, so install the `layia` package in your project or globally as well. `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview` are its commands, and [`:help layia`](./doc/layia.txt) explains the settings.
+:::
+:::kiritan{locale=ja}
+### エディターで使う
+
+どのエディターでも、エラーと警告の表示、整形、色付け、地図のプレビューができます。
+
+| エディター | 入れ方 |
+| --- | --- |
+| Visual Studio Code | Marketplace の [`layia.layia`](https://marketplace.visualstudio.com/items?itemName=layia.layia) |
+| VSCodium など、それを元にしたエディター | Open VSX の [`layia.layia`](https://open-vsx.org/extension/layia/layia) |
+| Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
+
+Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
+
+| プラグイン管理ツール | エディター | 書き方 |
+| --- | --- | --- |
+| [lazy.nvim](https://github.com/folke/lazy.nvim) | Neovim | `{ "funmary-app/layia" }` |
+| `vim.pack` | Neovim 0.12 以上 | `vim.pack.add({ "https://github.com/funmary-app/layia" })` |
+| [mini.deps](https://github.com/echasnovski/mini.deps) | Neovim | `MiniDeps.add("funmary-app/layia")` |
+| [packer.nvim](https://github.com/wbthomason/packer.nvim) | Neovim | `use("funmary-app/layia")` |
+| [paq-nvim](https://github.com/savq/paq-nvim) | Neovim | `"funmary-app/layia",` |
+| [vim-plug](https://github.com/junegunn/vim-plug) | Vim、Neovim | `Plug 'funmary-app/layia'` |
+| [dein.vim](https://github.com/Shougo/dein.vim) | Vim、Neovim | `call dein#add('funmary-app/layia')` |
+| [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim、Neovim | `Jetpack 'funmary-app/layia'` |
+| なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
+
+このプラグインはコマンドラインを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+:::
+
+:::kiritan{locale=en}
 ### Other languages
 
 [`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, for use from Python and other languages.

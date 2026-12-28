@@ -9,6 +9,8 @@ updates:
         versions: [">=7.0.0-0"]
       - dependency-name: "@types/node"
         versions: [">=23.0.0-0"]
+      # Its version is the oldest version of Visual Studio Code that the extension supports.
+      - dependency-name: "@types/vscode"
     groups:
       npm:
         patterns: ["*"]

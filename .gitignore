@@ -2,6 +2,9 @@
 node_modules/
 dist/
 dist-wasm/
+dist-vscode/
+*.vsix
+doc/tags
 _build/
 pkg.generated.mbti
 coverage/

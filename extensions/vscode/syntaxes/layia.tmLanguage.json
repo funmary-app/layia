@@ -1,0 +1,211 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Layia",
+  "scopeName": "source.layia",
+  "patterns": [
+    {
+      "include": "#statement"
+    }
+  ],
+  "repository": {
+    "statement": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#style"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#property"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#element"
+        }
+      ]
+    },
+    "block": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.layia"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.layia"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#statement"
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.double-slash.layia",
+      "match": "//.*$"
+    },
+    "style": {
+      "name": "meta.style.layia",
+      "contentName": "source.css.embedded.layia",
+      "begin": "(?:^|(?<=[{;]))[ \\t]*(style)[ \\t]*(\\{)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.style.layia"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.layia"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.layia"
+        }
+      },
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    },
+    "property": {
+      "match": "(?:^|(?<=[{;]))[ \\t]*(?:(format|building|language|unit|level|name(?:-[a-z0-9-]+)?|building-[a-z0-9-]+|alias|alt(?:-[a-z0-9-]+)?|allow|pass|link)|([a-z][a-z0-9-]*))(:)",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.layia"
+        },
+        "2": {
+          "name": "variable.other.property.layia"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.layia"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?:^|(?<=[{;]))[ \\t]*(floor|outline|door|window|row|column|ring|add|cut|skip|elevation|route|style)(?=[ \\t]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.$1.layia"
+            }
+          }
+        },
+        {
+          "match": "(?<=[ \\t])(at|to|turn|each|inner|from|shape|round)(?=[ \\t{;]|$|//)",
+          "name": "keyword.operator.$1.layia"
+        }
+      ]
+    },
+    "element": {
+      "patterns": [
+        {
+          "include": "#name"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "match": "(?<=[ \\t])([A-Za-z0-9-]*)(#[a-z][a-z0-9-]*)",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.floor.layia"
+            },
+            "2": {
+              "name": "entity.other.attribute-name.id.layia"
+            }
+          }
+        },
+        {
+          "match": "(?<=[ \\t])\\.[a-z][a-z0-9-]*",
+          "name": "entity.other.attribute-name.class.layia"
+        },
+        {
+          "match": "(?<![\\w.,])(-?\\d+(?:\\.\\d+)?)(x|,)(-?\\d+(?:\\.\\d+)?)(?![\\w.])",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.layia"
+            },
+            "2": {
+              "name": "punctuation.separator.layia"
+            },
+            "3": {
+              "name": "constant.numeric.layia"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.,])(-?\\d+(?:\\.\\d+)?)(deg)?(?![\\w])",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.layia"
+            },
+            "2": {
+              "name": "keyword.other.unit.layia"
+            }
+          }
+        }
+      ]
+    },
+    "text": {
+      "patterns": [
+        {
+          "match": "\\{floor\\}",
+          "name": "variable.language.floor.layia"
+        },
+        {
+          "match": "\\\\[!-/:-@\\[-`{-~]",
+          "name": "constant.character.escape.layia"
+        }
+      ]
+    },
+    "name": {
+      "name": "entity.name.section.layia",
+      "begin": "\\[",
+      "end": "\\]|$",
+      "patterns": [
+        {
+          "include": "#text"
+        },
+        {
+          "match": "\\.\\.",
+          "name": "keyword.operator.range.layia"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.layia",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "include": "#text"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.layia",
+          "begin": "'",
+          "end": "'|$",
+          "patterns": [
+            {
+              "include": "#text"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

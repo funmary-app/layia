@@ -5,6 +5,7 @@ import { version } from '../package.json'
 import { check } from './check'
 import { draw } from './draw'
 import { LayiaError } from './error'
+import { wrapFloorFile, wrappedFloor } from './floor-file'
 import { format } from './format'
 import { listFiles } from './list-files'
 
@@ -19,6 +20,8 @@ Commands:
           buildings and of floors.
   draw    Draw each floor of buildings as an SVG file. Floor 1 of museum.layia
           becomes museum-1.svg.
+
+A command also takes the file of a single floor. It then only looks at this floor.
 
 Options:
   --deny-warnings  Exit with 1 if there is a warning, not only for errors
@@ -86,8 +89,17 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     return read(part)
   }
 
-  const readParts = (path: string, source: string) =>
-    new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
+  /** Reads a building with all files that belong to it, or the file of a single floor. */
+  const readMap = (path: string) => {
+    const source = read(path)
+    const floor = wrapFloorFile(source)
+    if (floor) return { ...floor, isFloor: true }
+    const files = new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
+    return { source, files, isFloor: false }
+  }
+
+  const placeOf = (path: string, file: string | undefined) =>
+    file === undefined || file === wrappedFloor ? path : join(dirname(path), file)
 
   /** Runs `work` for each file, and turns a mistake in one of them into a line of `stream`. */
   const forEachFile = (
@@ -103,7 +115,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
       } catch (error) {
         if (error instanceof FileError) return report(error.message)
         if (!(error instanceof LayiaError)) throw error
-        const file = error.file === undefined ? path : join(dirname(path), error.file)
+        const file = placeOf(path, error.file)
         // The line is already at the start of the output.
         const message = error.message.replace(/^line .*?: /, '')
         return report(`${file}:${error.line}: error: ${message}`)
@@ -119,12 +131,12 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
   return {
     check: (paths: string[], { deniesWarnings }: { deniesWarnings: boolean }) =>
       forEachFile(paths, 'output', (path) => {
-        const source = read(path)
-        const warnings = check(source, readParts(path, source))
-        const lines = warnings.map(({ file, line, code, message }) => {
-          const place = file === undefined ? path : join(dirname(path), file)
-          return `${place}:${line}: warning: ${message} (${code})\n`
-        })
+        const { source, files } = readMap(path)
+        const warnings = check(source, files)
+        const lines = warnings.map(
+          ({ file, line, code, message }) =>
+            `${placeOf(path, file)}:${line}: warning: ${message} (${code})\n`,
+        )
         return {
           ...success,
           output: lines.join(''),
@@ -148,10 +160,10 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
       // Windows and macOS see names that only differ in their case as the same file.
       const written = new Set<string>()
       return forEachFile(paths, 'errors', (path) => {
-        const source = read(path)
+        const { source, files, isFloor } = readMap(path)
         const name = path === '-' ? 'map' : basename(path, '.layia')
-        const drawings = draw(source, readParts(path, source)).map(({ label, svg }) => {
-          const target = join(folder, `${name}-${label}.svg`)
+        const drawings = draw(source, files).map(({ label, svg }) => {
+          const target = join(folder, isFloor ? `${name}.svg` : `${name}-${label}.svg`)
           if (written.has(target.toLowerCase())) {
             throw new FileError(`${path}: error: two drawings would be written to ${target}`)
           }

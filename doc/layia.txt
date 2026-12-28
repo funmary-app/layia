@@ -1,0 +1,106 @@
+*layia.txt*  Building guide maps in the Layia format
+
+CONTENTS                                                      *layia-contents*
+
+    1. Requirements ............... |layia-requirements|
+    2. Installation ............... |layia-installation|
+    3. Commands ................... |layia-commands|
+    4. Completion ................. |layia-completion|
+    5. Settings ................... |layia-settings|
+
+==============================================================================
+1. Requirements                                           *layia-requirements*
+
+- Vim 9.1 or newer, or Neovim 0.10 or newer.
+- The command line of Layia, for everything except the syntax highlighting,
+  the indentation, and the completion. It needs Node.js 22 or newer: >
+
+    npm install --save-dev layia
+<
+  The plugin uses the command from the `node_modules` folder of the project,
+  or else the one in the PATH (`npm install --global layia`). It never
+  installs anything by itself.
+
+==============================================================================
+2. Installation                                           *layia-installation*
+
+The plugin is at the root of the repository, so that every plugin manager can
+install it from `funmary-app/layia` alone: >
+
+    -- lazy.nvim
+    { "funmary-app/layia" }
+
+    -- vim.pack (Neovim 0.12 or newer)
+    vim.pack.add({ "https://github.com/funmary-app/layia" })
+
+    -- mini.deps
+    MiniDeps.add("funmary-app/layia")
+
+    -- packer.nvim
+    use("funmary-app/layia")
+
+    -- paq-nvim
+    "funmary-app/layia",
+
+    " vim-plug
+    Plug 'funmary-app/layia'
+
+    " dein.vim
+    call dein#add('funmary-app/layia')
+
+    " vim-jetpack
+    Jetpack 'funmary-app/layia'
+<
+Without a plugin manager, clone the repository into a folder of |packages|,
+such as `~/.vim/pack/plugins/start/layia`, and run `:helptags ALL` once.
+
+==============================================================================
+3. Commands                                                   *layia-commands*
+
+These commands exist in files with the ending `.layia`.
+
+                                                                *:LayiaFormat*
+:LayiaFormat            Write the text in the canonical style. A text with a
+                        mistake stays as it is.
+
+                                                                 *:LayiaCheck*
+:LayiaCheck             Look for errors and warnings in the saved file, and
+                        open them in the |location-list|. Neovim also shows
+                        them next to the lines, as |diagnostics|.
+
+                                                               *:LayiaPreview*
+:LayiaPreview           Show a map of each floor in the browser. The map
+                        changes when the file is saved.
+
+|:make| works too, and fills the |quickfix| list.
+
+==============================================================================
+4. Completion                                               *layia-completion*
+
+CTRL-X CTRL-O (|i_CTRL-X_CTRL-O|) suggests the kinds after a `.` and the IDs
+after a `#` that the file uses. In the CSS of a `style { }` block it also
+suggests the classes and the variables of a drawing, and everything else that
+|ft-css-omni| knows.
+
+==============================================================================
+5. Settings                                                   *layia-settings*
+
+                                                       *g:layia_check_on_save*
+g:layia_check_on_save   (default: 1)
+                        Look for errors and warnings when a file is saved.
+
+                                                      *g:layia_format_on_save*
+g:layia_format_on_save  (default: 0)
+                        Format a file before it is saved.
+
+                                                             *g:layia_command*
+g:layia_command         (default: not set)
+                        The command to run, as a string or as a list: >
+                            let g:layia_command = ['npx', 'layia']
+<
+                                                             *g:layia_browser*
+g:layia_browser         (default: not set)
+                        The program that opens the preview, instead of the
+                        default browser.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

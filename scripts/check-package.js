@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const licenses = ['LICENSE-APACHE', 'LICENSE-BSD-3-CLAUSE', 'THIRD-PARTY-LICENSES.txt']
 const packages = {
@@ -27,6 +27,28 @@ for (const [folder, required] of Object.entries(packages)) {
   }
 }
 
+const extension = JSON.parse(readFileSync('dist-vscode/package.json', 'utf8'))
+const { icon, main, contributes } = extension
+const extensionFiles = [
+  ...licenses,
+  'LICENSE.md',
+  'README.md',
+  'dist/preview.css',
+  'dist/preview.iife.js',
+  icon,
+  main,
+  ...contributes.languages.flatMap(({ configuration, icon }) => [
+    configuration,
+    ...Object.values(icon),
+  ]),
+  ...contributes.grammars.map(({ path }) => path),
+  ...contributes.snippets.map(({ path }) => path),
+]
+for (const path of extensionFiles) {
+  if (!existsSync(`dist-vscode/${path}`)) throw new Error(`the extension does not contain ${path}`)
+}
+
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
 const printed = execSync('node dist/cli.mjs --version', { encoding: 'utf8' }).trim()
+if (extension.version !== version) throw new Error('the extension has another version')
 if (printed !== version) throw new Error(`layia --version prints ${printed}, not ${version}`)
