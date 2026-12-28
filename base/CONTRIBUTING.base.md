@@ -56,6 +56,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `wasm/` | The README of the `@layia/wasm` package |
 | `tests/` | The conformance tests of the format |
+| `assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
 A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
 :::
@@ -72,6 +73,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
+| `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
 :::
@@ -215,10 +217,10 @@ To resume after the tag was pushed, dispatch the workflow with the latest tag as
 :::kiritan{locale=en}
 ## License
 
-By contributing, you agree that your contributions are licensed under both the [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) and the [Apache License, Version 2.0](./LICENSE-APACHE), so that users can choose either one.
+By contributing, you agree that your contributions are licensed under both the [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) and the [Apache License, Version 2.0](./LICENSE-APACHE), so that users can choose either one. The logo and the icons are the exception: changes to them are under the terms of [LICENSE-ASSETS](./LICENSE-ASSETS).
 :::
 :::kiritan{locale=ja}
 ## ライセンス
 
-貢献したコードや文書は、[BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](./LICENSE-APACHE) の両方で提供することに同意したものとします。利用者は、どちらか一方を選んで使えます。
+貢献したコードや文書は、[BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](./LICENSE-APACHE) の両方で提供することに同意したものとします。利用者は、どちらか一方を選んで使えます。ただし、ロゴとアイコンへの変更には [LICENSE-ASSETS](./LICENSE-ASSETS) の条件を適用します。
 :::
