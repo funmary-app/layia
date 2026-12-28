@@ -1,5 +1,7 @@
 ///|
-/// Reads the text of a `.layia` file.
+/// Reads the text of a `.layia` file that describes a building.
+///
+/// `files` has the texts of the files of its floors, if there are any. `list_files` returns their paths, which are the keys.
 ///
 /// Raises a `LayiaError` with the number of the line for the first mistake that it finds.
 ///
@@ -9,33 +11,20 @@
 ///   assert_eq(building.floors[0].rooms[0].name, "Lobby")
 /// }
 /// ```
-pub fn parse(source : StringView) -> Building raise LayiaError {
-  reject_lone_surrogates(source)
-  check_format(source)
-  let statements = read_statements(source)
-  guard statements is [first, ..] else {
-    reject(1, "start the file with format: 0")
-  }
-  let scope = Scope::{
-    floor: None,
-    language: None,
-    ids: Map([]),
-    total: { statements: 0, characters: 0.0, },
-    effort: { spent: 0, line: 1, },
-  }
-  guard first.property(scope) is Some({ key: "format", .. }) else {
-    reject(first.line, "start the file with format: 0")
-  }
+pub fn parse(
+  source : StringView,
+  files~ : Map[String, String] = Map([]),
+) -> Building raise LayiaError {
+  let statements = read_file(source)
+  let scope = Scope::new(files)
   let mut name = None
   let names = Translations::new("building")
   let mut language = None
   let mut unit = None
   let { custom, others, } = scope.read_contents(statements, "file", property => {
     match property.key {
-      "format" =>
-        if property.number() != 0.0 {
-          reject(property.line, "write format: 0")
-        }
+      // The file cannot be read without it, so it has already been checked.
+      "format" => ()
       "building" => name = Some(property.text())
       "language" => language = Some(property.language())
       "unit" => unit = Some(property.length())

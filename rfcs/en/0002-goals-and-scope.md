@@ -61,6 +61,7 @@ The first version of the format covers everything listed above. The core syntax,
 - Walls that follow free-form curves
 - The height of ramps and sloped floors
 - Names in more than one language
+- A file of its own for each floor, so that large buildings do not need one long file
 
 The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
 

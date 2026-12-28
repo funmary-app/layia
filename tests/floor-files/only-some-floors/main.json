@@ -1,0 +1,17 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [{ "name": "Shop", "at": [0, 0], "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]] }]
+      },
+      {
+        "label": "G",
+        "level": 0,
+        "rooms": [{ "name": "Hall", "at": [0, 0], "parts": [[[0, 0], [9, 0], [9, 9], [0, 9]]] }],
+        "file": "floors/ground.layia"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "result": {
+    "building": "Museum",
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Lobby",
+            "at": [0, 0],
+            "parts": [[[0, 0], [8, 0], [8, 8], [0, 8]]],
+            "id": "lobby",
+            "rooms": [
+              { "name": "Desk", "at": [1, 1], "parts": [[[1, 1], [3, 1], [3, 2], [1, 2]]] }
+            ]
+          },
+          {
+            "name": "",
+            "at": [8, 0],
+            "parts": [[[8, 0], [10, 0], [10, 8], [8, 8]]],
+            "id": "stairs",
+            "kinds": ["stairs"]
+          }
+        ],
+        "file": "1.layia",
+        "name": "Entrance",
+        "names": { "ja": "入口" },
+        "outlines": [{ "parts": [[[0, 0], [10, 0], [10, 8], [0, 8]]] }],
+        "doors": [{ "at": [8, 4], "between": [{ "room": [0] }, { "room": [1] }] }]
+      },
+      {
+        "label": "2",
+        "level": 2,
+        "rooms": [
+          {
+            "name": "",
+            "at": [8, 0],
+            "parts": [[[8, 0], [10, 0], [10, 8], [8, 8]]],
+            "id": "stairs",
+            "kinds": ["stairs"]
+          }
+        ],
+        "file": "2.layia"
+      }
+    ],
+    "routes": [
+      { "name": "Tour", "stops": [{ "floor": 0, "room": [0] }, { "floor": 1, "room": [0] }] }
+    ]
+  }
+}

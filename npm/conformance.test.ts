@@ -1,11 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Area, Building, Floor, Opening, Path, Room, Route } from './building'
 import { check } from './check'
+import { floorFiles, readFilesOf, readResult, readTest, tests } from './conformance-tests'
 import { LayiaError } from './error'
 import { parse } from './parse'
-
-const tests = new URL('../tests/', import.meta.url)
 
 /** Leaves out what a file does not say, as the expected results do. */
 const compact = (entries: Record<string, unknown>) =>
@@ -80,6 +78,7 @@ const showFloor = (floor: Floor) => ({
     doors: floor.doors.map(showOpening),
     windows: floor.windows.map(showOpening),
     custom: entriesOf(floor.custom),
+    file: floor.file,
   }),
 })
 
@@ -107,21 +106,25 @@ const showBuilding = (building: Building) =>
     custom: entriesOf(building.custom),
   })
 
-const byLineAndCode = (a: { line: number; code: string }, b: { line: number; code: string }) =>
-  a.line - b.line || a.code.localeCompare(b.code)
+type Position = { file?: string; line: number; code: string }
 
-const outcomeOf = (source: string, expectsWarnings: boolean) => {
+const byPosition = (a: Position, b: Position) =>
+  (a.file ?? '').localeCompare(b.file ?? '') || a.line - b.line || a.code.localeCompare(b.code)
+
+const outcomeOf = (path: string, expectsWarnings: boolean) => {
+  const source = readTest(path).toString('utf8')
+  const files = new Map(readFilesOf(path).map(({ file, text }) => [file, text.toString('utf8')]))
   try {
     return expectsWarnings
       ? {
-          warnings: check(source)
-            .map(({ line, code }) => ({ line, code }))
-            .sort(byLineAndCode),
+          warnings: check(source, files)
+            .map(({ file, line, code }) => ({ ...compact({ file }), line, code }))
+            .sort(byPosition),
         }
-      : { result: showBuilding(parse(source)) }
+      : { result: showBuilding(parse(source, files)) }
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    return { error: { line: error.line } }
+    return { error: { ...compact({ file: error.file }), line: error.line } }
   }
 }
 
@@ -129,14 +132,13 @@ const withTolerance = (_: string, value: unknown) =>
   typeof value === 'number' ? expect.closeTo(value, 6) : value
 
 describe('conformance tests', () => {
-  const inputs = readdirSync(tests, { recursive: true, encoding: 'utf8' })
-    .filter((path) => path.endsWith('.layia'))
-    .map((path) => path.replaceAll('\\', '/'))
+  it.each(tests)('%s', (path) => {
+    const expected = JSON.parse(readResult(path), withTolerance)
+    expect(outcomeOf(path, 'warnings' in expected)).toEqual(expected)
+  })
 
-  it.each(inputs)('%s', (path) => {
-    const source = readFileSync(new URL(path, tests), 'utf8')
-    const json = readFileSync(new URL(path.replace(/layia$/, 'json'), tests), 'utf8')
-    const expected = JSON.parse(json, withTolerance)
-    expect(outcomeOf(source, 'warnings' in expected)).toEqual(expected)
+  it('use every file without a result', () => {
+    const used = new Set(tests.flatMap(readFilesOf).map(({ path }) => path))
+    expect(floorFiles.filter((path) => !used.has(path))).toEqual([])
   })
 })

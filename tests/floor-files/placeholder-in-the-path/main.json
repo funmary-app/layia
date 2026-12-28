@@ -1,0 +1,18 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "B1",
+        "level": -1,
+        "rooms": [{ "name": "Parking", "at": [0, 0], "parts": [[[0, 0], [9, 0], [9, 9], [0, 9]]] }],
+        "file": "B1.layia"
+      },
+      {
+        "label": "1",
+        "level": 1.5,
+        "rooms": [{ "name": "Lobby", "at": [0, 0], "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]] }],
+        "file": "1.layia"
+      }
+    ]
+  }
+}

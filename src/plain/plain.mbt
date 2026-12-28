@@ -12,33 +12,57 @@ pub(all) enum Plain {
 }
 
 ///|
-/// Returns `{ building }`, or `{ error: { line, message } }` if the file has a mistake.
-pub fn parse(source : StringView) -> Plain {
-  Record([("building", building(@layia.parse(source)))]) catch {
-    LayiaError(line~, message~) => error(line, message)
+/// Returns `{ building }`, or `{ error: { file, line, message } }` if a file has a mistake. The `file` is only there for the file of a floor.
+pub fn parse(source : StringView, files : Map[String, String]) -> Plain {
+  Record([("building", building(@layia.parse(source, files~)))]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
   }
 }
 
 ///|
-/// Returns `{ warnings }`, or `{ error: { line, message } }` if the file has a mistake.
-pub fn check(source : StringView) -> Plain {
-  Record([("warnings", List(@layia.check(@layia.parse(source)).map(warning)))]) catch {
-    LayiaError(line~, message~) => error(line, message)
+/// Returns `{ warnings }`, or an error like `parse`.
+pub fn check(source : StringView, files : Map[String, String]) -> Plain {
+  Record([
+    ("warnings", List(@layia.check(@layia.parse(source, files~)).map(warning))),
+  ]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
   }
 }
 
 ///|
-pub fn error(line : Int32, message : String) -> Plain {
-  Record([("error", Record([("line", int(line)), ("message", Text(message))]))])
+/// Returns `{ files }`, or an error like `parse`.
+pub fn list_files(source : StringView) -> Plain {
+  Record([("files", texts(@layia.list_files(source)))]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
+  }
+}
+
+///|
+pub fn error(file : String?, line : Int32, message : String) -> Plain {
+  Record([
+    (
+      "error",
+      Record(
+        [
+          ..optional("file", file),
+          ("line", int(line)),
+          ("message", Text(message)),
+        ],
+      ),
+    ),
+  ])
 }
 
 ///|
 fn warning(warning : @layia.Warning) -> Plain {
-  Record([
-    ("line", int(warning.line)),
-    ("code", Text(warning.code.name())),
-    ("message", Text(warning.message)),
-  ])
+  Record(
+    [
+      ..optional("file", warning.file),
+      ("line", int(warning.line)),
+      ("code", Text(warning.code.name())),
+      ("message", Text(warning.message)),
+    ],
+  )
 }
 
 ///|
@@ -84,6 +108,7 @@ fn floor(floor : @layia.Floor) -> Plain {
       ("doors", List(floor.doors.map(opening))),
       ("windows", List(floor.windows.map(opening))),
       ("custom", custom(floor.custom)),
+      ..optional("file", floor.file),
       ("line", int(floor.line)),
     ],
   )

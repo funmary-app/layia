@@ -167,6 +167,9 @@ pub(all) struct Floor {
   doors : Array[Opening]
   windows : Array[Opening]
   custom : Array[(String, Custom)]
+  /// The path of the file with the contents of the floor, if it has one of its own. The lines of the rooms, doors, and shapes on the floor are lines of this file.
+  file : String?
+  /// The line of the `floor` statement.
   line : Int32
 }
 

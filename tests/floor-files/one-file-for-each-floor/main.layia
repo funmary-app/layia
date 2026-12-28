@@ -1,0 +1,7 @@
+format: 0
+building: "Museum"
+
+floor 1 [Entrance] from "1.layia"
+floor 2 from '2.layia'
+
+route [Tour] 1#lobby 2#stairs

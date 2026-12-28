@@ -2,15 +2,21 @@
 let floor_frame : Frame = { origin: { x: 0, y: 0, }, turn: 0, }
 
 ///|
-/// Reads one floor, or several floors with the same plan, and adds them to `floors`.
-fn Scope::read_floors(
+/// The line of a floor, or of several floors with the same plan.
+priv struct FloorHeader {
+  labels : Array[String]
+  name : StringView?
+  /// The file with the contents of the floor.
+  path : StringView?
+}
+
+///|
+fn Scope::read_floor_header(
   self : Scope,
   statement : Statement,
-  seen : Map[String, Unit],
-  floors : Array[Floor],
-) -> Unit raise LayiaError {
+) -> FloorHeader raise LayiaError {
   let line = statement.line
-  let elements = statement.elements("floor LABEL [NAME]")
+  let elements = statement.elements("floor LABEL [NAME] from \"PATH\"")
   if !elements.take_keyword("floor") {
     reject(line, "only properties, floors, and routes can be written here")
   }
@@ -22,27 +28,79 @@ fn Scope::read_floors(
   }
   let labels = self.read_labels(written, line)
   let name = elements.take_name()
+  let path = if elements.take_keyword("from") {
+    guard elements.unread is [Quoted(path), .. rest] else {
+      reject(
+        line, "write the path of a file after from, such as from \"1.layia\"",
+      )
+    }
+    elements.unread = rest
+    if statement.block is Some(_) {
+      reject(
+        line, "write the contents of the floor either in a block or in another file",
+      )
+    }
+    Some(path)
+  } else {
+    None
+  }
   elements.finish()
-  for label in labels {
+  { labels, name, path, }
+}
+
+///|
+/// Reads one floor, or several floors with the same plan, and adds them to `floors`.
+fn Scope::read_floors(
+  self : Scope,
+  statement : Statement,
+  seen : Map[String, Unit],
+  floors : Array[Floor],
+) -> Unit raise LayiaError {
+  let line = statement.line
+  let { labels, name, path, } = self.read_floor_header(statement)
+  let scopes = labels.map(label => self.on_floor(label))
+  let files = scopes.map(scope => {
+    match path {
+      Some(path) => Some(scope.resolve_path(path, line))
+      None => None
+    }
+  })
+  // With {floor} in the path, every floor has a file and a plan of its own.
+  let is_shared = files is [first, second, ..] && first == second
+  for index, label in labels {
     if !is_new(seen, label) {
       reject(line, "floor \{label} appears twice")
     }
-    let scope = { ..self, floor: Some(label), ids: Map([]), }
+    let contents = match files[index] {
+      Some(path) => self.files.contents(path, line)
+      None => statement.block.unwrap_or([])
+    }
     floors.push(
-      scope.read_floor(statement, label, name, is_shared=labels.length() > 1),
+      scopes[index].read_floor(
+        { label, written_name: name, file: files[index], line, },
+        contents,
+        is_shared~,
+      ),
     )
   }
 }
 
 ///|
+priv struct FloorPlace {
+  label : String
+  written_name : StringView?
+  file : String?
+  line : Int32
+}
+
+///|
 fn Scope::read_floor(
   self : Scope,
-  statement : Statement,
-  label : String,
-  written_name : StringView?,
+  place : FloorPlace,
+  contents : Array[Statement],
   is_shared~ : Bool,
 ) -> Floor raise LayiaError {
-  let line = statement.line
+  let { label, written_name, file, line, } = place
   let name = match written_name {
     Some(written) => Some(self.resolve_name(written, line))
     None => None
@@ -52,10 +110,8 @@ fn Scope::read_floor(
   }
   let names = Translations::new("name")
   let mut level = level_of(label)
-  let { custom, others, } = self.read_contents(
-    statement.block.unwrap_or([]),
-    "floor",
-    property => {
+  let { custom, others, } = in_file(file, () => {
+    self.read_contents(contents, "floor", property => {
       guard property.key == "level" else { return names.read(property) }
       if is_shared {
         reject(
@@ -65,42 +121,51 @@ fn Scope::read_floor(
       }
       level = Some(property.number())
       true
-    },
-  )
+    })
+  })
   guard level is Some(level) else {
     reject(
       line,
-      "floor \{label} needs a level, such as floor \{label} { level: 1.5 }; a floor whose label is a number needs none, such as floor 1 [1F]",
+      match file {
+        Some(file) =>
+          "floor \{label} needs a level; write one in \"\{file}\", such as level: 1.5"
+        None =>
+          "floor \{label} needs a level, such as floor \{label} { level: 1.5 }; a floor whose label is a number needs none, such as floor 1 [1F]"
+      },
     )
   }
-  let outlines = []
-  let rooms = []
-  let doors = []
-  let windows = []
-  for inner in others {
-    match inner.keyword() {
-      "outline" => outlines.push(self.read_outline(inner))
-      "door" => doors.push(self.read_opening(inner, floor_frame))
-      "window" => windows.push(self.read_opening(inner, floor_frame))
-      "elevation" =>
-        reject(inner.line, "write elevation in the block of a room")
-      _ => self.read_rooms(inner, floor_frame, rooms)
+  in_file(file, () => {
+    let names = names.finish(name, self.language)
+    let outlines = []
+    let rooms = []
+    let doors = []
+    let windows = []
+    for inner in others {
+      match inner.keyword() {
+        "outline" => outlines.push(self.read_outline(inner))
+        "door" => doors.push(self.read_opening(inner, floor_frame))
+        "window" => windows.push(self.read_opening(inner, floor_frame))
+        "elevation" =>
+          reject(inner.line, "write elevation in the block of a room")
+        _ => self.read_rooms(inner, floor_frame, rooms)
+      }
     }
-  }
-  let floor = {
-    label,
-    level,
-    name,
-    names: names.finish(name, self.language),
-    outlines,
-    rooms,
-    doors,
-    windows,
-    custom,
-    line,
-  }
-  self.effort.locate_openings(floor)
-  floor
+    let floor = {
+      label,
+      level,
+      name,
+      names,
+      outlines,
+      rooms,
+      doors,
+      windows,
+      custom,
+      file,
+      line,
+    }
+    self.effort.locate_openings(floor)
+    floor
+  })
 }
 
 ///|
