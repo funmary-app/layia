@@ -44,9 +44,7 @@ floor 1 [Ground floor] {
   [Main entrance] at 6,8 .entrance  // a point, because it has no size
 }
 
-floor B1 [Basement] {
-  [Archive] at 0,0 16x8 .storage
-}
+floor B1 [Basement] { [Archive] at 0,0 16x8 .storage }
 ```
 
 :::kiritan{locale=en}
@@ -896,7 +894,10 @@ building: "本部棟"
 building-en: "Main Building"
 floor 1 [1階] {
   name-en: "First floor"
-  [図書館] at 0,0 4x3 { name-en: "Library"; name-zh-hant: "圖書館" }
+  [図書館] at 0,0 4x3 {
+    name-en: "Library"
+    name-zh-hant: "圖書館"
+  }
 }
 ```
 
@@ -1038,7 +1039,10 @@ building: "本部棟"
 building-en: "Main Building"
 floor 1 [1階] {
   name-en: "First floor"
-  [図書館] at 0,0 4x3 { name-en: "Library"; name-zh-hant: "圖書館" }
+  [図書館] at 0,0 4x3 {
+    name-en: "Library"
+    name-zh-hant: "圖書館"
+  }
 }
 ```
 
@@ -1236,7 +1240,7 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - A block that contains one statement is on one line: `{ alt: "Staff only" }`. If the block contains more statements or a comment, or if its only statement has a block of its own, it takes several lines. The length of the line makes no difference. An empty block is removed.
 - The `;` at the end of a line is removed.
 - Strings use `"`. A string that contains `"` but not `'` uses `'` instead, so that it needs no `\`.
-- A `\` that is not needed is removed. In a name, `\.` beside another `.` stays, so that it does not look like a range.
+- A `\` that is not needed is removed. In a name, `\.` beside another `.` stays, so that it does not look like a range. Both ends of a range keep the same ones.
 - Spaces at the start and the end of a name are removed.
 - `"up"` comes before `"down"` in `pass`.
 - Parts of a statement are separated by one space. There is one space after `:` and after the `,` between strings, and two spaces before a comment that follows something else on the line.
@@ -1252,7 +1256,7 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - 中身の文が 1 つのブロックは、`{ alt: "Staff only" }` のように 1 行に書きます。文が 2 つ以上あるとき、コメントがあるとき、1 つだけの文がさらにブロックを持つときは、複数の行に分けます。行の長さでは変わりません。空のブロックは取り除きます。
 - 行の終わりの `;` は取り除きます。
 - 文字列は `"` で囲みます。`"` を含み `'` を含まない文字列は、`\` が要らないように `'` で囲みます。
-- 必要のない `\` は取り除きます。ただし、名前の中で別の `.` と隣り合う `\.` は、連番と見間違えないように残します。
+- 必要のない `\` は取り除きます。ただし、名前の中で別の `.` と隣り合う `\.` は、連番と見間違えないように残します。連番の両端では、同じ `\` を残します。
 - 名前の先頭と末尾の空白は取り除きます。
 - `pass` では、`"up"` を `"down"` より先に書きます。
 - 文の要素は 1 つの空白で区切ります。`:` の後ろと、文字列を区切る `,` の後ろには空白を 1 つ、行の途中から始まるコメントの前には空白を 2 つ置きます。
