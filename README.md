@@ -1,5 +1,7 @@
 # layia
 
+**English** | [日本語](README.ja.md)
+
 > Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps
 
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
