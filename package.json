@@ -36,6 +36,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "bin": {
+    "layia": "dist/cli.mjs"
+  },
   "files": [
     "dist",
     "LICENSE-*",

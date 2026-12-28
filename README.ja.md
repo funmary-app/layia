@@ -84,6 +84,19 @@ parse(source, files)
 > [!WARNING]
 > 形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
 
+### コマンドラインで使う
+
+`check` は建物のエラーと警告を表示し、`format` はファイルを標準の書き方に整えて上書きします。
+
+```sh
+npx layia check museum.layia
+npx layia format museum.layia 1.layia
+```
+
+`check` は階のファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
+
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
+
 ### ほかの言語から使う
 
 [`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Python などの言語から使えます。
@@ -103,6 +116,7 @@ parse(source, files)
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
 - **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
 - **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
+- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整えられます。
 - **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
 
 ## 開発に参加する
