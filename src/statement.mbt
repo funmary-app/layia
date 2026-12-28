@@ -1,0 +1,213 @@
+///|
+/// The text of a name or a string still has its `\`, so that `\{` and `{` stay different.
+priv enum Token {
+  Name(StringView)
+  Quoted(StringView)
+  Word(StringView)
+}
+
+///|
+fn Token::show(self : Token) -> String {
+  match self {
+    Name(text) => "[\{text}]"
+    Quoted(text) => "\"\{text}\""
+    Word(text) => text.to_owned()
+  }
+}
+
+///|
+priv struct Statement {
+  line : Int32
+  /// Never empty.
+  tokens : Array[Token]
+  /// The first token that has no space or tab before it, other than the first one.
+  mut crowded : Token?
+  /// `None` without braces, `Some([])` for `{}`.
+  mut block : Array[Statement]?
+}
+
+///|
+const MAX_DEPTH = 64
+
+///|
+/// Finds the statements and blocks of a file, without deciding what each statement means.
+fn read_statements(source : StringView) -> Array[Statement] raise LayiaError {
+  reject_control_characters(source)
+  let rest = match source {
+    ['\u{FEFF}', .. rest] => rest
+    _ => source
+  }
+  { rest, line: 1, }.read_block(depth=0, opened_at=None)
+}
+
+///|
+fn reject_control_characters(source : StringView) -> Unit raise LayiaError {
+  let mut line = 1
+  for rest = source {
+    match rest {
+      [] => break
+      ['\n', .. rest] | ['\r', '\n', .. rest] => {
+        line += 1
+        continue rest
+      }
+      ['\t', .. rest] => continue rest
+      ['\u{0}'..<='\u{1F}' | '\u{7F}', ..] =>
+        reject(line, "control characters cannot be used")
+      [_, .. rest] => continue rest
+    }
+  }
+}
+
+///|
+priv struct Reader {
+  mut rest : StringView
+  mut line : Int32
+}
+
+///|
+priv enum Position {
+  /// At the start of a statement.
+  Start
+  Inside(Statement)
+  /// After the `}` of a block, where only a separator can follow.
+  AfterBlock
+}
+
+///|
+fn Reader::read_block(
+  self : Reader,
+  depth~ : Int32,
+  opened_at~ : Int32?,
+) -> Array[Statement] raise LayiaError {
+  let statements = []
+  let mut position = Start
+  let mut spaced = false
+  for ;; {
+    let follows_space = spaced
+    spaced = false
+    match self.rest {
+      [] => {
+        if opened_at is Some(line) {
+          reject(line, "this { is never closed")
+        }
+        break statements
+      }
+      ['}', .. rest] => {
+        if opened_at is None {
+          reject(self.line, "this } does not close anything")
+        }
+        self.rest = rest
+        break statements
+      }
+      ['\n', .. rest] => {
+        self.rest = rest
+        self.line += 1
+        position = Start
+      }
+      [' ' | '\t' | '\r', .. rest] => {
+        self.rest = rest
+        spaced = true
+      }
+      ['/', '/', ..] =>
+        self.rest = match self.rest.find_by(c => c == '\n') {
+          Some(end) => self.rest.exact_view(start=end)
+          None => ""
+        }
+      [';', .. rest] => {
+        if position is Start {
+          reject(self.line, "there is nothing before this ;")
+        }
+        self.rest = rest
+        position = Start
+      }
+      _ if position is AfterBlock =>
+        reject(self.line, "write ; or start a new line after }")
+      ['{', .. rest] => {
+        guard position is Inside(statement) else {
+          reject(self.line, "write { on the line of its floor or room")
+        }
+        if depth == MAX_DEPTH {
+          reject(self.line, "blocks can be \{MAX_DEPTH} deep at most")
+        }
+        self.rest = rest
+        statement.block = Some(
+          self.read_block(depth=depth + 1, opened_at=Some(self.line)),
+        )
+        position = AfterBlock
+      }
+      _ => {
+        let token = self.read_token()
+        if position is Inside(statement) {
+          statement.tokens.push(token)
+          if !follows_space && statement.crowded is None {
+            statement.crowded = Some(token)
+          }
+        } else {
+          let statement = {
+            line: self.line,
+            tokens: [token],
+            crowded: None,
+            block: None,
+          }
+          statements.push(statement)
+          position = Inside(statement)
+        }
+      }
+    }
+  }
+}
+
+///|
+fn Reader::read_token(self : Reader) -> Token raise LayiaError {
+  match self.rest {
+    ['[', .. rest] => {
+      self.rest = rest
+      Name(self.read_until(']', "name"))
+    }
+    ['"' | '\'' as quote, .. rest] => {
+      self.rest = rest
+      Quoted(self.read_until(quote, "string"))
+    }
+    _ => Word(self.read_word())
+  }
+}
+
+///|
+fn Reader::read_until(
+  self : Reader,
+  close : Char,
+  kind : String,
+) -> StringView raise LayiaError {
+  let start = self.rest
+  for ;; {
+    match self.rest {
+      [] | ['\r' | '\n', ..] =>
+        reject(self.line, "the \{kind} is not closed on this line")
+      ['\\', escaped, .. rest] if escaped.is_ascii_punctuation() =>
+        self.rest = rest
+      ['\\', ..] =>
+        reject(self.line, "only a punctuation character can follow \\")
+      [character, .. rest] => {
+        let end = start.length() - self.rest.length()
+        self.rest = rest
+        if character == close {
+          break start.exact_view(end~)
+        }
+      }
+    }
+  }
+}
+
+///|
+fn Reader::read_word(self : Reader) -> StringView {
+  let start = self.rest
+  for ;; {
+    match self.rest {
+      []
+      | [' ' | '\t' | '\r' | '\n' | '{' | '}' | ';' | '[' | '"' | '\'', ..]
+      | ['/', '/', ..] =>
+        break start.exact_view(end=start.length() - self.rest.length())
+      [_, .. rest] => self.rest = rest
+    }
+  }
+}

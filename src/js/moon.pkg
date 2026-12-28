@@ -1,0 +1,11 @@
+import {
+  "funmary/layia/plain",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)

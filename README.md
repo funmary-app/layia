@@ -47,6 +47,35 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 > [!WARNING]
 > The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
 
+### Other languages
+
+The package also contains the same parser as a WebAssembly module, `dist/layia.wasm` (`layia/layia.wasm` in an import). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
+
+```python
+import json
+from wasmtime import Instance, Module, Store
+
+store = Store()
+layia = Instance(store, Module.from_file(store.engine, "layia.wasm"), []).exports(store)
+
+
+def parse(text):
+    source = text.encode()
+    layia["memory"].write(store, source, layia["source"](store, len(source)))
+    length = layia["parse"](store)
+    start = layia["outcome"](store)
+    return json.loads(layia["memory"].read(store, start, start + length))
+```
+
+| Export | What it does |
+| --- | --- |
+| `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
+| `parse()` | Parses the text, and returns the length of the outcome in bytes |
+| `outcome()` | Returns the address of the outcome |
+| `memory` | The memory that both addresses are in |
+
+The outcome is JSON in UTF-8. It is `{ "building": ... }` with the same contents as in JavaScript, or `{ "error": { "line": 4, "message": "..." } }` if there is a mistake.
+
 ## Requirements
 
 - Node.js >= 22

@@ -47,6 +47,35 @@ building.floors[0].rooms[0].name // 'Reading room'
 > [!WARNING]
 > 形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
 
+### ほかの言語から使う
+
+パッケージには、同じパーサーの WebAssembly 版も入っています。ファイルは `dist/layia.wasm` で、import では `layia/layia.wasm` と書きます。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
+
+```python
+import json
+from wasmtime import Instance, Module, Store
+
+store = Store()
+layia = Instance(store, Module.from_file(store.engine, "layia.wasm"), []).exports(store)
+
+
+def parse(text):
+    source = text.encode()
+    layia["memory"].write(store, source, layia["source"](store, len(source)))
+    length = layia["parse"](store)
+    start = layia["outcome"](store)
+    return json.loads(layia["memory"].read(store, start, start + length))
+```
+
+| エクスポート | 内容 |
+| --- | --- |
+| `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
+| `parse()` | テキストを読み、結果の長さをバイト数で返す |
+| `outcome()` | 結果のアドレスを返す |
+| `memory` | 2 つのアドレスが指すメモリ |
+
+結果は UTF-8 の JSON です。JavaScript と同じ内容の `{ "building": ... }` か、間違いがあれば `{ "error": { "line": 4, "message": "..." } }` になります。
+
 ## 動作環境
 
 - Node.js 22 以上
