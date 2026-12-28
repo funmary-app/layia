@@ -101,6 +101,7 @@ The second goal is not a claim about how well AI models write LAYIA today. That 
 - Doors and windows, which rooms connect to each other, and routes from one place to another
 - Links to other buildings, such as a bridge between two of them
 - Walls that follow free-form curves, and the height of ramps and sloped floors
+- Names in more than one language
 - Extra information about any of these, such as other names to search for
 
 Positions and sizes may be approximate. A file can use a real unit such as meters, or only proportions.
@@ -116,6 +117,7 @@ Positions and sizes may be approximate. A file can use a real unit such as meter
 - 扉と窓、どの部屋どうしがつながっているか、ある場所から別の場所への経路
 - 渡り廊下のような、別の建物とのつながり
 - 自由曲線の壁と、スロープや傾いた床の高さ
+- 複数の言語での名前
 - 検索用の別名のような、上のそれぞれに付ける情報
 
 位置と大きさは、おおよそのものでかまいません。メートルのような実際の単位を使うことも、比率だけで書くこともできます。
@@ -131,8 +133,9 @@ The first version of the format covers everything listed above. The core syntax,
 - Links between separate buildings
 - Walls that follow free-form curves
 - The height of ramps and sloped floors
+- Names in more than one language
 
-The first version is not final until all of them are part of it.
+The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
 :::
 :::kiritan{locale=ja}
 ### 最初のバージョンに入れるもの
@@ -144,8 +147,9 @@ The first version is not final until all of them are part of it.
 - 別の建物とのつながり
 - 自由曲線の壁
 - スロープや傾いた床の高さ
+- 複数の言語での名前
 
-これらがすべて入るまで、最初のバージョンは確定しません。
+これらがすべて入るまで、最初のバージョンは確定しません。それまでのファイルでは形式のバージョン 0 を使い、互換性のない変更をする場合があります。ファイルにバージョンを書く方法は RFC 0003 で定めます。
 :::
 
 :::kiritan{locale=en}
@@ -179,7 +183,7 @@ LAYIA does not replace any of these.
 | [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) | Tags for mapping the inside of buildings in OpenStreetMap. | The data is part of OpenStreetMap. A LAYIA file stands alone and can be kept next to the project that uses it. |
 | [ArchLang](https://github.com/ChanMeng666/archlang) | A language that compiles text into floor-plan drawings. | See below. |
 
-ArchLang is the closest of these. It is also plain text meant for version control and for AI models, and it also handles round rooms, curved walls, and several floors. The difference is the purpose. ArchLang produces dimensioned drawings, so it works in millimeters and covers furniture, paper sizes, and scripting. LAYIA stops at what a visitor needs. It shows where a door is and what it connects, not the measurements needed to build it, which keeps the format small enough for others to write their own parsers. Floors show this difference as well: ArchLang identifies its levels by integers, with an optional name, while a guide map has to identify them by what is on the signs, such as G, M2, or B1.
+ArchLang is the closest of these. It is also plain text meant for version control and for AI models, and it also handles round rooms, curved walls, several floors, connections between rooms, and routes. The difference is the purpose. ArchLang produces dimensioned drawings, so it works in millimeters and covers furniture, paper sizes, and scripting. LAYIA stops at what a visitor needs. Both can say which rooms a door connects, but LAYIA leaves out the measurements needed to build the door, which keeps the format small enough for others to write their own parsers. Floors show this difference as well: ArchLang identifies its levels by integers, with an optional name, while a guide map has to identify them by what is on the signs, such as G, M2, or B1.
 
 If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
 :::
@@ -195,7 +199,7 @@ LAYIA は、次の形式のどれも置き換えません。
 | [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) | OpenStreetMap で建物の中を描くためのタグ。 | データは OpenStreetMap の一部になる。LAYIA のファイルは単独で使え、利用するプロジェクトと同じ場所に置ける。 |
 | [ArchLang](https://github.com/ChanMeng666/archlang) | テキストを間取り図に変換する言語。 | 下で説明する。 |
 
-いちばん近いのは ArchLang です。ArchLang も、バージョン管理と AI モデルでの利用を考えたテキスト形式で、丸い部屋、曲がった壁、複数の階を扱えます。違うのは目的です。ArchLang は寸法の入った図面を作るので、ミリメートル単位で書き、家具、用紙の大きさ、スクリプトまで扱います。LAYIA は来訪者に必要な情報だけを扱います。扉なら、どこにあり、何と何をつなぐかまでで、建てるための寸法は扱いません。そのため、ほかの人が自分でパーサーを書けるほど形式を小さく保てます。この違いは階の書き方にも表れます。ArchLang では階を整数で区別し、必要なら名前を添えます。案内図では、G、M2、B1 のように、案内板にある表記で階を区別する必要があります。
+いちばん近いのは ArchLang です。ArchLang も、バージョン管理と AI モデルでの利用を考えたテキスト形式で、丸い部屋、曲がった壁、複数の階、部屋どうしのつながり、経路を扱えます。違うのは目的です。ArchLang は寸法の入った図面を作るので、ミリメートル単位で書き、家具、用紙の大きさ、スクリプトまで扱います。LAYIA は来訪者に必要な情報だけを扱います。扉がどの部屋をつなぐかはどちらでも書けますが、LAYIA では扉を作るための寸法を扱いません。そのため、ほかの人が自分でパーサーを書けるほど形式を小さく保てます。この違いは階の書き方にも表れます。ArchLang では階を整数で区別し、必要なら名前を添えます。案内図では、G、M2、B1 のように、案内板にある表記で階を区別する必要があります。
 
 壁や寸法の入った図面が必要なら、ArchLang か CAD を使ってください。
 :::
@@ -224,7 +228,7 @@ LAYIA は、次の形式のどれも置き換えません。
 - **List one room per line as plain values: its kind, coordinates, and name.** Changing a room would change one line, and the parser would be simple. However, readers would have to remember what each number stands for, the arrangement of the rooms would not be visible, and authors would have to calculate the coordinates of the corners.
 - **Draw the map as a grid of characters.** The text looks like the map, but moving one room changes every line it covers, and adding a column changes every line of the floor. Slanted and round shapes cannot be drawn.
 - **Make a general layout format, not limited to buildings.** Such a format could also describe a campsite or a seating chart. An early draft tried this. Without floors and rooms, the format had no words for the things a building always has, so LAYIA is limited to buildings.
-- **Leave doors, routes, links between buildings, free-form curves, and slopes for a later version.** The first version would be smaller and finished sooner. However, it could not answer "how do I get there?".
+- **Leave doors, routes, links between buildings, free-form curves, and slopes for a later version.** The first version would be smaller and finished sooner. However, it could not answer "how do I get there?". Free-form curves are included so that buildings with unusual shapes can be described from the start. The maintainer chose to include slopes as well.
 - **Do nothing.** Each app keeps its map in its own source code.
 :::
 :::kiritan{locale=ja}
@@ -236,7 +240,7 @@ LAYIA は、次の形式のどれも置き換えません。
 - **1 部屋を 1 行にし、種類、座標、名前の値だけを並べる。** 部屋を変えても差分は 1 行で済み、パーサーも簡単になります。しかし、読む人はそれぞれの数字が何を指すかを覚える必要があり、部屋の並びも見えません。書く人は、角の座標を計算することになります。
 - **文字の升目で地図を描く。** テキストは地図の形に見えますが、部屋を 1 つ動かすと、その部屋がかかる行がすべて変わり、列を足すと、その階の行がすべて変わります。斜めの形や丸い形は書けません。
 - **建物に限らない、配置全般の形式にする。** キャンプ場や座席表も書けます。初期の案で試しましたが、階と部屋をなくすと、どの建物にもあるものを表す言葉が形式からなくなりました。そのため、対象を建物に絞りました。
-- **扉、経路、別の建物とのつながり、自由曲線、スロープをあとのバージョンに回す。** 最初のバージョンは小さくなり、早く確定できます。しかし、「そこへどう行くか」に答えられません。
+- **扉、経路、別の建物とのつながり、自由曲線、スロープをあとのバージョンに回す。** 最初のバージョンは小さくなり、早く確定できます。しかし、「そこへどう行くか」に答えられません。自由曲線は、変わった形の建物も最初から書けるように入れました。スロープも、メンテナーの判断で範囲に含めました。
 - **何もしない。** それぞれのアプリが、自分のソースコードの中に地図を持ち続けます。
 :::
 
