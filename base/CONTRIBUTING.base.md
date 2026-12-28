@@ -131,14 +131,14 @@ README、このガイド、RFC には、英語版と日本語版があります�
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the LAYIA format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/0001-rfc-process.md) explains when one is needed and how to propose it.
+Changes to the LAYIA format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it.
 :::
 :::kiritan{locale=ja}
 ## プルリクエスト
 
 1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
 
-文法やエラーなど、LAYIA の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/0001-rfc-process.ja.md) にあります。
+文法やエラーなど、LAYIA の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/ja/0001-rfc-process.md) にあります。
 :::
 
 :::kiritan{locale=en}

@@ -1,6 +1,6 @@
 # LAYIA RFC 0001: RFC の進め方
 
-[English](0001-rfc-process.md) | **日本語**
+[English](../en/0001-rfc-process.md) | **日本語**
 
 - 状態: Accepted
 - 作成日: 2026-12-28
@@ -51,8 +51,8 @@ LAYIA は、1 つの形式であり続けることを目指しています。JSO
 ## 進め方
 
 1. 提案を書き上げる前に、LAYIA に合う考えかどうかを Issue で確かめてもかまいません。
-2. [`base/rfcs/0000-template.base.md`](../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
-3. `pnpm run docs:build` で `rfcs/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
+2. [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
+3. `pnpm run docs:build` で `rfcs/en/` と `rfcs/ja/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
 4. RFC を採用する前に、「未解決の問題」のすべてに答えを出します。形式を変える RFC なら、`spec/` と `tests/` の変更も同じ PR に入れます。
 5. メンテナーが採否を決め、理由を PR に書きます。
 

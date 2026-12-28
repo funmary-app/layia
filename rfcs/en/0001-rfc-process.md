@@ -1,6 +1,6 @@
 # LAYIA RFC 0001: The RFC process
 
-**English** | [日本語](0001-rfc-process.ja.md)
+**English** | [日本語](../ja/0001-rfc-process.md)
 
 - Status: Accepted
 - Created: 2026-12-28
@@ -51,8 +51,8 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 ## Process
 
 1. Optionally, open an issue to find out whether the idea fits LAYIA before writing a full proposal.
-2. Copy [`base/rfcs/0000-template.base.md`](../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
-3. Run `pnpm run docs:build` to create the documents in `rfcs/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
+2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
+3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
 4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
 5. The maintainer decides, and states the reason on the pull request.
 
