@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Neither registry takes a version such as 1.0.0-rc.0.
 if [[ $PRERELEASE == true ]]; then
-  echo 'The extension has no prereleases.'
+  echo 'The extension of a prerelease is only attached to the GitHub Release.'
   exit 0
 fi
 

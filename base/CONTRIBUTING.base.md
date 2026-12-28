@@ -202,7 +202,7 @@ Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, 
 
 The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
 
-The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Prereleases of the extension are skipped, because neither registry accepts a version such as `1.0.0-rc.0`.
+The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Neither registry accepts a version such as `1.0.0-rc.0`, so the extension of a prerelease is only attached to the GitHub Release.
 
 The version commit and the tag are pushed by a GitHub App, which is the only one that may push to `main` without a pull request. The workflow reads its client ID from the variable `RELEASE_APP_CLIENT_ID` and its private key from the secret `RELEASE_APP_PRIVATE_KEY`.
 
@@ -215,7 +215,7 @@ To resume after the tag was pushed, dispatch the workflow with the latest tag as
 
 ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
 
-拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は公開しません。
+拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は GitHub Release に添付するだけです。
 
 バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 

@@ -64,9 +64,7 @@ jobs:
       - env:
           PACKAGE_MANAGER: ${{ steps.retry-install.outputs.manager || steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run package:check'
-      - env:
-          PRERELEASE: ${{ steps.version.outputs.prerelease }}
-        run: bash scripts/release/package-vscode.sh
+      - run: bash scripts/release/package-vscode.sh
       - if: steps.version.outputs.retry == 'false'
         id: app-token
         uses: actions/create-github-app-token@v3
