@@ -29,10 +29,11 @@ def parse(text):
 | `add_file(path_length, length)` | Makes room for one of these files, and returns the address to write its path and then its text to. The next `source` removes all of them |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
 | `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
+| `format()` | Writes the text in the canonical style, and returns the length of the outcome in bytes |
 | `outcome()` | Returns the address of the outcome |
 | `memory` | The memory that both addresses are in |
 
-The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`, and after `list_files()`, `{ "files": ["1.layia"] }`. If there is a mistake, all of them give `{ "error": { "line": 4, "message": "..." } }`, with a `file` if it is in the file of a floor.
+The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`, after `list_files()`, `{ "files": ["1.layia"] }`, and after `format()`, `{ "formatted": "..." }`. If there is a mistake, all of them give `{ "error": { "line": 4, "message": "..." } }`, with a `file` if it is in the file of a floor.
 
 ## License
 

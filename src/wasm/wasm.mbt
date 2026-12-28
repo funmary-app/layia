@@ -60,6 +60,13 @@ pub fn list_files() -> Int32 {
 }
 
 ///|
+/// Writes the text at `source` in the canonical style and returns the length of the outcome in bytes.
+#export_name("format")
+pub fn format() -> Int32 {
+  keep_outcome(source => @plain.format(source))
+}
+
+///|
 priv suberror Malformed {
   Malformed(file~ : String?, line~ : Int32)
 }

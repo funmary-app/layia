@@ -38,6 +38,14 @@ pub fn list_files(source : StringView) -> Plain {
 }
 
 ///|
+/// Returns `{ formatted }`, or an error like `parse`.
+pub fn format(source : StringView) -> Plain {
+  Record([("formatted", Text(@layia.format(source)))]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
+  }
+}
+
+///|
 pub fn error(file : String?, line : Int32, message : String) -> Plain {
   Record([
     (

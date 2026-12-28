@@ -92,6 +92,20 @@ If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block sto
 :::
 
 :::kiritan{locale=en}
+`format` writes a file again in the [canonical style](./spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+:::
+:::kiritan{locale=ja}
+`format` は、ファイルを[標準の書き方](./spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+:::
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
+```
+
+:::kiritan{locale=en}
 The floors of a large building can have files of their own, as in `floor 1 from "1.layia"`. `listFiles` returns their paths, and `parse` and `check` take their texts:
 :::
 :::kiritan{locale=ja}

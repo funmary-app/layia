@@ -596,7 +596,7 @@ A file is valid if nothing in it is an error. Warnings make no difference.
 
 - A **parser** reads files. It MUST report an error for a file that is not valid, and MUST NOT report one for a valid file, except as described in [Limits](#limits). What it says about the contents of a file MUST agree with this specification. It does not have to offer all of the contents.
 - A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification, except [intended ones](#intended-warnings), and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
-- A **formatter** is a parser that writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style).
+- A **formatter** writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style). A formatter can work on one file at a time, such as a floor file without its building. It MUST report an error if it cannot split the file into statements and blocks. It does not have to report other errors, but a file that is not valid MUST NOT become valid.
 
 Each of them gives the expected outcome for all [conformance tests](#conformance-tests) that apply to it. The tests cannot cover everything, so passing them is not enough. If a test and this document disagree, this document is correct.
 
@@ -608,9 +608,12 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - A block that contains one statement is on one line: `{ alt: "Staff only" }`. If the block contains more statements or a comment, or if its only statement has a block of its own, it takes several lines. The length of the line makes no difference. An empty block is removed.
 - The `;` at the end of a line is removed.
 - Strings use `"`. A string that contains `"` but not `'` uses `'` instead, so that it needs no `\`.
-- A `\` that is not needed is removed.
+- A `\` that is not needed is removed. In a name, `\.` beside another `.` stays, so that it does not look like a range.
+- Spaces at the start and the end of a name are removed.
+- `"up"` comes before `"down"` in `pass`.
 - Parts of a statement are separated by one space. There is one space after `:` and after the `,` between strings, and two spaces before a comment that follows something else on the line.
-- Comments and single blank lines stay. Several blank lines in a row become one.
+- Comments and single blank lines stay. Several blank lines in a row become one. Blank lines at the start and the end of a file or a block are removed.
+- Each line ends with a line feed, without spaces before it, and the file does not start with a byte order mark.
 
 ## Versions
 

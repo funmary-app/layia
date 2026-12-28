@@ -31,6 +31,17 @@ priv struct Statement {
   mut crowded : Token?
   /// `None` without braces, `Some([])` for `{}`.
   mut block : Array[Statement]?
+  /// The comments in the block, without those in the blocks inside it.
+  comments : Array[Comment]
+  /// The line of the `}`, or the line of the statement if it has no braces.
+  mut end : Int32
+}
+
+///|
+priv struct Comment {
+  line : Int32
+  /// Starts with `//` and has no space at the end.
+  text : StringView
 }
 
 ///|
@@ -47,13 +58,17 @@ const MAX_DEPTH = 64
 
 ///|
 /// Finds the statements and blocks of a file, without deciding what each statement means.
-fn read_statements(source : StringView) -> Array[Statement] raise LayiaError {
+fn read_statements(
+  source : StringView,
+) -> (Array[Statement], Array[Comment]) raise LayiaError {
   reject_control_characters(source)
   let rest = match source {
     ['\u{FEFF}', .. rest] => rest
     _ => source
   }
-  { rest, line: 1, }.read_block(depth=0, opened_at=None)
+  let reader = { rest, line: 1, comments: [], }
+  let statements = reader.read_block(depth=0, opened_at=None)
+  (statements, reader.comments)
 }
 
 ///|
@@ -78,6 +93,8 @@ fn reject_control_characters(source : StringView) -> Unit raise LayiaError {
 priv struct Reader {
   mut rest : StringView
   mut line : Int32
+  /// The comments in the current block so far.
+  mut comments : Array[Comment]
 }
 
 ///|
@@ -124,11 +141,16 @@ fn Reader::read_block(
         self.rest = rest
         spaced = true
       }
-      ['/', '/', ..] =>
-        self.rest = match self.rest.find_by(c => c == '\n') {
-          Some(end) => self.rest.exact_view(start=end)
-          None => ""
-        }
+      ['/', '/', ..] => {
+        let end = self.rest
+          .find_by(c => c == '\n')
+          .unwrap_or(self.rest.length())
+        let text = self.rest
+          .exact_view(end~)
+          .trim_end_by(c => c is (' ' | '\t' | '\r'))
+        self.comments.push({ line: self.line, text, })
+        self.rest = self.rest.exact_view(start=end)
+      }
       [';', .. rest] => {
         if position is Start {
           reject(self.line, "there is nothing before this ;")
@@ -146,9 +168,13 @@ fn Reader::read_block(
           reject(self.line, "blocks can be \{MAX_DEPTH} deep at most")
         }
         self.rest = rest
+        let outer = self.comments
+        self.comments = statement.comments
         statement.block = Some(
           self.read_block(depth=depth + 1, opened_at=Some(self.line)),
         )
+        statement.end = self.line
+        self.comments = outer
         position = AfterBlock
       }
       _ => {
@@ -164,6 +190,8 @@ fn Reader::read_block(
             tokens: [token],
             crowded: None,
             block: None,
+            comments: [],
+            end: self.line,
           }
           statements.push(statement)
           position = Inside(statement)

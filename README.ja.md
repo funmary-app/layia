@@ -54,6 +54,15 @@ for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
 
 わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./spec/ja/layia.md#警告を止める)」にあります。
 
+`format` は、ファイルを[標準の書き方](./spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
+```
+
 大きい建物では、`floor 1 from "1.layia"` のように、階ごとのファイルに分けられます。`listFiles` がそのパスを返すので、読み込んだテキストを `parse` や `check` に渡します。
 
 ```ts

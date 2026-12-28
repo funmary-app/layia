@@ -29,10 +29,11 @@ def parse(text):
 | `add_file(path_length, length)` | 階のファイルを 1 つ置く場所を用意し、アドレスを返す。そこにパスを書き、すぐ後ろにテキストを書く。次の `source` で、すべて取り除かれる |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
 | `check()` | テキストを検査し、結果の長さをバイト数で返す |
+| `format()` | テキストを標準の書き方に整え、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
 | `memory` | 2 つのアドレスが指すメモリ |
 
-結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`list_files()` では `{ "files": ["1.layia"] }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。階のファイルの間違いなら、`file` も付きます。
+結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`list_files()` では `{ "files": ["1.layia"] }`、`format()` では `{ "formatted": "..." }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。階のファイルの間違いなら、`file` も付きます。
 
 ## ライセンス
 
