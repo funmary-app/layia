@@ -28,9 +28,9 @@ A guide map needs much less than an architectural drawing. It needs floors, room
 3. **Readable as text.** A reader can tell which rooms a floor has and how they are arranged without drawing the map. The text does not have to look like the map.
 4. **Any building.** The format works for homes, hotels, museums, schools, and stadiums. It handles round rooms, slanted wings, courtyards, and floors that are not numbered 1, 2, 3. No type of building gets special treatment.
 5. **Room to extend.** Authors can add comments, descriptions for people who cannot see the map, and information of their own.
-6. **One format.** There is one way to write each thing. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
+6. **One format.** Each construct has one spelling, and there are no dialects. The same shape can sometimes be built in more than one way, for example an L-shaped room as a polygon or as two rectangles. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
 
-These goals can conflict. A shorthand may make a file shorter and also add a second way to write the same thing. An RFC that favors one goal over another says so and gives the reason.
+These goals can conflict. For example, a shorthand that places rooms side by side saves the author from calculating positions, but widening one room may also move the rooms after it. An RFC that favors one goal over another says so and gives the reason.
 
 The second goal is not a claim about how well AI models write LAYIA today. That has to be measured, by giving a model only the specification and a description of a building.
 
@@ -62,7 +62,8 @@ The first version leaves these out. It should not prevent a later RFC from addin
 - **Design or construction drawings.** Wall thickness, structure, materials, and the exact dimensions needed to build something are out of scope.
 - **Geographic data.** LAYIA uses the building's own coordinates, not latitude and longitude.
 - **Appearance.** The format says that a room is a classroom, not that it is blue. Colors, fonts, line widths, and the placement of labels belong to the program that draws the map.
-- **Programming.** There are no variables, conditions, or functions. The format may have shorthand for repetition, such as a run of numbered rooms, but reading a file never means running a program.
+- **Places without a building.** A park with no building is out of scope. Courtyards and yards that belong to a building are covered.
+- **Programming.** There are no conditions, no functions, and no variables that authors name themselves, and later versions will not add them. The format may have shorthand for repetition, such as a run of numbered rooms or one plan shared by several floors. In a shared plan, `{floor}` stands for the label of each floor. It is the only placeholder, and a later RFC defines how it is written. Reading a file never means running a program.
 
 ## Relationship to other formats
 
@@ -90,6 +91,7 @@ If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
 - **Write IMDF by hand.** This would avoid a new format. However, every corner of every room is a pair of geographic coordinates in JSON, which conflicts with the first three goals.
 - **Use a subset of ArchLang.** This would reuse an existing language and its tools. However, files that leave the subset would still be valid ArchLang, so readers would have to support all of it or reject some files. That is the split into variants that LAYIA tries to avoid.
 - **Define a JSON or YAML schema.** Parsers already exist for both. However, most of each file would be keys, brackets, and coordinates, and the names and arrangement of the rooms would be hard to see among them.
+- **List one room per line as plain values: its kind, coordinates, and name.** Changing a room would change one line, and the parser would be simple. However, readers would have to remember what each number stands for, the arrangement of the rooms would not be visible, and authors would have to calculate the coordinates of the corners.
 - **Draw the map as a grid of characters.** The text looks like the map, but moving one room changes every line it covers, and adding a column changes every line of the floor. Slanted and round shapes cannot be drawn.
 - **Make a general layout format, not limited to buildings.** Such a format could also describe a campsite or a seating chart. An early draft tried this. Without floors and rooms, the format had no words for the things a building always has, so LAYIA is limited to buildings.
 - **Do nothing.** Each app keeps its map in its own source code.
@@ -97,8 +99,6 @@ If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
 ## Unresolved questions
 
 - Are the items under "What later versions may add" the right ones to leave out of the first version?
-- Should a file be able to describe an outdoor area with no building, such as a park? This draft says no.
-- Is it right to rule out variables, conditions, and functions permanently, not only in the first version?
 
 ## Future possibilities
 
