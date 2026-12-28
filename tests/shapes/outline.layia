@@ -1,0 +1,9 @@
+format: 0
+floor 1 {
+  outline at 0,0 40x24 { cut at 16,8 8x8 round }
+  [Hall] at 0,0 4x4
+  outline at 40,4 turn 90deg 2x3
+}
+floor 2 {
+  outline at 0,0 shape 0,0 4,0 0,4 { add at 0,4 1x1 }
+}

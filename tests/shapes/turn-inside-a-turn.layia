@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  [Wing] at 10,10 turn 90deg 8x4 {
+    [Oval] at 2,0 turn 90deg 4x2 round
+  }
+}

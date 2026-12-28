@@ -1,0 +1,6 @@
+format: 0
+
+floor 1 {
+  [Hall] at 1,2 8x8 round .hall
+  [Oval] at -10,0 10x6 round
+}

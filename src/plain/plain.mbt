@@ -8,6 +8,7 @@ pub(all) enum Plain {
   Record(Array[(String, Plain)])
   /// The keys come from the file.
   Dictionary(Array[(String, Plain)])
+  Flag(Bool)
 }
 
 ///|
@@ -26,6 +27,10 @@ fn building(building : @layia.Building) -> Plain {
   Record(
     [
       ..optional("name", building.name),
+      ..match building.unit {
+        Some(unit) => [("unit", Number(unit))]
+        None => []
+      },
       ("floors", List(building.floors.map(floor))),
       ("custom", custom(building.custom)),
     ],
@@ -38,6 +43,18 @@ fn floor(floor : @layia.Floor) -> Plain {
     [
       ("label", Text(floor.label)),
       ..optional("name", floor.name),
+      (
+        "outlines",
+        List(
+          floor.outlines.map(outline => {
+            Record([
+              ("parts", paths(outline.parts)),
+              ("cuts", paths(outline.cuts)),
+              ("line", int(outline.line)),
+            ])
+          }),
+        ),
+      ),
       ("rooms", List(floor.rooms.map(room))),
       ("custom", custom(floor.custom)),
       ("line", int(floor.line)),
@@ -55,7 +72,8 @@ fn room(self : @layia.Room) -> Plain {
       ..optional("alt", self.alt),
       ("alias", texts(self.alias_)),
       ("at", point(self.at)),
-      ("parts", List(self.parts.map(path))),
+      ("parts", paths(self.parts)),
+      ("cuts", paths(self.cuts)),
       ("rooms", List(self.rooms.map(room))),
       ("custom", custom(self.custom)),
       ("line", int(self.line)),
@@ -64,11 +82,38 @@ fn room(self : @layia.Room) -> Plain {
 }
 
 ///|
-fn path(path : @layia.Path) -> Plain {
-  Record([
-    ("start", point(path.start)),
-    ("sides", List(path.sides.map(side => Record([("to", point(side.to))])))),
-  ])
+fn paths(paths : Array[@layia.Path]) -> Plain {
+  List(
+    paths.map(path => {
+      Record([
+        ("start", point(path.start)),
+        ("sides", List(path.sides.map(side))),
+      ])
+    }),
+  )
+}
+
+///|
+fn side(side : @layia.Side) -> Plain {
+  Record(
+    [
+      ("to", point(side.to)),
+      ..match side.arc {
+        Some(arc) =>
+          [
+            (
+              "arc",
+              Record([
+                ("radii", point(arc.radii)),
+                ("turn", Number(arc.turn)),
+                ("clockwise", Flag(arc.clockwise)),
+              ]),
+            ),
+          ]
+        None => []
+      },
+    ],
+  )
 }
 
 ///|

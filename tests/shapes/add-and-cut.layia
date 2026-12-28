@@ -1,0 +1,14 @@
+format: 0
+
+floor 1 {
+  [Reception] at 11,1 3x2 {
+    alt: "An L"
+    add at 0,2 1x2
+  }
+  [Gallery] at 20,10 10x9 {
+    cut at 4,3 2x2 round
+    [Storage] at 7,6 3x3
+    cut at 0,0 shape 0,0 2,0 0,2
+  }
+  [Turned] at 0,0 turn 90deg 4x4 { add at 4,0 turn -90deg 1x2 }
+}

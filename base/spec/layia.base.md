@@ -8,14 +8,14 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, and rectangular rooms so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, and their shapes so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
 
 If this document and its Japanese version disagree, this document is correct.
 
 The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.
 :::
 :::kiritan{locale=ja}
-形式のバージョン 0 の仕様です。バージョン 0 は未完成で、互換性のない変更をする場合があります。今のところ、ファイル、階、長方形の部屋を扱います。完成した最初のバージョンに入れるものは [RFC 0002](../../rfcs/ja/0002-goals-and-scope.md) にあります。
+形式のバージョン 0 の仕様です。バージョン 0 は未完成で、互換性のない変更をする場合があります。今のところ、ファイル、階、部屋とその形を扱います。完成した最初のバージョンに入れるものは [RFC 0002](../../rfcs/ja/0002-goals-and-scope.md) にあります。
 
 この文書と英語版の内容が食い違うときは、英語版が正しいものとします。
 
@@ -71,14 +71,14 @@ floor B1 [Basement] {
 :::kiritan{locale=en}
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, or a room.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `add`, or `cut`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor or a room can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the floor or room it belongs to. The block can be on one line or span several.
+- A floor, a room, or an outline can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
-- In the file and in every block, properties come before floors and rooms.
+- In the file and in every block, properties come before all other statements.
 - Spaces and tabs separate the parts of a statement. Indentation, blank lines, and the number of spaces have no meaning.
 
 These two rooms have the same contents:
@@ -86,14 +86,14 @@ These two rooms have the same contents:
 :::kiritan{locale=ja}
 ## 文とブロック
 
-ファイルは文の並びです。文には、情報、階、部屋の 3 種類があります。
+ファイルは文の並びです。文には、情報、階、部屋と、`outline`、`add`、`cut` のような単語で始まるものがあります。
 
 - 文は、改行、`;`、その文を囲むブロックの `}`、ファイルの終わりのどれかで終わります。改行や `}` の前に `;` を書いてもかまいません。
 - 前に文のない `;` はエラーです。`;;` や、`;` で始まる行がこれに当たります。ブロックの `}` のあとに同じ行で次の文を書くときは、間に `;` が要ります。
-- 階と部屋にはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける階や部屋と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
+- 階、部屋、`outline` にはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける文と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
 - 空のブロックは、ブロックがないのと同じ意味です。
 - ブロックの入れ子は 64 段までです。階のブロックを 1 段目と数えます。
-- ファイルでもブロックでも、情報は階や部屋より前に書きます。
+- ファイルでもブロックでも、情報はほかの文より前に書きます。
 - 文の中の要素は、空白かタブで区切ります。字下げ、空行、空白の数に意味はありません。
 
 次の 2 つの部屋の中身は同じです。
@@ -175,6 +175,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | --- | --- | --- | --- |
 | `format` | File | `0` | The format version. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
+| `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `alt` | Room | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
@@ -193,6 +194,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | --- | --- | --- | --- |
 | `format` | ファイル | `0` | 形式のバージョン。必須で、ファイルの最初の文にする。 |
 | `building` | ファイル | 文字列 | 建物の名前。 |
+| `unit` | ファイル | 文字列 | 1 の長さ。`"1m"` のように、0 より大きい数のすぐ後ろに `mm`、`cm`、`m`、`in`、`ft` のどれかを書く。省くと、大きさの比率だけを表す。 |
 | `alt` | 部屋 | 文字列 | 地図を見られない人に向けた説明。 |
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
 | `x-` で始まるキー | ファイル、階、部屋 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
@@ -232,7 +234,7 @@ floor 記号 [名前] { ... }
 ## Rooms
 
 ```text
-[NAME] #ID at X,Y WIDTHxHEIGHT .KIND { ... }
+[NAME] #ID at X,Y turn ANGLE SHAPE .KIND { ... }
 ```
 
 The parts are always in this order. Another order is an error, and the message SHOULD show the right one.
@@ -241,13 +243,14 @@ The parts are always in this order. Another order is an error, and the message S
 | --- | --- | --- |
 | `[NAME]` | Yes | The name of the room. `[]` is a room without a name. Several rooms can have the same name. |
 | `#ID` | No | A word that identifies the room. |
-| `at X,Y` | Yes | The position of the top left corner. X grows to the right, and Y grows downward. |
-| `WIDTHxHEIGHT` | No | The size of the rectangle. Both numbers are greater than 0. Without a size, the room is a point, such as an entrance. |
+| `at X,Y` | Yes | The position of the room. X grows to the right, and Y grows downward. |
+| `turn ANGLE` | No | Turns the room clockwise around its position. The angle is a number followed by `deg`, such as `30deg`. |
+| `SHAPE` | No | One of the shapes below. Without a shape, the room is a point, such as an entrance. A point cannot have `turn`. |
 | `.KIND` | No | A word for the kind of room. A room can have several different kinds, each with its own `.`. |
 
 - There is no space around the `,` or the `x`, or after the `#` or the `.`.
-- Rooms are written in the block of a floor or of another room. A point cannot contain rooms.
-- X and Y count from the origin of the floor. In the block of a room, they count from the position of that room.
+- Rooms are written in the block of a floor or of another room. The block of a point can only contain properties.
+- X and Y count from the origin of the floor. In the block of a room, they count from the position of that room. If the room is turned, everything in its block turns with it.
 - The same ID cannot be used twice on one floor, including the rooms inside other rooms. The same ID on several floors stands for one thing that continues across them, such as a staircase.
 - Any word can be a kind. An unknown kind is not an error.
 :::
@@ -255,7 +258,7 @@ The parts are always in this order. Another order is an error, and the message S
 ## 部屋
 
 ```text
-[名前] #ID at X,Y 幅x高さ .種類 { ... }
+[名前] #ID at X,Y turn 角度 形 .種類 { ... }
 ```
 
 要素は必ずこの順に書きます。違う順に書くとエラーです。エラーのメッセージでは、正しい順を示すべきです (SHOULD)。
@@ -264,15 +267,129 @@ The parts are always in this order. Another order is an error, and the message S
 | --- | --- | --- |
 | `[名前]` | はい | 部屋の名前。`[]` は名前のない部屋。同じ名前の部屋がいくつあってもよい。 |
 | `#ID` | いいえ | 部屋を見分けるための単語。 |
-| `at X,Y` | はい | 左上の角の位置。X は右へ、Y は下へ進むほど大きくなる。 |
-| `幅x高さ` | いいえ | 長方形の大きさ。どちらも 0 より大きい数にする。大きさがなければ、入口のような点になる。 |
+| `at X,Y` | はい | 部屋の位置。X は右へ、Y は下へ進むほど大きくなる。 |
+| `turn 角度` | いいえ | 位置を中心に、部屋を時計回りに回す。角度は `30deg` のように、数のすぐ後ろに `deg` を書く。 |
+| `形` | いいえ | 下に挙げる形のどれか 1 つ。形がなければ、入口のような点になる。点に `turn` は書けない。 |
 | `.種類` | いいえ | 部屋の種類を表す単語。違う種類をいくつも付けられ、それぞれの前に `.` を書く。 |
 
 - `,` と `x` の前後、`#` と `.` の後ろに空白は書けません。
-- 部屋は、階かほかの部屋のブロックに書きます。点の中に部屋は書けません。
-- X と Y は階の原点から数えます。部屋のブロックの中では、その部屋の位置から数えます。
+- 部屋は、階かほかの部屋のブロックに書きます。点のブロックには、情報だけを書けます。
+- X と Y は階の原点から数えます。部屋のブロックの中では、その部屋の位置から数えます。部屋を回すと、ブロックの中身も一緒に回ります。
 - 1 つの階で同じ ID を 2 回使うことはできません。ほかの部屋の中にある部屋も含めて数えます。違う階で同じ ID を使うと、階段のように、それらの階にまたがる 1 つのものを表します。
 - 種類には、どんな単語でも使えます。知らない種類はエラーになりません。
+:::
+
+:::kiritan{locale=en}
+## Shapes
+
+| Shape | Meaning |
+| --- | --- |
+| `8x6` | A rectangle, 8 wide and 6 high. Both numbers are greater than 0. |
+| `8x6 round` | The circle or ellipse that fits in that rectangle. |
+| `shape 0,0 6,0 6,4 0,4` | A polygon with these points. A straight line joins the last point to the first. |
+| `shape 0,0 6,0 ~8,2 6,4 0,4` | The same, with an arc. A point with `~` is not a corner. The points before and after it are joined by an arc that passes through it. |
+
+The position of a rectangle is its top left corner. A circle and an ellipse have the position of the rectangle that they fit in. The points of a polygon count from the position, so moving a room does not change them.
+
+For a polygon:
+
+- There are at least three points, counting those with `~`. They are not all on one line.
+- Two neighboring points are different. The first and the last point are neighbors too, so the first point is not repeated at the end.
+- The first point has no `~`, and two points with `~` are not neighbors.
+- The last point can have `~`. The arc then ends at the first point.
+- A point with `~` is not on the straight line through the points before and after it.
+- The arc is the part of the circle through the three points that contains the point with `~`.
+- If sides cross each other, a place is inside when a line from it to the outside crosses the sides an odd number of times.
+
+Distances smaller than 0.000001 count as zero in these rules.
+:::
+:::kiritan{locale=ja}
+## 形
+
+| 形 | 意味 |
+| --- | --- |
+| `8x6` | 幅 8、高さ 6 の長方形。どちらも 0 より大きい数にする。 |
+| `8x6 round` | その長方形にちょうど収まる円か楕円。 |
+| `shape 0,0 6,0 6,4 0,4` | これらの点を結ぶ多角形。最後の点と最初の点も直線で結ぶ。 |
+| `shape 0,0 6,0 ~8,2 6,4 0,4` | 円弧のある多角形。`~` の付いた点は角にならない。その前後の点を、`~` の点を通る円弧で結ぶ。 |
+
+長方形の位置は、左上の角です。円と楕円の位置は、収まる長方形の左上の角です。多角形の点は部屋の位置から数えるので、部屋を動かしても点は変わりません。
+
+多角形の決まりは次のとおりです。
+
+- 点は、`~` の付いたものも含めて 3 つ以上書きます。すべての点が 1 本の直線に乗っていてはいけません。
+- 隣り合う 2 つの点は、違う位置にします。最初と最後の点も隣り合うものとして扱うので、最後に最初の点をもう一度書く必要はありません。
+- 最初の点に `~` は付けられません。`~` の付いた点を 2 つ続けて書くこともできません。
+- 最後の点には `~` を付けられます。円弧は最初の点で終わります。
+- `~` の付いた点は、前後の点を通る直線の上には置けません。
+- 円弧は、3 つの点を通る円のうち、`~` の付いた点を含む側です。
+- 辺どうしが交わるときは、ある場所から外へ引いた線が辺と奇数回交われば、その場所を内側とします。
+
+これらの決まりでは、0.000001 より小さい距離を 0 とみなします。
+:::
+
+:::kiritan{locale=en}
+## Adding and cutting
+
+```text
+[Reception] at 11,1 3x2 .counter {
+  add at 0,2 1x2
+}
+[Gallery] at 28,13 10x9 .hall {
+  cut at 4,3 2x2 round  // a pillar
+}
+```
+
+In the block of a room, `add` joins a shape to the room and `cut` removes one. Both are followed by `at X,Y`, an optional `turn ANGLE`, and a shape, in this order. The position counts from the position of the room.
+
+- The room is everything inside its own shape or an `add`, and not inside a `cut`. The order of the statements does not matter.
+- An `add` does not have to touch the room. One room can consist of two separate places.
+- `add` and `cut` have no name, ID, kind, or block.
+- A point has no `add` or `cut`.
+:::
+:::kiritan{locale=ja}
+## 形を足す、切り取る
+
+```text
+[Reception] at 11,1 3x2 .counter {
+  add at 0,2 1x2
+}
+[Gallery] at 28,13 10x9 .hall {
+  cut at 4,3 2x2 round  // a pillar
+}
+```
+
+部屋のブロックの中では、`add` で部屋に形を足し、`cut` で形を切り取ります。どちらも、後ろに `at X,Y`、`turn 角度`、形をこの順に書きます。`turn` は省けます。位置は、部屋の位置から数えます。
+
+- 部屋の範囲は、部屋の形か `add` のどれかの内側で、`cut` のどれの内側でもないところです。文の順番は関係ありません。
+- `add` は部屋に接していなくてもかまいません。離れた 2 か所を 1 つの部屋にできます。
+- `add` と `cut` には、名前、ID、種類、ブロックを付けられません。
+- 点に `add` と `cut` は書けません。
+:::
+
+:::kiritan{locale=en}
+## Outlines
+
+```text
+floor 1 {
+  outline at 0,0 40x24 { cut at 16,8 8x8 round }
+  outline at 40,4 10x16
+}
+```
+
+An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `add` and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
+:::
+:::kiritan{locale=ja}
+## 階の輪郭
+
+```text
+floor 1 {
+  outline at 0,0 40x24 { cut at 16,8 8x8 round }
+  outline at 40,4 10x16
+}
+```
+
+階のブロックに `outline` を書くと、階そのものの形を表せます。省いてもかまいません。書き方は `add` と同じです。ブロックには `add` と `cut` だけを書けます。階の範囲は、`outline` のどれかの内側です。`cut` で切り取るのは、それを書いた `outline` の形だけです。
 :::
 
 :::kiritan{locale=en}
@@ -346,14 +463,24 @@ In a result, a key that is missing means that the file does not say anything abo
 | Key | Where | Value |
 | --- | --- | --- |
 | `building` | File | The name of the building |
+| `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file |
 | `label`, `name` | Floor | The label, and the name if there is one |
+| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
 | `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
 | `at` | Room | The position, counted from the origin of the floor |
-| `parts` | Room | The corners of the room, clockwise from the top left and counted from the origin of the floor. It is a list that contains one list of corners. A point has no `parts` |
+| `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
+| `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
 | `custom` | File, floor, room | The keys that start with `x-`, and their values |
+
+A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
+
+- The path of a rectangle starts at the top left corner and goes clockwise, as seen before any `turn`.
+- The path of a circle or an ellipse starts at the top, as seen before any `turn`, and consists of two arcs clockwise.
+- The path of a polygon has the points in the order of the file. If the last side is a straight line, it is left out.
+- An arc is `{ "arc": [RX, RY], "turn": ANGLE, "clockwise": BOOLEAN, "to": [X, Y] }`. RX and RY are the radii of its ellipse, and ANGLE is how far the ellipse is turned, in degrees, by all the turns around it. An arc longer than half of its circle is split into two equal arcs, so that every arc in a result is at most half a circle or ellipse.
 
 Numbers in a result are correct if they differ from the expected ones by less than 0.000001.
 :::
@@ -370,14 +497,24 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | キー | 場所 | 値 |
 | --- | --- | --- |
 | `building` | ファイル | 建物の名前 |
+| `unit` | ファイル | 1 の長さ。単位はメートル |
 | `floors` | ファイル | 階。ファイルに書かれた順 |
 | `label`、`name` | 階 | 記号と、あれば名前 |
+| `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持つ |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
 | `name` | 部屋 | 名前。名前のない部屋では `""` |
 | `id`、`kinds`、`alt`、`alias` | 部屋 | 順に、文字列、並び、文字列、並び |
 | `at` | 部屋 | 位置。階の原点から数える |
-| `parts` | 部屋 | 部屋の角を、左上から時計回りに、階の原点から数えて並べたもの。角の並びを 1 つ入れた並びになる。点には `parts` がない |
+| `parts` | 部屋、階の輪郭 | 自身の形と、それぞれの `add` の経路。ファイルに書かれた順。点には `parts` がない |
+| `cuts` | 部屋、階の輪郭 | それぞれの `cut` の経路。ファイルに書かれた順 |
 | `custom` | ファイル、階、部屋 | `x-` で始まるキーとその値 |
+
+経路は、点から始まる並びです。2 つ目からは、次の辺の終わりを表します。直線なら点、円弧ならオブジェクトです。位置は、すべての `turn` を当てはめたあとのもので、階の原点から数えます。
+
+- 長方形の経路は、`turn` の前の向きで見て、左上の角から時計回りに進みます。
+- 円と楕円の経路は、`turn` の前の向きで見て、いちばん上から時計回りに進む 2 つの円弧です。
+- 多角形の経路は、ファイルに書かれた順に点を並べたものです。最後の辺が直線なら省きます。
+- 円弧は `{ "arc": [RX, RY], "turn": 角度, "clockwise": 真偽値, "to": [X, Y] }` です。RX と RY は楕円の半径、角度は、外側のものも含めたすべての `turn` で楕円が回った度数です。円の半分より長い円弧は、同じ長さの 2 つに分けます。そのため、結果の円弧は、どれも円や楕円の半分以下になります。
 
 結果の数は、期待する数との差が 0.000001 より小さければ正しいものとします。
 :::
@@ -401,11 +538,18 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / room
+statement  = property / floor / outline / room / piece
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP label [1*WSP name] [*WSP block]
-room       = name [1*WSP "#" word] 1*WSP %s"at" 1*WSP number "," number
-             [1*WSP number %s"x" number] *(1*WSP "." word) [*WSP block]
+outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
+piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
+room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
+             *(1*WSP "." word) [*WSP block]
+place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
+shape      = number %s"x" number [1*WSP %s"round"]
+           / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+point      = number "," number
+angle      = number %s"deg"
 block      = "{" statements "}"
 
 name       = "[" *(name-char / escape) "]"

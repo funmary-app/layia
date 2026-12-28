@@ -1,0 +1,10 @@
+format: 0
+
+floor 1 {
+  [East wing] at 44,2 turn 30deg 16x8 .wing {
+    [Office] at 4,0 4x4
+    [Door] at 0,8
+  }
+  [Upright] at 10,0 turn 90deg 6x4
+  [Back] at 0,0 turn -90deg 6x4
+}

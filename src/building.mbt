@@ -13,8 +13,27 @@ pub(all) struct Path {
 }
 
 ///|
+/// A straight line to `to`, or an arc if there is an `arc`.
 pub(all) struct Side {
   to : Point
+  arc : Arc?
+}
+
+///|
+/// A part of an ellipse that covers at most half of it, like the `A` command of an SVG path.
+pub(all) struct Arc {
+  radii : Point
+  /// How far the ellipse is turned, in degrees clockwise.
+  turn : Double
+  clockwise : Bool
+}
+
+///|
+/// Everything inside at least one of `parts` and not inside any of `cuts`.
+pub(all) struct Outline {
+  parts : Array[Path]
+  cuts : Array[Path]
+  line : Int32
 }
 
 ///|
@@ -25,7 +44,7 @@ pub(all) enum Custom {
 }
 
 ///|
-/// A room without `parts` is a point, such as an entrance.
+/// A room covers everything inside at least one of `parts` and not inside any of `cuts`. Without `parts`, it is a point, such as an entrance.
 pub(all) struct Room {
   /// Empty for a room without a name.
   name : String
@@ -36,6 +55,7 @@ pub(all) struct Room {
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
   parts : Array[Path]
+  cuts : Array[Path]
   rooms : Array[Room]
   custom : Array[(String, Custom)]
   line : Int32
@@ -45,6 +65,8 @@ pub(all) struct Room {
 pub(all) struct Floor {
   label : String
   name : String?
+  /// The shape of the floor itself. Outlines that overlap form one shape.
+  outlines : Array[Outline]
   rooms : Array[Room]
   custom : Array[(String, Custom)]
   line : Int32
@@ -53,6 +75,8 @@ pub(all) struct Floor {
 ///|
 pub(all) struct Building {
   name : String?
+  /// The length of 1 in meters. Without it, the file only gives proportions.
+  unit : Double?
   floors : Array[Floor]
   custom : Array[(String, Custom)]
 }

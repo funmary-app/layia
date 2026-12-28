@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/layia.md)
 
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, and rectangular rooms so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, and their shapes so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
 
 If this document and its Japanese version disagree, this document is correct.
 
@@ -40,14 +40,14 @@ floor B1 [Basement] {
 
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, or a room.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `add`, or `cut`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor or a room can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the floor or room it belongs to. The block can be on one line or span several.
+- A floor, a room, or an outline can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
-- In the file and in every block, properties come before floors and rooms.
+- In the file and in every block, properties come before all other statements.
 - Spaces and tabs separate the parts of a statement. Indentation, blank lines, and the number of spaces have no meaning.
 
 These two rooms have the same contents:
@@ -95,6 +95,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | --- | --- | --- | --- |
 | `format` | File | `0` | The format version. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
+| `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `alt` | Room | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
@@ -118,7 +119,7 @@ floor LABEL [NAME] { ... }
 ## Rooms
 
 ```text
-[NAME] #ID at X,Y WIDTHxHEIGHT .KIND { ... }
+[NAME] #ID at X,Y turn ANGLE SHAPE .KIND { ... }
 ```
 
 The parts are always in this order. Another order is an error, and the message SHOULD show the right one.
@@ -127,15 +128,68 @@ The parts are always in this order. Another order is an error, and the message S
 | --- | --- | --- |
 | `[NAME]` | Yes | The name of the room. `[]` is a room without a name. Several rooms can have the same name. |
 | `#ID` | No | A word that identifies the room. |
-| `at X,Y` | Yes | The position of the top left corner. X grows to the right, and Y grows downward. |
-| `WIDTHxHEIGHT` | No | The size of the rectangle. Both numbers are greater than 0. Without a size, the room is a point, such as an entrance. |
+| `at X,Y` | Yes | The position of the room. X grows to the right, and Y grows downward. |
+| `turn ANGLE` | No | Turns the room clockwise around its position. The angle is a number followed by `deg`, such as `30deg`. |
+| `SHAPE` | No | One of the shapes below. Without a shape, the room is a point, such as an entrance. A point cannot have `turn`. |
 | `.KIND` | No | A word for the kind of room. A room can have several different kinds, each with its own `.`. |
 
 - There is no space around the `,` or the `x`, or after the `#` or the `.`.
-- Rooms are written in the block of a floor or of another room. A point cannot contain rooms.
-- X and Y count from the origin of the floor. In the block of a room, they count from the position of that room.
+- Rooms are written in the block of a floor or of another room. The block of a point can only contain properties.
+- X and Y count from the origin of the floor. In the block of a room, they count from the position of that room. If the room is turned, everything in its block turns with it.
 - The same ID cannot be used twice on one floor, including the rooms inside other rooms. The same ID on several floors stands for one thing that continues across them, such as a staircase.
 - Any word can be a kind. An unknown kind is not an error.
+
+## Shapes
+
+| Shape | Meaning |
+| --- | --- |
+| `8x6` | A rectangle, 8 wide and 6 high. Both numbers are greater than 0. |
+| `8x6 round` | The circle or ellipse that fits in that rectangle. |
+| `shape 0,0 6,0 6,4 0,4` | A polygon with these points. A straight line joins the last point to the first. |
+| `shape 0,0 6,0 ~8,2 6,4 0,4` | The same, with an arc. A point with `~` is not a corner. The points before and after it are joined by an arc that passes through it. |
+
+The position of a rectangle is its top left corner. A circle and an ellipse have the position of the rectangle that they fit in. The points of a polygon count from the position, so moving a room does not change them.
+
+For a polygon:
+
+- There are at least three points, counting those with `~`. They are not all on one line.
+- Two neighboring points are different. The first and the last point are neighbors too, so the first point is not repeated at the end.
+- The first point has no `~`, and two points with `~` are not neighbors.
+- The last point can have `~`. The arc then ends at the first point.
+- A point with `~` is not on the straight line through the points before and after it.
+- The arc is the part of the circle through the three points that contains the point with `~`.
+- If sides cross each other, a place is inside when a line from it to the outside crosses the sides an odd number of times.
+
+Distances smaller than 0.000001 count as zero in these rules.
+
+## Adding and cutting
+
+```text
+[Reception] at 11,1 3x2 .counter {
+  add at 0,2 1x2
+}
+[Gallery] at 28,13 10x9 .hall {
+  cut at 4,3 2x2 round  // a pillar
+}
+```
+
+In the block of a room, `add` joins a shape to the room and `cut` removes one. Both are followed by `at X,Y`, an optional `turn ANGLE`, and a shape, in this order. The position counts from the position of the room.
+
+- The room is everything inside its own shape or an `add`, and not inside a `cut`. The order of the statements does not matter.
+- An `add` does not have to touch the room. One room can consist of two separate places.
+- `add` and `cut` have no name, ID, kind, or block.
+- A point has no `add` or `cut`.
+
+## Outlines
+
+```text
+floor 1 {
+  outline at 0,0 40x24 { cut at 16,8 8x8 round }
+  outline at 40,4 10x16
+}
+```
+
+An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `add` and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 
 ## Errors
 
@@ -175,14 +229,24 @@ In a result, a key that is missing means that the file does not say anything abo
 | Key | Where | Value |
 | --- | --- | --- |
 | `building` | File | The name of the building |
+| `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file |
 | `label`, `name` | Floor | The label, and the name if there is one |
+| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
 | `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
 | `at` | Room | The position, counted from the origin of the floor |
-| `parts` | Room | The corners of the room, clockwise from the top left and counted from the origin of the floor. It is a list that contains one list of corners. A point has no `parts` |
+| `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
+| `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
 | `custom` | File, floor, room | The keys that start with `x-`, and their values |
+
+A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
+
+- The path of a rectangle starts at the top left corner and goes clockwise, as seen before any `turn`.
+- The path of a circle or an ellipse starts at the top, as seen before any `turn`, and consists of two arcs clockwise.
+- The path of a polygon has the points in the order of the file. If the last side is a straight line, it is left out.
+- An arc is `{ "arc": [RX, RY], "turn": ANGLE, "clockwise": BOOLEAN, "to": [X, Y] }`. RX and RY are the radii of its ellipse, and ANGLE is how far the ellipse is turned, in degrees, by all the turns around it. An arc longer than half of its circle is split into two equal arcs, so that every arc in a result is at most half a circle or ellipse.
 
 Numbers in a result are correct if they differ from the expected ones by less than 0.000001.
 
@@ -198,11 +262,18 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / room
+statement  = property / floor / outline / room / piece
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP label [1*WSP name] [*WSP block]
-room       = name [1*WSP "#" word] 1*WSP %s"at" 1*WSP number "," number
-             [1*WSP number %s"x" number] *(1*WSP "." word) [*WSP block]
+outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
+piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
+room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
+             *(1*WSP "." word) [*WSP block]
+place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
+shape      = number %s"x" number [1*WSP %s"round"]
+           / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+point      = number "," number
+angle      = number %s"deg"
 block      = "{" statements "}"
 
 name       = "[" *(name-char / escape) "]"

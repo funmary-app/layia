@@ -44,6 +44,26 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
 }
 
 ///|
+/// Returns the length in meters.
+fn Property::length(self : Property) -> Double raise LayiaError {
+  let (digits, meters) = match self.text() {
+    [.. digits, .. "mm"] => (digits, 0.001)
+    [.. digits, .. "cm"] => (digits, 0.01)
+    [.. digits, .. "in"] => (digits, 0.0254)
+    [.. digits, .. "ft"] => (digits, 0.3048)
+    [.. digits, 'm'] => (digits, 1.0)
+    _ => ("", 0.0)
+  }
+  guard number(digits) is Some(length) && length > 0 else {
+    reject(
+      self.line,
+      "\{self.key} takes a length in mm, cm, m, in, or ft, such as \"1m\"",
+    )
+  }
+  length * meters
+}
+
+///|
 fn Statement::property(self : Statement) -> Property? {
   guard self.tokens is [Word(text), .. rest] else { None }
   guard split(text, ':') is Some((key, value)) else { None }

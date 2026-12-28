@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [Lens] at 0,0 shape 0,4 ~4,1 8,4 ~4,7
+}
