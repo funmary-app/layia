@@ -8,7 +8,7 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-- Status: Draft
+- Status: Accepted
 - Created: 2026-12-28
 - Format version: none
 - Discussion: https://github.com/funmary-app/layia/pull/1
@@ -16,7 +16,7 @@
 - Superseded by: none
 :::
 :::kiritan{locale=ja}
-- 状態: Draft
+- 状態: Accepted
 - 作成日: 2026-12-28
 - 対象の形式のバージョン: なし
 - 議論: https://github.com/funmary-app/layia/pull/1

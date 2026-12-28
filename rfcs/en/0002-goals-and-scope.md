@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/0002-goals-and-scope.md)
 
-- Status: Draft
+- Status: Accepted
 - Created: 2026-12-28
 - Format version: none
 - Discussion: https://github.com/funmary-app/layia/pull/1
