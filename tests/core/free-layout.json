@@ -3,6 +3,7 @@
     "floors": [
       {
         "label": "1",
+        "level": 1,
         "name": "Hall floor",
         "rooms": [
           { "name": "A", "at": [0, 0], "kinds": ["hall"], "alt": "x" },

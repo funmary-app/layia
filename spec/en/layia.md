@@ -80,7 +80,7 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 
 - In a name, `]` and `\` are written as `\]` and `\\`.
 - In a string, the quotation mark that surrounds it and `\` are written with a `\` before them.
-- In both, `{` is written as `\{`. A `{` without a `\` is reserved for placeholders and is an error.
+- In both, `{` is written as `\{`. A `{` without a `\` can only be part of [`{floor}`](#several-floors-with-the-same-plan), and is an error anywhere else.
 - In a name, two dots in a row are written as `\.\.`. Two dots without a `\` form a [range](#ranges), and are an error anywhere else.
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
@@ -96,6 +96,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `format` | File | `0` | The format version. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
+| `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
 | `alt` | Room | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
@@ -109,12 +110,43 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 ```text
 floor LABEL [NAME] { ... }
+
+floor M2 [Mezzanine] { level: 1.5 }
 ```
 
 - The label is what the building uses to tell its floors apart, such as `1`, `B1`, `M2`, or `G`. It consists of ASCII letters, digits, and `-`.
 - Two floors in one file cannot have the same label.
 - The name is what the map shows. Without a name, the map shows the label. An empty name is an error.
 - Floors are written in the file, not inside other floors or rooms. A file can have no floors.
+- All floors have the same origin. A place with the same X and Y on two floors is at the same spot of the building.
+
+### Order of the floors
+
+`level` says where a floor is between the others. A higher floor has a larger number. The number is not a height in meters, and it can be a fraction.
+
+- A label that consists of 1 to 9 digits needs no `level`. Its level is that number. With a `B` or `-` before the digits, the number is negative: `3` is 3, and `B1` is -1.
+- Any other label, such as `G` or `M2`, needs a `level`.
+- A `level` that is written always replaces the one from the label.
+- Two floors can have the same level, for example in two wings.
+- The order of the floors in the file has no meaning.
+
+### Several floors with the same plan
+
+```text
+floor 3,5..7 [{floor}F] {
+  row at 0,0 each 3x5 .guest-room { [{floor}01..{floor}08] }
+  [Stairs] #stairs at 24,0 2x5 .stairs
+}
+```
+
+A list of labels stands for several floors with the same name and block. This example creates the floors 3, 5, 6, and 7.
+
+- The labels are separated by `,` without spaces. `5..7` is a [range](#ranges).
+- In a name or a string, `{floor}` stands for the label of the floor. It also works in the name of the floor itself, and in a floor that is written alone. Outside a floor it is an error.
+- There is no other placeholder. `\{floor}` is the text `{floor}`.
+- `{floor}` is ordinary text for a range. The example creates `[301]` to `[308]` on floor 3, because both ends start with the same text `{floor}`.
+- The block of several floors cannot have a `level`, so each of their labels has to be one that needs none.
+- An ID in the block is on every one of the floors, so it stands for one thing that continues across them.
 
 ## Rooms
 
@@ -247,13 +279,18 @@ ring at 0,0 40x40 inner 20x20 each 30deg .shop {
 
 ### Ranges
 
-In a run, `[101..108]` stands for the eight names `[101]` to `[108]`.
+In a run, `[101..108]` stands for the eight names `[101]` to `[108]`. In the labels of a floor, `5..7` stands for `5,6,7`.
 
 - Both ends consist of the same text followed by 1 to 9 digits, as in `[Room A-1..Room A-12]`. The text can be empty. It is compared as it is written, before any `\` is removed.
 - If the first number is larger, the names count down.
-- If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every name gets that many.
+- If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every number in the range gets that many.
 - There is no space next to the `..`.
-- A file has at most 100,000 properties, floors, rooms, and shapes that are written with `outline`, `add`, or `cut`. Every room of a range counts, and so does everything in its block. A file with more is an error on the line where the number is exceeded.
+
+## Limits
+
+A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
+
+A parser MAY also report an error for a file that would need too much time or memory for another reason, such as a very long name that is repeated by a range.
 
 ## Errors
 
@@ -294,8 +331,8 @@ In a result, a key that is missing means that the file does not say anything abo
 | --- | --- | --- |
 | `building` | File | The name of the building |
 | `unit` | File | The length of 1, in meters |
-| `floors` | File | The floors, in the order of the file |
-| `label`, `name` | Floor | The label, and the name if there is one |
+| `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
+| `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
@@ -330,7 +367,7 @@ newline    = LF / CRLF
 statement  = property / floor / outline / room / piece / run / ring
            / run-room / skip
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
-floor      = %s"floor" 1*WSP label [1*WSP name] [*WSP block]
+floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
 room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
@@ -351,15 +388,17 @@ point      = number "," number
 angle      = number %s"deg"
 block      = "{" statements "}"
 
-name       = "[" *(name-char / escape) "]"
+name       = "[" *(name-char / escape / floor-label) "]"
 name-char  = WSP / %x21-5B / %x5E-7A / %x7C-7E / non-ascii
-string     = DQUOTE *("'" / text-char / escape) DQUOTE
-           / "'" *(DQUOTE / text-char / escape) "'"
+string     = DQUOTE *("'" / text-char / escape / floor-label) DQUOTE
+           / "'" *(DQUOTE / text-char / escape / floor-label) "'"
 text-char  = WSP / %x21 / %x23-26 / %x28-5B / %x5D-7A / %x7C-7E / non-ascii
+floor-label = %s"{floor}"
 escape     = "\" (%x21-2F / %x3A-40 / %x5B-60 / %x7B-7E)
 
 word       = lower *(lower / DIGIT / "-")
 lower      = %x61-7A
+labels     = label [".." label] *("," label [".." label])
 label      = 1*(ALPHA / DIGIT / "-")
 number     = ["-"] ("0" / %x31-39 *8DIGIT) ["." 1*6DIGIT]
 non-ascii  = %x80-D7FF / %xE000-10FFFF

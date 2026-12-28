@@ -44,6 +44,8 @@ export type Room = Area & {
 
 export type Floor = {
   label: string
+  /** Orders the floors. A higher floor has a larger number. */
+  level: number
   name?: string
   /** The shape of the floor itself. Outlines that overlap form one shape. */
   outlines: Outline[]

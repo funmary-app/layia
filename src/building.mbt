@@ -64,6 +64,8 @@ pub(all) struct Room {
 ///|
 pub(all) struct Floor {
   label : String
+  /// Orders the floors. A higher floor has a larger number.
+  level : Double
   name : String?
   /// The shape of the floor itself. Outlines that overlap form one shape.
   outlines : Array[Outline]

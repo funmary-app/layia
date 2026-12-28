@@ -15,10 +15,14 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
   guard statements is [first, ..] else {
     reject(1, "start the file with format: 0")
   }
-  guard first.property() is Some({ key: "format", .. }) else {
+  let scope = Scope::{
+    floor: None,
+    ids: Map([]),
+    total: { statements: 0, characters: 0.0, },
+  }
+  guard first.property(scope) is Some({ key: "format", .. }) else {
     reject(first.line, "start the file with format: 0")
   }
-  let scope = Scope::{ ids: Map([]), total: Ref(0), }
   let mut name = None
   let mut unit = None
   let { custom, others, } = scope.read_contents(statements, "file", property => {
@@ -34,13 +38,10 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     true
   })
   let labels = Map([])
-  let floors = others.map(statement => {
-    let floor = { ..scope, ids: Map([]), }.read_floor(statement)
-    if !is_new(labels, floor.label) {
-      reject(floor.line, "floor \{floor.label} appears twice")
-    }
-    floor
-  })
+  let floors = []
+  for statement in others {
+    scope.read_floors(statement, labels, floors)
+  }
   { name, unit, floors, custom, }
 }
 
@@ -74,56 +75,18 @@ fn check_format(source : StringView) -> Unit raise LayiaError {
 }
 
 ///|
-let floor_frame : Frame = { origin: { x: 0, y: 0, }, turn: 0, }
-
-///|
-fn Scope::read_floor(
-  self : Scope,
-  statement : Statement,
-) -> Floor raise LayiaError {
-  let line = statement.line
-  self.count(1, line)
-  let elements = statement.elements("floor LABEL [NAME]")
-  if !elements.take_keyword("floor") {
-    reject(line, "only properties and floors can be written here")
-  }
-  let label = elements.require(
-    label, "a label after floor, such as floor 1 or floor B1",
-  )
-  let name = elements.take_name()
-  elements.finish()
-  if name is Some("") {
-    reject(line, "the name of a floor cannot be empty")
-  }
-  let { custom, others, } = self.read_contents(
-    statement.block.unwrap_or([]),
-    "floor",
-    _ => false,
-  )
-  let outlines = []
-  let rooms = []
-  for inner in others {
-    if inner.keyword() == "outline" {
-      outlines.push(self.read_outline(inner))
-    } else {
-      self.read_rooms(inner, floor_frame, rooms)
-    }
-  }
-  { label, name, outlines, rooms, custom, line, }
-}
-
-///|
 fn Scope::read_outline(
   self : Scope,
   statement : Statement,
 ) -> Outline raise LayiaError {
-  let (frame, path) = self.read_piece(statement, floor_frame)
+  let (frame, path) = read_piece(statement, floor_frame)
   let parts = [path]
   let cuts = []
   for inner in statement.block.unwrap_or([]) {
+    self.enter(inner)
     match inner.keyword() {
-      "add" => parts.push(self.read_inner_piece(inner, frame))
-      "cut" => cuts.push(self.read_inner_piece(inner, frame))
+      "add" => parts.push(read_inner_piece(inner, frame))
+      "cut" => cuts.push(read_inner_piece(inner, frame))
       _ => reject(inner.line, "an outline can only contain add and cut")
     }
   }
@@ -132,12 +95,10 @@ fn Scope::read_outline(
 
 ///|
 /// Reads the position and the shape of an `outline`, an `add`, or a `cut`.
-fn Scope::read_piece(
-  self : Scope,
+fn read_piece(
   statement : Statement,
   outer : Frame,
 ) -> (Frame, Path) raise LayiaError {
-  self.count(1, statement.line)
   let keyword = statement.keyword()
   let elements = statement.elements("\{keyword} at X,Y turn ANGLE SHAPE")
   ignore(elements.take_keyword(keyword))
@@ -151,15 +112,14 @@ fn Scope::read_piece(
 }
 
 ///|
-fn Scope::read_inner_piece(
-  self : Scope,
+fn read_inner_piece(
   statement : Statement,
   outer : Frame,
 ) -> Path raise LayiaError {
   if statement.block is Some(_) {
     reject(statement.line, "\{statement.keyword()} cannot have a block")
   }
-  self.read_piece(statement, outer).1
+  read_piece(statement, outer).1
 }
 
 ///|
@@ -184,11 +144,11 @@ fn Scope::read_room(
   outer : Frame,
 ) -> Room raise LayiaError {
   let line = statement.line
-  self.count(1, line)
   let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
-  guard elements.take_name() is Some(name) else {
+  guard elements.take_name() is Some(written) else {
     reject(line, "a room starts with its name, such as [Lobby]")
   }
+  let name = self.resolve_name(written, line)
   if elements.unread is [Name(_), ..] {
     reject(line, "several rooms on one line need a row, a column, or a ring")
   }
@@ -246,8 +206,8 @@ fn Scope::read_contents_of_room(
   let rooms = []
   for inner in others {
     match inner.keyword() {
-      "add" => parts.push(self.read_inner_piece(inner, frame))
-      "cut" => cuts.push(self.read_inner_piece(inner, frame))
+      "add" => parts.push(read_inner_piece(inner, frame))
+      "cut" => cuts.push(read_inner_piece(inner, frame))
       _ => self.read_rooms(inner, frame, rooms)
     }
   }

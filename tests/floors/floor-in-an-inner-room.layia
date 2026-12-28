@@ -1,0 +1,8 @@
+format: 0
+
+floor 1,2 {
+  x-sign: "{floor}"
+  [Hall] at 0,0 4x4 {
+    [Desk {floor}] at 1,1
+  }
+}

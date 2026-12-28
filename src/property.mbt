@@ -1,5 +1,6 @@
 ///|
 priv struct Property {
+  scope : Scope
   key : String
   line : Int32
   value : Array[Token]
@@ -18,7 +19,7 @@ fn Property::text(self : Property) -> String raise LayiaError {
   guard self.value is [Quoted(written)] else {
     reject(self.line, "\{self.key} takes one string in quotation marks")
   }
-  resolve_text(written, self.line)
+  self.scope.resolve_text(written, self.line)
 }
 
 ///|
@@ -27,11 +28,11 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
   for unread = self.value[:] {
     match unread {
       [Quoted(written)] => {
-        texts.push(resolve_text(written, self.line))
+        texts.push(self.scope.resolve_text(written, self.line))
         break texts
       }
       [Quoted(written), Word(","), .. rest] => {
-        texts.push(resolve_text(written, self.line))
+        texts.push(self.scope.resolve_text(written, self.line))
         continue rest
       }
       _ =>
@@ -64,13 +65,13 @@ fn Property::length(self : Property) -> Double raise LayiaError {
 }
 
 ///|
-fn Statement::property(self : Statement) -> Property? {
+fn Statement::property(self : Statement, scope : Scope) -> Property? {
   guard self.tokens is [Word(text), .. rest] else { None }
   guard split(text, ':') is Some((key, value)) else { None }
   guard word(key) is Some(key) else { None }
   let tokens = if value.is_empty() { [] } else { [Word(value)] }
   tokens.append(rest)
-  Some({ key, line: self.line, value: tokens, })
+  Some({ scope, key, line: self.line, value: tokens, })
 }
 
 ///|
@@ -93,12 +94,12 @@ fn Scope::read_contents(
   let others = []
   let seen = Map([])
   for statement in statements {
-    guard statement.property() is Some(property) else {
+    self.enter(statement)
+    guard statement.property(self) is Some(property) else {
       others.push(statement)
       continue
     }
-    self.count(1, statement.line)
-    let { key, line, value, } = property
+    let { key, line, value, .. } = property
     if !is_new(seen, key) {
       reject(line, "\{key} appears twice")
     }

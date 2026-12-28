@@ -42,6 +42,7 @@ fn floor(floor : @layia.Floor) -> Plain {
   Record(
     [
       ("label", Text(floor.label)),
+      ("level", Number(floor.level)),
       ..optional("name", floor.name),
       (
         "outlines",

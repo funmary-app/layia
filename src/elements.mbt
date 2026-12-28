@@ -46,10 +46,10 @@ fn Elements::take_keyword(self : Elements, keyword : StringView) -> Bool {
 }
 
 ///|
-fn Elements::take_name(self : Elements) -> String? raise LayiaError {
+fn Elements::take_name(self : Elements) -> StringView? {
   guard self.unread is [Name(written), .. rest] else { None }
   self.unread = rest
-  Some(resolve_name(written, self.line))
+  Some(written)
 }
 
 ///|

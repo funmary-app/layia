@@ -1,0 +1,11 @@
+format: 0
+
+floor 1 {
+  [Hall] at 0,0 9x9 {
+    row at 0,0 each 1x1 {
+      [1..60000] {
+        row at 0,0 { skip to 1 }
+      }
+    }
+  }
+}
