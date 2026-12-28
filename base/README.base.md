@@ -83,6 +83,54 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 :::
 
 :::kiritan{locale=en}
+### Other languages
+
+The package also contains the same parser as a WebAssembly module, `dist/layia.wasm` (`layia/layia.wasm` in an import). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
+:::
+:::kiritan{locale=ja}
+### ほかの言語から使う
+
+パッケージには、同じパーサーの WebAssembly 版も入っています。ファイルは `dist/layia.wasm` で、import では `layia/layia.wasm` と書きます。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
+:::
+
+```python
+import json
+from wasmtime import Instance, Module, Store
+
+store = Store()
+layia = Instance(store, Module.from_file(store.engine, "layia.wasm"), []).exports(store)
+
+
+def parse(text):
+    source = text.encode()
+    layia["memory"].write(store, source, layia["source"](store, len(source)))
+    length = layia["parse"](store)
+    start = layia["outcome"](store)
+    return json.loads(layia["memory"].read(store, start, start + length))
+```
+
+:::kiritan{locale=en}
+| Export | What it does |
+| --- | --- |
+| `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
+| `parse()` | Parses the text, and returns the length of the outcome in bytes |
+| `outcome()` | Returns the address of the outcome |
+| `memory` | The memory that both addresses are in |
+
+The outcome is JSON in UTF-8. It is `{ "building": ... }` with the same contents as in JavaScript, or `{ "error": { "line": 4, "message": "..." } }` if there is a mistake.
+:::
+:::kiritan{locale=ja}
+| エクスポート | 内容 |
+| --- | --- |
+| `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
+| `parse()` | テキストを読み、結果の長さをバイト数で返す |
+| `outcome()` | 結果のアドレスを返す |
+| `memory` | 2 つのアドレスが指すメモリ |
+
+結果は UTF-8 の JSON です。JavaScript と同じ内容の `{ "building": ... }` か、間違いがあれば `{ "error": { "line": 4, "message": "..." } }` になります。
+:::
+
+:::kiritan{locale=en}
 ## Requirements
 
 - Node.js >= 22

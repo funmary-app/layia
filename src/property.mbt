@@ -1,0 +1,105 @@
+///|
+priv struct Property {
+  key : String
+  line : Int32
+  value : Array[Token]
+}
+
+///|
+fn Property::number(self : Property) -> Double raise LayiaError {
+  guard self.value is [Word(text)] && number(text) is Some(value) else {
+    reject(self.line, "\{self.key} takes a number without quotation marks")
+  }
+  value
+}
+
+///|
+fn Property::text(self : Property) -> String raise LayiaError {
+  guard self.value is [Quoted(written)] else {
+    reject(self.line, "\{self.key} takes one string in quotation marks")
+  }
+  resolve_text(written, self.line)
+}
+
+///|
+fn Property::texts(self : Property) -> Array[String] raise LayiaError {
+  let texts = []
+  for unread = self.value[:] {
+    match unread {
+      [Quoted(written)] => {
+        texts.push(resolve_text(written, self.line))
+        break texts
+      }
+      [Quoted(written), Word(","), .. rest] => {
+        texts.push(resolve_text(written, self.line))
+        continue rest
+      }
+      _ =>
+        reject(
+          self.line,
+          "\{self.key} takes strings in quotation marks, separated by ,",
+        )
+    }
+  }
+}
+
+///|
+fn Statement::property(self : Statement) -> Property? {
+  guard self.tokens is [Word(text), .. rest] else { None }
+  guard split(text, ':') is Some((key, value)) else { None }
+  guard word(key) is Some(key) else { None }
+  let tokens = if value.is_empty() { [] } else { [Word(value)] }
+  tokens.append(rest)
+  Some({ key, line: self.line, value: tokens, })
+}
+
+///|
+priv struct Contents {
+  custom : Array[(String, Custom)]
+  others : Array[Statement]
+}
+
+///|
+/// Separates the properties at the start of a block from the statements after them.
+///
+/// `read` returns whether it knows the key.
+fn read_contents(
+  statements : Array[Statement],
+  place : String,
+  read : (Property) -> Bool raise LayiaError,
+) -> Contents raise LayiaError {
+  let custom = []
+  let others = []
+  let seen : Array[String] = []
+  for statement in statements {
+    guard statement.property() is Some(property) else {
+      others.push(statement)
+      continue
+    }
+    let { key, line, value, } = property
+    if seen.contains(key) {
+      reject(line, "\{key} appears twice")
+    }
+    seen.push(key)
+    if statement.block is Some(_) {
+      reject(line, "\{key} cannot have a block")
+    }
+    if key is [.. "x-", _, ..] {
+      let value : Custom = if value is [Quoted(_), ..] {
+        Text(property.text())
+      } else {
+        Number(property.number())
+      }
+      custom.push((key, value))
+    } else if !read(property) {
+      reject(
+        line,
+        "\{key} is not a key of a \{place}; keys of your own start with x-",
+      )
+    }
+    if !others.is_empty() {
+      reject(line, "write \{key} before everything else in this \{place}")
+    }
+  }
+  { custom, others, }
+}

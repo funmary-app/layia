@@ -34,7 +34,8 @@
       },
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./layia.wasm": "./dist/layia.wasm"
   },
   "files": [
     "dist",
@@ -45,17 +46,18 @@
   },
   "scripts": {
     "setup": "node scripts/setup.js",
-    "build": "tsdown",
-    "test": "vitest run",
+    "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
+    "build": "npm run build:moonbit && tsdown",
+    "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit",
-    "format": "biome format --write",
-    "format:check": "biome format",
+    "test:coverage": "npm run build:moonbit && vitest run --coverage",
+    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit",
+    "format": "moon fmt && biome format --write",
+    "format:check": "moon fmt --check && biome format",
     "lint": "biome lint",
     "lint:fix": "biome lint --write",
-    "check": "biome check --write",
-    "ci": "biome ci",
+    "check": "moon fmt && biome check --write",
+    "ci": "moon fmt --check && biome ci",
     "docs:build": "kiritan build",
     "docs:check": "kiritan verify && kiritan check",
     "prepublishOnly": "npm run build",
