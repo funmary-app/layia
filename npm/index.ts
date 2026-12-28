@@ -3,6 +3,7 @@ export type {
   Area,
   Building,
   Floor,
+  Link,
   Opening,
   Outline,
   Path,

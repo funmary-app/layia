@@ -53,6 +53,7 @@ const showRoom = (room: Room): unknown => ({
     alias: room.alias,
     allow: room.allow,
     pass: room.pass,
+    link: room.link,
     between: room.between,
     ...showArea(room),
     rooms: room.rooms.map(showRoom),

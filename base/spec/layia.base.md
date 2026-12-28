@@ -181,6 +181,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | `allow` | Room, outline, door, window, route | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
 | `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"` | Where people cannot go. See [Where people cannot go](#where-people-cannot-go). |
+| `link` | Room | A path and an optional stop | Where the room continues in another building. See [Links to other buildings](#links-to-other-buildings). |
 | Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
@@ -203,6 +204,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
 | `allow` | 部屋、階の輪郭、扉、窓、経路 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
 | `pass` | 部屋、扉 | `"none"`、`"up"`、`"down"`、`"in"`、`"out"` のどれか | 通れないところ。「[通れないところ](#通れないところ)」で説明する。 |
+| `link` | 部屋 | パス。後ろに立ち寄り先を付けてもよい | 部屋の続きがある別の建物。「[別の建物とのつながり](#別の建物とのつながり)」で説明する。 |
 | `x-` で始まるキー | ファイル、階、部屋、扉、窓、経路 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
@@ -748,6 +750,31 @@ A `route` is written in the file, not inside a floor. It can come before the flo
 - A route can have several different kinds. Its block contains only properties.
 - A route does not say how to get from one stop to the next. That follows from the [ways through the building](#ways-through-the-building).
 
+## Links to other buildings
+
+```text
+floor 2 {
+  [Bridge to the main building] #bridge at 40,4 8x2 { link: "main.layia" 3#bridge }
+}
+```
+
+A file describes one building, but a bridge or a tunnel can lead to another one. `link` in the block of a room says that the room continues there. A point can have a `link` too, for example where two buildings touch.
+
+- The string is the path of the `.layia` file of the other building.
+- After it, a stop as in a [route](#recommended-routes) can say which room it is. Without the label, as in `#bridge`, the room is on the floor with the same label as this one.
+- A program that has both files can continue a [way](#ways-through-the-building) from this room to that one. The other direction needs a `link` in the other file, which SHOULD be there unless people cannot go back.
+- A parser does not open the other file. A `link` to a file or a room that does not exist is not an error.
+- The two files have nothing else in common. Their positions, floor labels, levels, and units can differ.
+
+### Paths
+
+A path is relative to the file that it is written in. It consists of the names of folders and the name of the file, separated by `/`, as in `"north/main.layia"`.
+
+- The name of the file ends with `.layia` and has at least one character before that.
+- `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
+- A path has no empty part, so it does not start with `/`. It does not contain `\`, `:`, `?`, `#`, or `%`. This rules out addresses of websites and the names of drives.
+- A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
+
 ## Limits
 
 A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
@@ -828,6 +855,31 @@ route [名前] 階#ID 階#ID ... .種類 { ... }
 - 存在しない立ち寄り先はエラーです。同じ立ち寄り先を 2 回続けて書くのもエラーですが、あとで同じところに戻ることはできます。
 - 違う種類をいくつも付けられます。ブロックには情報だけを書けます。
 - 立ち寄り先から次の立ち寄り先までの行き方は、経路には書きません。それは「[建物の中の通り方](#建物の中の通り方)」で決まります。
+
+## 別の建物とのつながり
+
+```text
+floor 2 {
+  [Bridge to the main building] #bridge at 40,4 8x2 { link: "main.layia" 3#bridge }
+}
+```
+
+1 つのファイルには 1 つの建物を書きますが、渡り廊下や地下通路が別の建物に続いていることがあります。部屋のブロックに `link` を書くと、その部屋の続きが別の建物にあることを表します。2 つの建物が接しているところなどでは、点にも書けます。
+
+- 文字列には、別の建物の `.layia` ファイルのパスを書きます。
+- その後ろに、[経路](#勧める経路)の立ち寄り先と同じ書き方で、どの部屋に続くかを書けます。`#bridge` のように階の記号を省くと、この階と同じ記号の階にある部屋を指します。
+- 両方のファイルを持つプログラムは、この部屋からその部屋へ[通り道](#建物の中の通り方)を続けられます。逆の向きには、別の建物のファイルにも `link` が要ります。戻れない場合を除いて、書いておくべきです (SHOULD)。
+- パーサーは、別の建物のファイルを開きません。存在しないファイルや部屋を指していても、エラーにはなりません。
+- 2 つのファイルの間に、ほかの関係はありません。位置、階の記号、`level`、`unit` は、違っていてもかまいません。
+
+### パス
+
+パスは、それを書いたファイルを基準にします。`"north/main.layia"` のように、フォルダーの名前とファイルの名前を `/` で区切って並べます。
+
+- ファイルの名前は `.layia` で終わり、その前に 1 文字以上が要ります。
+- `..` は 1 つ上のフォルダーを表します。`"../../main.layia"` のように、先頭にだけ書けます。`.` はフォルダーとして書けません。
+- 空の部分は作れないので、`/` で始まるパスは書けません。`\`、`:`、`?`、`#`、`%` も使えません。そのため、Web サイトのアドレスやドライブの名前は書けません。
+- ファイルを開くプログラムは、利用者が選んだフォルダーの外へ出るパスをたどるべきではありません (SHOULD NOT)。
 
 ## 上限
 
@@ -1045,6 +1097,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `id`, `alias` | Room | A string and a list |
 | `kinds`, `alt` | Room, door, window, route | A list and a string |
 | `pass` | Room, door | The value of `pass` |
+| `link` | Room | `{ "file": "main.layia", "floor": "3", "id": "bridge" }`. The label of the floor is there even if the file leaves it out. Without a stop, only `file` is there |
 | `stops` | Route | The stops. `{ "floor": 1, "room": [2, 0] }` stands for the first room in the block of the third room of the second floor in `floors`, counted from 0 |
 | `allow` | Room, outline, door, window, route | A list of codes, in the order of the file |
 | `at` | Room, door, window | The position, counted from the origin of the floor |
@@ -1111,6 +1164,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `id`、`alias` | 部屋 | 順に、文字列、並び |
 | `kinds`、`alt` | 部屋、扉、窓、経路 | 順に、並び、文字列 |
 | `pass` | 部屋、扉 | `pass` の値 |
+| `link` | 部屋 | `{ "file": "main.layia", "floor": "3", "id": "bridge" }`。ファイルで省いた階の記号も入れる。立ち寄り先がなければ `file` だけになる |
 | `stops` | 経路 | 立ち寄り先。`{ "floor": 1, "room": [2, 0] }` は、`floors` の 2 つ目の階の、3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える) |
 | `allow` | 部屋、階の輪郭、扉、窓、経路 | コードの並び。ファイルに書かれた順 |
 | `at` | 部屋、扉、窓 | 位置。階の原点から数える |
@@ -1152,7 +1206,8 @@ newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / run
            / ring / run-room / skip / route
-property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
+property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
+           / string 1*WSP [label] "#" word)
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape

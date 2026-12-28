@@ -101,6 +101,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | `allow` | Room, outline, door, window, route | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
 | `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"` | Where people cannot go. See [Where people cannot go](#where-people-cannot-go). |
+| `link` | Room | A path and an optional stop | Where the room continues in another building. See [Links to other buildings](#links-to-other-buildings). |
 | Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
@@ -400,6 +401,31 @@ A `route` is written in the file, not inside a floor. It can come before the flo
 - A route can have several different kinds. Its block contains only properties.
 - A route does not say how to get from one stop to the next. That follows from the [ways through the building](#ways-through-the-building).
 
+## Links to other buildings
+
+```text
+floor 2 {
+  [Bridge to the main building] #bridge at 40,4 8x2 { link: "main.layia" 3#bridge }
+}
+```
+
+A file describes one building, but a bridge or a tunnel can lead to another one. `link` in the block of a room says that the room continues there. A point can have a `link` too, for example where two buildings touch.
+
+- The string is the path of the `.layia` file of the other building.
+- After it, a stop as in a [route](#recommended-routes) can say which room it is. Without the label, as in `#bridge`, the room is on the floor with the same label as this one.
+- A program that has both files can continue a [way](#ways-through-the-building) from this room to that one. The other direction needs a `link` in the other file, which SHOULD be there unless people cannot go back.
+- A parser does not open the other file. A `link` to a file or a room that does not exist is not an error.
+- The two files have nothing else in common. Their positions, floor labels, levels, and units can differ.
+
+### Paths
+
+A path is relative to the file that it is written in. It consists of the names of folders and the name of the file, separated by `/`, as in `"north/main.layia"`.
+
+- The name of the file ends with `.layia` and has at least one character before that.
+- `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
+- A path has no empty part, so it does not start with `/`. It does not contain `\`, `:`, `?`, `#`, or `%`. This rules out addresses of websites and the names of drives.
+- A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
+
 ## Limits
 
 A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
@@ -530,6 +556,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `id`, `alias` | Room | A string and a list |
 | `kinds`, `alt` | Room, door, window, route | A list and a string |
 | `pass` | Room, door | The value of `pass` |
+| `link` | Room | `{ "file": "main.layia", "floor": "3", "id": "bridge" }`. The label of the floor is there even if the file leaves it out. Without a stop, only `file` is there |
 | `stops` | Route | The stops. `{ "floor": 1, "room": [2, 0] }` stands for the first room in the block of the third room of the second floor in `floors`, counted from 0 |
 | `allow` | Room, outline, door, window, route | A list of codes, in the order of the file |
 | `at` | Room, door, window | The position, counted from the origin of the floor |
@@ -563,7 +590,8 @@ newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / run
            / ring / run-room / skip / route
-property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
+property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
+           / string 1*WSP [label] "#" word)
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape

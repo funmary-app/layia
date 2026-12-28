@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  [] at 0,0 1x1 { link: "../../a.layia" }
+  [] at 1,0 1x1 { link: "建物/本部棟.layia" }
+  [] at 2,0 1x1 { link: "a/b/c.layia" }
+  [] at 3,0 1x1 { link: ".hidden.layia" }
+  [] at 4,0 1x1 { link: "a..b/c.layia" }
+}
