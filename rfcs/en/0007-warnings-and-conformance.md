@@ -21,6 +21,8 @@ One mistake is especially easy to make: the position in an inner room, an `add`,
 
 If each tool chose its own warnings, a file could pass in one editor and fail in another. The same is true for errors: the specification says what an error is, but so far it does not say what a program has to do to support LAYIA.
 
+Some buildings do have rooms in two separate places or rooms that overlap. An author should not have to see the same warning at every check, and the file itself should show that this is intended.
+
 ## Guide
 
 A checker reads a file and lists what looks wrong:

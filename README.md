@@ -52,6 +52,8 @@ for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
 }
 ```
 
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./spec/en/layia.md#intended-warnings) in the specification.
+
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]

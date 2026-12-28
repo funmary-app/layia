@@ -43,6 +43,8 @@ A wrong number in a position is still a number. The file is valid, and the mista
 One mistake is especially easy to make: the position in an inner room, an `add`, or a `cut` counts from the room around it, but the author counts from the floor. Then the `cut` removes nothing, and no error says so.
 
 If each tool chose its own warnings, a file could pass in one editor and fail in another. The same is true for errors: the specification says what an error is, but so far it does not say what a program has to do to support LAYIA.
+
+Some buildings do have rooms in two separate places or rooms that overlap. An author should not have to see the same warning at every check, and the file itself should show that this is intended.
 :::
 :::kiritan{locale=ja}
 ## 動機
@@ -52,6 +54,8 @@ If each tool chose its own warnings, a file could pass in one editor and fail in
 特に起こりやすい間違いが 1 つあります。中の部屋、`add`、`cut` の位置は外側の部屋から数えますが、階の原点から数えて書いてしまうことです。すると `cut` は何も切り取らず、エラーも出ません。
 
 警告の条件をツールごとに決めると、あるエディターでは問題のないファイルが、別のエディターでは問題になります。エラーにも似た問題があります。何がエラーかは仕様にありますが、LAYIA に対応するプログラムが何をしなければならないかは、まだ書かれていません。
+
+離れた 2 か所からなる部屋や、重なった部屋が、実際にある建物もあります。検査のたびに同じ警告が出るのでは困ります。また、わざとそうしていることが、ファイルを読んで分かるようにしておく必要もあります。
 :::
 
 :::kiritan{locale=en}
