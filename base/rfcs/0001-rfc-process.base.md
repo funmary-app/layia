@@ -118,8 +118,8 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 ## Process
 
 1. Optionally, open an issue to find out whether the idea fits LAYIA before writing a full proposal.
-2. Copy [`base/rfcs/0000-template.base.md`](../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
-3. Run `pnpm run docs:build` to create the documents in `rfcs/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
+2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
+3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
 4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
 5. The maintainer decides, and states the reason on the pull request.
 
@@ -133,8 +133,8 @@ RFCs are published in English and Japanese. If the two disagree, the English ver
 ## 進め方
 
 1. 提案を書き上げる前に、LAYIA に合う考えかどうかを Issue で確かめてもかまいません。
-2. [`base/rfcs/0000-template.base.md`](../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
-3. `pnpm run docs:build` で `rfcs/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
+2. [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
+3. `pnpm run docs:build` で `rfcs/en/` と `rfcs/ja/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
 4. RFC を採用する前に、「未解決の問題」のすべてに答えを出します。形式を変える RFC なら、`spec/` と `tests/` の変更も同じ PR に入れます。
 5. メンテナーが採否を決め、理由を PR に書きます。
 

@@ -60,7 +60,7 @@ You can open a pull request even if you only write one of the two languages. Say
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the LAYIA format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/0001-rfc-process.md) explains when one is needed and how to propose it.
+Changes to the LAYIA format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it.
 
 ## Releasing (maintainers)
 
