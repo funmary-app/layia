@@ -8,14 +8,14 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, their shapes, and runs of rooms so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
 
 If this document and its Japanese version disagree, this document is correct.
 
 The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.
 :::
 :::kiritan{locale=ja}
-形式のバージョン 0 の仕様です。バージョン 0 は未完成で、互換性のない変更をする場合があります。今のところ、ファイル、階、部屋とその形、部屋の並びを扱います。完成した最初のバージョンに入れるものは [RFC 0002](../../rfcs/ja/0002-goals-and-scope.md) にあります。
+形式のバージョン 0 の仕様です。バージョン 0 は未完成で、互換性のない変更をする場合があります。完成した最初のバージョンに入れるものは [RFC 0002](../../rfcs/ja/0002-goals-and-scope.md) にあります。
 
 この文書と英語版の内容が食い違うときは、英語版が正しいものとします。
 
@@ -183,8 +183,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
-- A parser gives keys that start with `x-` to the program that uses it. This specification will never define such a key.
-- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
+- [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
 :::
 :::kiritan{locale=ja}
 ## 情報
@@ -203,8 +202,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
-- パーサーは、`x-` で始まるキーを、パーサーを利用するプログラムに渡します。この仕様で `x-` で始まるキーを定めることはありません。
-- 対応していない `format` に対して、パーサーはエラーを出さなければなりません (MUST)。別のバージョンでは決まりが違うかもしれないので、そのファイルについてほかのエラーを出すべきではありません (SHOULD NOT)。
+- `x-` で始まるキーは「[拡張](#拡張)」で、`format` は「[バージョン](#バージョン)」で説明します。
 :::
 
 :::kiritan{locale=en}
@@ -725,6 +723,28 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 :::
 
 :::kiritan{locale=en}
+## Versions
+
+The format version is a whole number. It has nothing to do with the version of a program or package that reads the format.
+
+- Version 0 is for trying out the format. Its rules can change at any time, so the same file can be valid today and an error tomorrow. The first finished version is 1.
+- From version 1 on, the rules of a version stay the same. A change to which files are valid, or to what a valid file means, needs the next number. This includes a new key, because older parsers report an error for it. Corrections that make this document clearer, and changes to the warnings, need no new number.
+- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
+- A parser that supports version 1 or later SHOULD also support every version from 1 up to that one, and MUST read each file by the rules of the version in its `format`. It MUST NOT accept version 0.
+- A program that creates a file SHOULD use the lowest version from 1 on that has everything the file needs, so that older programs can read it.
+- A formatter MUST NOT change `format`.
+
+## Extensions
+
+Keys that start with `x-` are the only place for information that this specification does not cover. It will never define such a key.
+
+- A name such as `x-library-shelf`, with the program or organization before the rest, is less likely to mean something else to another program. This is only a recommendation.
+- The rest of the file MUST NOT depend on these keys. A program that ignores all of them still has a correct map.
+- A parser MUST accept any key of this kind where the [table](#properties) allows it. It SHOULD give the keys and their values to the program that uses it.
+- A program SHOULD ignore the ones that it does not know.
+
+A parser MUST NOT accept any other addition to the format, not even as an option.
+
 ## Conformance tests
 
 [`tests/`](../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one.
@@ -761,6 +781,28 @@ A path is a list that starts with a point. Each item after it is the end of the 
 Numbers in a result are correct if they differ from the expected ones by less than 0.000001.
 :::
 :::kiritan{locale=ja}
+## バージョン
+
+形式のバージョンは整数です。形式を読むプログラムやパッケージのバージョンとは関係ありません。
+
+- バージョン 0 は、形式を試すためのものです。決まりはいつでも変わるので、今日は正しいファイルが、明日はエラーになるかもしれません。完成した最初のバージョンは 1 です。
+- バージョン 1 からは、一度決めたバージョンの決まりを変えません。どのファイルが正しいか、または正しいファイルの意味を変えるときは、次の番号にします。古いパーサーは新しいキーをエラーにするので、キーを足すときも番号を変えます。この文書を分かりやすくする訂正と、警告の変更では、番号を変えません。
+- 対応していない `format` に対して、パーサーはエラーを出さなければなりません (MUST)。別のバージョンでは決まりが違うかもしれないので、そのファイルについてほかのエラーを出すべきではありません (SHOULD NOT)。
+- バージョン 1 以降に対応するパーサーは、1 からそのバージョンまでのすべてに対応すべきです (SHOULD)。それぞれのファイルは、`format` に書かれたバージョンの決まりで読まなければなりません (MUST)。バージョン 0 を受け入れてはなりません (MUST NOT)。
+- ファイルを作るプログラムは、そのファイルに必要なものがすべてそろっているバージョンのうち、1 以降でいちばん小さいものを使うべきです (SHOULD)。古いプログラムでも読めるようにするためです。
+- 整形ツールは、`format` を変えてはなりません (MUST NOT)。
+
+## 拡張
+
+この仕様にない情報を書ける場所は、`x-` で始まるキーだけです。この仕様で `x-` で始まるキーを定めることはありません。
+
+- `x-library-shelf` のように、プログラムや組織の名前を先に書くと、ほかのプログラムで別の意味になることが少なくなります。これは推奨にすぎません。
+- ファイルのほかの部分の意味を、これらのキーによって変えてはなりません (MUST NOT)。すべての `x-` のキーを無視するプログラムでも、正しい地図が得られるようにします。
+- [表](#情報)で認めている場所にあれば、パーサーはどんな `x-` のキーも受け入れなければなりません (MUST)。キーと値は、パーサーを利用するプログラムに渡すべきです (SHOULD)。
+- プログラムは、知らない `x-` のキーを無視すべきです (SHOULD)。
+
+パーサーは、これ以外の形で形式を広げたものを受け入れてはなりません (MUST NOT)。設定で選べるようにすることも認めません。
+
 ## 適合テスト
 
 [`tests/`](../../tests) には、同じ名前のファイルの組があります。`.layia` が入力で、`.json` が期待する結果です。エラーになる入力には、間違いが 1 つだけあります。

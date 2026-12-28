@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/layia.md)
 
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. It covers files, floors, rooms, their shapes, and runs of rooms so far. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
 
 If this document and its Japanese version disagree, this document is correct.
 
@@ -103,8 +103,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
-- A parser gives keys that start with `x-` to the program that uses it. This specification will never define such a key.
-- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
+- [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
 
 ## Floors
 
@@ -346,6 +345,28 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - A `\` that is not needed is removed.
 - Parts of a statement are separated by one space. There is one space after `:` and after the `,` between strings, and two spaces before a comment that follows something else on the line.
 - Comments and single blank lines stay. Several blank lines in a row become one.
+
+## Versions
+
+The format version is a whole number. It has nothing to do with the version of a program or package that reads the format.
+
+- Version 0 is for trying out the format. Its rules can change at any time, so the same file can be valid today and an error tomorrow. The first finished version is 1.
+- From version 1 on, the rules of a version stay the same. A change to which files are valid, or to what a valid file means, needs the next number. This includes a new key, because older parsers report an error for it. Corrections that make this document clearer, and changes to the warnings, need no new number.
+- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
+- A parser that supports version 1 or later SHOULD also support every version from 1 up to that one, and MUST read each file by the rules of the version in its `format`. It MUST NOT accept version 0.
+- A program that creates a file SHOULD use the lowest version from 1 on that has everything the file needs, so that older programs can read it.
+- A formatter MUST NOT change `format`.
+
+## Extensions
+
+Keys that start with `x-` are the only place for information that this specification does not cover. It will never define such a key.
+
+- A name such as `x-library-shelf`, with the program or organization before the rest, is less likely to mean something else to another program. This is only a recommendation.
+- The rest of the file MUST NOT depend on these keys. A program that ignores all of them still has a correct map.
+- A parser MUST accept any key of this kind where the [table](#properties) allows it. It SHOULD give the keys and their values to the program that uses it.
+- A program SHOULD ignore the ones that it does not know.
+
+A parser MUST NOT accept any other addition to the format, not even as an option.
 
 ## Conformance tests
 

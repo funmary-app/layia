@@ -1,0 +1,9 @@
+format: 0
+x-1: 1
+x--: "two"
+x-library-shelf: "A-12"
+
+floor 1 {
+  x-format: 9
+  [A] at 0,0 { x-level: "x"; x-alt: 0.5 }
+}

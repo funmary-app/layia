@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  x-table at 0,0 2x1
+}
