@@ -24,6 +24,6 @@ it('knows the classes and variables of a drawing, as the specification lists the
       ...Object.keys(drawingVariables).map((name) => `\`${name}\``),
     ]),
   )
-  const svg = draw('format: 0\nfloor 1')[0]?.svg ?? ''
+  const svg = draw('floor 1')[0]?.svg ?? ''
   expect(findVariables(svg)).toEqual(Object.keys(drawingVariables))
 })

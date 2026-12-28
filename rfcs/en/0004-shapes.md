@@ -4,7 +4,6 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/7
 - Supersedes: none
 - Superseded by: none
@@ -57,7 +56,6 @@ A simple L or a room with a pillar is easier to write by adding or cutting a sha
 `outline` gives the shape of the floor, and `unit` says how long 1 is:
 
 ```text
-format: 0
 unit: "1m"
 
 floor 1 {

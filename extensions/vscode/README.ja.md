@@ -23,8 +23,6 @@
 次の内容を `library.layia` という名前で保存し、プレビューを開いてください。
 
 ```text
-format: 0
-
 style {
   .hall { fill: #dcebf5 }
 }
@@ -37,7 +35,7 @@ floor 1 [Ground floor] {
 
 ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
 
-形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
+バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
 
 ## 質問と不具合
 

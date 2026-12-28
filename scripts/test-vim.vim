@@ -37,7 +37,7 @@ endfunction
 
 function! s:test_syntax() abort
   call s:open('syntax.layia', [
-        \ 'format: 0',
+        \ 'level: 0',
         \ 'style {',
         \ '  .hall { fill: #cde } /* } */',
         \ '}',
@@ -48,7 +48,7 @@ function! s:test_syntax() abort
         \ 'route 1#hall to 2',
         \ ])
   call assert_equal('layia', &filetype)
-  call assert_equal('layiaProperty', s:group_of(1, 'format'))
+  call assert_equal('layiaProperty', s:group_of(1, 'level'))
   call assert_equal('layiaNumber', s:group_of(1, '0'))
   call assert_equal('layiaKeyword', s:group_of(2, 'style'))
   call assert_match('^css', s:group_of(3, 'hall'))
@@ -74,10 +74,10 @@ function! s:test_indent() abort
 endfunction
 
 function! s:test_format() abort
-  call s:open('format.layia', ['format:0', 'floor 1 {', '[図書館] at 0,0 8x4', '', '', '', '[Hall] at 9,0 8x4', '}'])
+  call s:open('format.layia', ['floor  1{', '[図書館] at 0,0 8x4', '', '', '', '[Hall] at 9,0 8x4', '}'])
   LayiaFormat
-  call assert_equal(['format: 0', 'floor 1 {', '  [図書館] at 0,0 8x4', '', '  [Hall] at 9,0 8x4', '}'], getline(1, '$'))
-  let l:wrong = ['format:0', 'floor 1 {']
+  call assert_equal(['floor 1 {', '  [図書館] at 0,0 8x4', '', '  [Hall] at 9,0 8x4', '}'], getline(1, '$'))
+  let l:wrong = ['floor  1', 'floor 2 {']
   silent %delete _
   call setline(1, l:wrong)
   LayiaFormat
@@ -85,24 +85,24 @@ function! s:test_format() abort
 endfunction
 
 function! s:test_check() abort
-  call s:open('check.layia', ['format: 0', 'floor 1 {', '  [A] at 0,0 8x4', '  [B] at 0,0 8x4', '}'])
+  call s:open('check.layia', ['floor 1 {', '  [A] at 0,0 8x4', '  [B] at 0,0 8x4', '}'])
   write
   let l:warnings = getloclist(0)
-  call assert_equal([[4, 'w']], map(copy(l:warnings), '[v:val.lnum, tolower(v:val.type)]'))
-  call setline(3, '  [A] at 0,0 0x4')
+  call assert_equal([[3, 'w']], map(copy(l:warnings), '[v:val.lnum, tolower(v:val.type)]'))
+  call setline(2, '  [A] at 0,0 0x4')
   write
-  call assert_equal([[3, 'e']], map(getloclist(0), '[v:val.lnum, tolower(v:val.type)]'))
+  call assert_equal([[2, 'e']], map(getloclist(0), '[v:val.lnum, tolower(v:val.type)]'))
   if has('nvim')
-    call assert_equal([[2, 1]], map(luaeval('vim.diagnostic.get(0)'), '[v:val.lnum, v:val.severity]'))
+    call assert_equal([[1, 1]], map(luaeval('vim.diagnostic.get(0)'), '[v:val.lnum, v:val.severity]'))
   endif
-  call setline(3, '  [A] at 9,0 8x4')
+  call setline(2, '  [A] at 9,0 8x4')
   write
   call assert_equal([], getloclist(0))
 endfunction
 
 function! s:test_preview() abort
   let g:layia_browser = 'no-such-browser'
-  call s:open('map.layia', ['format: 0', 'floor 2', 'floor 1'])
+  call s:open('map.layia', ['// A map', 'floor 2', 'floor 1'])
   LayiaPreview
   let l:floors = b:layia_preview.folder . '/floors.js'
   call assert_match('\["map-2.svg", *"map-1.svg"\]', readfile(l:floors)[0])
@@ -113,7 +113,7 @@ endfunction
 
 function! s:test_completion() abort
   call s:open('complete.layia', [
-        \ 'format: 0',
+        \ '// A map',
         \ 'style {',
         \ '  ',
         \ '}',

@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/7
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/7
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -89,7 +87,6 @@ A simple L or a room with a pillar is easier to write by adding or cutting a sha
 `outline` gives the shape of the floor, and `unit` says how long 1 is:
 
 ```text
-format: 0
 unit: "1m"
 
 floor 1 {
@@ -136,7 +133,6 @@ floor 1 {
 `outline` は階の形を、`unit` は 1 の長さを表します。
 
 ```text
-format: 0
 unit: "1m"
 
 floor 1 {

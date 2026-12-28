@@ -4,7 +4,6 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/25
 - Supersedes: none
 - Superseded by: none
@@ -22,7 +21,6 @@ Visitors who cannot read the language of a building need a map more than anyone 
 Say once in which language the file is, and add names in other languages where there are any:
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"

@@ -1,8 +1,8 @@
 {
   "warnings": [
-    { "line": 13, "code": "route-broken" },
-    { "line": 15, "code": "route-broken" },
-    { "line": 17, "code": "route-broken" },
-    { "line": 18, "code": "route-broken" }
+    { "line": 12, "code": "route-broken" },
+    { "line": 14, "code": "route-broken" },
+    { "line": 16, "code": "route-broken" },
+    { "line": 17, "code": "route-broken" }
   ]
 }

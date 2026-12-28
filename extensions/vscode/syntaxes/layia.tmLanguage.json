@@ -78,7 +78,7 @@
       ]
     },
     "property": {
-      "match": "(?:^|(?<=[{;]))[ \\t]*(?:(format|building|language|unit|level|name(?:-[a-z0-9-]+)?|building-[a-z0-9-]+|alias|alt(?:-[a-z0-9-]+)?|allow|pass|link)|([a-z][a-z0-9-]*))(:)",
+      "match": "(?:^|(?<=[{;]))[ \\t]*(?:(building|language|unit|level|name(?:-[a-z0-9-]+)?|building-[a-z0-9-]+|alias|alt(?:-[a-z0-9-]+)?|allow|pass|link)|([a-z][a-z0-9-]*))(:)",
       "captures": {
         "1": {
           "name": "support.type.property-name.layia"

@@ -26,7 +26,6 @@ npm install layia
 Write the map as text:
 
 ```text
-format: 0
 building: "Example Aquarium"
 unit: "1m"
 
@@ -164,12 +163,14 @@ const files = new Map(listFiles(source).map((path) => [path, read(path)]))
 parse(source, files)
 ```
 
+A path can lead out of the folder, as in `style from "../map.css"`. If you do not trust the author of the map, refuse a path that starts with `..`.
+
 A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
 
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
-> The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 
 ### Command line
 
@@ -213,7 +214,7 @@ It runs the command line, so install the `layia` package in your project or glob
 
 ### Other languages
 
-[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, for use from Python and other languages.
+[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
 
 ## Requirements
 

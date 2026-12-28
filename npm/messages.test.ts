@@ -12,7 +12,7 @@ const errorOf = (source: string, files?: Map<string, string>) => {
   throw new Error('the file is valid')
 }
 
-const onFloor = (statement: string) => `format: 0\nfloor 1 {\n  ${statement}\n}`
+const onFloor = (statement: string) => `floor 1 {\n  ${statement}\n}`
 
 describe('error messages', () => {
   it.each([
@@ -51,14 +51,12 @@ describe('error messages', () => {
     ['[A] at 0,0 8x6 { cut turn 5deg at 0,0 1x1 }', 'cut at X,Y turn ANGLE SHAPE'],
   ])('show the right order for %s', (statement, order) => {
     const { line, message } = errorOf(onFloor(statement))
-    expect(line).toBe(3)
+    expect(line).toBe(2)
     expect(message.split('the order is ')[1]).toBe(order)
   })
 
   it('show the right order for a floor', () => {
-    expect(errorOf('format: 0\nfloor [Ground] 1').message).toContain(
-      'the order is floor LABEL [NAME]',
-    )
+    expect(errorOf('floor [Ground] 1').message).toContain('the order is floor LABEL [NAME]')
   })
 
   it.each([
@@ -75,18 +73,14 @@ describe('error messages', () => {
   ])('say where a %s belongs', (keyword, statement) => {
     const message = `write ${keyword} in the file of the building`
     expect(errorOf(onFloor(statement)).message).toContain(message)
-    const files = new Map([['1.layia', `format: 0\n${statement}`]])
-    expect(errorOf('format: 0\nfloor 1 from "1.layia"', files).message).toContain(message)
+    const files = new Map([['1.layia', statement]])
+    expect(errorOf('floor 1 from "1.layia"', files).message).toContain(message)
   })
 
   it('show how to write a floor without a level', () => {
-    const { message } = errorOf('format: 0\nfloor 1F')
+    const { message } = errorOf('floor 1F')
     expect(message).toContain('floor 1F { level: ')
     expect(message).toContain('floor 1 [1F]')
-  })
-
-  it.each(['1.2', '2', '12.0-beta'])('quote the unsupported version %s', (version) => {
-    expect(errorOf(`format: ${version} // new`).message).toContain(`format ${version} is not`)
   })
 })
 
@@ -98,9 +92,9 @@ describe('text that is not valid Unicode', () => {
     ['a string', onFloor('[A] at 0,0 { alt: "\uDE00" }')],
     ['a word', onFloor('[A] at 0,0 .\uD83D')],
     ['a comment', onFloor('// \uDE00\uD83D')],
-    ['the end of the file', 'format: 0\n\n\uD83D'],
+    ['the end of the file', '\n\uD83D'],
   ])('is an error with a line in %s', (_, source) => {
-    expect(errorOf(source).line).toBe(3)
+    expect(errorOf(source).line).toBe(2)
   })
 
   it('does not include characters outside the Basic Multilingual Plane', () => {

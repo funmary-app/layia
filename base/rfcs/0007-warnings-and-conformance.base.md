@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/12
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/12
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -72,8 +70,8 @@ floor 1 {
 }
 ```
 
-- Line 3, `cut-misses`: the `cut` is at 44,22 of the floor, far away from the hall. `cut at 4,2 2x2` was meant.
-- Line 5, `rooms-overlap`: the hall ends at X 32, but the office starts at 31.
+- Line 2, `cut-misses`: the `cut` is at 44,22 of the floor, far away from the hall. `cut at 4,2 2x2` was meant.
+- Line 4, `rooms-overlap`: the hall ends at X 32, but the office starts at 31.
 
 The file is still valid, and a program can show it.
 
@@ -103,8 +101,8 @@ floor 1 {
 }
 ```
 
-- 3 行目の `cut-misses`: `cut` は階の 44,22 にあり、ホールから遠く離れています。書きたかったのは `cut at 4,2 2x2` です。
-- 5 行目の `rooms-overlap`: ホールは X が 32 のところまでありますが、オフィスは 31 から始まっています。
+- 2 行目の `cut-misses`: `cut` は階の 44,22 にあり、ホールから遠く離れています。書きたかったのは `cut at 4,2 2x2` です。
+- 4 行目の `rooms-overlap`: ホールは X が 32 のところまでありますが、オフィスは 31 から始まっています。
 
 それでもファイルは正しいので、プログラムは地図を表示できます。
 

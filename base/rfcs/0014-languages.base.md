@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/25
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/25
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -52,7 +50,6 @@ Visitors who cannot read the language of a building need a map more than anyone 
 Say once in which language the file is, and add names in other languages where there are any:
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"
@@ -81,7 +78,6 @@ floor 3..10 [{floor}階] {
 ファイルの言語を 1 回だけ書き、ほかの言語の名前がある部屋に、それを足します。
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"

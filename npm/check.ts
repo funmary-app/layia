@@ -12,7 +12,7 @@ import type { Warning } from './warning'
  * Throws a {@link LayiaError} if {@link parse} would, or if the file has so many shapes in one place that the check would take too long.
  *
  * @example
- * const [warning] = check('format: 0\nfloor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}')
+ * const [warning] = check('floor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}')
  * warning.line // 4
  * warning.code // 'rooms-overlap'
  */

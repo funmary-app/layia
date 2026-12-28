@@ -7,7 +7,7 @@
 ///
 /// ```mbt check
 /// test {
-///   let building = @layia.parse("format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4\n}")
+///   let building = @layia.parse("floor 1 {\n  [Lobby] at 0,0 8x4\n}")
 ///   assert_eq(building.floors[0].rooms[0].name, "Lobby")
 /// }
 /// ```
@@ -15,7 +15,7 @@ pub fn parse(
   source : StringView,
   files~ : Map[String, String] = Map([]),
 ) -> Building raise LayiaError {
-  let statements = read_file(source)
+  let (statements, _) = read_statements(source)
   let scope = Scope::new(files)
   let mut name = None
   let names = Translations::new("building")
@@ -23,8 +23,6 @@ pub fn parse(
   let mut unit = None
   let { custom, others, } = scope.read_contents(statements, "file", property => {
     match property.key {
-      // The file cannot be read without it, so it has already been checked.
-      "format" => ()
       "building" => name = Some(property.filled_text())
       "language" => language = Some(property.language())
       "unit" => unit = Some(property.length())
@@ -57,39 +55,6 @@ pub fn parse(
     }
   }
   { language, name, names, unit, styles, floors, routes, custom, }
-}
-
-///|
-/// The rest of a file in another version may not even be readable, so this comes first.
-fn check_format(source : StringView) -> Unit raise LayiaError {
-  let mut line = 1
-  for rest = source {
-    match rest {
-      ['\n', .. rest] => {
-        line += 1
-        continue rest
-      }
-      ['\u{FEFF}' | ' ' | '\t' | '\r', .. rest] => continue rest
-      ['/', '/', .. rest] => continue rest.trim_start_by(c => c != '\n')
-      [.. "format:", .. rest] => {
-        let value = rest.trim_start_by(is_blank)
-        let digits = value.length() -
-          value.trim_start_by(c => c is ('0'..<='9')).length()
-        if value.exact_view(end=digits).iter().any(c => c != '0') {
-          let rest = value.trim_start_by(c => {
-            !(c is (' ' | '\t' | '\r' | '\n' | ';' | '/'))
-          })
-          let version = value.exact_view(end=value.length() - rest.length())
-          reject(
-            line,
-            "format \{version} is not supported; this parser reads format 0",
-          )
-        }
-        break
-      }
-      _ => break
-    }
-  }
 }
 
 ///|

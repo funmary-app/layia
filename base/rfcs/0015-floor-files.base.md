@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/26
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/26
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -56,7 +54,6 @@ One file for each floor solves this. Splitting must stay a choice, because a sma
 The file of the building says which floors there are and where their contents are. This is `museum.layia`:
 
 ```text
-format: 0
 building: "Museum"
 
 floor 1 [Entrance] from "1.layia"
@@ -65,10 +62,9 @@ floor 2 [Paintings] from "2.layia"
 route [Tour] 1#lobby 2#hall
 ```
 
-A floor file starts with `format: 0` like every other file. After that comes what would be between the braces of the floor. This is `1.layia`, in the same folder:
+A floor file contains what would be between the braces of the floor. This is `1.layia`, in the same folder:
 
 ```text
-format: 0
 [Lobby] #lobby at 0,0 8x8
 [] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
@@ -77,11 +73,10 @@ door at 8,4
 If the files are named after the floors, one line is enough for all of them:
 
 ```text
-format: 0
 floor 1..12 from "floors/{floor}.layia"
 ```
 
-To move a floor to a file of its own, cut everything between its braces and paste it below `format: 0` in a new file.
+To move a floor to a file of its own, cut everything between its braces and paste it into a new file.
 
 ### For programs
 
@@ -100,7 +95,6 @@ A floor file cannot refer to other floor files, so one round is always enough. A
 建物のファイルには、どの階があり、その中身がどこにあるかを書きます。次は `museum.layia` です。
 
 ```text
-format: 0
 building: "美術館"
 
 floor 1 [入口] from "1.layia"
@@ -109,10 +103,9 @@ floor 2 [絵画] from "2.layia"
 route [見学] 1#lobby 2#hall
 ```
 
-階のファイルも、ほかのファイルと同じように `format: 0` から始めます。その後ろには、階の波括弧の中に書くものをそのまま書きます。次は、同じフォルダーにある `1.layia` です。
+階のファイルには、階の波括弧の中に書くものをそのまま書きます。次は、同じフォルダーにある `1.layia` です。
 
 ```text
-format: 0
 [ロビー] #lobby at 0,0 8x8
 [] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
@@ -121,11 +114,10 @@ door at 8,4
 ファイルに階の記号と同じ名前を付ければ、全部の階を 1 行で書けます。
 
 ```text
-format: 0
 floor 1..12 from "floors/{floor}.layia"
 ```
 
-すでにある階を別のファイルに移すときは、波括弧の中身を切り取り、新しいファイルの `format: 0` の下に貼り付けます。
+すでにある階を別のファイルに移すときは、波括弧の中身を切り取り、新しいファイルに貼り付けます。
 
 ### プログラムから使うとき
 
@@ -220,7 +212,6 @@ Programs have to call `listFiles` and pass the texts before they can read a buil
 - **Allow a file at any place, as in `include "rooms.layia"`.** This is more general. Files could include each other in a circle, a program would need several rounds to load them, and a reader would have to look for the parts of a floor. Floors are the parts that a building already has.
 - **Let the floor files name the building, as in `building: "main.layia"`.** The file of the building would then not say which floors there are, and a program would have to search the folder.
 - **Find the files by their names, without `from`.** Nothing would have to be written, but a file with a wrong name would be ignored without a message.
-- **Leave out `format: 0` in floor files.** This saves a line. A program that opens the file alone could not tell which version it has, and the rule that every file starts with `format` would have an exception.
 - **Put the `floor` statement with its braces into the floor file.** The file would say which floor it is. The label would then be written twice, and everything in the file would be indented without need.
 - **Let the parser open the files itself.** The parser would no longer work the same way in browsers and in other languages.
 - **Do nothing.** Large buildings would stay in one file, or programs would join pieces of text in ways of their own.
@@ -231,7 +222,6 @@ Programs have to call `listFiles` and pass the texts before they can read a buil
 - **`include "rooms.layia"` のように、どこにでもファイルを入れられるようにする。** できることは増えます。しかし、ファイルが互いを指して終わらなくなることがあり、読み込みも何回かに分かれます。読む人も、階の中身を探し回ることになります。階は、建物にもともとある区切りです。
 - **階のファイルに `building: "main.layia"` のように建物を書く。** 建物のファイルを見ても、どの階があるか分かりません。プログラムは、フォルダーの中を探すことになります。
 - **`from` を書かず、ファイルの名前で見つける。** 何も書かずに済みます。しかし、名前を間違えたファイルは、何の知らせもなく無視されます。
-- **階のファイルでは `format: 0` を省く。** 1 行減ります。しかし、そのファイルだけを開いたプログラムには、バージョンが分かりません。どのファイルも `format` から始まるという決まりにも、例外ができます。
 - **階のファイルに、`floor` の文を波括弧ごと書く。** どの階のファイルかが分かります。しかし、階の記号を 2 か所に書くことになり、ファイル全体に要らない字下げが付きます。
 - **パーサーが自分でファイルを開く。** ブラウザーやほかの言語で、同じようには動かせなくなります。
 - **何もしない。** 大きい建物も 1 つのファイルに書くか、プログラムごとに違う方法でテキストをつなぎ合わせることになります。

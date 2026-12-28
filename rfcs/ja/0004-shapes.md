@@ -4,7 +4,6 @@
 
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/7
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -57,7 +56,6 @@ RFC 0003 だけでは、どの部屋も、辺が縦と横にそろった長方�
 `outline` は階の形を、`unit` は 1 の長さを表します。
 
 ```text
-format: 0
 unit: "1m"
 
 floor 1 {

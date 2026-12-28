@@ -20,7 +20,7 @@ export type Drawing = {
  * Throws a {@link LayiaError} if a file has a mistake or a CSS file is missing.
  *
  * @example
- * const [ground] = draw('format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4\n}')
+ * const [ground] = draw('floor 1 {\n  [Lobby] at 0,0 8x4\n}')
  * writeFileSync('ground.svg', ground.svg)
  */
 export const draw = (source: string, files?: ReadonlyMap<string, string>) =>

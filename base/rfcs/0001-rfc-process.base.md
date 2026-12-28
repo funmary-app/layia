@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Accepted
 - Created: 2026-12-28
-- Format version: none
 - Discussion: none
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Accepted
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: なし
 - 議論: なし
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -84,7 +82,7 @@ An RFC is needed to:
 
 - change the syntax, its meaning, or the conditions that cause errors and warnings
 - add, change, or remove a standard key or a recommended kind
-- release a new version of the format
+- deprecate or remove a part of the format, as [RFC 0008](0008-changes-and-extensions.md) describes
 - change this process
 
 An RFC is not needed to:
@@ -102,7 +100,7 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 
 - 文法、その意味、エラーや警告になる条件を変える
 - 標準のキーや推奨する種類を、追加、変更、削除する
-- 形式の新しいバージョンを出す
+- 形式の一部を非推奨にする、または削除する ([RFC 0008](0008-changes-and-extensions.md) の手順に従う)
 - この進め方を変える
 
 次の変更には RFC は要りません。

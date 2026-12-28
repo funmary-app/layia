@@ -181,7 +181,7 @@ README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it.
+Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./spec/en/layia.md#changes-to-the-format).
 
 On your first pull request, a comment asks you to log in with GitHub and agree to the [license terms](./.github/license-agreement.md). This also applies to maintainers. You only need to do it once, unless the text changes. [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) explains how it works.
 :::
@@ -190,7 +190,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
 
-文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/ja/0001-rfc-process.md) にあります。
+文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./spec/ja/layia.md#形式の変更)は、仕様で定めています。
 
 初めて PR を出すと、[ライセンスの条件](./.github/license-agreement.md)への同意を求めるコメントが付きます。リンクから GitHub でログインし、同意してください。メンテナーも対象です。文面が変わらない限り、同意は 1 回で済みます。仕組みは [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) にあります。
 :::

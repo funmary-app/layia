@@ -10,7 +10,7 @@ import { callParser } from './call-parser'
  * Throws a {@link LayiaError} with the number of the line for the first mistake that it finds.
  *
  * @example
- * const building = parse('format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4\n}')
+ * const building = parse('floor 1 {\n  [Lobby] at 0,0 8x4\n}')
  * building.floors[0].rooms[0].name // 'Lobby'
  */
 export const parse = (source: string, files?: ReadonlyMap<string, string>) =>

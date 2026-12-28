@@ -9,7 +9,7 @@ describe('wrapFloorFile', () => {
     ['only an outline', 'outline at 0,0 4x4'],
     ['a translation of its name', 'name-ja: "入口"\n[A] at 0,0 4x4'],
   ])('recognizes the file of a floor with %s', (_, contents) => {
-    const source = `format: 0\n${contents}`
+    const source = contents
     expect(wrapFloorFile(source)?.files.get(wrappedFloor)).toBe(source)
   })
 
@@ -19,7 +19,7 @@ describe('wrapFloorFile', () => {
     ['a floor and a mistake in it', 'floor 1 {\n[A] at 0\n}'],
     ['a mistake in both kinds of files', '\n]'],
   ])('leaves a file alone that has %s', (_, contents) => {
-    expect(wrapFloorFile(`format: 0\n${contents}`)).toBeUndefined()
+    expect(wrapFloorFile(contents)).toBeUndefined()
   })
 
   it('leaves the files of buildings alone, and recognizes the files of floors', () => {

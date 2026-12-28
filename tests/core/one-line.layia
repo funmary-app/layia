@@ -1,1 +1,1 @@
-format: 0; building: "Hut"; floor 1 { [A] at 0,0 1x2 { alt: "x"; alias: "y" }; [B] at 1,0 1x2 }
+building: "Hut"; floor 1 { [A] at 0,0 1x2 { alt: "x"; alias: "y" }; [B] at 1,0 1x2 }

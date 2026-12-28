@@ -4,7 +4,6 @@
 
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/25
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -22,7 +21,6 @@
 ファイルの言語を 1 回だけ書き、ほかの言語の名前がある部屋に、それを足します。
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"

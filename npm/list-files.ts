@@ -9,7 +9,7 @@ import { callParser } from './call-parser'
  * Throws a {@link LayiaError} if it cannot read the statements of the file or a `floor` in it.
  *
  * @example
- * listFiles('format: 0\nfloor 1..2 from "{floor}.layia"') // ['1.layia', '2.layia']
+ * listFiles('floor 1..2 from "{floor}.layia"') // ['1.layia', '2.layia']
  */
 export const listFiles = (source: string) =>
   callParser<{ files: string[] }>(listFilesToOutcome, source).files

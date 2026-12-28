@@ -4,7 +4,6 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/11
 - Supersedes: none
 - Superseded by: none

@@ -5,15 +5,12 @@
 ///
 /// ```mbt check
 /// test {
-///   let source = "format:0\nfloor 1{ [Lobby]  at 0,0 8x4; }"
-///   assert_eq(
-///     @layia.format(source),
-///     "format: 0\nfloor 1 { [Lobby] at 0,0 8x4 }\n",
-///   )
+///   let source = "floor 1{ [Lobby]  at 0,0 8x4; }"
+///   assert_eq(@layia.format(source), "floor 1 { [Lobby] at 0,0 8x4 }\n")
 /// }
 /// ```
 pub fn format(source : StringView) -> String raise LayiaError {
-  let (statements, comments) = read_file_with_comments(source)
+  let (statements, comments) = read_statements(source)
   let text = StringBuilder()
   text.write_contents(statements, comments, depth=0, opened_at=0)
   text.write_char('\n')

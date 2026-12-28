@@ -4,7 +4,6 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/12
 - Supersedes: none
 - Superseded by: none
@@ -36,8 +35,8 @@ floor 1 {
 }
 ```
 
-- Line 3, `cut-misses`: the `cut` is at 44,22 of the floor, far away from the hall. `cut at 4,2 2x2` was meant.
-- Line 5, `rooms-overlap`: the hall ends at X 32, but the office starts at 31.
+- Line 2, `cut-misses`: the `cut` is at 44,22 of the floor, far away from the hall. `cut at 4,2 2x2` was meant.
+- Line 4, `rooms-overlap`: the hall ends at X 32, but the office starts at 31.
 
 The file is still valid, and a program can show it.
 

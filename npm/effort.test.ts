@@ -5,7 +5,7 @@ import { parse } from './parse'
 
 const tooLong = 'the shapes in this file take too long to check'
 const inFloor = (labels: string, statements: string[]) =>
-  `format: 0\nfloor ${labels} {\n${statements.join('\n')}\n}`
+  `floor ${labels} {\n${statements.join('\n')}\n}`
 const times = (count: number, statement: string) => Array.from({ length: count }, () => statement)
 const door = 'door at 4,2'
 
@@ -42,10 +42,10 @@ describe('files that would keep a program busy', () => {
   )
 
   it.each([
-    ['floors', 'format: 0\nfloor 1..99999'],
+    ['floors', 'floor 1..99999'],
     [
       'copies of the CSS',
-      `format: 0\nstyle {\n${times(20_000, '.hall { fill: gold }').join('\n')}\n}\nfloor 1..500`,
+      `style {\n${times(20_000, '.hall { fill: gold }').join('\n')}\n}\nfloor 1..500`,
     ],
   ])(
     'are errors in draw if they have too many %s',

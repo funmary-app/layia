@@ -4,7 +4,6 @@
 
 - Status: Accepted
 - Created: 2026-12-28
-- Format version: none
 - Discussion: none
 - Supersedes: none
 - Superseded by: none
@@ -37,7 +36,7 @@ An RFC is needed to:
 
 - change the syntax, its meaning, or the conditions that cause errors and warnings
 - add, change, or remove a standard key or a recommended kind
-- release a new version of the format
+- deprecate or remove a part of the format, as [RFC 0008](0008-changes-and-extensions.md) describes
 - change this process
 
 An RFC is not needed to:

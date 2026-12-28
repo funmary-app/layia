@@ -25,7 +25,7 @@ describe('scan', () => {
   })
 
   it('reads CSS that is not closed yet up to the end', () => {
-    expect(cssOf('format: 0\nstyle {\n  .hall { fill:')).toEqual(['\n  .hall { fill:'])
+    expect(cssOf('style {\n  .hall { fill:')).toEqual(['\n  .hall { fill:'])
   })
 
   it('does not take the word style for a statement in other places', () => {
