@@ -30,11 +30,11 @@ fn[T] Scope::read_run_rooms(
     reject(line, "#\{id} can only belong to one room")
   }
   let written = take_extent(elements)
+  let kinds = elements.take_kinds()
+  elements.finish()
   guard (if written is None { each } else { written }) is Some(extent) else {
     reject(line, "a room in a run needs a size or an angle, here or after each")
   }
-  let kinds = elements.take_kinds()
-  elements.finish()
   {
     names,
     id,
@@ -155,10 +155,10 @@ fn Scope::read_ring(
   )
   ignore(elements.take_keyword("ring"))
   let start = elements.take_position()
-  let size = elements.require(
-    text => numbers(text, 'x'),
-    "the size of the ring, such as 40x40",
-  )
+  guard elements.take(text => numbers(text, 'x')) is Some(size) else {
+    elements.finish()
+    reject(line, "write the size of the ring, such as 40x40")
+  }
   reject_empty_size(size, line)
   let hole = if elements.take_keyword("inner") {
     let hole = elements.require(

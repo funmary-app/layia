@@ -14,10 +14,12 @@ fn Scope::read_floors(
   if !elements.take_keyword("floor") {
     reject(line, "only properties and floors can be written here")
   }
-  let written = elements.require(
-    text => Some(text),
-    "a label after floor, such as floor 1, floor B1, or floor 3,5..10",
-  )
+  guard elements.take(text => Some(text)) is Some(written) else {
+    elements.finish()
+    reject(
+      line, "write a label after floor, such as floor 1, floor B1, or floor 3,5..10",
+    )
+  }
   let labels = self.read_labels(written, line)
   let name = elements.take_name()
   elements.finish()
@@ -67,7 +69,7 @@ fn Scope::read_floor(
   guard level is Some(level) else {
     reject(
       line,
-      "floor \{label} needs a level, such as level: 1.5, to place it between the other floors",
+      "floor \{label} needs a level, such as floor \{label} { level: 1.5 }; a floor whose label is a number needs none, such as floor 1 [1F]",
     )
   }
   let outlines = []
