@@ -25,6 +25,7 @@ fn convert(value : @plain.Plain) -> JsValue {
   match value {
     Text(text) => JsValue::from(text)
     Number(number) => JsValue::from(number)
+    Flag(flag) => JsValue::from(flag)
     List(items) => JsValue::from(FixedArray::from_array(items.map(convert)))
     Record(entries) => JsValue::record(keys(entries), values(entries))
     Dictionary(entries) => JsValue::map(keys(entries), values(entries))

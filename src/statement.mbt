@@ -27,6 +27,15 @@ priv struct Statement {
 }
 
 ///|
+/// The word that the statement starts with, or an empty text.
+fn Statement::keyword(self : Statement) -> StringView {
+  match self.tokens {
+    [Word(text), ..] => text
+    _ => ""
+  }
+}
+
+///|
 const MAX_DEPTH = 64
 
 ///|

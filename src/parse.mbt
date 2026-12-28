@@ -19,6 +19,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     reject(first.line, "start the file with format: 0")
   }
   let mut name = None
+  let mut unit = None
   let { custom, others, } = read_contents(statements, "file", property => {
     match property.key {
       "format" =>
@@ -26,6 +27,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
           reject(property.line, "write format: 0")
         }
       "building" => name = Some(property.text())
+      "unit" => unit = Some(property.length())
       _ => return false
     }
     true
@@ -38,7 +40,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     }
     floors.push(floor)
   }
-  { name, floors, custom, }
+  { name, unit, floors, custom, }
 }
 
 ///|
@@ -90,43 +92,90 @@ fn read_floor(statement : Statement) -> Floor raise LayiaError {
     "floor",
     _ => false,
   )
+  let outlines = []
+  let rooms = []
   let ids = []
-  let rooms = others.map(room => read_room(room, { x: 0, y: 0, }, ids))
-  { label, name, rooms, custom, line, }
+  for inner in others {
+    if inner.keyword() == "outline" {
+      outlines.push(read_outline(inner))
+    } else {
+      rooms.push(read_room(inner, floor_frame, ids))
+    }
+  }
+  { label, name, outlines, rooms, custom, line, }
+}
+
+///|
+let floor_frame : Frame = { origin: { x: 0, y: 0, }, turn: 0, }
+
+///|
+fn read_outline(statement : Statement) -> Outline raise LayiaError {
+  let (frame, path) = read_piece(statement, floor_frame)
+  let parts = [path]
+  let cuts = []
+  for inner in statement.block.unwrap_or([]) {
+    match inner.keyword() {
+      "add" => parts.push(read_inner_piece(inner, frame))
+      "cut" => cuts.push(read_inner_piece(inner, frame))
+      _ => reject(inner.line, "an outline can only contain add and cut")
+    }
+  }
+  { parts, cuts, line: statement.line, }
+}
+
+///|
+/// Reads the position and the shape of an `outline`, an `add`, or a `cut`.
+fn read_piece(
+  statement : Statement,
+  outer : Frame,
+) -> (Frame, Path) raise LayiaError {
+  let keyword = statement.keyword()
+  let elements = statement.elements("\{keyword} at X,Y turn ANGLE SHAPE")
+  ignore(elements.take_keyword(keyword))
+  let (frame, _) = elements.take_place(outer)
+  let path = elements.take_shape(frame)
+  elements.finish()
+  guard path is Some(path) else {
+    reject(statement.line, "\{keyword} needs a shape, such as 4x3")
+  }
+  (frame, path)
+}
+
+///|
+fn read_inner_piece(
+  statement : Statement,
+  outer : Frame,
+) -> Path raise LayiaError {
+  if statement.block is Some(_) {
+    reject(statement.line, "\{statement.keyword()} cannot have a block")
+  }
+  read_piece(statement, outer).1
 }
 
 ///|
 fn read_room(
   statement : Statement,
-  origin : Point,
+  outer : Frame,
   ids : Array[String],
 ) -> Room raise LayiaError {
   let line = statement.line
-  let elements = statement.elements("[NAME] #ID at X,Y WIDTHxHEIGHT .KIND")
+  let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
   guard elements.take_name() is Some(name) else {
     reject(line, "a room starts with its name, such as [Lobby]")
   }
   let id = elements.take(text => prefixed_word(text, '#'))
-  if !elements.take_keyword("at") {
-    reject(line, "write the position of the room, such as at 0,0")
-  }
-  let (x, y) = elements.require(
-    text => numbers(text, ','),
-    "a position without spaces after at, such as at 0,0",
-  )
-  let at = { x: origin.x + x, y: origin.y + y, }
-  let size = elements.take(text => numbers(text, 'x'))
+  let (frame, turned) = elements.take_place(outer)
+  let path = elements.take_shape(frame)
   let kinds = elements.take_kinds()
   elements.finish()
+  if turned && path is None {
+    reject(line, "a point cannot be turned; give it a shape")
+  }
   if id is Some(id) {
     if ids.contains(id) {
       reject(line, "#\{id} is already used on this floor")
     }
     ids.push(id)
-  }
-  let parts = match size {
-    Some(size) => [rectangle(at, size, line)]
-    None => []
   }
 
   let mut alt = None
@@ -143,30 +192,30 @@ fn read_room(
       true
     },
   )
-  if parts.is_empty() && others is [inner, ..] {
-    reject(inner.line, "a point cannot contain rooms; give it a size")
+  if path is None && others is [inner, ..] {
+    reject(inner.line, "a point cannot contain anything; give it a shape")
   }
-  let rooms = others.map(room => read_room(room, at, ids))
-  { name, id, kinds, alt, alias_, at, parts, rooms, custom, line, }
-}
-
-///|
-fn rectangle(
-  at : Point,
-  size : (Double, Double),
-  line : Int32,
-) -> Path raise LayiaError {
-  let { x, y, } = at
-  let (width, height) = size
-  if width <= 0 || height <= 0 {
-    reject(line, "the width and the height must be greater than 0")
+  let parts = if path is Some(path) { [path] } else { [] }
+  let cuts = []
+  let rooms = []
+  for inner in others {
+    match inner.keyword() {
+      "add" => parts.push(read_inner_piece(inner, frame))
+      "cut" => cuts.push(read_inner_piece(inner, frame))
+      _ => rooms.push(read_room(inner, frame, ids))
+    }
   }
   {
-    start: at,
-    sides: [
-      { to: { x: x + width, y, }, },
-      { to: { x: x + width, y: y + height, }, },
-      { to: { x, y: y + height, }, },
-    ],
+    name,
+    id,
+    kinds,
+    alt,
+    alias_,
+    at: frame.origin,
+    parts,
+    cuts,
+    rooms,
+    custom,
+    line,
   }
 }

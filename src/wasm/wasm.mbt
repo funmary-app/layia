@@ -72,6 +72,7 @@ fn to_json(value : @plain.Plain) -> Json {
   match value {
     Text(text) => Json::string(text)
     Number(number) => Json::number(number)
+    Flag(flag) => Json::boolean(flag)
     List(items) => Json::array(items.map(to_json))
     Record(entries) | Dictionary(entries) =>
       Json::object(

@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/0004-shapes.md)
 
-- Status: Accepted
+- Status: Implemented
 - Created: 2026-12-28
 - Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/7
