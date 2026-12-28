@@ -107,3 +107,5 @@ def parse(text):
 
 - [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE)
 - [Apache License, Version 2.0](./LICENSE-APACHE)
+
+npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、パッケージの `dist/THIRD-PARTY-LICENSES.txt` にあります。

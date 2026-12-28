@@ -30,6 +30,9 @@ jobs:
       - env:
           PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run build'
+      - env:
+          PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
+        run: '"$PACKAGE_MANAGER" run package:check'
       - if: matrix.node-version == 24
         env:
           PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}

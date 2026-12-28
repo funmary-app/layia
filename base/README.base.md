@@ -193,3 +193,10 @@ Licensed under either of the following, at your option:
 
 - [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE)
 - [Apache License, Version 2.0](./LICENSE-APACHE)
+
+:::kiritan{locale=en}
+The npm package also contains compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in `dist/THIRD-PARTY-LICENSES.txt` of the package.
+:::
+:::kiritan{locale=ja}
+npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、パッケージの `dist/THIRD-PARTY-LICENSES.txt` にあります。
+:::

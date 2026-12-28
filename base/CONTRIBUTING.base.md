@@ -80,6 +80,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build everything in `dist/`: ESM, CJS, type declarations, and WebAssembly |
+| `pnpm run package:check` | Check that the npm package would contain every file it needs, including the license of the MoonBit standard library |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
@@ -105,6 +106,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm run build` | ESM、CJS、型定義、WebAssembly を `dist/` に出力する |
+| `pnpm run package:check` | npm パッケージに必要なファイルがそろうかを確かめる。MoonBit の標準ライブラリのライセンス文も含む |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |

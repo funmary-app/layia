@@ -37,6 +37,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build everything in `dist/`: ESM, CJS, type declarations, and WebAssembly |
+| `pnpm run package:check` | Check that the npm package would contain every file it needs, including the license of the MoonBit standard library |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
