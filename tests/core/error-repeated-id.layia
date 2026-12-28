@@ -1,0 +1,7 @@
+format: 0
+
+floor 1 {
+  [A] #a at 0,0 4x4 {
+    [B] #a at 0,0
+  }
+}

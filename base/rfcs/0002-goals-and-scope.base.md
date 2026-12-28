@@ -62,7 +62,7 @@ LAYIA は、公立はこだて未来大学の学生向けの非公式アプリ [
 3. **Readable as text.** A reader can tell which rooms a floor has and how they are arranged without drawing the map. The text does not have to look like the map.
 4. **Any building.** The format works for homes, hotels, museums, schools, and stadiums. It handles round rooms, slanted wings, courtyards, and floors that are not numbered 1, 2, 3. No type of building gets special treatment.
 5. **Room to extend.** Authors can add comments, descriptions for people who cannot see the map, and information of their own.
-6. **One format.** Each construct has one spelling, and there are no dialects. The same shape can sometimes be built in more than one way, for example an L-shaped room as a polygon or as two rectangles. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
+6. **One format.** There are no dialects. Differences that do not change the meaning, such as the kind of quotation mark or where a line breaks, are allowed, and the formatter turns them into one style. The same shape can sometimes be built in more than one way, for example an L-shaped room as a polygon or as two rectangles. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
 
 These goals can conflict. For example, a shorthand that places rooms side by side saves the author from calculating positions, but widening one room may also move the rooms after it. An RFC that favors one goal over another says so and gives the reason.
 
@@ -76,7 +76,7 @@ The second goal is not a claim about how well AI models write LAYIA today. That 
 3. **テキストのまま読める。** 地図を描かなくても、その階にどんな部屋があり、どう並んでいるかが分かります。テキストが地図の形に見える必要はありません。
 4. **どんな建物でも書ける。** 住宅、ホテル、美術館、学校、競技場に使えます。丸い部屋、斜めの棟、中庭、1、2、3 と番号の付いていない階も扱えます。特定の種類の建物を特別扱いしません。
 5. **拡張できる。** コメント、地図を見られない人に向けた説明、書き手が独自に決めた情報を足せます。
-6. **形式は 1 つ。** 1 つの構文の綴りは 1 つだけで、方言は作りません。ただし、同じ形を違う組み立て方で書けることはあります。たとえば L 字の部屋は、多角形としても、2 つの長方形としても書けます。間違いは推測で補わずにエラーとして知らせ、同じファイルからはどのパーサーでも同じ結果が得られます。
+6. **形式は 1 つ。** 方言は作りません。引用符の種類や改行の位置のように、意味の変わらない書き方の違いは認めますが、整形ツールが 1 つの書き方にそろえます。同じ形を違う組み立て方で書けることはあります。たとえば L 字の部屋は、多角形としても、2 つの長方形としても書けます。間違いは推測で補わずにエラーとして知らせ、同じファイルからはどのパーサーでも同じ結果が得られます。
 
 これらの目標は、互いにぶつかることがあります。たとえば、部屋を順に並べる省略した書き方があると、位置を計算せずに書けます。その代わり、1 つの部屋の幅を広げると、後ろの部屋も動く場合があります。ある目標を別の目標より優先する RFC では、そのことと理由を書きます。
 

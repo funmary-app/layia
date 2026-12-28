@@ -1,0 +1,8 @@
+format:0
+
+
+floor	1   [ Hall floor	]{
+[A]   at 0,0	.hall{alt:"x"}
+		[B] at 1,0 1x1{
+}
+}

@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [A] at 1e3,0
+}

@@ -10,7 +10,7 @@
 :::kiritan{locale=en}
 - Status: Draft
 - Created: YYYY-MM-DD
-- Format version: 1
+- Format version: 0
 - Discussion: link to the pull request
 - Supersedes: none
 - Superseded by: none
@@ -20,7 +20,7 @@
 :::kiritan{locale=ja}
 - 状態: Draft
 - 作成日: YYYY-MM-DD
-- 対象の形式のバージョン: 1
+- 対象の形式のバージョン: 0
 - 議論: プルリクエストへのリンク
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし

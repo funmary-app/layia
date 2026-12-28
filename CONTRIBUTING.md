@@ -44,13 +44,13 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 - **Formatting and linting is Biome** (`biome.json`) — single quotes, no semicolons, trailing commas, 100-column width.
   Running `pnpm run check` before you commit handles all of it.
-- **Tests live next to the code** as `*.test.ts` and run with vitest.
+- **Tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which parsers in other languages can use too. The [specification](./spec/en/layia.md#conformance-tests) explains them.
 - **Code comments are in English** and kept brief.
 - **Type-only imports use `import type`** (`verbatimModuleSyntax` is on).
 
 ## Documents
 
-The README, this guide, and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
+The README, this guide, the [specification](./spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
 
 Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `base/`. Edit the file in `base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
 

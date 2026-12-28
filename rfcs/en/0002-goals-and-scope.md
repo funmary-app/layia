@@ -28,7 +28,7 @@ A guide map needs much less than an architectural drawing. It needs floors, room
 3. **Readable as text.** A reader can tell which rooms a floor has and how they are arranged without drawing the map. The text does not have to look like the map.
 4. **Any building.** The format works for homes, hotels, museums, schools, and stadiums. It handles round rooms, slanted wings, courtyards, and floors that are not numbered 1, 2, 3. No type of building gets special treatment.
 5. **Room to extend.** Authors can add comments, descriptions for people who cannot see the map, and information of their own.
-6. **One format.** Each construct has one spelling, and there are no dialects. The same shape can sometimes be built in more than one way, for example an L-shaped room as a polygon or as two rectangles. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
+6. **One format.** There are no dialects. Differences that do not change the meaning, such as the kind of quotation mark or where a line breaks, are allowed, and the formatter turns them into one style. The same shape can sometimes be built in more than one way, for example an L-shaped room as a polygon or as two rectangles. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
 
 These goals can conflict. For example, a shorthand that places rooms side by side saves the author from calculating positions, but widening one room may also move the rooms after it. An RFC that favors one goal over another says so and gives the reason.
 

@@ -1,0 +1,17 @@
+format: 0
+building: "Example Library"
+
+floor 1 [Ground floor] {
+  // North side
+  [Reading room] #reading at 0,0 12x8 .hall {
+    alt: "A large room with windows along the north wall"
+    alias: "Study room", "Quiet room"
+    [Printer corner] at 9,5 3x3 .facility
+  }
+  [Storage] at 12,0 4x8 .storage { alt: "Staff only" }
+  [Main entrance] at 6,8 .entrance  // a point, because it has no size
+}
+
+floor B1 [Basement] {
+  [Archive] at 0,0 16x8 .storage
+}

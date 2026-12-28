@@ -1,0 +1,13 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          { "name": "A]B [1] \\ {x} \"q\"", "at": [0, 0], "alt": "say \"hi\" \\ {y}" },
+          { "name": "Wait... 1.5", "at": [1, 0], "alt": "it's \"fine\" }; // ok .." }
+        ]
+      }
+    ]
+  }
+}
