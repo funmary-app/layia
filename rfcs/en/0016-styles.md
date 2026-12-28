@@ -75,6 +75,8 @@ style {
 
 This RFC adds the section "Styles" to the [specification](../../spec/en/layia.md). The path of a CSS file follows the rules for other paths, but ends with `.css`.
 
+`layia` and words that start with `layia-` can no longer be kinds. A drawing uses them as classes, and a later version can add more of them without changing the look of a map that exists.
+
 It also changes two places in [RFC 0002](0002-goals-and-scope.md): the list of what the first version includes, and the paragraph about appearance, which left colors to programs alone.
 
 ### Test cases

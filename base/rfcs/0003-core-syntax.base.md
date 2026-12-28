@@ -119,6 +119,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 - The parts of a room are always in the order `[NAME] #ID at X,Y WIDTHxHEIGHT .KIND`. Later RFCs add parts to this order without changing it.
 - Every mistake is an error with a line number. This includes keys that the specification does not define. Keys that start with `x-` are free for authors to use.
 - In names and strings, `{` is reserved for placeholders. In names, `..` is reserved for ranges. RFCs 0005 and 0006 define them. Until then, both are errors unless they are written with `\`.
+- Characters that cannot be seen and that programs treat in different ways are errors, such as control characters and the line separator U+2028. The number of a line is then the same in every editor.
 - Numbers have at most 9 digits before the decimal point and 6 after it, and blocks are at most 64 deep. With fixed limits, a file that one parser accepts is not too large or too deep for another.
 :::
 :::kiritan{locale=ja}
@@ -131,6 +132,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 - 部屋の要素は、必ず `[名前] #ID at X,Y 幅x高さ .種類` の順に書きます。あとの RFC は、この順を変えずに要素を足します。
 - 間違いは、すべて行番号の付いたエラーにします。仕様にないキーもエラーです。`x-` で始まるキーは、書き手が自由に使えます。
 - 名前と文字列の中の `{` は置き換えのため、名前の中の `..` は連番のために取っておきます。それぞれ RFC 0006 と RFC 0005 で定めます。それまでは、`\` を付けずに書くとエラーです。
+- 制御文字や行区切りの U+2028 のように、目に見えず、プログラムによって扱いが違う文字はエラーです。そのため、行番号はどのエディターでも同じになります。
 - 数は、小数点の前が 9 桁まで、後ろが 6 桁までです。ブロックの入れ子は 64 段までです。上限を決めておくと、あるパーサーが読めるファイルを、別のパーサーが大きすぎる、深すぎるという理由で断ることがなくなります。
 :::
 

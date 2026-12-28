@@ -162,12 +162,16 @@ style {
 
 This RFC adds the section "Styles" to the [specification](../../spec/en/layia.md). The path of a CSS file follows the rules for other paths, but ends with `.css`.
 
+`layia` and words that start with `layia-` can no longer be kinds. A drawing uses them as classes, and a later version can add more of them without changing the look of a map that exists.
+
 It also changes two places in [RFC 0002](0002-goals-and-scope.md): the list of what the first version includes, and the paragraph about appearance, which left colors to programs alone.
 :::
 :::kiritan{locale=ja}
 ## 仕様
 
 [仕様](../../spec/ja/layia.md)に「スタイル」の章を加えます。CSS ファイルのパスは、`.css` で終わるほかは、ほかのパスと同じ決まりに従います。
+
+`layia` と、`layia-` で始まる単語は、種類に使えなくなります。図のクラスに使うためです。あとのバージョンでクラスを増やしても、今ある地図の見た目は変わりません。
 
 [RFC 0002](0002-goals-and-scope.md) も 2 か所を変えます。最初のバージョンに入れるものの一覧と、色をプログラムだけに任せていた「見た目」の説明です。
 :::

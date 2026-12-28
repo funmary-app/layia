@@ -31,9 +31,10 @@ floor B1 [Basement] { [Archive] at 0,0 16x8 .storage }
 ## Files
 
 - The file name ends with `.layia`.
-- A file is encoded in UTF-8. A byte order mark at the start is ignored.
+- A file is encoded in UTF-8. A byte order mark at the start is ignored. Bytes that are not valid UTF-8 are an error on the line of the first one.
 - A line ends with LF or CRLF.
-- Control characters other than tab, LF, and the CR of a CRLF are errors. These are U+0000 to U+001F and U+007F.
+- Control characters other than tab, LF, and the CR of a CRLF are errors. These are U+0000 to U+001F and U+007F to U+009F.
+- U+2028, U+2029, U+FFFE, U+FFFF, and a U+FEFF that is not at the start of the file are errors too. Some editors start a new line at the first two, and the others cannot be seen.
 - One file describes one building. The contents of its floors can be in [files of their own](#one-file-for-each-floor).
 
 ## Statements and blocks
@@ -85,6 +86,8 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
 
+Programs can calculate with 64-bit floating-point numbers (IEEE 754). `-0` means the same as `0`.
+
 Names, strings, and words are case-sensitive and are compared character by character, without Unicode normalization.
 
 ## Properties
@@ -93,7 +96,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | Key | Where | Value | Meaning |
 | --- | --- | --- | --- |
-| `format` | File | `0` | The format version. Required, and the first statement of the file. |
+| `format` | File | `0` | The format version, as digits only. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
 | `language` | File | String | The language of the names and descriptions, such as `"en"`. See [Languages](#languages). |
 | `building-LANGUAGE` | File | String | The name of the building in another language. |
@@ -109,6 +112,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
+- `building`, `alt`, `alias`, and translations cannot be empty or contain only spaces and tabs.
 - The same key twice in one file header or one block is an error.
 - The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
 - [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
@@ -122,7 +126,7 @@ floor M2 [Mezzanine] { level: 1.5 }
 ```
 
 - The label is what the building uses to tell its floors apart, such as `1`, `B1`, `M2`, or `G`. It consists of ASCII letters, digits, and `-`.
-- Two floors in one file cannot have the same label.
+- Two floors in one file cannot have the same label, or labels that differ only in uppercase and lowercase, such as `G` and `g`. On many computers, the names of their files would be the same. Everywhere else, the label is written exactly as in the `floor` statement.
 - The name is what the map shows. Without a name, the map shows the label. An empty name is an error.
 - Floors are written in the file, not inside other floors or rooms. A file can have no floors.
 - All floors have the same origin. A place with the same X and Y on two floors is at the same spot of the building.
@@ -203,7 +207,7 @@ The parts are always in this order. Another order is an error, and the message S
 - Rooms are written in the block of a floor or of another room, either one by one or in a [run](#runs-of-rooms). The block of a point can only contain properties.
 - X and Y count from the origin of the floor. In the block of a room, they count from the position of that room. If the room is turned, everything in its block turns with it.
 - The same ID cannot be used twice on one floor, including the rooms inside other rooms. The same ID on several floors stands for one thing that continues across them, such as a staircase.
-- Any word can be a kind. An unknown kind is not an error.
+- Any word can be a kind. An unknown kind is not an error. The exceptions are `layia` and words that start with `layia-`, which are the [classes of a drawing](#what-the-css-applies-to).
 
 ## Shapes
 
@@ -374,7 +378,7 @@ The rooms of a run belong to the floor or room whose block contains the run, in 
 
 - In a `row` it is followed by an X, and in a `column` by a Y. Both count like the position of the run itself, not from the start of the run.
 - In a `ring` it is followed by an angle, counted clockwise from the top and at most `360deg`.
-- It cannot go back to a place that the run has already passed.
+- It cannot go back to a place before the start of the run or before the end of the last room.
 - It has no block.
 
 ### Rings
@@ -527,7 +531,8 @@ A path is relative to the file that it is written in. It consists of the names o
 
 - The name of the file ends with `.layia`, or with `.css` in a [`style`](#styles), and has at least one character before that.
 - `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
-- A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and names that Windows cannot store.
+- A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and characters that Windows does not allow in names.
+- Uppercase and lowercase letters are written as in the names of the folders and the file. A different case only works on some computers.
 - A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
 
 ## Styles
@@ -552,7 +557,8 @@ A `style` contains CSS for programs that draw the map, or names a file with it. 
 - The text between `{` and `}` is CSS, not Layia. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
 - The `{` is closed by the first `}` that is not escaped with a `\` and is not in a string, a comment, or another pair of braces of the CSS.
 - A string or a comment in the CSS that is not closed is an error, and a string can only continue on the next line after a `\`. A parser does not look for other mistakes in the CSS.
-- A file can have several `style` statements. They count as one style sheet, in the order of the file.
+- An address in `url()` that contains a quotation mark, a brace, or `/*` is written in quotation marks. Without them, these characters mean the same as everywhere else in the CSS.
+- A file can have several `style` statements. Each of them is a style sheet of its own, like several `<style>` elements of a web page. They apply in the order of the file, so a later one can replace what an earlier one says.
 - A parser does not need the CSS files. A `style` with a file that does not exist is not an error, but a program that draws the map SHOULD report it.
 
 ### What the CSS applies to
@@ -619,12 +625,13 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `cut-misses` | A `cut` has nothing in common with the shape and the `add` statements of its room or outline. | The `cut` |
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
+| `shape-empty` | A polygon has no inside, because its sides go back the same way. Or the `cut` statements of a room or an outline leave nothing of it. | The statement with the polygon, or the room or outline |
 | `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
 | `door-unclear` | A door connects more than two places, or its `pass` is `"in"` or `"out"` and gives no direction. This is so if the room whose block it is in is not on a side of the door. In the block of a floor, it is so if the outside is not on a side of it. | The door |
 | `route-broken` | There is no way from one stop of a `route` to the next. | The `route` |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
-- An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
+- An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, everything that the sides of the polygon surround, or the shape before the `cut` statements. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
 - For `add-apart`, a part stands for the smallest rectangle around it with horizontal and vertical sides. Two parts touch if their rectangles have at least one point in common.
 - A point does not overlap anything. It is outside a room if it is outside the smallest rectangle around the whole shape of that room, including every `add`, with horizontal and vertical sides.
 - Being outside the outline of a floor causes no warning.
@@ -818,5 +825,6 @@ lower      = %x61-7A
 labels     = label [".." label] *("," label [".." label])
 label      = 1*(ALPHA / DIGIT / "-")
 number     = ["-"] ("0" / %x31-39 *8DIGIT) ["." 1*6DIGIT]
-non-ascii  = %x80-D7FF / %xE000-10FFFF
+non-ascii  = %xA0-2027 / %x202A-D7FF / %xE000-FEFE / %xFF00-FFFD
+           / %x10000-10FFFF
 ```
