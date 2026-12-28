@@ -110,34 +110,13 @@ fn Elements::take_polygon(
       "a shape needs at least 3 points, without spaces inside them",
     )
   }
-  if first.is_arc {
-    reject(self.line, "a shape cannot start with a ~ point")
-  }
-  let sides = []
   for index, current in written {
-    let { is_arc, point, } = current
     let previous = written[(index + written.length() - 1) % written.length()]
-    let next = written[(index + 1) % written.length()]
-    let position = "\{point.x},\{point.y}"
-    if point.is_same(previous.point) {
+    if current.point.is_same(previous.point) {
       reject(
         self.line,
-        "\{position} is the same as the point before it; the last point joins the first",
+        "\{current.point.x},\{current.point.y} is the same as the point before it; the last point joins the first",
       )
-    }
-    if is_arc {
-      if next.is_arc {
-        reject(self.line, "write a point without ~ between two ~ points")
-      }
-      if point.is_on_line(previous.point, next.point) {
-        reject(
-          self.line,
-          "~\{position} is in line with the points around it, so there is no arc",
-        )
-      }
-      sides.append(arc_through(frame, previous.point, point, next.point))
-    } else if index > 0 && !previous.is_arc {
-      sides.push({ to: frame.locate(point.x, point.y), arc: None, })
     }
   }
   if written
@@ -145,5 +124,62 @@ fn Elements::take_polygon(
     .all(other => other.point.is_on_line(first.point, second.point)) {
     reject(self.line, "the points of a shape cannot all be on one line")
   }
+  let sides = []
+  if written.iter().all(other => other.is_arc) {
+    let loop_ = written.map(other => other.point)
+    sides.append(self.curve(frame, [..loop_, loop_[0]], is_closed=true))
+  } else if first.is_arc {
+    reject(self.line, "a shape with corners starts with a point without ~")
+  } else {
+    let mut points = [first.point]
+    for index in 1..<=written.length() {
+      let { is_arc, point, } = written[index % written.length()]
+      points.push(point)
+      if is_arc {
+        continue
+      }
+      match points {
+        [_, _] =>
+          // The last point and the first are joined without saying so.
+          if index < written.length() {
+            sides.push({ to: frame.locate(point.x, point.y), arc: None, })
+          }
+        [from, through, to] => {
+          if through.is_on_line(from, to) {
+            reject(
+              self.line,
+              "~\{through.x},\{through.y} is in line with the points around it, so there is no arc",
+            )
+          }
+          sides.append(arc_through(frame, from, through, to))
+        }
+        _ => sides.append(self.curve(frame, points, is_closed=false))
+      }
+      points = [point]
+    }
+  }
   { line: self.line, start: frame.locate(first.point.x, first.point.y), sides, }
+}
+
+///|
+fn Elements::curve(
+  self : Elements,
+  frame : Frame,
+  points : Array[Point],
+  is_closed~ : Bool,
+) -> Array[Side] raise LayiaError {
+  if points.iter().all(point => point.is_on_line(points[0], points[1])) {
+    reject(
+      self.line,
+      "~\{points[1].x},\{points[1].y} is in line with the points around it, so there is no curve",
+    )
+  }
+  match curve_through(frame, points, is_closed~) {
+    Ok(sides) => sides
+    Err(point) =>
+      reject(
+        self.line,
+        "the curve turns too sharply at ~\{point.x},\{point.y}; add a point with ~ next to it, or make it a corner without ~",
+      )
+  }
 }

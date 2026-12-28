@@ -1,0 +1,27 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Pond",
+            "at": [0, 0],
+            "parts": [
+              [
+                [5, 0],
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [9.74341649, 3.41886117] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [8, 9] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [2.763932023, 9.472135955] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [0, 5] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [1.464466094, 1.464466094] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [5, 0] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

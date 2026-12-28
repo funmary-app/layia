@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [Bay] at 0,0 shape 0,0 6,0 ~8,3 ~5,5 ~1,4
+}

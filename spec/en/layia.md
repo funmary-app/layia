@@ -182,6 +182,8 @@ The parts are always in this order. Another order is an error, and the message S
 | `8x6 round` | The circle or ellipse that fits in that rectangle. |
 | `shape 0,0 6,0 6,4 0,4` | A polygon with these points. A straight line joins the last point to the first. |
 | `shape 0,0 6,0 ~8,2 6,4 0,4` | The same, with an arc. A point with `~` is not a corner. The points before and after it are joined by an arc that passes through it. |
+| `shape 0,0 ~2,-2 ~6,2 8,0 8,6 0,6` | The same, with a [curve](#curves). Several points with `~` in a row make a smooth curve that passes through all of them. |
+| `shape ~0,2 ~4,0 ~9,3 ~5,5 ~3,7` | A curve around the whole shape. No point is a corner. |
 
 The position of a rectangle is its top left corner. A circle and an ellipse have the position of the rectangle that they fit in. The points of a polygon count from the position, so moving a room does not change them.
 
@@ -189,13 +191,27 @@ For a polygon:
 
 - There are at least three points, counting those with `~`. They are not all on one line.
 - Two neighboring points are different. The first and the last point are neighbors too, so the first point is not repeated at the end.
-- The first point has no `~`, and two points with `~` are not neighbors.
-- The last point can have `~`. The arc then ends at the first point.
-- A point with `~` is not on the straight line through the points before and after it.
+- If the shape has a corner, the first point is one. It has no `~`.
+- The last point can have `~`. The arc or curve then ends at the first point.
+- A single point with `~` between two corners is not on the straight line through them.
 - The arc is the part of the circle through the three points that contains the point with `~`.
 - If sides cross each other, a place is inside when a line from it to the outside crosses the sides an odd number of times.
 
 Distances smaller than 0.000001 count as zero in these rules.
+
+### Curves
+
+Two or more points with `~` in a row make a curve, together with the corner before them and the corner after them. If all points of a shape have `~`, the curve is closed, and the first point follows the last.
+
+- The points of a curve are not all on one line.
+- Each point with `~` lies between its neighbors: in the triangle of the three points, the angles at both neighbors are less than 90 degrees. Otherwise the curve turns too sharply, which is an error. The message SHOULD say at which point.
+
+A program that draws a shape can take the curve from the results, where it consists of arcs. The arcs are found like this:
+
+1. At a point with `~`, the curve has the direction of the circle through this point and its neighbors, or of the line if they are on one.
+2. At a corner, the curve has the direction of the circle through the corner and the two nearest points of the curve, or of the line if they are on one.
+3. Between two neighboring points P and Q, the curve consists of two arcs that meet at `M = (P + Q + D * (p - q)) / 2`. Here p and q are the directions at P and Q as vectors of length 1, and D is the positive number for which the distance between `P + D * p` and `Q - D * q` is `2 * D`.
+4. The first arc leaves P in the direction p and ends at M. The second arc starts at M and reaches Q in the direction q. If the direction is that of the line to M, the arc is a straight side.
 
 ## Adding and cutting
 
@@ -610,7 +626,7 @@ route      = %s"route" 1*WSP name 1*WSP label "#" word
              1*(1*WSP [label] "#" word) *(1*WSP "." word) [*WSP block]
 skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
-shape      = size / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+shape      = size / %s"shape" 3*(1*WSP ["~"] point)
 size       = extent [1*WSP %s"round"]
 extent     = number %s"x" number
 point      = number "," number

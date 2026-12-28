@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [Wave] at 10,5 turn 30deg shape 0,0 ~2,-2 ~6,2 8,0 8,6 0,6
+}

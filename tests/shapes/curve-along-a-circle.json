@@ -1,0 +1,37 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "parts": [
+              [
+                [0, 5],
+                {
+                  "arc": [5, 5],
+                  "turn": 0,
+                  "clockwise": true,
+                  "to": [0.5278640450004204, 2.76393202250021]
+                },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [2, 1] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [5, 0] },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [8, 1] },
+                {
+                  "arc": [5, 5],
+                  "turn": 0,
+                  "clockwise": true,
+                  "to": [9.47213595499958, 2.76393202250021]
+                },
+                { "arc": [5, 5], "turn": 0, "clockwise": true, "to": [10, 5] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
