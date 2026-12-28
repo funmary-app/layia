@@ -1,4 +1,4 @@
-# layia
+# LAYIA
 
 ::kiritan{switcher}
 

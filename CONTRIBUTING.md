@@ -2,7 +2,7 @@
 
 **English** | [日本語](CONTRIBUTING.ja.md)
 
-Thanks for your interest in improving layia!
+Thanks for your interest in improving LAYIA!
 This guide gets you set up and explains how the project is put together.
 If anything here is unclear, opening an issue to ask is welcome.
 
