@@ -36,11 +36,51 @@ npm install layia
 ## 使い方
 :::
 
-<!-- Replace with a real usage example. -->
+:::kiritan{locale=en}
+Write the map as text:
+:::
+:::kiritan{locale=ja}
+地図をテキストで書きます。
+:::
+
+```text
+format: 0
+building: "Example Library"
+
+floor 1 [Ground floor] {
+  [Reading room] at 0,0 12x8 .hall { alias: "Study room" }
+  [Main entrance] at 6,8 .entrance
+}
+```
+
+:::kiritan{locale=en}
+Then read it. `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+:::
+:::kiritan{locale=ja}
+書いたテキストを `parse` に渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+:::
 
 ```ts
-import { greet } from 'layia'
+import { readFileSync } from 'node:fs'
+import { parse } from 'layia'
+
+const building = parse(readFileSync('library.layia', 'utf8'))
+
+building.floors[0].rooms[0].name // 'Reading room'
 ```
+
+:::kiritan{locale=en}
+The [specification](./spec/en/layia.md) describes everything that a file can contain.
+
+> [!WARNING]
+> The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
+:::
+:::kiritan{locale=ja}
+ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
+
+> [!WARNING]
+> 形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
+:::
 
 :::kiritan{locale=en}
 ## Requirements

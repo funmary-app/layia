@@ -1,0 +1,70 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import type { Building, Floor, Path, Room } from './building'
+import { LayiaError } from './error'
+import { parse } from './parse'
+
+const tests = new URL('../tests/', import.meta.url)
+
+/** Leaves out what a file does not say, as the expected results do. */
+const compact = (entries: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.entries(entries).filter(
+      ([, value]) => value !== undefined && !(Array.isArray(value) && value.length === 0),
+    ),
+  )
+
+const customOf = ({ custom }: Building | Floor | Room) =>
+  custom.size > 0 ? Object.fromEntries(custom) : undefined
+
+const showPath = ({ start, sides }: Path) => [start, ...sides.map(({ to }) => to)]
+
+const showRoom = (room: Room): unknown => ({
+  name: room.name,
+  at: room.at,
+  ...compact({
+    id: room.id,
+    kinds: room.kinds,
+    alt: room.alt,
+    alias: room.alias,
+    parts: room.parts.map(showPath),
+    rooms: room.rooms.map(showRoom),
+    custom: customOf(room),
+  }),
+})
+
+const showFloor = (floor: Floor) => ({
+  label: floor.label,
+  ...compact({ name: floor.name, rooms: floor.rooms.map(showRoom), custom: customOf(floor) }),
+})
+
+const showBuilding = (building: Building) =>
+  compact({
+    building: building.name,
+    floors: building.floors.map(showFloor),
+    custom: customOf(building),
+  })
+
+const outcomeOf = (source: string) => {
+  try {
+    return { result: showBuilding(parse(source)) }
+  } catch (error) {
+    if (!(error instanceof LayiaError)) throw error
+    return { error: { line: error.line } }
+  }
+}
+
+const withTolerance = (_: string, value: unknown) =>
+  typeof value === 'number' ? expect.closeTo(value, 6) : value
+
+describe('conformance tests', () => {
+  const inputs = readdirSync(tests, { recursive: true, encoding: 'utf8' })
+    .filter((path) => path.endsWith('.layia'))
+    .map((path) => path.replaceAll('\\', '/'))
+
+  it.each(inputs)('%s', (path) => {
+    const source = readFileSync(new URL(path, tests), 'utf8')
+    const expected = readFileSync(new URL(path.replace(/layia$/, 'json'), tests), 'utf8')
+    expect(outcomeOf(source)).toEqual(JSON.parse(expected, withTolerance))
+  })
+})
