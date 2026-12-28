@@ -56,6 +56,21 @@ style {
 }
 ```
 
+The colors that a program uses on its own are in variables, which can be replaced one by one. This is also how a map gets other colors in a dark browser:
+
+```text
+style {
+  @media (prefers-color-scheme: dark) {
+    .layia {
+      --layia-background: #1b1a18;
+      --layia-floor: #2a2825;
+      --layia-room: #37342f;
+      --layia-text: #eee8df;
+    }
+  }
+}
+```
+
 ## Specification
 
 This RFC adds the section "Styles" to the [specification](../../spec/en/layia.md). The path of a CSS file follows the rules for other paths, but ends with `.css`.

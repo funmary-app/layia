@@ -35,6 +35,8 @@ floor 1 [Ground floor] {
 }
 ```
 
+<img src="./examples/library-1.svg" alt="" width="480" />
+
 Then read it. `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
 
 ```ts
@@ -67,7 +69,31 @@ import { format } from 'layia'
 writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
 ```
 
-The floors of a large building can have files of their own, as in `floor 1 from "1.layia"`. `listFiles` returns their paths, and `parse` and `check` take their texts:
+`draw` turns the map into SVG, with one drawing for each floor:
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('library.layia', 'utf8'))) {
+  writeFileSync(`library-${label}.svg`, svg)
+}
+```
+
+A `style` in the file contains CSS for the drawing. Kinds such as `.hall` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
+
+```text
+style {
+  .layia { --layia-floor: white }
+  .hall { fill: #dcebf5 }
+}
+```
+
+If the CSS is in a file of its own, name it in the map with `style from "map.css"`.
+
+> [!WARNING]
+> The SVG contains this CSS as it is, and CSS can load files from the network and change the page around the map. Show maps from people you do not trust in an `<img>` element, where a browser prevents both.
+
+The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
 
 ```ts
 import { listFiles } from 'layia'
@@ -90,14 +116,15 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 
 ### Command line
 
-`check` prints the errors and warnings of a building, and `format` writes files in the canonical style:
+`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
 
 ```sh
 npx layia check museum.layia
 npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
 ```
 
-`check` reads the files of the floors by itself. `format` only changes the files that you name.
+`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
 
@@ -120,7 +147,8 @@ In CI, `layia check --deny-warnings` also fails if there is a warning, and `layi
 - **Floors that share a plan.** `floor 3..10` describes eight floors at once.
 - **One file or many.** A building can be in one file, or each floor can have its own.
 - **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
-- **A command line.** `npx layia` finds mistakes and formats files.
+- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
+- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
 - **JavaScript and WebAssembly.** Both run the same parser and give the same results.
 
 ## Contributing

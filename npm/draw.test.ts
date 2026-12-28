@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { draw } from './draw'
 import { LayiaError } from './error'
@@ -204,4 +205,11 @@ describe('the styles of a drawing', () => {
       expect.objectContaining({ file: 'map.css', line: 2 }),
     )
   })
+})
+
+it('matches the example in the README', () => {
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+  const source = read('examples/library.layia')
+  expect(read('README.md')).toContain(source)
+  expect(draw(source).map(({ svg }) => svg)).toEqual([read('examples/library-1.svg')])
 })

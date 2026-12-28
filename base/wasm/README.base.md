@@ -37,25 +37,27 @@ def parse(text):
 | `add_file(path_length, length)` | Makes room for one of these files, and returns the address to write its path and then its text to. The next `source` removes all of them |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
 | `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
+| `draw()` | Draws a map of each floor, and returns the length of the outcome in bytes |
 | `format()` | Writes the text in the canonical style, and returns the length of the outcome in bytes |
 | `outcome()` | Returns the address of the outcome |
 | `memory` | The memory that both addresses are in |
 
-The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`, after `list_files()`, `{ "files": ["1.layia"] }`, and after `format()`, `{ "formatted": "..." }`. If there is a mistake, all of them give `{ "error": { "line": 4, "message": "..." } }`, with a `file` if it is in the file of a floor.
+The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`, after `draw()`, `{ "drawings": [{ "label": "1", "svg": "..." }] }`, after `list_files()`, `{ "files": ["1.layia"] }`, and after `format()`, `{ "formatted": "..." }`. If there is a mistake, all of them give `{ "error": { "line": 4, "message": "..." } }`, with a `file` if it is in one of the other files.
 :::
 :::kiritan{locale=ja}
 | エクスポート | 内容 |
 | --- | --- |
 | `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
 | `list_files()` | テキストが指す階のファイルと CSS ファイルを一覧にし、結果の長さをバイト数で返す |
-| `add_file(path_length, length)` | 階のファイルを 1 つ置く場所を用意し、アドレスを返す。そこにパスを書き、すぐ後ろにテキストを書く。次の `source` で、すべて取り除かれる |
+| `add_file(path_length, length)` | そのうちの 1 つを置く場所を用意し、アドレスを返す。そこにパスを書き、すぐ後ろにテキストを書く。次の `source` で、すべて取り除かれる |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
 | `check()` | テキストを検査し、結果の長さをバイト数で返す |
+| `draw()` | 階ごとの地図を描き、結果の長さをバイト数で返す |
 | `format()` | テキストを標準の書き方に整え、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
 | `memory` | 2 つのアドレスが指すメモリ |
 
-結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`list_files()` では `{ "files": ["1.layia"] }`、`format()` では `{ "formatted": "..." }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。階のファイルの間違いなら、`file` も付きます。
+結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`draw()` では `{ "drawings": [{ "label": "1", "svg": "..." }] }`、`list_files()` では `{ "files": ["1.layia"] }`、`format()` では `{ "formatted": "..." }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。`add_file` で渡したファイルの間違いなら、`file` も付きます。
 :::
 
 :::kiritan{locale=en}

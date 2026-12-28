@@ -87,6 +87,21 @@ style {
   .layia-name { font-family: serif }
 }
 ```
+
+The colors that a program uses on its own are in variables, which can be replaced one by one. This is also how a map gets other colors in a dark browser:
+
+```text
+style {
+  @media (prefers-color-scheme: dark) {
+    .layia {
+      --layia-background: #1b1a18;
+      --layia-floor: #2a2825;
+      --layia-room: #37342f;
+      --layia-text: #eee8df;
+    }
+  }
+}
+```
 :::
 :::kiritan{locale=ja}
 ## 使い方
@@ -123,6 +138,21 @@ CSS ファイルが使われるのは、`style` に書いたときだけです�
 ```text
 style {
   .layia-name { font-family: serif }
+}
+```
+
+プログラムが自分で決めた色は変数に入っているので、1 つずつ置き換えられます。ブラウザーがダークモードのときだけ、別の色にすることもできます。
+
+```text
+style {
+  @media (prefers-color-scheme: dark) {
+    .layia {
+      --layia-background: #1b1a18;
+      --layia-floor: #2a2825;
+      --layia-room: #37342f;
+      --layia-text: #eee8df;
+    }
+  }
 }
 ```
 :::

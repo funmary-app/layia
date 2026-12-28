@@ -570,6 +570,18 @@ floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
 | `.layia-door`、`.layia-window` | すべての扉、すべての窓 |
 | `.layia-name` | 部屋か点の名前 |
 
+プログラムが持つスタイルシートの色は、`.layia` に書いた次の変数から取るべきです (SHOULD)。`.layia { --layia-room: white }` と書くと、すべての部屋の色が一度に変わります。
+
+| 変数 | 色 |
+| --- | --- |
+| `--layia-background` | 地図の背景 |
+| `--layia-floor` | 輪郭の内側の階 |
+| `--layia-room` | 部屋 |
+| `--layia-wall` | 階と部屋のまわりの線 |
+| `--layia-door`、`--layia-window` | 扉、窓 |
+| `--layia-point` | 点 |
+| `--layia-text` | 名前 |
+
 この CSS は、プログラムが持つスタイルシートの後ろに置きます。詳細度が同じなら、この CSS が優先されます。利用者が CSS を差し替えたり、使わないようにしたりできてもかまいません。
 
 CSS からは、画像などのファイルをネットワークから読み込めます。また、Web ページに入れた CSS は、ページのほかの部分も変えます。信頼できない人の地図を描くプログラムは、どちらも防ぐべきです (SHOULD)。
