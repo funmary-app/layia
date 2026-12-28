@@ -66,6 +66,7 @@ fn Elements::take_kinds(self : Elements) -> Array[String] raise LayiaError {
 }
 
 ///|
+/// Raises an error that shows the right order if anything is left. Call it before a message about something missing, which may only be in the wrong place.
 fn Elements::finish(self : Elements) -> Unit raise LayiaError {
   if self.unread is [token, ..] {
     reject(

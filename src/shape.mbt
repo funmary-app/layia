@@ -1,6 +1,7 @@
 ///|
 fn Elements::take_position(self : Elements) -> Point raise LayiaError {
   if !self.take_keyword("at") {
+    self.finish()
     reject(self.line, "write the position, such as at 0,0")
   }
   let (x, y) = self.require(

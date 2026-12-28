@@ -10,6 +10,7 @@
 /// }
 /// ```
 pub fn parse(source : StringView) -> Building raise LayiaError {
+  reject_lone_surrogates(source)
   check_format(source)
   let statements = read_statements(source)
   guard statements is [first, ..] else {
@@ -59,9 +60,13 @@ fn check_format(source : StringView) -> Unit raise LayiaError {
       ['/', '/', .. rest] => continue rest.trim_start_by(c => c != '\n')
       [.. "format:", .. rest] => {
         let value = rest.trim_start_by(is_blank)
-        let after = value.trim_start_by(c => c is ('0'..<='9'))
-        let version = value.exact_view(end=value.length() - after.length())
-        if version.iter().any(c => c != '0') {
+        let digits = value.length() -
+          value.trim_start_by(c => c is ('0'..<='9')).length()
+        if value.exact_view(end=digits).iter().any(c => c != '0') {
+          let rest = value.trim_start_by(c => {
+            !(c is (' ' | '\t' | '\r' | '\n' | ';' | '/'))
+          })
+          let version = value.exact_view(end=value.length() - rest.length())
           reject(
             line,
             "format \{version} is not supported; this parser reads format 0",
