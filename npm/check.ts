@@ -1,8 +1,6 @@
 import { check as checkToOutcome } from '../_build/js/release/build/js/js.js'
-import { LayiaError, type Mistake } from './error'
+import { callParser } from './call-parser'
 import type { Warning } from './warning'
-
-type Outcome = { warnings: Warning[] } | { error: Mistake }
 
 /**
  * Finds what is probably a mistake in the text of a valid `.layia` file, such as rooms that overlap.
@@ -18,8 +16,5 @@ type Outcome = { warnings: Warning[] } | { error: Mistake }
  * warning.line // 4
  * warning.code // 'rooms-overlap'
  */
-export const check = (source: string, files: ReadonlyMap<string, string> = new Map()) => {
-  const outcome: Outcome = checkToOutcome(source, [...files.keys()], [...files.values()])
-  if ('error' in outcome) throw new LayiaError(outcome.error)
-  return outcome.warnings
-}
+export const check = (source: string, files?: ReadonlyMap<string, string>) =>
+  callParser<{ warnings: Warning[] }>(checkToOutcome, source, files).warnings

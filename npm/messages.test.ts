@@ -15,6 +15,17 @@ const errorOf = (source: string, files?: Map<string, string>) => {
 const onFloor = (statement: string) => `format: 0\nfloor 1 {\n  ${statement}\n}`
 
 describe('error messages', () => {
+  it.each([
+    ['ring at 0,0 9x9 each 51.428572deg { [1..7] }', 'this reaches 360.000004deg'],
+    ['row at 0,0 each 0.1x1 { [1..3]; skip to 0.1 }', 'the rooms already reach 0.3'],
+  ])('shows numbers without rounding errors for %s', (statement, message) => {
+    expect(errorOf(onFloor(statement)).message).toMatch(new RegExp(`${message}$`))
+  })
+
+  it.each([undefined, null, 5, new Uint8Array()])('says that %s is not a text', (source) => {
+    expect(() => parse(source as never)).toThrow(new TypeError('the source must be a string'))
+  })
+
   const room = '[NAME] #ID at X,Y turn ANGLE SHAPE .KIND'
 
   it.each([

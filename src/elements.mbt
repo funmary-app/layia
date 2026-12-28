@@ -12,7 +12,7 @@ fn Statement::elements(
   order : String,
 ) -> Elements raise LayiaError {
   self.reject_crowded()
-  { line: self.line, order, unread: self.tokens[:], }
+  { line: self.line, order, unread: self.tokens, }
 }
 
 ///|

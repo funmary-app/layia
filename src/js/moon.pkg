@@ -9,3 +9,5 @@ supported_targets = "js"
 options(
   link: { "js": { "format": "esm" } },
 )
+
+warnings = "+missing_doc+unnecessary_view_op"

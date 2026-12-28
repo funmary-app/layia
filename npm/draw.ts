@@ -1,5 +1,5 @@
 import { draw as drawToOutcome } from '../_build/js/release/build/js/js.js'
-import { LayiaError, type Mistake } from './error'
+import { callParser } from './call-parser'
 
 /** The map of one floor. */
 export type Drawing = {
@@ -9,8 +9,6 @@ export type Drawing = {
   /** An SVG document with the CSS of the file in it. */
   svg: string
 }
-
-type Outcome = { drawings: Drawing[] } | { error: Mistake }
 
 /**
  * Draws a map of each floor, in the order of the file.
@@ -25,8 +23,5 @@ type Outcome = { drawings: Drawing[] } | { error: Mistake }
  * const [ground] = draw('format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4\n}')
  * writeFileSync('ground.svg', ground.svg)
  */
-export const draw = (source: string, files: ReadonlyMap<string, string> = new Map()) => {
-  const outcome: Outcome = drawToOutcome(source, [...files.keys()], [...files.values()])
-  if ('error' in outcome) throw new LayiaError(outcome.error)
-  return outcome.drawings
-}
+export const draw = (source: string, files?: ReadonlyMap<string, string>) =>
+  callParser<{ drawings: Drawing[] }>(drawToOutcome, source, files).drawings

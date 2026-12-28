@@ -1,8 +1,6 @@
 import { parse as parseToOutcome } from '../_build/js/release/build/js/js.js'
 import type { Building } from './building'
-import { LayiaError, type Mistake } from './error'
-
-type Outcome = { building: Building } | { error: Mistake }
+import { callParser } from './call-parser'
 
 /**
  * Reads the text of a `.layia` file that describes a building.
@@ -15,8 +13,5 @@ type Outcome = { building: Building } | { error: Mistake }
  * const building = parse('format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4\n}')
  * building.floors[0].rooms[0].name // 'Lobby'
  */
-export const parse = (source: string, files: ReadonlyMap<string, string> = new Map()) => {
-  const outcome: Outcome = parseToOutcome(source, [...files.keys()], [...files.values()])
-  if ('error' in outcome) throw new LayiaError(outcome.error)
-  return outcome.building
-}
+export const parse = (source: string, files?: ReadonlyMap<string, string>) =>
+  callParser<{ building: Building }>(parseToOutcome, source, files).building
