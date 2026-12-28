@@ -52,7 +52,7 @@ pnpm install
 PR を出す前に、次の検査がすべて通ることを確かめてください。
 
 ```sh
-pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run docs:check
+pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run package:check && pnpm run docs:check
 ```
 
 ## 書き方の決まり

@@ -45,7 +45,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "node scripts/setup.js",
     "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
     "build": "npm run build:moonbit && tsdown && node scripts/write-third-party-licenses.js",
     "test": "npm run build:moonbit && moon test && vitest run",
@@ -62,7 +61,7 @@
     "docs:check": "kiritan verify && kiritan check",
     "package:check": "node scripts/check-package.js",
     "prepublishOnly": "npm run build",
-    "test:template": "node --test scripts/setup.test.js scripts/release/next-version.test.js",
+    "test:template": "node --test scripts/release/next-version.test.js",
     "release:version": "node scripts/release/next-version.js"
   },
   "devDependencies": {
