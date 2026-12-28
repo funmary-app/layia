@@ -209,7 +209,9 @@ describe('the styles of a drawing', () => {
 
 it('matches the example in the README', () => {
   const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
-  const source = read('examples/library.layia')
+  const source = read('examples/aquarium.layia')
   expect(read('README.md')).toContain(source)
-  expect(draw(source).map(({ svg }) => svg)).toEqual([read('examples/library-1.svg')])
+  expect(draw(source).map(({ svg }) => svg)).toEqual(
+    ['1', '2'].map((label) => read(`examples/aquarium-${label}.svg`)),
+  )
 })
