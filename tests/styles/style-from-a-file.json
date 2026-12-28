@@ -1,0 +1,12 @@
+{
+  "result": {
+    "styles": [
+      {
+        "file": "map.css"
+      },
+      {
+        "file": "../shared/map.css"
+      }
+    ]
+  }
+}

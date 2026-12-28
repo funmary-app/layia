@@ -1,0 +1,7 @@
+format: 0
+
+style {
+  .a { fill: red
+}
+
+floor 1

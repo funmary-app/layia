@@ -14,6 +14,7 @@ export type {
   Route,
   Side,
   Stop,
+  Style,
 } from './building'
 export { check } from './check'
 export { LayiaError } from './error'

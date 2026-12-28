@@ -1,7 +1,7 @@
 ///|
 /// Reads the text of a `.layia` file that describes a building.
 ///
-/// `files` has the texts of the files of its floors, if there are any. `list_files` returns their paths, which are the keys.
+/// `files` has the texts of the files of its floors, if there are any. `list_files` returns their paths, which are the keys. The CSS files are not needed.
 ///
 /// Raises a `LayiaError` with the number of the line for the first mistake that it finds.
 ///
@@ -36,12 +36,13 @@ pub fn parse(
   let scope = { ..scope, language, }
   let labels = Map([])
   let floors = []
+  let styles = []
   let written_routes = []
   for statement in others {
-    if statement.keyword() == "route" {
-      written_routes.push(statement)
-    } else {
-      scope.read_floors(statement, labels, floors)
+    match statement.keyword() {
+      "route" => written_routes.push(statement)
+      "style" => styles.push(scope.read_style(statement))
+      _ => scope.read_floors(statement, labels, floors)
     }
   }
   let routes = []
@@ -55,7 +56,7 @@ pub fn parse(
       routes.push(scope.read_route(statement, floors, ids))
     }
   }
-  { language, name, names, unit, floors, routes, custom, }
+  { language, name, names, unit, styles, floors, routes, custom, }
 }
 
 ///|
@@ -178,7 +179,7 @@ fn Scope::read_room(
   let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
   guard elements.take_name() is Some(written) else {
     match statement.keyword() {
-      "route" | "floor" as keyword =>
+      "route" | "floor" | "style" as keyword =>
         reject(
           line,
           "write \{keyword} in the file of the building and outside of all floors",

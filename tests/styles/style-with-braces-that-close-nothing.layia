@@ -1,0 +1,11 @@
+format: 0
+style {
+  @media print { .a { fill: none; } }
+  /* } " ' { */
+  .b::after { content: "}"; }
+  .c::after { content: '{ \' }'; }
+  .d\} { fill: url(https://example.com/a.svg#b) }
+  .e::after { content: "\
+  }"; }
+}
+floor 1

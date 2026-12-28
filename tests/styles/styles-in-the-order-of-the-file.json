@@ -1,0 +1,22 @@
+{
+  "result": {
+    "building": "Library",
+    "styles": [
+      {
+        "css": " .a { fill: red } "
+      },
+      {
+        "file": "map.css"
+      },
+      {
+        "css": " .b { fill: blue } "
+      }
+    ],
+    "floors": [
+      {
+        "label": "1",
+        "level": 1
+      }
+    ]
+  }
+}

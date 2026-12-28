@@ -4,9 +4,9 @@ import { LayiaError, type Mistake } from './error'
 type Outcome = { files: string[] } | { error: Mistake }
 
 /**
- * Lists the paths of the files that `parse` and `check` need in addition to the file of the building, each of them once.
+ * Lists the paths of the files that belong to the file of a building, each of them once. These are the files of floors, which `parse` and `check` need, and the CSS files.
  *
- * The paths are relative to that file.
+ * The paths are relative to the file of the building.
  *
  * Throws a {@link LayiaError} if it cannot read the statements of the file or a `floor` in it.
  *

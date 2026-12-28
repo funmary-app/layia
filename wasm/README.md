@@ -25,7 +25,7 @@ def parse(text):
 | Export | What it does |
 | --- | --- |
 | `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
-| `list_files()` | Lists the files of the floors in the text, and returns the length of the outcome in bytes |
+| `list_files()` | Lists the files of floors and the CSS files that the text refers to, and returns the length of the outcome in bytes |
 | `add_file(path_length, length)` | Makes room for one of these files, and returns the address to write its path and then its text to. The next `source` removes all of them |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
 | `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |

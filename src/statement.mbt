@@ -31,6 +31,8 @@ priv struct Statement {
   mut crowded : Token?
   /// `None` without braces, `Some([])` for `{}`.
   mut block : Array[Statement]?
+  /// What is between the braces of a `style`, which has no `block`.
+  mut css : StringView?
   /// The comments in the block, without those in the blocks inside it.
   comments : Array[Comment]
   /// The line of the `}`, or the line of the statement if it has no braces.
@@ -168,6 +170,12 @@ fn Reader::read_block(
           reject(self.line, "blocks can be \{MAX_DEPTH} deep at most")
         }
         self.rest = rest
+        if statement.keyword() == "style" {
+          statement.css = Some(self.read_css())
+          statement.end = self.line
+          position = AfterBlock
+          continue
+        }
         let outer = self.comments
         self.comments = statement.comments
         statement.block = Some(
@@ -190,6 +198,7 @@ fn Reader::read_block(
             tokens: [token],
             crowded: None,
             block: None,
+            css: None,
             comments: [],
             end: self.line,
           }
@@ -238,6 +247,75 @@ fn Reader::read_until(
           break start.exact_view(end~)
         }
       }
+    }
+  }
+}
+
+///|
+/// Reads CSS up to the `}` of its block. A `}` in a string, in a comment, or after a `\` closes nothing.
+fn Reader::read_css(self : Reader) -> StringView raise LayiaError {
+  let start = self.rest
+  let opened_at = self.line
+  let mut depth = 0
+  let mut unclosed = None
+  for ;; {
+    match (unclosed, self.rest) {
+      (Some(line), []) => reject(line, "this comment is never closed")
+      (None, []) => reject(opened_at, "this { is never closed")
+      (Some(_), ['*', '/', .. rest]) => {
+        self.rest = rest
+        unclosed = None
+      }
+      (None, ['/', '*', .. rest]) => {
+        self.rest = rest
+        unclosed = Some(self.line)
+      }
+      (None, ['"' | '\'' as quote, .. rest]) => {
+        self.rest = rest
+        self.skip_css_string(quote)
+      }
+      (None, ['\\', escaped, .. rest]) if !(escaped is ('\r' | '\n')) =>
+        self.rest = rest
+      (None, ['}', .. rest]) => {
+        let end = start.length() - self.rest.length()
+        self.rest = rest
+        if depth == 0 {
+          break start.exact_view(end~)
+        }
+        depth -= 1
+      }
+      (_, [character, .. rest]) => {
+        self.rest = rest
+        if character == '\n' {
+          self.line += 1
+        } else if character == '{' && unclosed is None {
+          depth += 1
+        }
+      }
+    }
+  }
+}
+
+///|
+/// Skips the rest of a string in CSS, where a `\` at the end of a line continues the string on the next one.
+fn Reader::skip_css_string(
+  self : Reader,
+  quote : Char,
+) -> Unit raise LayiaError {
+  for ;; {
+    match self.rest {
+      ['\\', '\r', '\n', .. rest] | ['\\', '\n', .. rest] => {
+        self.rest = rest
+        self.line += 1
+      }
+      ['\\', escaped, .. rest] if escaped != '\r' => self.rest = rest
+      [character, .. rest] if !(character is ('\r' | '\n')) => {
+        self.rest = rest
+        if character == quote {
+          break
+        }
+      }
+      _ => reject(self.line, "the string is not closed on this line")
     }
   }
 }

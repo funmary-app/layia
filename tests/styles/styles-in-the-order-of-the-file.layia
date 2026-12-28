@@ -1,0 +1,5 @@
+format: 0
+building: "Library"
+style { .a { fill: red } }; style from "map.css"
+floor 1
+style{ .b { fill: blue } } // last

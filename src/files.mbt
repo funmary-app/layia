@@ -1,5 +1,5 @@
 ///|
-/// The files of the floors, by the paths in the file of the building.
+/// The files that belong to the file of a building, by the paths in it.
 priv struct FloorFiles {
   texts : Map[String, String]
   /// Floors can share a file, so each one is only read once.
@@ -7,7 +7,7 @@ priv struct FloorFiles {
 }
 
 ///|
-/// Lists the paths of all files that `parse` and `check` need in addition to the file of the building, each of them once.
+/// Lists the paths of all files that belong to the file of a building, each of them once. These are the files of floors and the CSS files.
 ///
 /// The paths are relative to that file.
 ///
@@ -22,13 +22,21 @@ pub fn list_files(source : StringView) -> Array[String] raise LayiaError {
   let paths = []
   let seen = Map([])
   for statement in read_file(source) {
+    if statement.keyword() == "style" {
+      if scope.read_style(statement).source is File(path) && is_new(seen, path) {
+        paths.push(path)
+      }
+      continue
+    }
     if statement.keyword() != "floor" {
       continue
     }
     let { labels, path, .. } = scope.read_floor_header(statement)
     guard path is Some(path) else { continue }
     for label in labels {
-      let path = scope.on_floor(label).resolve_path(path, statement.line)
+      let path = scope
+        .on_floor(label)
+        .resolve_path(path, ".layia", statement.line)
       if is_new(seen, path) {
         paths.push(path)
       }
@@ -91,13 +99,14 @@ fn FloorFiles::contents(
 fn Scope::resolve_path(
   self : Scope,
   written : StringView,
+  extension : String,
   line : Int32,
 ) -> String raise LayiaError {
   let path = self.resolve_text(written, line)
-  if !is_layia_path(path) {
+  if !is_path(path, extension) {
     reject(
       line,
-      "\"\{path}\" is not the path of a .layia file, such as \"main.layia\" or \"../north/main.layia\"",
+      "\"\{path}\" is not the path of a \{extension} file, such as \"main\{extension}\" or \"../north/main\{extension}\"",
     )
   }
   path

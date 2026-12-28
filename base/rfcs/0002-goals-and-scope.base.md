@@ -135,6 +135,7 @@ The first version of the format covers everything listed above. The core syntax,
 - The height of ramps and sloped floors
 - Names in more than one language
 - A file of its own for each floor, so that large buildings do not need one long file
+- CSS for programs that draw the map, in the file or in one of its own
 
 The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
 :::
@@ -150,6 +151,7 @@ The first version is not final until all of them are part of it. Until then, fil
 - スロープや傾いた床の高さ
 - 複数の言語での名前
 - 階ごとのファイル。大きい建物を 1 つの長いファイルに書かなくて済むようにする
+- 地図を描くプログラムのための CSS。ファイルの中にも、別のファイルにも書けるようにする
 
 これらがすべて入るまで、最初のバージョンは確定しません。それまでのファイルでは形式のバージョン 0 を使い、互換性のない変更をする場合があります。ファイルにバージョンを書く方法は RFC 0003 で定めます。
 :::
@@ -159,7 +161,7 @@ The first version is not final until all of them are part of it. Until then, fil
 
 - **Design or construction drawings.** Wall thickness, structure, materials, and the exact dimensions needed to build something are out of scope.
 - **Geographic data.** LAYIA uses the building's own coordinates, not latitude and longitude.
-- **Appearance.** The format says that a room is a classroom, not that it is blue. Colors, fonts, line widths, and the placement of labels belong to the program that draws the map.
+- **Appearance.** The format says that a room is a classroom, not that it is blue. It has no keys for colors, fonts, or line widths. An author can add [CSS](0016-styles.md) for them, but the rest of the file does not depend on it, and a program can use its own. The placement of labels belongs to the program that draws the map.
 - **Places without a building.** A park with no building is out of scope. Courtyards and yards that belong to a building are covered.
 - **Programming.** There are no conditions, no functions, and no variables that authors name themselves, and later versions will not add them. The format may have shorthand for repetition, such as a run of numbered rooms or one plan shared by several floors. In a shared plan, `{floor}` stands for the label of each floor. It is the only placeholder, and a later RFC defines how it is written. Reading a file never means running a program.
 :::
@@ -168,7 +170,7 @@ The first version is not final until all of them are part of it. Until then, fil
 
 - **設計や施工の図面。** 壁の厚さ、構造、材料、建てるために必要な正確な寸法は対象外です。
 - **地理データ。** LAYIA では、緯度と経度ではなく建物の中だけで使う座標を使います。
-- **見た目。** 形式で表すのは、部屋が教室であることまでです。それを青く塗るかどうかは表しません。色、フォント、線の太さ、文字の位置は、地図を描くプログラムが決めます。
+- **見た目。** 形式で表すのは、部屋が教室であることまでです。それを青く塗るかどうかは表しません。色、フォント、線の太さを書くキーもありません。書き手は、そのための [CSS](0016-styles.md) を足せます。ただし、ファイルのほかの部分は CSS に左右されず、プログラムは自分の CSS を使ってもかまいません。文字の位置は、地図を描くプログラムが決めます。
 - **建物のない場所。** 建物のない公園などは対象外です。中庭や、建物に付属する庭は書けます。
 - **プログラミング。** 条件、関数、書き手が自分で名前を付ける変数はありません。あとのバージョンでも足しません。番号の続く部屋や、複数の階に共通する間取りのような繰り返しは、短く書く方法を用意するかもしれません。共通の間取りの中では、`{floor}` がそれぞれの階の記号を表します。このように置き換わるものは `{floor}` だけで、書き方はあとの RFC で定めます。ファイルを読むためにプログラムを実行することはありません。
 :::

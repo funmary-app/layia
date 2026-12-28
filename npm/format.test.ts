@@ -142,6 +142,11 @@ floor 1 {
       floor(`[A] #a at 0,0 { pass: 'down','up' }`),
       floor('  [A] #a at 0,0 { pass: "up", "down" }'),
     ],
+    [
+      'leaves CSS as it is',
+      "format:0\r\nstyle   {\r\n.a{ fill:red }  \r\n\r\n\r\n  /* } */}  //c\r\nstyle  from  'a.css'; style{}\r\nfloor 1",
+      'format: 0\nstyle {\n.a{ fill:red }  \n\n\n  /* } */}  //c\nstyle from "a.css"\nstyle {}\nfloor 1\n',
+    ],
     ['removes a byte order mark', '\u{FEFF}format: 0', 'format: 0\n'],
   ])('%s', (_, source, expected) => {
     expect(format(source)).toBe(expected)

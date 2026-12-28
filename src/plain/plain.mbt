@@ -84,11 +84,21 @@ fn building(building : @layia.Building) -> Plain {
         Some(unit) => [("unit", Number(unit))]
         None => []
       },
+      ("styles", List(building.styles.map(style))),
       ("floors", List(building.floors.map(floor))),
       ("routes", List(building.routes.map(route))),
       ("custom", custom(building.custom)),
     ],
   )
+}
+
+///|
+fn style(style : @layia.Style) -> Plain {
+  let source = match style.source {
+    Css(css) => ("css", Text(css))
+    File(path) => ("file", Text(path))
+  }
+  Record([source, ("line", int(style.line))])
 }
 
 ///|

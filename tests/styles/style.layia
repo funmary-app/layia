@@ -1,0 +1,6 @@
+format: 0
+
+style {
+  .hall { fill: #cde }
+  #lobby { stroke: red; }
+}

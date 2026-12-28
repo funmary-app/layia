@@ -1,0 +1,9 @@
+{
+  "result": {
+    "styles": [
+      {
+        "css": "\n  .hall { fill: #cde }\n  #lobby { stroke: red; }\n"
+      }
+    ]
+  }
+}

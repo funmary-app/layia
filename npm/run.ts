@@ -12,7 +12,7 @@ const help = `Usage: layia check [--deny-warnings] FILE...
 
 Commands:
   check   Report errors and warnings in the files of buildings. The files of
-          their floors are read too.
+          their floors are read too, and CSS files have to exist.
   format  Write files again in the canonical style. This works for the files of
           buildings and of floors.
 
@@ -70,14 +70,14 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     }
   }
 
-  const readFloor = (path: string, file: string) => {
-    const floor = join(dirname(path), file)
-    if (![dirname(path), '.'].some((folder) => isInside(folder, floor))) {
+  const readPart = (path: string, file: string) => {
+    const part = join(dirname(path), file)
+    if (![dirname(path), '.'].some((folder) => isInside(folder, part))) {
       throw new FileError(
         `${path}: error: ${file} is outside of the current folder; run layia in a folder that contains both files`,
       )
     }
-    return read(floor)
+    return read(part)
   }
 
   /** Runs `work` for each file, and turns a mistake in one of them into a line of `stream`. */
@@ -111,8 +111,8 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     check: (paths: string[], { deniesWarnings }: { deniesWarnings: boolean }) =>
       forEachFile(paths, 'output', (path) => {
         const source = read(path)
-        const floors = new Map(listFiles(source).map((file) => [file, readFloor(path, file)]))
-        const warnings = check(source, floors)
+        const files = new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
+        const warnings = check(source, files)
         const lines = warnings.map(({ file, line, code, message }) => {
           const place = file === undefined ? path : join(dirname(path), file)
           return `${place}:${line}: warning: ${message} (${code})\n`

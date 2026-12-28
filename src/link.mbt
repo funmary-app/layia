@@ -11,7 +11,7 @@ fn Property::link(self : Property) -> Link raise LayiaError {
         "\{self.key} takes the file of another building, and optionally a room in it, such as \"main.layia\" 3#bridge",
       )
   }
-  let file = self.scope.resolve_path(written, self.line)
+  let file = self.scope.resolve_path(written, ".layia", self.line)
   match stop {
     Some((label, id)) =>
       {
@@ -28,13 +28,15 @@ fn Property::link(self : Property) -> Link raise LayiaError {
 
 ///|
 /// Accepts paths that mean the same on every system, relative to the file that they are written in.
-fn is_layia_path(path : StringView) -> Bool {
-  guard path is [.. "../", .. rest] else { return is_path_downward(path) }
-  is_layia_path(rest)
+fn is_path(path : StringView, extension : String) -> Bool {
+  guard path is [.. "../", .. rest] else {
+    return is_path_downward(path, extension)
+  }
+  is_path(rest, extension)
 }
 
 ///|
-fn is_path_downward(path : StringView) -> Bool {
+fn is_path_downward(path : StringView, extension : String) -> Bool {
   if path
     .iter()
     .any(c => {
@@ -51,7 +53,8 @@ fn is_path_downward(path : StringView) -> Bool {
         }
         continue rest
       }
-      None => break rest is [_, .., '.', 'l', 'a', 'y', 'i', 'a']
+      None =>
+        break rest.has_suffix(extension) && rest.length() > extension.length()
     }
   }
 }

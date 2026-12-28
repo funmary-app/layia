@@ -202,6 +202,21 @@ pub(all) struct Route {
 }
 
 ///|
+/// CSS for programs that draw the building. The parser does not check it.
+pub(all) struct Style {
+  source : StyleSource
+  line : Int32
+}
+
+///|
+pub(all) enum StyleSource {
+  /// The text between the braces, in which every line ends with a line feed.
+  Css(String)
+  /// The path of a CSS file, relative to the file of the building. The parser does not open it, so it may not exist.
+  File(String)
+}
+
+///|
 pub(all) struct Building {
   /// The language tag of all names and texts without one of their own.
   language : String?
@@ -210,6 +225,8 @@ pub(all) struct Building {
   names : Array[(String, String)]
   /// The length of 1 in meters. Without it, the file only gives proportions.
   unit : Double?
+  /// Where two of them disagree, the later one counts, as in CSS.
+  styles : Array[Style]
   floors : Array[Floor]
   routes : Array[Route]
   custom : Array[(String, Custom)]
