@@ -17,6 +17,7 @@ export type {
   Style,
 } from './building'
 export { check } from './check'
+export { type Drawing, draw } from './draw'
 export { LayiaError } from './error'
 export { format } from './format'
 export { listFiles } from './list-files'

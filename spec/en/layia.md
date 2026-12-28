@@ -570,6 +570,18 @@ A program that uses the CSS SHOULD draw SVG, or something with the same CSS prop
 | `.layia-door`, `.layia-window` | Every door, every window |
 | `.layia-name` | The name of a room or a point |
 
+The program's own style sheet SHOULD take its colors from these variables on `.layia`, so that `.layia { --layia-room: white }` changes all rooms at once:
+
+| Variable | Color |
+| --- | --- |
+| `--layia-background` | Behind the map |
+| `--layia-floor` | The floor, inside its outline |
+| `--layia-room` | The rooms |
+| `--layia-wall` | The lines around the floor and the rooms |
+| `--layia-door`, `--layia-window` | The doors, the windows |
+| `--layia-point` | The points |
+| `--layia-text` | The names |
+
 The CSS comes after the program's own style sheet, so that it wins with the same specificity. A program can let its user replace the CSS or turn it off.
 
 CSS can load images and other files from the network, and CSS inside a web page also changes the rest of the page. A program that draws maps from people it does not trust SHOULD prevent both.

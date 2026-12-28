@@ -1,29 +1,35 @@
-import { readFileSync, writeFileSync } from 'node:fs'
-import { dirname, isAbsolute, join, relative, sep } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { type ParseArgsOptionsConfig, parseArgs } from 'node:util'
 import { version } from '../package.json'
 import { check } from './check'
+import { draw } from './draw'
 import { LayiaError } from './error'
 import { format } from './format'
 import { listFiles } from './list-files'
 
 const help = `Usage: layia check [--deny-warnings] FILE...
        layia format [--check] FILE...
+       layia draw [--output FOLDER] FILE...
 
 Commands:
   check   Report errors and warnings in the files of buildings. The files of
           their floors are read too, and CSS files have to exist.
   format  Write files again in the canonical style. This works for the files of
           buildings and of floors.
+  draw    Draw each floor of buildings as an SVG file. Floor 1 of museum.layia
+          becomes museum-1.svg.
 
 Options:
   --deny-warnings  Exit with 1 if there is a warning, not only for errors
   --check          Only list the files that are not formatted, and exit with 1
                    if there are any
+  --output FOLDER  Where to write the SVG files, instead of the current folder
   -h, --help       Show this text
   -v, --version    Show the version
 
-FILE can be - for the standard input. format then writes to the standard output.
+FILE can be - for the standard input. format then writes to the standard output,
+and draw starts the names of its files with map.
 
 Exit status: 0 without problems, 1 with problems in a file, 2 if the command is
 written wrong.
@@ -80,6 +86,9 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     return read(part)
   }
 
+  const readParts = (path: string, source: string) =>
+    new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
+
   /** Runs `work` for each file, and turns a mistake in one of them into a line of `stream`. */
   const forEachFile = (
     files: string[],
@@ -111,8 +120,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     check: (paths: string[], { deniesWarnings }: { deniesWarnings: boolean }) =>
       forEachFile(paths, 'output', (path) => {
         const source = read(path)
-        const files = new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
-        const warnings = check(source, files)
+        const warnings = check(source, readParts(path, source))
         const lines = warnings.map(({ file, line, code, message }) => {
           const place = file === undefined ? path : join(dirname(path), file)
           return `${place}:${line}: warning: ${message} (${code})\n`
@@ -135,6 +143,26 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
         writeFileSync(path, formatted)
         return { ...success, output: `${path}: formatted\n` }
       }),
+
+    draw: (paths: string[], { folder }: { folder: string }) => {
+      // Windows and macOS see names that only differ in their case as the same file.
+      const written = new Set<string>()
+      return forEachFile(paths, 'errors', (path) => {
+        const source = read(path)
+        const name = path === '-' ? 'map' : basename(path, '.layia')
+        const drawings = draw(source, readParts(path, source)).map(({ label, svg }) => {
+          const target = join(folder, `${name}-${label}.svg`)
+          if (written.has(target.toLowerCase())) {
+            throw new FileError(`${path}: error: two drawings would be written to ${target}`)
+          }
+          written.add(target.toLowerCase())
+          return { target, svg }
+        })
+        mkdirSync(folder, { recursive: true })
+        for (const { target, svg } of drawings) writeFileSync(target, svg)
+        return { ...success, output: drawings.map(({ target }) => `${target}: drawn\n`).join('') }
+      })
+    },
   }
 }
 
@@ -157,6 +185,11 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
       if (values.help) return showHelp
       return commands.format(positionals, { onlyChecks: values.check === true })
     }
+    case 'draw': {
+      const { values, positionals } = parseOptions(args, { output: { type: 'string' } })
+      if (values.help) return showHelp
+      return commands.draw(positionals, { folder: values.output ?? '.' })
+    }
     case '-h':
     case '--help':
       return showHelp
@@ -164,7 +197,7 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
     case '--version':
       return { ...success, output: `${version}\n` }
     case undefined:
-      throw new UsageError('name a command, check or format')
+      throw new UsageError('name a command: check, format, or draw')
     default:
       throw new UsageError(`there is no command ${command}`)
   }

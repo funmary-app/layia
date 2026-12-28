@@ -986,6 +986,18 @@ A program that uses the CSS SHOULD draw SVG, or something with the same CSS prop
 | `.layia-door`, `.layia-window` | Every door, every window |
 | `.layia-name` | The name of a room or a point |
 
+The program's own style sheet SHOULD take its colors from these variables on `.layia`, so that `.layia { --layia-room: white }` changes all rooms at once:
+
+| Variable | Color |
+| --- | --- |
+| `--layia-background` | Behind the map |
+| `--layia-floor` | The floor, inside its outline |
+| `--layia-room` | The rooms |
+| `--layia-wall` | The lines around the floor and the rooms |
+| `--layia-door`, `--layia-window` | The doors, the windows |
+| `--layia-point` | The points |
+| `--layia-text` | The names |
+
 The CSS comes after the program's own style sheet, so that it wins with the same specificity. A program can let its user replace the CSS or turn it off.
 
 CSS can load images and other files from the network, and CSS inside a web page also changes the rest of the page. A program that draws maps from people it does not trust SHOULD prevent both.
@@ -1174,6 +1186,18 @@ floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
 | `.layia-point` | すべての点 |
 | `.layia-door`、`.layia-window` | すべての扉、すべての窓 |
 | `.layia-name` | 部屋か点の名前 |
+
+プログラムが持つスタイルシートの色は、`.layia` に書いた次の変数から取るべきです (SHOULD)。`.layia { --layia-room: white }` と書くと、すべての部屋の色が一度に変わります。
+
+| 変数 | 色 |
+| --- | --- |
+| `--layia-background` | 地図の背景 |
+| `--layia-floor` | 輪郭の内側の階 |
+| `--layia-room` | 部屋 |
+| `--layia-wall` | 階と部屋のまわりの線 |
+| `--layia-door`、`--layia-window` | 扉、窓 |
+| `--layia-point` | 点 |
+| `--layia-text` | 名前 |
 
 この CSS は、プログラムが持つスタイルシートの後ろに置きます。詳細度が同じなら、この CSS が優先されます。利用者が CSS を差し替えたり、使わないようにしたりできてもかまいません。
 

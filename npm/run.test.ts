@@ -1,4 +1,12 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -149,6 +157,61 @@ describe('layia format', () => {
       hasProblem: false,
     })
     expect(runWith(['format', '-'], tidy)).toEqual({ output: tidy, errors: '', hasProblem: false })
+  })
+})
+
+describe('layia draw', () => {
+  it('writes a file for each floor, with the floors and the CSS from other files', () => {
+    writeFileSync(
+      'main.layia',
+      'format: 0\nstyle from "map.css"\nfloor B1\nfloor 1 from "1.layia"\n',
+    )
+    writeFileSync('map.css', '.hall { fill: red }')
+    writeFileSync('1.layia', 'format: 0\n[Lobby] at 0,0 9x9\n')
+    expect(runWith(['draw', 'main.layia'])).toEqual({
+      output: 'main-B1.svg: drawn\nmain-1.svg: drawn\n',
+      errors: '',
+      hasProblem: false,
+    })
+    const svg = readFileSync('main-1.svg', 'utf8')
+    expect(svg).toContain('.hall { fill: red }')
+    expect(svg).toContain('Lobby')
+  })
+
+  it('writes to the folder after --output, also if it does not exist', () => {
+    writeFileSync('floors/main.layia', 'format: 0\nfloor 1\n')
+    const { output } = runWith(['draw', '--output', 'out/svg', 'floors/main.layia'])
+    expect(output).toBe(`${join('out', 'svg', 'main-1.svg')}: drawn\n`)
+    expect(readdirSync('out/svg')).toEqual(['main-1.svg'])
+  })
+
+  it('writes nothing for a building with a mistake', () => {
+    writeFileSync('main.layia', 'format: 0\nfloor 1\nfloor 2 from "2.layia"\n')
+    writeFileSync('2.layia', 'format: 0\n[A] at 0\n')
+    const { output, errors, hasProblem } = runWith(['draw', '--output', 'out', 'main.layia'])
+    expect(output).toBe('')
+    expect(errors).toMatch(/^2\.layia:2: error: /)
+    expect(hasProblem).toBe(true)
+    expect(existsSync('out')).toBe(false)
+  })
+
+  it.each([
+    ['floors', ['main.layia']],
+    ['buildings', ['main.layia', 'floors/MAIN.layia']],
+  ])('does not write two %s to the same file', (_, files) => {
+    writeFileSync('main.layia', 'format: 0\nfloor A { level: 1 }\n')
+    if (files.length === 1) {
+      writeFileSync('main.layia', 'format: 0\nfloor A { level: 1 }\nfloor a { level: 2 }\n')
+    }
+    writeFileSync('floors/MAIN.layia', 'format: 0\nfloor a { level: 2 }\n')
+    const { errors, hasProblem } = runWith(['draw', '--output', 'out', ...files])
+    expect(errors).toMatch(/: error: two drawings would be written to /)
+    expect(hasProblem).toBe(true)
+  })
+
+  it('reads the standard input', () => {
+    expect(runWith(['draw', '-'], 'format: 0\nfloor 1').output).toBe('map-1.svg: drawn\n')
+    expect(existsSync('map-1.svg')).toBe(true)
   })
 })
 

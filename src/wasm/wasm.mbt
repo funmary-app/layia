@@ -21,7 +21,7 @@ extern "wasm" fn address_of_outcome(bytes : Bytes) -> Int32 =
   #|(func (param i32) (result i32) (local.get 0))
 
 ///|
-/// Makes room for the UTF-8 text of the file of a building and returns the address to write it to. Forgets all files of floors.
+/// Makes room for the UTF-8 text of the file of a building and returns the address to write it to. Forgets all other files.
 #export_name("source")
 pub fn allocate_source(length : Int32) -> Int32 {
   source.val = FixedArray::make(length, b'\x00')
@@ -30,7 +30,7 @@ pub fn allocate_source(length : Int32) -> Int32 {
 }
 
 ///|
-/// Makes room for the path and the text of the file of a floor, both in UTF-8. Returns the address to write them to, one directly after the other.
+/// Makes room for the path and the text of the file of a floor or of a CSS file, both in UTF-8. Returns the address to write them to, one directly after the other.
 #export_name("add_file")
 pub fn allocate_file(path_length : Int32, text_length : Int32) -> Int32 {
   let bytes = FixedArray::make(path_length + text_length, b'\x00')
@@ -50,6 +50,13 @@ pub fn parse() -> Int32 {
 #export_name("check")
 pub fn check() -> Int32 {
   keep_outcome(source => @plain.check(source, decode_files()))
+}
+
+///|
+/// Draws a map of each floor of the text at `source` and returns the length of the outcome in bytes.
+#export_name("draw")
+pub fn draw() -> Int32 {
+  keep_outcome(source => @plain.draw(source, decode_files()))
 }
 
 ///|

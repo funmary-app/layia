@@ -57,6 +57,8 @@ floor 1 [Ground floor] {
 }
 ```
 
+<img src="./examples/library-1.svg" alt="" width="480" />
+
 :::kiritan{locale=en}
 Then read it. `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
 :::
@@ -110,10 +112,53 @@ writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
 ```
 
 :::kiritan{locale=en}
-The floors of a large building can have files of their own, as in `floor 1 from "1.layia"`. `listFiles` returns their paths, and `parse` and `check` take their texts:
+`draw` turns the map into SVG, with one drawing for each floor:
 :::
 :::kiritan{locale=ja}
-大きい建物では、`floor 1 from "1.layia"` のように、階ごとのファイルに分けられます。`listFiles` がそのパスを返すので、読み込んだテキストを `parse` や `check` に渡します。
+`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
+:::
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('library.layia', 'utf8'))) {
+  writeFileSync(`library-${label}.svg`, svg)
+}
+```
+
+:::kiritan{locale=en}
+A `style` in the file contains CSS for the drawing. Kinds such as `.hall` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
+
+```text
+style {
+  .layia { --layia-floor: white }
+  .hall { fill: #dcebf5 }
+}
+```
+
+If the CSS is in a file of its own, name it in the map with `style from "map.css"`.
+
+> [!WARNING]
+> The SVG contains this CSS as it is, and CSS can load files from the network and change the page around the map. Show maps from people you do not trust in an `<img>` element, where a browser prevents both.
+
+The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
+:::
+:::kiritan{locale=ja}
+ファイルに `style` を書くと、図に使う CSS を入れられます。`.hall` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
+
+```text
+style {
+  .layia { --layia-floor: white }
+  .hall { fill: #dcebf5 }
+}
+```
+
+CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指します。
+
+> [!WARNING]
+> SVG には、この CSS がそのまま入ります。CSS からは、ネットワークのファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
+
+大きい建物では、`floor 1 from "1.layia"` のように、階も別のファイルに分けられます。`listFiles` がこれらのファイルのパスをすべて返すので、読み込んだテキストを `parse`、`check`、`draw` に渡します。
 :::
 
 ```ts
@@ -148,26 +193,27 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 :::kiritan{locale=en}
 ### Command line
 
-`check` prints the errors and warnings of a building, and `format` writes files in the canonical style:
+`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
 :::
 :::kiritan{locale=ja}
 ### コマンドラインで使う
 
-`check` は建物のエラーと警告を表示し、`format` はファイルを標準の書き方に整えて上書きします。
+`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
 :::
 
 ```sh
 npx layia check museum.layia
 npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
 ```
 
 :::kiritan{locale=en}
-`check` reads the files of the floors by itself. `format` only changes the files that you name.
+`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
 :::
 :::kiritan{locale=ja}
-`check` は階のファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
+`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
 :::
@@ -206,7 +252,8 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 - **Floors that share a plan.** `floor 3..10` describes eight floors at once.
 - **One file or many.** A building can be in one file, or each floor can have its own.
 - **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
-- **A command line.** `npx layia` finds mistakes and formats files.
+- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
+- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
 - **JavaScript and WebAssembly.** Both run the same parser and give the same results.
 :::
 :::kiritan{locale=ja}
@@ -221,7 +268,8 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
 - **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
 - **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
-- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整えられます。
+- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
+- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
 - **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
 :::
 

@@ -56,6 +56,21 @@ style {
 }
 ```
 
+プログラムが自分で決めた色は変数に入っているので、1 つずつ置き換えられます。ブラウザーがダークモードのときだけ、別の色にすることもできます。
+
+```text
+style {
+  @media (prefers-color-scheme: dark) {
+    .layia {
+      --layia-background: #1b1a18;
+      --layia-floor: #2a2825;
+      --layia-room: #37342f;
+      --layia-text: #eee8df;
+    }
+  }
+}
+```
+
 ## 仕様
 
 [仕様](../../spec/ja/layia.md)に「スタイル」の章を加えます。CSS ファイルのパスは、`.css` で終わるほかは、ほかのパスと同じ決まりに従います。

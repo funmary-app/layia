@@ -1,0 +1,7 @@
+format: 0
+building: "Example Library"
+
+floor 1 [Ground floor] {
+  [Reading room] at 0,0 12x8 .hall { alias: "Study room" }
+  [Main entrance] at 6,8 .entrance
+}

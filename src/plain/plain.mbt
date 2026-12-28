@@ -46,6 +46,29 @@ pub fn format(source : StringView) -> Plain {
 }
 
 ///|
+/// Returns `{ drawings }`, or an error like `parse`.
+pub fn draw(source : StringView, files : Map[String, String]) -> Plain {
+  Record([
+    (
+      "drawings",
+      List(
+        @layia.draw(@layia.parse(source, files~), files~).map(drawing => {
+          Record(
+            [
+              ("label", Text(drawing.label)),
+              ..optional("name", drawing.name),
+              ("svg", Text(drawing.svg)),
+            ],
+          )
+        }),
+      ),
+    ),
+  ]) catch {
+    LayiaError(file~, line~, message~) => error(file, line, message)
+  }
+}
+
+///|
 pub fn error(file : String?, line : Int32, message : String) -> Plain {
   Record([
     (

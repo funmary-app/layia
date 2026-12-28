@@ -35,6 +35,8 @@ floor 1 [Ground floor] {
 }
 ```
 
+<img src="./examples/library-1.svg" alt="" width="480" />
+
 書いたテキストを `parse` に渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
 
 ```ts
@@ -67,7 +69,31 @@ import { format } from 'layia'
 writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
 ```
 
-大きい建物では、`floor 1 from "1.layia"` のように、階ごとのファイルに分けられます。`listFiles` がそのパスを返すので、読み込んだテキストを `parse` や `check` に渡します。
+`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('library.layia', 'utf8'))) {
+  writeFileSync(`library-${label}.svg`, svg)
+}
+```
+
+ファイルに `style` を書くと、図に使う CSS を入れられます。`.hall` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
+
+```text
+style {
+  .layia { --layia-floor: white }
+  .hall { fill: #dcebf5 }
+}
+```
+
+CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指します。
+
+> [!WARNING]
+> SVG には、この CSS がそのまま入ります。CSS からは、ネットワークのファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
+
+大きい建物では、`floor 1 from "1.layia"` のように、階も別のファイルに分けられます。`listFiles` がこれらのファイルのパスをすべて返すので、読み込んだテキストを `parse`、`check`、`draw` に渡します。
 
 ```ts
 import { listFiles } from 'layia'
@@ -90,14 +116,15 @@ parse(source, files)
 
 ### コマンドラインで使う
 
-`check` は建物のエラーと警告を表示し、`format` はファイルを標準の書き方に整えて上書きします。
+`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
 
 ```sh
 npx layia check museum.layia
 npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
 ```
 
-`check` は階のファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
+`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
 
@@ -120,7 +147,8 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
 - **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
 - **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
-- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整えられます。
+- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
+- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
 - **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
 
 ## 開発に参加する
