@@ -4,7 +4,14 @@
       {
         "label": "1",
         "level": 1,
-        "rooms": [{ "name": "A", "at": [0, 0], "custom": { "x-level": "x", "x-alt": 0.5 } }],
+        "rooms": [
+          {
+            "name": "A",
+            "at": [0, 0],
+            "between": ["floor"],
+            "custom": { "x-level": "x", "x-alt": 0.5 }
+          }
+        ],
         "custom": { "x-format": 9 }
       }
     ],

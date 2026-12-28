@@ -1,0 +1,9 @@
+format: 0
+floor 1 { [Up] #up at 0,0 2x2 { pass: "up" }; [Lobby] #lobby at 4,0 2x2 }
+floor 2 { [Up] #up at 0,0 2x2; [Down] #down at 2,0 2x2; [Cafe] #cafe at 4,0 2x2 }
+floor 3 { [Down] #down at 2,0 2x2 { pass: "down" }; [Loft] #loft at 4,0 2x2 }
+route [1#lobby 2#cafe] 1#lobby 2#cafe
+route [2#cafe 1#lobby] 2#cafe 1#lobby
+route [3#loft 2#cafe] 3#loft 2#cafe
+route [2#cafe 3#loft] 2#cafe 3#loft
+route [1#up #lobby] 1#up #lobby

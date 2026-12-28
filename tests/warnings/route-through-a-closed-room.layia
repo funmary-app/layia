@@ -1,0 +1,16 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4
+  [Class] #class at 4,0 4x4 {
+    pass: "none"
+    [Desk] #desk at 1,1 1x1
+  }
+  [B] #b at 8,0 4x4
+  door at 4,2
+  door at 8,2
+}
+route [1#a #class] 1#a #class
+route [1#class #b] 1#class #b
+route [1#a #b] 1#a #b
+route [1#a #class #b] 1#a #class #b
+route [1#a #desk] 1#a #desk

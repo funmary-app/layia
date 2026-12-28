@@ -5,10 +5,10 @@
         "label": "1",
         "level": 1,
         "rooms": [
-          { "name": "First", "at": [9, 9] },
+          { "name": "First", "at": [9, 9], "between": ["floor"] },
           { "name": "Second", "at": [0, 0], "parts": [[[0, 0], [1, 0], [1, 1], [0, 1]]] },
           { "name": "Third", "at": [1, 0], "parts": [[[1, 0], [2, 0], [2, 1], [1, 1]]] },
-          { "name": "Last", "at": [8, 8] }
+          { "name": "Last", "at": [8, 8], "between": ["floor"] }
         ]
       }
     ]

@@ -1,0 +1,37 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Gate",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+            "pass": "none",
+            "doors": [
+              { "at": [4, 1], "pass": "in", "between": [{ "room": [0] }, { "room": [1] }] },
+              { "at": [4, 2], "pass": "out", "between": [{ "room": [0] }, { "room": [1] }] },
+              { "at": [4, 3], "pass": "none", "between": [{ "room": [0] }, { "room": [1] }] }
+            ]
+          },
+          {
+            "name": "Escalator",
+            "at": [4, 0],
+            "parts": [[[4, 0], [6, 0], [6, 4], [4, 4]]],
+            "id": "up",
+            "pass": "up"
+          },
+          {
+            "name": "Escalator",
+            "at": [6, 0],
+            "parts": [[[6, 0], [8, 0], [8, 4], [6, 4]]],
+            "id": "down",
+            "pass": "down"
+          }
+        ]
+      }
+    ]
+  }
+}

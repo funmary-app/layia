@@ -51,6 +51,7 @@ fn building(building : @layia.Building) -> Plain {
         None => []
       },
       ("floors", List(building.floors.map(floor))),
+      ("routes", List(building.routes.map(route))),
       ("custom", custom(building.custom)),
     ],
   )
@@ -86,6 +87,31 @@ fn floor(floor : @layia.Floor) -> Plain {
 }
 
 ///|
+fn route(route : @layia.Route) -> Plain {
+  Record(
+    [
+      ("name", Text(route.name)),
+      (
+        "stops",
+        List(
+          route.stops.map(stop => {
+            Record([
+              ("floor", int(stop.floor)),
+              ("room", List(stop.room.map(int))),
+            ])
+          }),
+        ),
+      ),
+      ("kinds", texts(route.kinds)),
+      ..optional("alt", route.alt),
+      ("allow", texts(route.allow)),
+      ("custom", custom(route.custom)),
+      ("line", int(route.line)),
+    ],
+  )
+}
+
+///|
 fn room(self : @layia.Room) -> Plain {
   Record(
     [
@@ -95,7 +121,9 @@ fn room(self : @layia.Room) -> Plain {
       ..optional("alt", self.alt),
       ("alias", texts(self.alias_)),
       ("allow", texts(self.allow)),
+      ..optional("pass", self.pass.map(pass => pass.name())),
       ("at", point(self.at)),
+      ("between", List(self.between.map(place))),
       ("parts", paths(self.parts)),
       ("cuts", paths(self.cuts)),
       ("rooms", List(self.rooms.map(room))),
@@ -119,6 +147,7 @@ fn opening(opening : @layia.Opening) -> Plain {
       ("kinds", texts(opening.kinds)),
       ..optional("alt", opening.alt),
       ("allow", texts(opening.allow)),
+      ..optional("pass", opening.pass.map(pass => pass.name())),
       ("between", List(opening.between.map(place))),
       ("custom", custom(opening.custom)),
       ("line", int(opening.line)),

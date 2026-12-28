@@ -4,7 +4,14 @@
       {
         "label": "1",
         "level": 1,
-        "rooms": [{ "name": "A", "at": [0, 0], "kinds": ["stairs", "emergency-exit", "k2"] }]
+        "rooms": [
+          {
+            "name": "A",
+            "at": [0, 0],
+            "kinds": ["stairs", "emergency-exit", "k2"],
+            "between": ["floor"]
+          }
+        ]
       }
     ]
   }

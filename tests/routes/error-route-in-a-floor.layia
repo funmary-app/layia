@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4
+  [B] #b at 4,0 4x4
+  route [Tour] 1#a #b
+}

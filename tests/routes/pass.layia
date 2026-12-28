@@ -1,0 +1,11 @@
+format: 0
+floor 1 {
+  [Gate] at 0,0 4x4 {
+    pass: "none"
+    door at 4,1 { pass: "in" }
+    door at 4,2 { pass: "out" }
+    door at 4,3 { pass: "none" }
+  }
+  [Escalator] #up at 4,0 2x4 { pass: "up" }
+  [Escalator] #down at 6,0 2x4 { pass: "down" }
+}

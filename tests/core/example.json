@@ -31,7 +31,12 @@
             "alt": "Staff only",
             "parts": [[[12, 0], [16, 0], [16, 8], [12, 8]]]
           },
-          { "name": "Main entrance", "at": [6, 8], "kinds": ["entrance"] }
+          {
+            "name": "Main entrance",
+            "at": [6, 8],
+            "kinds": ["entrance"],
+            "between": [{ "room": [0] }, "floor"]
+          }
         ]
       },
       {

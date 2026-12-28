@@ -12,7 +12,7 @@ fn Scope::read_floors(
   let line = statement.line
   let elements = statement.elements("floor LABEL [NAME]")
   if !elements.take_keyword("floor") {
-    reject(line, "only properties and floors can be written here")
+    reject(line, "only properties, floors, and routes can be written here")
   }
   guard elements.take(text => Some(text)) is Some(written) else {
     elements.finish()

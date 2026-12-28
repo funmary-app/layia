@@ -11,8 +11,10 @@ export type WarningCode =
   | 'sides-cross'
   /** A door or a window is not on a wall. */
   | 'wall-missing'
-  /** A door is where more than two places meet. */
+  /** It is unclear what a door connects, or in which direction. */
   | 'door-unclear'
+  /** There is no way from one stop of a route to the next. */
+  | 'route-broken'
 
 /** Something in a valid file that is probably a mistake. */
 export type Warning = { line: number; code: WarningCode; message: string }

@@ -49,6 +49,14 @@ export type Opening = {
   alt?: string
   /** The codes of the warnings that are intended. */
   allow: string[]
+  /**
+   * - `'none'`: nobody goes through this door.
+   * - `'in'`: it only leads into the room or the floor whose `doors` it is in.
+   * - `'out'`: it only leads out of it.
+   *
+   * A window never has it.
+   */
+  pass?: 'none' | 'in' | 'out'
   /** What is on its sides. A door connects these places. Empty if it is not on a wall. */
   between: Place[]
   /** The keys that start with `x-`. */
@@ -66,7 +74,14 @@ export type Room = Area & {
   alias: string[]
   /** The codes of the warnings that are intended. They do not apply to `rooms`. */
   allow: string[]
+  /**
+   * - `'none'`: a way can start or end in this room, but not go through it.
+   * - `'up'` and `'down'`: it only leads to a higher or a lower floor, such as an escalator.
+   */
+  pass?: 'none' | 'up' | 'down'
   at: Point
+  /** For a point, the places that it is in or next to. Empty for other rooms. */
+  between: Place[]
   rooms: Room[]
   doors: Opening[]
   windows: Opening[]
@@ -89,10 +104,28 @@ export type Floor = {
   line: number
 }
 
+/** A room on a route: the index of its floor, and the way to it as in {@link Place}. */
+export type Stop = { floor: number; room: number[] }
+
+/** A route that the author recommends, such as a tour. The way between two stops is not part of it. */
+export type Route = {
+  name: string
+  /** At least two. */
+  stops: Stop[]
+  kinds: string[]
+  alt?: string
+  /** The codes of the warnings that are intended. */
+  allow: string[]
+  /** The keys that start with `x-`. */
+  custom: Map<string, string | number>
+  line: number
+}
+
 export type Building = {
   name?: string
   /** The length of 1 in meters. Without it, the file only gives proportions. */
   unit?: number
   floors: Floor[]
+  routes: Route[]
   custom: Map<string, string | number>
 }

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { Area, Building, Floor, Opening, Path, Room } from './building'
+import type { Area, Building, Floor, Opening, Path, Room, Route } from './building'
 import { check } from './check'
 import { LayiaError } from './error'
 import { parse } from './parse'
@@ -15,7 +15,7 @@ const compact = (entries: Record<string, unknown>) =>
     ),
   )
 
-const customOf = ({ custom }: Building | Floor | Room | Opening) =>
+const customOf = ({ custom }: Building | Floor | Room | Opening | Route) =>
   custom.size > 0 ? Object.fromEntries(custom) : undefined
 
 const showPath = ({ start, sides }: Path) => [
@@ -37,6 +37,7 @@ const showOpening = (opening: Opening) => ({
     kinds: opening.kinds,
     alt: opening.alt,
     allow: opening.allow,
+    pass: opening.pass,
     between: opening.between,
     custom: customOf(opening),
   }),
@@ -51,6 +52,8 @@ const showRoom = (room: Room): unknown => ({
     alt: room.alt,
     alias: room.alias,
     allow: room.allow,
+    pass: room.pass,
+    between: room.between,
     ...showArea(room),
     rooms: room.rooms.map(showRoom),
     doors: room.doors.map(showOpening),
@@ -74,11 +77,23 @@ const showFloor = (floor: Floor) => ({
   }),
 })
 
+const showRoute = (route: Route) => ({
+  name: route.name,
+  stops: route.stops,
+  ...compact({
+    kinds: route.kinds,
+    alt: route.alt,
+    allow: route.allow,
+    custom: customOf(route),
+  }),
+})
+
 const showBuilding = (building: Building) =>
   compact({
     building: building.name,
     unit: building.unit,
     floors: building.floors.map(showFloor),
+    routes: building.routes.map(showRoute),
     custom: customOf(building),
   })
 

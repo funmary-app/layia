@@ -1,0 +1,30 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+            "id": "hall"
+          },
+          {
+            "name": "Cafe",
+            "at": [4, 0],
+            "parts": [[[4, 0], [8, 0], [8, 4], [4, 4]]],
+            "id": "cafe"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "name": "To the cafe",
+        "stops": [{ "floor": 0, "room": [0] }, { "floor": 0, "room": [1] }]
+      }
+    ]
+  }
+}

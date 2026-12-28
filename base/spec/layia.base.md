@@ -71,11 +71,11 @@ floor B1 [Basement] {
 :::kiritan{locale=en}
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, or `row`.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, `row`, or `route`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor, a room, an outline, a door, a window, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
+- A floor, a room, an outline, a door, a window, a run, or a route can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
 - In the file and in every block, properties come before all other statements.
@@ -86,11 +86,11 @@ These two rooms have the same contents:
 :::kiritan{locale=ja}
 ## 文とブロック
 
-ファイルは文の並びです。文には、情報、階、部屋と、`outline`、`cut`、`row` のような単語で始まるものがあります。
+ファイルは文の並びです。文には、情報、階、部屋と、`outline`、`cut`、`row`、`route` のような単語で始まるものがあります。
 
 - 文は、改行、`;`、その文を囲むブロックの `}`、ファイルの終わりのどれかで終わります。改行や `}` の前に `;` を書いてもかまいません。
 - 前に文のない `;` はエラーです。`;;` や、`;` で始まる行がこれに当たります。ブロックの `}` のあとに同じ行で次の文を書くときは、間に `;` が要ります。
-- 階、部屋、階の輪郭、扉、窓、部屋の並びにはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける文と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
+- 階、部屋、階の輪郭、扉、窓、部屋の並び、経路にはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける文と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
 - 空のブロックは、ブロックがないのと同じ意味です。
 - ブロックの入れ子は 64 段までです。階のブロックを 1 段目と数えます。
 - ファイルでもブロックでも、情報はほかの文より前に書きます。
@@ -177,10 +177,11 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | File | String | The name of the building. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
-| `alt` | Room, door, window | String | A description for people who cannot see the map. |
+| `alt` | Room, door, window, route | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
-| `allow` | Room, outline, door, window | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
-| Starts with `x-` | File, floor, room, door, window | String or number | Information that the author defines. At least one character follows `x-`. |
+| `allow` | Room, outline, door, window, route | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
+| `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"` | Where people cannot go. See [Where people cannot go](#where-people-cannot-go). |
+| Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
@@ -198,10 +199,11 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | ファイル | 文字列 | 建物の名前。 |
 | `unit` | ファイル | 文字列 | 1 の長さ。`"1m"` のように、0 より大きい数のすぐ後ろに `mm`、`cm`、`m`、`in`、`ft` のどれかを書く。省くと、大きさの比率だけを表す。 |
 | `level` | 階 | 数 | 階の上下の順序。「[階](#階)」で説明する。 |
-| `alt` | 部屋、扉、窓 | 文字列 | 地図を見られない人に向けた説明。 |
+| `alt` | 部屋、扉、窓、経路 | 文字列 | 地図を見られない人に向けた説明。 |
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
-| `allow` | 部屋、階の輪郭、扉、窓 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
-| `x-` で始まるキー | ファイル、階、部屋、扉、窓 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
+| `allow` | 部屋、階の輪郭、扉、窓、経路 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
+| `pass` | 部屋、扉 | `"none"`、`"up"`、`"down"`、`"in"`、`"out"` のどれか | 通れないところ。「[通れないところ](#通れないところ)」で説明する。 |
+| `x-` で始まるキー | ファイル、階、部屋、扉、窓、経路 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
@@ -681,6 +683,71 @@ In a run, `[101..108]` stands for the eight names `[101]` to `[108]`. In the lab
 - If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every number in the range gets that many.
 - There is no space next to the `..`.
 
+## Routes
+
+```text
+floor 1 {
+  [Lobby] #lobby at 0,0 8x6 {
+    door at 8,3
+  }
+  [Escalator] #escalator at 8,0 2x6 { pass: "up" }
+}
+floor 2 {
+  [Escalator] #escalator at 8,0 2x6 { door at 0,3 }
+  [Room A] #room-a at 0,0 8x6
+}
+
+route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minutes" }
+```
+
+Which ways lead from one place to another follows from the rooms, the doors, and `pass`. A program can find a way by itself, for example from the entrance to a room that a visitor is looking for. With `route`, the author can also recommend one, such as the order in which to see an exhibition.
+
+### Ways through the building
+
+A way goes from place to place. The places are the ones in [What a door connects](#what-a-door-connects), and also points. A way can go
+
+- through a door, between the places that it connects;
+- between a room that no door is on a side of and the place around it, which is the room or the floor whose block it is written in;
+- between a point and each place that it is in or next to;
+- between two rooms or points with the same ID on different floors, if no floor between these two has the same ID. If two floors have the same level, the one that comes first in the file counts as the lower one.
+
+A way that comes to a point from a place on the same floor cannot go on to another place on that floor.
+
+The place that a point is in or next to is found in the same way as [the sides of a door](#what-a-door-connects), with two differences. If its square is completely inside one room, it is in that room. If no room is on a side of it and it is not on the edge of the floor, it is in the floor, or outside if the floor has outlines and it is inside none of them.
+
+This specification does not say which way is the best one.
+
+### Where people cannot go
+
+`pass` in the block of a door or a room says that a way cannot go everywhere it otherwise could.
+
+| Value | Where | Meaning |
+| --- | --- | --- |
+| `"none"` | Door | No way goes through the door. |
+| `"in"` | Door | A way only goes through the door into the room whose block it is in. In the block of a floor, it only goes from the outside to other places. |
+| `"out"` | Door | The same in the other direction. |
+| `"none"` | Room | A way can start or end in the room, but not go through it. |
+| `"up"` | Room | From this room and to it, a way that changes floors can only go up, as on an escalator. |
+| `"down"` | Room | The same in the other direction. |
+
+- Any other value is an error, and so is a value in a place that the table does not list.
+- A door with `pass: "none"` still counts as a door of its room, so the room is not open to the place around it.
+- An open space above a hall can have the same ID as the hall and `pass: "none"`. Then no way leads through the air to the floor above.
+
+### Recommended routes
+
+```text
+route [NAME] FLOOR#ID FLOOR#ID ... .KIND { ... }
+```
+
+A `route` is written in the file, not inside a floor. It can come before the floors that it mentions.
+
+- The parts are always in this order. The name and at least two stops are required. An empty name is an error, but several routes can have the same name.
+- A stop is the label of a floor, `#`, and the ID of a room or a point on that floor, without spaces. Without the label, as in `#cafe`, the stop is on the same floor as the one before it. The first stop needs a label.
+- A stop that does not exist is an error. The same stop twice in a row is an error too, but a route can come back to a stop later.
+- A route can have several different kinds. Its block contains only properties.
+- A route does not say how to get from one stop to the next. That follows from the [ways through the building](#ways-through-the-building).
+
 ## Limits
 
 A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
@@ -696,6 +763,71 @@ A parser MAY also report an error for a file that would need too much time or me
 - 1 つ目の数のほうが大きければ、減っていく順になります。
 - `[E01..E12]` のように数の先頭に余分な 0 があるときは、両端の桁数をそろえます。間の数字も、すべてその桁数になります。
 - `..` の隣に空白は書けません。
+
+## 経路
+
+```text
+floor 1 {
+  [Lobby] #lobby at 0,0 8x6 {
+    door at 8,3
+  }
+  [Escalator] #escalator at 8,0 2x6 { pass: "up" }
+}
+floor 2 {
+  [Escalator] #escalator at 8,0 2x6 { door at 0,3 }
+  [Room A] #room-a at 0,0 8x6
+}
+
+route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minutes" }
+```
+
+ある場所から別の場所へどう行けるかは、部屋、扉、`pass` から決まります。たとえば、入口から来訪者の探している部屋までの行き方を、プログラムが自分で見つけられます。展示を見る順番のように、書き手が勧めたい経路は `route` で書けます。
+
+### 建物の中の通り方
+
+通り道は、場所から場所へ進みます。場所とは、「[扉がつなぐ場所](#扉がつなぐ場所)」で挙げたものと、点のことです。次のところを通れます。
+
+- 扉。その扉がつなぐ場所の間を通れます。
+- どの扉も面していない部屋と、そのまわりの場所の間。まわりの場所とは、その部屋を書いたブロックの部屋か階のことです。
+- 点と、その点のある場所や、点が面している場所の間。
+- 違う階にある、同じ ID の部屋や点の間。ただし、2 つの階の間に、同じ ID のある階がほかにないときに限ります。`level` が同じ階どうしでは、ファイルで先に書いたほうを下の階とみなします。
+
+同じ階の場所から点に来た通り道は、その階の別の場所には進めません。
+
+点がどの場所にあるかは、[扉の両側](#扉がつなぐ場所)と同じ方法で調べます。違うのは次の 2 点です。正方形の全体が 1 つの部屋の内側にあれば、点はその部屋にあります。どの部屋にも面しておらず、階の縁にもなければ、点は階にあります。ただし、階に輪郭があり、点がどの輪郭の内側にもなければ、階の外にあります。
+
+どの通り道がいちばんよいかは、この仕様では定めません。
+
+### 通れないところ
+
+扉や部屋のブロックに `pass` を書くと、通れるはずのところの一部を通れなくできます。
+
+| 値 | 場所 | 意味 |
+| --- | --- | --- |
+| `"none"` | 扉 | 扉を通れない。 |
+| `"in"` | 扉 | 扉を書いたブロックの部屋に入る向きにだけ通れる。階のブロックに書くと、外からほかの場所へ入る向きにだけ通れる。 |
+| `"out"` | 扉 | 逆の向きにだけ通れる。 |
+| `"none"` | 部屋 | その部屋から出発したり、その部屋に着いたりはできるが、通り抜けられない。 |
+| `"up"` | 部屋 | エスカレーターのように、その部屋から、またはその部屋へ階を移るとき、上にだけ進める。 |
+| `"down"` | 部屋 | 逆に、下にだけ進める。 |
+
+- 表にない値はエラーです。表にない場所に書いた値もエラーです。
+- `pass: "none"` を書いた扉も、部屋に面した扉として数えます。そのため、扉がそれだけの部屋には、まわりの場所からも入れません。
+- ホールの上の吹き抜けには、ホールと同じ ID と `pass: "none"` を付けられます。こうすると、空中を通って上の階へ行くことはなくなります。
+
+### 勧める経路
+
+```text
+route [名前] 階#ID 階#ID ... .種類 { ... }
+```
+
+`route` は、階の中ではなくファイルに直接書きます。経路に出てくる階より前に書いてもかまいません。
+
+- 要素は、いつもこの順に書きます。名前と、2 つ以上の立ち寄り先が必須です。空の名前はエラーですが、同じ名前の経路がいくつあってもかまいません。
+- 立ち寄り先は、階の記号、`#`、その階にある部屋か点の ID を、空白を入れずに並べたものです。`#cafe` のように階の記号を省くと、1 つ前の立ち寄り先と同じ階になります。最初の立ち寄り先では省けません。
+- 存在しない立ち寄り先はエラーです。同じ立ち寄り先を 2 回続けて書くのもエラーですが、あとで同じところに戻ることはできます。
+- 違う種類をいくつも付けられます。ブロックには情報だけを書けます。
+- 立ち寄り先から次の立ち寄り先までの行き方は、経路には書きません。それは「[建物の中の通り方](#建物の中の通り方)」で決まります。
 
 ## 上限
 
@@ -731,7 +863,8 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
 | `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
-| `door-unclear` | A door connects more than two places. | The door |
+| `door-unclear` | A door connects more than two places, or its `pass` is `"in"` or `"out"` and gives no direction. This is so if the room whose block it is in is not on a side of the door. In the block of a floor, it is so if the outside is not on a side of it. | The door |
+| `route-broken` | There is no way from one stop of a `route` to the next. | The `route` |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
 - An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
@@ -753,7 +886,7 @@ floor 1 {
 }
 ```
 
-`allow` in the block of a room, an outline, a door, or a window gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
+`allow` in the block of a room, an outline, a door, a window, or a route gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
 
 - Rooms, doors, and windows in the block of the room are not included. Each of them can have its own `allow`.
 - For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
@@ -797,7 +930,8 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 | `add-apart` | `add` が、同じ部屋や階の輪郭のほかの部分に接していない。 | `add` |
 | `sides-cross` | 多角形の辺どうしが交わり、2 重に囲まれた場所か、逆向きに囲まれた場所ができている。 | 多角形のある文 |
 | `wall-missing` | 扉や窓が壁の上にない。部屋のブロックに書いた扉や窓では、その部屋にも、その中の部屋にも面していない。 | 扉か窓 |
-| `door-unclear` | 扉が 3 つ以上の場所をつないでいる。 | 扉 |
+| `door-unclear` | 扉が 3 つ以上の場所をつないでいる。または、`pass` が `"in"` か `"out"` なのに向きが決まらない。部屋のブロックに書いた扉ではその部屋が、階のブロックに書いた扉では階の外が、扉に面していないときである。 | 扉 |
+| `route-broken` | `route` の立ち寄り先から次の立ち寄り先まで、通り道がない。 | `route` |
 
 - 壁を共有するだけの部屋は、重なっているとはみなしません。並びの中の部屋は、並びを書いたブロックの部屋として扱います。
 - 面積が 0.1% を超えるときだけ警告します。比べる相手は、小さいほうの部屋、中の部屋、`cut`、多角形の辺が囲む全体です。円弧の計算方法はプログラムによって違ってもよいので、この境目の近くでは結果が分かれることがあります。
@@ -819,7 +953,7 @@ floor 1 {
 }
 ```
 
-わざとそうしているときは、部屋、階の輪郭、扉、窓のブロックに `allow` を書き、警告のコードを並べます。検査ツールは、そのブロックを付けた文自身と、ブロックの中の `add` と `cut` について、書かれたコードの警告を出してはなりません (MUST NOT)。
+わざとそうしているときは、部屋、階の輪郭、扉、窓、経路のブロックに `allow` を書き、警告のコードを並べます。検査ツールは、そのブロックを付けた文自身と、ブロックの中の `add` と `cut` について、書かれたコードの警告を出してはなりません (MUST NOT)。
 
 - 部屋のブロックの中にある部屋、扉、窓の警告は止まりません。それぞれに `allow` を書けます。
 - `rooms-overlap` は、重なっている 2 つの部屋のどちらかに `allow` があれば止まります。その部屋がほかの部屋とも重なっているときは、その警告も止まります。
@@ -904,18 +1038,21 @@ In a result, a key that is missing means that the file does not say anything abo
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
+| `routes` | File | The routes, in the order of the file |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
-| `name` | Room | The name. It is `""` for a room without a name |
+| `name` | Room, route | The name. It is `""` for a room without a name |
 | `id`, `alias` | Room | A string and a list |
-| `kinds`, `alt` | Room, door, window | A list and a string |
-| `allow` | Room, outline, door, window | A list of codes, in the order of the file |
+| `kinds`, `alt` | Room, door, window, route | A list and a string |
+| `pass` | Room, door | The value of `pass` |
+| `stops` | Route | The stops. `{ "floor": 1, "room": [2, 0] }` stands for the first room in the block of the third room of the second floor in `floors`, counted from 0 |
+| `allow` | Room, outline, door, window, route | A list of codes, in the order of the file |
 | `at` | Room, door, window | The position, counted from the origin of the floor |
 | `to` | Door, window | The second position, counted in the same way |
-| `between` | Door, window | The [places on its sides](#what-a-door-connects), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
+| `between` | Door, window, point | The [places on its sides](#what-a-door-connects), or the places that a point is [in or next to](#ways-through-the-building), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
-| `custom` | File, floor, room, door, window | The keys that start with `x-`, and their values |
+| `custom` | File, floor, room, door, window, route | The keys that start with `x-`, and their values |
 
 A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
 
@@ -967,18 +1104,21 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `floors` | ファイル | 階。ファイルに書かれた順。まとめて書いた階は、記号を並べた順 |
 | `label`、`level`、`name` | 階 | 記号、`level`、あれば名前。`level` は、記号から決まるときも必ずある |
 | `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持ち、`allow` を持つこともある |
+| `routes` | ファイル | 経路。ファイルに書かれた順 |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
 | `doors`、`windows` | 階、部屋 | そのブロックに書いた扉と窓。ファイルに書かれた順 |
-| `name` | 部屋 | 名前。名前のない部屋では `""` |
+| `name` | 部屋、経路 | 名前。名前のない部屋では `""` |
 | `id`、`alias` | 部屋 | 順に、文字列、並び |
-| `kinds`、`alt` | 部屋、扉、窓 | 順に、並び、文字列 |
-| `allow` | 部屋、階の輪郭、扉、窓 | コードの並び。ファイルに書かれた順 |
+| `kinds`、`alt` | 部屋、扉、窓、経路 | 順に、並び、文字列 |
+| `pass` | 部屋、扉 | `pass` の値 |
+| `stops` | 経路 | 立ち寄り先。`{ "floor": 1, "room": [2, 0] }` は、`floors` の 2 つ目の階の、3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える) |
+| `allow` | 部屋、階の輪郭、扉、窓、経路 | コードの並び。ファイルに書かれた順 |
 | `at` | 部屋、扉、窓 | 位置。階の原点から数える |
 | `to` | 扉、窓 | 2 つ目の位置。数え方は同じ |
-| `between` | 扉、窓 | [両側にある場所](#扉がつなぐ場所)。先に、部屋をファイルに書かれた順に並べる。部屋は `{ "room": [2, 0] }` のように表す。これは、階の 3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える)。残りは `"floor"`、`"outside"` の順に並べる |
+| `between` | 扉、窓、点 | [両側にある場所](#扉がつなぐ場所)。点では、[点のある場所と面している場所](#建物の中の通り方)。先に、部屋をファイルに書かれた順に並べる。部屋は `{ "room": [2, 0] }` のように表す。これは、階の 3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える)。残りは `"floor"`、`"outside"` の順に並べる |
 | `parts` | 部屋、階の輪郭 | 自身の形と、それぞれの `add` の経路。ファイルに書かれた順。点には `parts` がない |
 | `cuts` | 部屋、階の輪郭 | それぞれの `cut` の経路。ファイルに書かれた順 |
-| `custom` | ファイル、階、部屋、扉、窓 | `x-` で始まるキーとその値 |
+| `custom` | ファイル、階、部屋、扉、窓、経路 | `x-` で始まるキーとその値 |
 
 経路は、点から始まる並びです。2 つ目からは、次の辺の終わりを表します。直線なら点、円弧ならオブジェクトです。位置は、すべての `turn` を当てはめたあとのもので、階の原点から数えます。
 
@@ -1011,7 +1151,7 @@ comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / run
-           / ring / run-room / skip
+           / ring / run-room / skip / route
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
@@ -1027,6 +1167,8 @@ ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent
              *(1*WSP "." word) [*WSP block]
 run-room   = name *(1*WSP name) [1*WSP "#" word] [1*WSP (size / angle)]
              *(1*WSP "." word) [*WSP block]
+route      = %s"route" 1*WSP name 1*WSP label "#" word
+             1*(1*WSP [label] "#" word) *(1*WSP "." word) [*WSP block]
 skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
 shape      = size / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)

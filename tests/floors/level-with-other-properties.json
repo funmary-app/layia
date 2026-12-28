@@ -5,7 +5,7 @@
         "label": "G",
         "level": 0,
         "name": "Ground",
-        "rooms": [{ "name": "A", "at": [0, 0] }],
+        "rooms": [{ "name": "A", "at": [0, 0], "between": ["floor"] }],
         "custom": { "x-color": "blue" }
       }
     ]

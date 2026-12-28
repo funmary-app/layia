@@ -51,6 +51,31 @@ pub(all) enum Place {
 }
 
 ///|
+/// The value of `pass`, which says where people cannot go.
+pub(all) enum Pass {
+  /// `none`: nobody goes through.
+  Blocked
+  /// A door that only leads into the room or the floor whose block it is in.
+  In
+  /// A door that only leads out of it.
+  Out
+  /// A room that only leads to a higher floor, such as an escalator.
+  Up
+  Down
+}
+
+///|
+pub fn Pass::name(self : Pass) -> String {
+  match self {
+    Blocked => "none"
+    In => "in"
+    Out => "out"
+    Up => "up"
+    Down => "down"
+  }
+}
+
+///|
 /// A door or a window.
 pub(all) struct Opening {
   /// Counted from the origin of the floor. One end, if there is a `to`.
@@ -60,6 +85,8 @@ pub(all) struct Opening {
   alt : String?
   /// The codes of the warnings that are intended.
   allow : Array[String]
+  /// `Blocked`, `In`, or `Out`. Always `None` for a window.
+  pass : Pass?
   /// What is on its sides. A door connects these places. Empty if it is not on a wall.
   between : Array[Place]
   custom : Array[(String, Custom)]
@@ -84,8 +111,12 @@ pub(all) struct Room {
   alias_ : Array[String]
   /// The codes of the warnings that are intended. They do not apply to `rooms`.
   allow : Array[String]
+  /// `Blocked`, `Up`, or `Down`.
+  pass : Pass?
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
+  /// For a point, the places that it is in or next to. Empty for other rooms.
+  between : Array[Place]
   parts : Array[Path]
   cuts : Array[Path]
   rooms : Array[Room]
@@ -111,10 +142,34 @@ pub(all) struct Floor {
 }
 
 ///|
+/// A room on a route.
+pub(all) struct Stop {
+  /// The index of the floor.
+  floor : Int32
+  /// The way to the room, as in `Place`.
+  room : Array[Int32]
+}
+
+///|
+/// A route that the author recommends, such as a tour. The way between two stops is not part of it.
+pub(all) struct Route {
+  name : String
+  /// At least two.
+  stops : Array[Stop]
+  kinds : Array[String]
+  alt : String?
+  /// The codes of the warnings that are intended.
+  allow : Array[String]
+  custom : Array[(String, Custom)]
+  line : Int32
+}
+
+///|
 pub(all) struct Building {
   name : String?
   /// The length of 1 in meters. Without it, the file only gives proportions.
   unit : Double?
   floors : Array[Floor]
+  routes : Array[Route]
   custom : Array[(String, Custom)]
 }

@@ -1,0 +1,16 @@
+format: 0
+floor 1 {
+  outline at 0,0 8x8
+  [A] at 0,0 4x4 {
+    [Desk] at 0,0 2x2
+    door at 2,1 { pass: "in" }      // from the desk to the room
+    door at 0,1 { pass: "in" }      // from the street to the desk
+    door at 4,2 { pass: "out" }
+    door at 0,3 { pass: "none" }
+  }
+  [B] at 4,0 4x4
+  door at 4,3 { pass: "out" }       // both rooms are on the floor
+  door at 8,2 { pass: "out" }
+  door at 6,4 { pass: "in" }        // from the room to the rest of the floor
+  door at 4,1 { pass: "in"; allow: "door-unclear" }
+}

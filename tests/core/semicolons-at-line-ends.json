@@ -4,7 +4,10 @@
       {
         "label": "1",
         "level": 1,
-        "rooms": [{ "name": "A", "at": [0, 0], "alt": "x" }, { "name": "B", "at": [1, 0] }]
+        "rooms": [
+          { "name": "A", "at": [0, 0], "alt": "x", "between": ["floor"] },
+          { "name": "B", "at": [1, 0], "between": ["floor"] }
+        ]
       }
     ]
   }

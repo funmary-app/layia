@@ -45,6 +45,21 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
 }
 
 ///|
+fn Property::pass(
+  self : Property,
+  known : Array[Pass],
+) -> Pass raise LayiaError {
+  let text = self.text()
+  match known.search_by(pass => pass.name() == text) {
+    Some(index) => known[index]
+    None => {
+      let names = known.map(pass => "\"\{pass.name()}\"").join(", ")
+      reject(self.line, "\{self.key} takes one of \{names} here")
+    }
+  }
+}
+
+///|
 /// Accepts unknown codes, because a checker can have its own and a later one can have more.
 fn Property::warning_codes(self : Property) -> Array[String] raise LayiaError {
   let codes = self.texts()

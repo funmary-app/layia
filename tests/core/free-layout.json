@@ -6,7 +6,7 @@
         "level": 1,
         "name": "Hall floor",
         "rooms": [
-          { "name": "A", "at": [0, 0], "kinds": ["hall"], "alt": "x" },
+          { "name": "A", "at": [0, 0], "kinds": ["hall"], "alt": "x", "between": ["floor"] },
           { "name": "B", "at": [1, 0], "parts": [[[1, 0], [2, 0], [2, 1], [1, 1]]] }
         ]
       }
