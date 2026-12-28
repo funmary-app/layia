@@ -34,7 +34,7 @@ pub fn parse(
   })
   let names = names.finish(name, language)
   let scope = { ..scope, language, }
-  let labels = Map([])
+  let numbers = Map([])
   let floors = []
   let styles = []
   let written_routes = []
@@ -42,7 +42,7 @@ pub fn parse(
     match statement.keyword() {
       "route" => written_routes.push(statement)
       "style" => styles.push(scope.read_style(statement))
-      _ => scope.read_floors(statement, labels, floors)
+      _ => scope.read_floors(statement, numbers, floors)
     }
   }
   let routes = []
@@ -53,7 +53,7 @@ pub fn parse(
       ids
     })
     for statement in written_routes {
-      routes.push(scope.read_route(statement, floors, ids))
+      routes.push(scope.read_route(statement, floors, numbers, ids))
     }
   }
   { language, name, names, unit, styles, floors, routes, custom, }

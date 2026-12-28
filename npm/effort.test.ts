@@ -56,6 +56,12 @@ describe('files that would keep a program busy', () => {
     timeout,
   )
 
+  it('do not include a route with many stops in a tall building', () => {
+    const stops = Array.from({ length: 40_000 }, (_, index) => `${45_000 - (index % 2)}#a`)
+    const source = `${inFloor('1..45000', ['[A] #a at 0,0 1x1'])}\nroute [Tour] ${stops.join(' ')}`
+    expect(parse(source).routes[0]?.stops).toHaveLength(40_000)
+  }, 5_000)
+
   it(
     'do not include a tower with many columns',
     () => {

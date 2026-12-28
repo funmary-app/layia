@@ -77,7 +77,7 @@ fn reject_skip_back(
   if target < position - TOLERANCE {
     reject(
       line,
-      "skip to \{target} goes back; the rooms already reach \{position}",
+      "skip to \{target} goes back; the rooms already reach \{round(position, 1 / TOLERANCE)}",
     )
   }
 }
@@ -232,6 +232,7 @@ fn reject_past_full_turn(
   line : Int32,
 ) -> Unit raise LayiaError {
   if position > 360.0 + TOLERANCE {
+    let position = round(position, 1 / TOLERANCE)
     reject(line, "a ring ends at 360deg, but this reaches \{position}deg")
   }
 }
