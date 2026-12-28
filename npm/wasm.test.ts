@@ -65,21 +65,28 @@ const toJson = (value: unknown): unknown =>
     ),
   )
 
+// The test with the most statements gives 11 MB of JSON, which takes 3 to 5 seconds in CI.
+const timeout = 30_000
+
 describe('the WebAssembly build', () => {
-  it.each(tests)('gives the same outcome as the JavaScript build for %s', (path) => {
-    const text = readTest(path)
-    const files = readFilesOf(path)
-    const decoded = new Map(files.map(({ file, text }) => [file, text.toString('utf8')]))
-    for (const name of ['parse', 'check', 'list_files'] as const) {
-      expect(
-        runWithWasm(
-          name,
-          text,
-          files.map(({ file, text }) => [file, text]),
-        ),
-      ).toEqual(toJson(runWithJavaScript(name, text.toString('utf8'), decoded)))
-    }
-  })
+  it.each(tests)(
+    'gives the same outcome as the JavaScript build for %s',
+    (path) => {
+      const text = readTest(path)
+      const files = readFilesOf(path)
+      const decoded = new Map(files.map(({ file, text }) => [file, text.toString('utf8')]))
+      for (const name of ['parse', 'check', 'list_files'] as const) {
+        expect(
+          runWithWasm(
+            name,
+            text,
+            files.map(({ file, text }) => [file, text]),
+          ),
+        ).toEqual(toJson(runWithJavaScript(name, text.toString('utf8'), decoded)))
+      }
+    },
+    timeout,
+  )
 
   it('reports the line that is not valid UTF-8', () => {
     const text = Buffer.concat([
