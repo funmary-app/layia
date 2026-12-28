@@ -33,6 +33,12 @@ fn Bounds::touches(self : Bounds, other : Bounds) -> Bool {
 }
 
 ///|
+/// Returns an area that can remain only because numbers are rounded. It is half as wide as the narrowest rectangle that a file can contain.
+fn Bounds::rounding_error(self : Bounds) -> Double {
+  (self.right - self.left).max(self.bottom - self.top) * TOLERANCE / 2
+}
+
+///|
 fn Bounds::around(all : Array[Bounds]) -> Bounds {
   all[1:].fold(init=all[0], (a, b) => {
     left: a.left.min(b.left),
@@ -407,8 +413,21 @@ fn Effort::strips_where(
 }
 
 ///|
-/// Tells whether the sides surround some place more than once, or in both directions.
-fn Effort::crosses_itself(self : Effort, shape : Loop) -> Bool raise LayiaError {
+/// How large the places are that the sides of a path surround.
+priv struct SurroundedAreas {
+  /// The places that count as inside, which are surrounded an odd number of times.
+  inside : Double
+  /// The places that are surrounded once, in the more common direction.
+  once : Double
+  total : Double
+}
+
+///|
+fn Effort::surrounded_areas(
+  self : Effort,
+  shape : Loop,
+) -> SurroundedAreas raise LayiaError {
+  let mut inside = 0.0
   let mut once_clockwise = 0.0
   let mut once_counterclockwise = 0.0
   let mut total = 0.0
@@ -428,12 +447,14 @@ fn Effort::crosses_itself(self : Effort, shape : Loop) -> Bool raise LayiaError 
       if turns != 0 {
         total += area
       }
+      if turns % 2 != 0 {
+        inside += area
+      }
       left = crossing.x
       turns += if crossing.is_downward { 1 } else { -1 }
     }
   })
-  let simple = once_clockwise.max(once_counterclockwise)
-  is_noticeable(total - simple, total)
+  { inside, once: once_clockwise.max(once_counterclockwise), total, }
 }
 
 ///|
