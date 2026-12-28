@@ -2,10 +2,10 @@
 
 **English** | [日本語](../ja/0003-core-syntax.md)
 
-- Status: Draft
+- Status: Accepted
 - Created: 2026-12-28
 - Format version: 0
-- Discussion: PULL\_REQUEST
+- Discussion: https://github.com/funmary-app/layia/pull/5
 - Supersedes: none
 - Superseded by: none
 
