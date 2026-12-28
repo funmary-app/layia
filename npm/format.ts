@@ -9,8 +9,7 @@ import { callParser } from './call-parser'
  * Throws a {@link LayiaError} if it cannot read the statements of the file, for example because a `{` is never closed. It does not find every mistake that `parse` finds.
  *
  * @example
- * format("format:0\nfloor 1{ [Lobby]  at 0,0 8x4 {alt:'Entrance'} }")
- * // format: 0
+ * format("floor 1{ [Lobby]  at 0,0 8x4 {alt:'Entrance'} }")
  * // floor 1 {
  * //   [Lobby] at 0,0 8x4 { alt: "Entrance" }
  * // }

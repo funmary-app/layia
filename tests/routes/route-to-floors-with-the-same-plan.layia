@@ -1,3 +1,2 @@
-format: 0
 floor B1,1 { [Lift] #lift at 0,0 2x2 }
 route [Down] 1#lift B1#lift

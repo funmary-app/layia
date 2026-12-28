@@ -4,7 +4,6 @@
 
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/35
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -24,7 +23,6 @@
 `style` の波括弧の中に、CSS を書きます。
 
 ```text
-format: 0
 building: "図書館"
 
 style {

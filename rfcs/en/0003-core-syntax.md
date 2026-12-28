@@ -4,14 +4,13 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/5
 - Supersedes: none
 - Superseded by: none
 
 ## Summary
 
-This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
 
 ## Motivation
 
@@ -20,7 +19,6 @@ RFC 0002 says what Layia is for, but nothing can be written yet. Someone who wan
 ## Guide
 
 ```text
-format: 0
 building: "Example Library"
 
 floor 1 [Ground floor] {
@@ -35,7 +33,7 @@ floor 1 [Ground floor] {
 }
 ```
 
-A file starts with the format version. A floor and a room each take one line, and what belongs to them goes between `{` and `}`.
+A file starts with what is true for the whole building, such as its name. A floor and a room each take one line, and what belongs to them goes between `{` and `}`.
 
 A room is its name in brackets, followed by where it is, how big it is, and what kind of room it is. The reading room starts at the top left corner of the floor, is 12 wide and 8 deep, and is a hall. The printer corner is inside it, so its position is counted from the corner of the reading room. `#reading` is an ID, which tells rooms with the same name apart.
 
@@ -52,7 +50,7 @@ A short block fits on one line. Put `;` between statements that share a line:
 The full rules are in the [specification](../../spec/en/layia.md), which this RFC creates. The main ones are:
 
 - A statement ends at a line break or `;`. Blocks are written in braces, on one line or several. Indentation has no meaning.
-- `format: 0` is required and comes first.
+- Nothing is required. An empty file is a building about which nothing is known.
 - The parts of a room are always in the order `[NAME] #ID at X,Y WIDTHxHEIGHT .KIND`. Later RFCs add parts to this order without changing it.
 - Every mistake is an error with a line number. This includes keys that the specification does not define. Keys that start with `x-` are free for authors to use.
 - In names and strings, `{` is reserved for placeholders. In names, `..` is reserved for ranges. RFCs 0005 and 0006 define them. Until then, both are errors unless they are written with `\`.
@@ -61,7 +59,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 
 ### Test cases
 
-The files are in [`tests/core/`](../../tests/core) and [`tests/versions/`](../../tests/versions). They cover each rule above with valid files and with files that have one mistake each.
+The files are in [`tests/core/`](../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
 
 ## Design goals
 
@@ -74,7 +72,7 @@ The braces favor clear structure over the second goal, little effort to write. T
 
 ## Compatibility
 
-There are no earlier Layia files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
+There are no earlier Layia files. Until the first version is final, files may stop working when later RFCs change the format, as RFC 0002 says.
 
 ## Drawbacks
 

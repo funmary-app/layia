@@ -96,32 +96,32 @@ describe('the WebAssembly build', () => {
 
   it('reports the line that is not valid UTF-8', () => {
     const text = Buffer.concat([
-      Buffer.from('format: 0\nbuilding: "図書館"\n// '),
+      Buffer.from('building: "図書館"\n// '),
       Buffer.of(0x90, 0x7d),
       Buffer.from('\nfloor 1'),
     ])
-    expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 3 } })
+    expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 2 } })
   })
 
   it('reports the line that is not valid UTF-8 in the file of a floor', () => {
-    const text = Buffer.from('format: 0\nfloor 1 from "1.layia"')
-    const broken = Buffer.concat([Buffer.from('format: 0\n// '), Buffer.of(0x90, 0x7d)])
+    const text = Buffer.from('floor 1 from "1.layia"')
+    const broken = Buffer.concat([Buffer.from('// '), Buffer.of(0x90, 0x7d)])
     expect(runWithWasm('parse', text, [['1.layia', broken]])).toMatchObject({
-      error: { file: '1.layia', line: 2 },
+      error: { file: '1.layia', line: 1 },
     })
   })
 
   it('forgets the files of floors when it gets another building', () => {
-    const text = Buffer.from('format: 0\nfloor 1 from "1.layia"')
-    const floor = Buffer.from('format: 0')
+    const text = Buffer.from('floor 1 from "1.layia"')
+    const floor = Buffer.from('')
     expect(runWithWasm('parse', text, [['1.layia', floor]])).toHaveProperty('building')
-    expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 2 } })
+    expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 1 } })
   })
 
   it('can be called again after a long file', () => {
-    const long = Buffer.from(`format: 0\n${'// 図書館\n'.repeat(100_000)}floor`)
-    expect(runWithWasm('parse', long)).toMatchObject({ error: { line: 100_002 } })
-    expect(runWithWasm('parse', Buffer.from('format: 0'))).toEqual({
+    const long = Buffer.from(`${'// 図書館\n'.repeat(100_000)}floor`)
+    expect(runWithWasm('parse', long)).toMatchObject({ error: { line: 100_001 } })
+    expect(runWithWasm('parse', Buffer.from(''))).toEqual({
       building: { names: {}, styles: [], floors: [], routes: [], custom: {} },
     })
   })

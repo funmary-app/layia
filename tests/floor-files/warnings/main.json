@@ -1,10 +1,10 @@
 {
   "warnings": [
-    { "line": 4, "code": "rooms-overlap" },
-    { "line": 9, "code": "route-broken" },
-    { "file": "2.layia", "line": 3, "code": "rooms-overlap" },
-    { "file": "3.layia", "line": 2, "code": "room-outside" },
-    { "file": "5.layia", "line": 3, "code": "rooms-overlap" },
-    { "file": "6.layia", "line": 3, "code": "rooms-overlap" }
+    { "line": 3, "code": "rooms-overlap" },
+    { "line": 8, "code": "route-broken" },
+    { "file": "2.layia", "line": 2, "code": "rooms-overlap" },
+    { "file": "3.layia", "line": 1, "code": "room-outside" },
+    { "file": "5.layia", "line": 2, "code": "rooms-overlap" },
+    { "file": "6.layia", "line": 2, "code": "rooms-overlap" }
   ]
 }

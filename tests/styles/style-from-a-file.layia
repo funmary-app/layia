@@ -1,4 +1,2 @@
-format: 0
-
 style from "map.css"
 style from "../shared/map.css"

@@ -63,6 +63,7 @@ const MAX_DEPTH = 64
 fn read_statements(
   source : StringView,
 ) -> (Array[Statement], Array[Comment]) raise LayiaError {
+  reject_lone_surrogates(source)
   let rest = match source {
     ['\u{FEFF}', .. rest] => rest
     _ => source

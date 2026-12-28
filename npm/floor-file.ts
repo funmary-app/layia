@@ -19,12 +19,12 @@ const lineOfMistake = ({ source, files }: Sources, isFloor: boolean) => {
 /**
  * Returns a building with one floor that takes its contents from `source`, or nothing if `source` is the file of a building itself.
  *
- * Both kinds of files start with `format: 0`, so the kind is the one that can be read further.
+ * Nothing in a file names its kind, so it is the one that can be read further.
  */
 export const wrapFloorFile = (source: string): Sources | undefined => {
   const building = {
     // The floor needs a name, because the file can contain translations of it.
-    source: `format: 0\nfloor 1 [1] from "${wrappedFloor}"`,
+    source: `floor 1 [1] from "${wrappedFloor}"`,
     files: new Map([[wrappedFloor, source]]),
   }
   const asFloor = lineOfMistake(building, true)

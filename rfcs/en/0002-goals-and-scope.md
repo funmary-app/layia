@@ -4,7 +4,6 @@
 
 - Status: Accepted
 - Created: 2026-12-28
-- Format version: none
 - Discussion: https://github.com/funmary-app/layia/pull/1
 - Supersedes: none
 - Superseded by: none
@@ -64,7 +63,7 @@ The first version of the format covers everything listed above. The core syntax,
 - A file of its own for each floor, so that large buildings do not need one long file
 - CSS for programs that draw the map, in the file or in one of its own
 
-The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
+The first version is not final until all of them are part of it. Until then, the format may change in incompatible ways. [RFC 0008](0008-changes-and-extensions.md) says how it changes after that.
 
 ### What Layia does not do
 

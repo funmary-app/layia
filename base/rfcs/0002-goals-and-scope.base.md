@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Accepted
 - Created: 2026-12-28
-- Format version: none
 - Discussion: https://github.com/funmary-app/layia/pull/1
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Accepted
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: なし
 - 議論: https://github.com/funmary-app/layia/pull/1
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -137,7 +135,7 @@ The first version of the format covers everything listed above. The core syntax,
 - A file of its own for each floor, so that large buildings do not need one long file
 - CSS for programs that draw the map, in the file or in one of its own
 
-The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
+The first version is not final until all of them are part of it. Until then, the format may change in incompatible ways. [RFC 0008](0008-changes-and-extensions.md) says how it changes after that.
 :::
 :::kiritan{locale=ja}
 ### 最初のバージョンに入れるもの
@@ -153,7 +151,7 @@ The first version is not final until all of them are part of it. Until then, fil
 - 階ごとのファイル。大きい建物を 1 つの長いファイルに書かなくて済むようにする
 - 地図を描くプログラムのための CSS。ファイルの中にも、別のファイルにも書けるようにする
 
-これらがすべて入るまで、最初のバージョンは確定しません。それまでのファイルでは形式のバージョン 0 を使い、互換性のない変更をする場合があります。ファイルにバージョンを書く方法は RFC 0003 で定めます。
+これらがすべて入るまで、最初のバージョンは確定しません。それまでは、互換性のない変更をする場合があります。そのあとの変え方は [RFC 0008](0008-changes-and-extensions.md) で定めます。
 :::
 
 :::kiritan{locale=en}

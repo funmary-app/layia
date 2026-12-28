@@ -1,9 +1,9 @@
 {
   "warnings": [
+    { "line": 4, "code": "wall-missing" },
     { "line": 5, "code": "wall-missing" },
-    { "line": 6, "code": "wall-missing" },
-    { "line": 11, "code": "wall-missing" },
-    { "line": 14, "code": "wall-missing" },
-    { "line": 15, "code": "wall-missing" }
+    { "line": 10, "code": "wall-missing" },
+    { "line": 13, "code": "wall-missing" },
+    { "line": 14, "code": "wall-missing" }
   ]
 }

@@ -48,7 +48,6 @@ Write the map as text:
 :::
 
 ```text
-format: 0
 building: "Example Aquarium"
 unit: "1m"
 
@@ -241,20 +240,24 @@ parse(source, files)
 ```
 
 :::kiritan{locale=en}
+A path can lead out of the folder, as in `style from "../map.css"`. If you do not trust the author of the map, refuse a path that starts with `..`.
+
 A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
 
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
-> The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 :::
 :::kiritan{locale=ja}
+`style from "../map.css"` のように、パスがフォルダーの外を指すこともあります。信頼できない人の地図では、`..` で始まるパスを読み込まないでください。
+
 わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
 
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]
-> 形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 :::
 
 :::kiritan{locale=en}
@@ -343,12 +346,12 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 :::kiritan{locale=en}
 ### Other languages
 
-[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, for use from Python and other languages.
+[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
 :::
 :::kiritan{locale=ja}
 ### ほかの言語から使う
 
-[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Python などの言語から使えます。
+[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
 :::
 
 :::kiritan{locale=en}

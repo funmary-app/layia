@@ -83,7 +83,7 @@ You can open a pull request even if you only write one of the two languages. Say
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it.
+Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./spec/en/layia.md#changes-to-the-format).
 
 On your first pull request, a comment asks you to log in with GitHub and agree to the [license terms](./.github/license-agreement.md). This also applies to maintainers. You only need to do it once, unless the text changes. [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) explains how it works.
 

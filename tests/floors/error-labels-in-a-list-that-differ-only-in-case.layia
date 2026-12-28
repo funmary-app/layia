@@ -1,3 +1,2 @@
-format: 0
 floor B1
 floor M1,b1 { level: 5 }

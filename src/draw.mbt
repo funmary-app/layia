@@ -15,9 +15,7 @@ pub(all) struct Drawing {
 ///
 /// ```mbt check
 /// test {
-///   let building = @layia.parse(
-///     "format: 0\nfloor 1 {\n  [Lobby] at 0,0 8x4 .hall\n}",
-///   )
+///   let building = @layia.parse("floor 1 {\n  [Lobby] at 0,0 8x4 .hall\n}")
 ///   let drawings = @layia.draw(building)
 ///   assert_eq(drawings.map(drawing => drawing.label), ["1"])
 ///   assert_true(drawings[0].svg.contains("class=\"layia-room hall\""))

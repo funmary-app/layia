@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/layia.md)
 
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of Layia. Until version 1.0.0 of the `layia` package, it may change in incompatible ways. [Changes to the format](#changes-to-the-format) says how it changes after that.
 
 If this document and its Japanese version disagree, this document is correct.
 
@@ -11,7 +11,6 @@ The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be in
 ## Example
 
 ```text
-format: 0
 building: "Example Library"
 
 floor 1 [Ground floor] {
@@ -96,7 +95,6 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | Key | Where | Value | Meaning |
 | --- | --- | --- | --- |
-| `format` | File | `0` | The format version, as digits only. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
 | `language` | File | String | The language of the names and descriptions, such as `"en"`. See [Languages](#languages). |
 | `building-LANGUAGE` | File | String | The name of the building in another language. |
@@ -115,7 +113,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 - `building`, `alt`, `alias`, and translations cannot be empty or contain only spaces and tabs.
 - The same key twice in one file header or one block is an error.
 - The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
-- [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
+- [Extensions](#extensions) explains the keys that start with `x-`.
 
 ## Floors
 
@@ -162,7 +160,6 @@ A list of labels stands for several floors with the same name and block. This ex
 ### One file for each floor
 
 ```text
-format: 0
 building: "Museum"
 
 floor 1 [Entrance] from "1.layia"
@@ -172,14 +169,13 @@ floor 2 from "2.layia"
 With `from`, the contents of a floor are in a file of their own, the **floor file**. This one is `1.layia`:
 
 ```text
-format: 0
 [Lobby] #lobby at 0,0 8x8
 [] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
 - After `from` comes a [path](#paths) as a string. A floor with `from` has no block.
-- The first statement of the floor file is `format`, with the same value as in the file of the building. The rest means the same as in the block of the `floor` statement, so the file can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. A comment can come first, as in any file.
+- The floor file means the same as the block of a `floor` statement with these contents. It can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. An empty file is an empty block.
 - The label and the name of the floor are in the file of the building.
 - If one statement lists several floors, they share the plan in the file. With [`{floor}`](#several-floors-with-the-same-plan) in the path, each of them has a file of its own: `floor 1..5 from "{floor}.layia"`.
 - Some floors of a building can have a file while others have a block. Several `floor` statements can use the same file.
@@ -480,7 +476,6 @@ A `route` is written in the file, not inside a floor. It can come before the flo
 ## Languages
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"
@@ -538,7 +533,6 @@ A path is relative to the file that it is written in. It consists of the names o
 ## Styles
 
 ```text
-format: 0
 building: "Example Library"
 
 style from "library.css"
@@ -594,7 +588,7 @@ CSS can load images and other files from the network, and CSS inside a web page 
 
 ## Limits
 
-A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. The contents of floor files count as well, but not their `format`. A file with more is an error on the line where the number is exceeded.
+A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. The contents of floor files count as well. A file with more is an error on the line where the number is exceeded.
 
 A parser MAY also report an error for a file that would need too much time or memory for another reason, such as a very long name that is repeated by a range.
 
@@ -604,7 +598,6 @@ Anything that does not follow this specification is an error. A parser MUST repo
 
 | Mistake | Line to report |
 | --- | --- |
-| Missing `format` | The first statement, or line 1 if there is none |
 | A block or the CSS of a `style` that is never closed | The line of its `{`. If there are several, the innermost one |
 | A name or string that is not closed on its line | The line where it starts. For a string in CSS that continues with a `\`, the last line of the string |
 | A comment in CSS that is never closed | The line where it starts |
@@ -683,17 +676,19 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - Each line ends with a line feed, without spaces before it, and the file does not start with a byte order mark.
 - The CSS between the braces of a `style` stays as it is, except that its lines end with a line feed. The braces stay even if there is no CSS.
 
-## Versions
+## Changes to the format
 
-The format version is a whole number. It has nothing to do with the version of a program or package that reads the format.
+A file does not say which version of this specification it follows, and does not need to. From version 1.0.0 of the `layia` package on, the format only changes in these ways:
 
-- Version 0 is for trying out the format. Its rules can change at any time, so the same file can be valid today and an error tomorrow. The first finished version is 1.
-- From version 1 on, the rules of a version stay the same. A change to which files are valid, or to what a valid file means, needs the next number. This includes a new key, because older parsers report an error for it. Corrections that make this document clearer, and changes to the warnings, need no new number.
-- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
-- A parser that supports version 1 or later SHOULD also support every version from 1 up to that one, and MUST read each file by the rules of the version in its `format`. It MUST NOT accept version 0.
-- A program that creates a file SHOULD use the lowest version from 1 on that has everything the file needs, so that older programs can read it.
-- A formatter MUST NOT change `format`.
-- The file of a building and its floor files have the same version.
+- A release can add keys, words, and other syntax. Such an addition only uses what was an error before, so every valid file stays valid and means the same.
+- A part of the format is only removed, or replaced with another way to write it, if there is no other way to solve a problem. Two releases are needed:
+  1. The first one deprecates it. It still works, but a checker reports the warning `deprecated` and says what to write instead. The release contains a command that rewrites files.
+  2. A later release with a new major version removes it. It is an error from then on, and the message SHOULD name the command.
+- What a valid file means never changes. Syntax that was removed is not used again for something else, so an old file can become an error but not a different map.
+
+Corrections that make this document clearer can come with any release, and so can new warnings.
+
+An older program reports an error for an addition that it does not know. The program has to be updated then, not the file.
 
 ## Extensions
 

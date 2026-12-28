@@ -1,3 +1,2 @@
-format: 0
 language: "ja"
 floor 1 [1階] { name-ja: "1階" }

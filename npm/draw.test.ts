@@ -4,7 +4,7 @@ import { draw } from './draw'
 import { LayiaError } from './error'
 
 const drawFloor = (statements: string, before = '') => {
-  const [drawing] = draw(`format: 0\n${before}\nfloor 1 {\n${statements}\n}`)
+  const [drawing] = draw(`${before}\nfloor 1 {\n${statements}\n}`)
   if (!drawing) throw new Error('there is no drawing')
   return drawing.svg
 }
@@ -26,7 +26,7 @@ const placeOf = (svg: string, name: string) => {
 
 describe('draw', () => {
   it('returns a drawing for each floor, in the order of the file', () => {
-    const drawings = draw('format: 0\nfloor 2 [Upstairs]\nfloor 1')
+    const drawings = draw('floor 2 [Upstairs]\nfloor 1')
     expect(drawings.map(({ label, name }) => ({ label, name }))).toEqual([
       { label: '2', name: 'Upstairs' },
       { label: '1', name: undefined },
@@ -56,12 +56,12 @@ describe('draw', () => {
   })
 
   it('names the line of each element, and the file of a floor', () => {
-    const floor = 'format: 0\n[Hall] at 0,0 6x4 {\n  door at 6,2\n}'
+    const floor = '[Hall] at 0,0 6x4 {\n  door at 6,2\n}'
     const files = new Map([['1.layia', floor]])
-    const svg = draw('format: 0\nfloor 1 from "1.layia"', files)[0]?.svg
+    const svg = draw('floor 1 from "1.layia"', files)[0]?.svg
     expect(svg).toMatch(/<svg [^>]*data-file="1\.layia"/)
-    expect(svg).toMatch(/<g class="layia-room"[^>]*data-line="2"/)
-    expect(svg).toMatch(/<line class="layia-door"[^>]*data-line="3"/)
+    expect(svg).toMatch(/<g class="layia-room"[^>]*data-line="1"/)
+    expect(svg).toMatch(/<line class="layia-door"[^>]*data-line="2"/)
   })
 
   it('leaves a margin around the floor', () => {
@@ -88,7 +88,7 @@ describe('draw', () => {
   })
 
   it('replaces characters in CSS files that XML does not allow', () => {
-    const source = 'format: 0\nstyle from "map.css"\nfloor 1'
+    const source = 'style from "map.css"\nfloor 1'
     const [drawing] = draw(source, new Map([['map.css', '.a\f.b\u{1}{}']]))
     expect(drawing?.svg).toContain('.a .b {}')
   })
@@ -183,7 +183,7 @@ describe('the doors in a drawing', () => {
 })
 
 describe('the styles of a drawing', () => {
-  const source = 'format: 0\nstyle from "map.css"\nstyle { .hall { fill: red } }\nfloor 1'
+  const source = 'style from "map.css"\nstyle { .hall { fill: red } }\nfloor 1'
 
   it('come after the default style sheet, in the order of the file', () => {
     const [drawing] = draw(source, new Map([['map.css', '.hall { fill: blue }']]))
@@ -197,7 +197,7 @@ describe('the styles of a drawing', () => {
 
   it('need the texts of the CSS files', () => {
     expect(() => draw(source)).toThrow(LayiaError)
-    expect(() => draw(source)).toThrow(/^line 2: the text of "map\.css" is missing/)
+    expect(() => draw(source)).toThrow(/^line 1: the text of "map\.css" is missing/)
   })
 
   it('cannot contain half of a character', () => {

@@ -28,11 +28,11 @@ afterEach(() => {
 
 const runWith = (args: string[], input = '') => run(args, () => Buffer.from(input))
 
-const overlap = 'format: 0\nfloor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}\n'
-const overlapInFloor = 'format: 0\n[A] at 0,0 4x4\n[B] at 3,0 4x4\n'
-const broken = 'format: 0\nfloor 1 {\n  [A] at 0\n}\n'
-const untidy = 'format:0'
-const tidy = 'format: 0\n'
+const overlap = 'floor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}\n'
+const overlapInFloor = '[A] at 0,0 4x4\n[B] at 3,0 4x4\n'
+const broken = 'floor 1 {\n  [A] at 0\n}\n'
+const untidy = 'floor  1'
+const tidy = 'floor 1\n'
 
 describe('layia check', () => {
   it('prints nothing for a file without problems', () => {
@@ -43,7 +43,7 @@ describe('layia check', () => {
   it('prints warnings, which are only a problem with --deny-warnings', () => {
     writeFileSync('main.layia', overlap)
     const { output, hasProblem } = runWith(['check', 'main.layia'])
-    expect(output).toMatch(/^main\.layia:4: warning: .+ \(rooms-overlap\)\n$/)
+    expect(output).toMatch(/^main\.layia:3: warning: .+ \(rooms-overlap\)\n$/)
     expect(hasProblem).toBe(false)
     expect(runWith(['check', '--deny-warnings', 'main.layia'])).toEqual({
       output,
@@ -56,31 +56,31 @@ describe('layia check', () => {
     writeFileSync('a.layia', broken)
     writeFileSync('b.layia', overlap)
     const { output, hasProblem } = runWith(['check', 'a.layia', 'b.layia'])
-    expect(output).toMatch(/^a\.layia:3: error: (?!line).+\nb\.layia:4: warning: .+\n$/)
+    expect(output).toMatch(/^a\.layia:2: error: (?!line).+\nb\.layia:3: warning: .+\n$/)
     expect(hasProblem).toBe(true)
   })
 
   it('reads the files of floors from the folder of the building', () => {
     process.chdir(folder)
-    writeFileSync('maps/main.layia', 'format: 0\nfloor 1..2 from "floors/{floor}.layia"\n')
+    writeFileSync('maps/main.layia', 'floor 1..2 from "floors/{floor}.layia"\n')
     writeFileSync('maps/floors/1.layia', overlapInFloor)
-    writeFileSync('maps/floors/2.layia', 'format: 0\n[A] at 0\n')
+    writeFileSync('maps/floors/2.layia', '[A] at 0\n')
     const path = join('maps', 'floors', '2.layia')
-    expect(runWith(['check', 'maps/main.layia']).output).toContain(`${path}:2: error: `)
-    writeFileSync('maps/floors/2.layia', tidy)
+    expect(runWith(['check', 'maps/main.layia']).output).toContain(`${path}:1: error: `)
+    writeFileSync('maps/floors/2.layia', '')
     const floor = join('maps', 'floors', '1.layia')
-    expect(runWith(['check', 'maps/main.layia']).output).toContain(`${floor}:3: warning: `)
+    expect(runWith(['check', 'maps/main.layia']).output).toContain(`${floor}:2: warning: `)
   })
 
   it('names the file of a floor that is missing', () => {
-    writeFileSync('main.layia', 'format: 0\nfloor 1 from "floors/1.layia"\n')
+    writeFileSync('main.layia', 'floor 1 from "floors/1.layia"\n')
     const { output, hasProblem } = runWith(['check', 'main.layia'])
     expect(output).toContain(`${join('floors', '1.layia')}: error: ENOENT`)
     expect(hasProblem).toBe(true)
   })
 
   it('names a CSS file that is missing', () => {
-    writeFileSync('main.layia', 'format: 0\nstyle from "map.css"\n')
+    writeFileSync('main.layia', 'style from "map.css"\n')
     expect(runWith(['check', 'main.layia'])).toMatchObject({
       output: expect.stringContaining('map.css: error: ENOENT'),
       hasProblem: true,
@@ -90,8 +90,8 @@ describe('layia check', () => {
   })
 
   it('reads no floor outside of the current folder', () => {
-    writeFileSync('main.layia', 'format: 0\nfloor 1 from "../1.layia"\n')
-    writeFileSync('../1.layia', tidy)
+    writeFileSync('main.layia', 'floor 1 from "../1.layia"\n')
+    writeFileSync('../1.layia', '')
     expect(runWith(['check', 'main.layia'])).toMatchObject({
       output: expect.stringContaining('main.layia: error: ../1.layia is outside'),
       hasProblem: true,
@@ -106,13 +106,13 @@ describe('layia check', () => {
 
   it('takes the file of a floor on its own', () => {
     writeFileSync('1.layia', overlapInFloor)
-    writeFileSync('2.layia', 'format: 0\n[A] at 0,0 4x4\n[B] at 0\n')
+    writeFileSync('2.layia', '[A] at 0,0 4x4\n[B] at 0\n')
     const { output } = runWith(['check', '1.layia', '2.layia'])
-    expect(output).toMatch(/^1\.layia:3: warning: .+\n2\.layia:3: error: .+\n$/)
+    expect(output).toMatch(/^1\.layia:2: warning: .+\n2\.layia:2: error: .+\n$/)
   })
 
   it('reads the standard input', () => {
-    expect(runWith(['check', '-'], broken).output).toMatch(/^-:3: error: /)
+    expect(runWith(['check', '-'], broken).output).toMatch(/^-:2: error: /)
   })
 })
 
@@ -140,7 +140,7 @@ describe('layia format', () => {
   })
 
   it.each([
-    ['is broken', Buffer.from('format: 0\nfloor 1 {'), 'a.layia:2: error: '],
+    ['is broken', Buffer.from('floor 1 {'), 'a.layia:1: error: '],
     ['is not UTF-8', Buffer.from([0x66, 0x0a, 0xe3, 0x81, 0x0a, 0x90]), 'a.layia:2: error: '],
   ])('leaves a file alone if it %s', (_, content, message) => {
     writeFileSync('a.layia', content)
@@ -169,12 +169,9 @@ describe('layia format', () => {
 
 describe('layia draw', () => {
   it('writes a file for each floor, with the floors and the CSS from other files', () => {
-    writeFileSync(
-      'main.layia',
-      'format: 0\nstyle from "map.css"\nfloor B1\nfloor 1 from "1.layia"\n',
-    )
+    writeFileSync('main.layia', 'style from "map.css"\nfloor B1\nfloor 1 from "1.layia"\n')
     writeFileSync('map.css', '.hall { fill: red }')
-    writeFileSync('1.layia', 'format: 0\n[Lobby] at 0,0 9x9\n')
+    writeFileSync('1.layia', '[Lobby] at 0,0 9x9\n')
     expect(runWith(['draw', 'main.layia'])).toEqual({
       output: 'main-B1.svg: drawn\nmain-1.svg: drawn\n',
       errors: '',
@@ -186,25 +183,25 @@ describe('layia draw', () => {
   })
 
   it('writes to the folder after --output, also if it does not exist', () => {
-    writeFileSync('floors/main.layia', 'format: 0\nfloor 1\n')
+    writeFileSync('floors/main.layia', 'floor 1\n')
     const { output } = runWith(['draw', '--output', 'out/svg', 'floors/main.layia'])
     expect(output).toBe(`${join('out', 'svg', 'main-1.svg')}: drawn\n`)
     expect(readdirSync('out/svg')).toEqual(['main-1.svg'])
   })
 
   it('writes nothing for a building with a mistake', () => {
-    writeFileSync('main.layia', 'format: 0\nfloor 1\nfloor 2 from "2.layia"\n')
-    writeFileSync('2.layia', 'format: 0\n[A] at 0\n')
+    writeFileSync('main.layia', 'floor 1\nfloor 2 from "2.layia"\n')
+    writeFileSync('2.layia', '[A] at 0\n')
     const { output, errors, hasProblem } = runWith(['draw', '--output', 'out', 'main.layia'])
     expect(output).toBe('')
-    expect(errors).toMatch(/^2\.layia:2: error: /)
+    expect(errors).toMatch(/^2\.layia:1: error: /)
     expect(hasProblem).toBe(true)
     expect(existsSync('out')).toBe(false)
   })
 
   it('does not write two buildings to the same file', () => {
-    writeFileSync('main.layia', 'format: 0\nfloor A { level: 1 }\n')
-    writeFileSync('floors/MAIN.layia', 'format: 0\nfloor a { level: 2 }\n')
+    writeFileSync('main.layia', 'floor A { level: 1 }\n')
+    writeFileSync('floors/MAIN.layia', 'floor a { level: 2 }\n')
     const { errors, hasProblem } = runWith([
       'draw',
       '--output',
@@ -220,7 +217,7 @@ describe('layia draw', () => {
     ['the folder is a file', ['--output', 'main.layia']],
     ['the name of a drawing is taken by a folder', []],
   ])('reports that it cannot write if %s', (_, options) => {
-    writeFileSync('main.layia', 'format: 0\nfloor 1\n')
+    writeFileSync('main.layia', 'floor 1\n')
     mkdirSync('main-1.svg')
     const { output, errors, hasProblem } = runWith(['draw', ...options, 'main.layia'])
     expect(output).toBe('')
@@ -229,13 +226,13 @@ describe('layia draw', () => {
   })
 
   it('draws the file of a floor on its own', () => {
-    writeFileSync('ground.layia', 'format: 0\n[Lobby] at 0,0 9x9\n')
+    writeFileSync('ground.layia', '[Lobby] at 0,0 9x9\n')
     expect(runWith(['draw', 'ground.layia']).output).toBe('ground.svg: drawn\n')
     expect(readFileSync('ground.svg', 'utf8')).toContain('Lobby')
   })
 
   it('reads the standard input', () => {
-    expect(runWith(['draw', '-'], 'format: 0\nfloor 1').output).toBe('map-1.svg: drawn\n')
+    expect(runWith(['draw', '-'], 'floor 1').output).toBe('map-1.svg: drawn\n')
     expect(existsSync('map-1.svg')).toBe(true)
   })
 })

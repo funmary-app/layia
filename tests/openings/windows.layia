@@ -1,4 +1,3 @@
-format: 0
 floor 1 {
   outline at 0,0 10x8
   window at 6,8 to 9,8

@@ -10,7 +10,6 @@
 :::kiritan{locale=en}
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/5
 - Supersedes: none
 - Superseded by: none
@@ -18,7 +17,6 @@
 :::kiritan{locale=ja}
 - 状態: Implemented
 - 作成日: 2026-12-28
-- 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/5
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
@@ -27,12 +25,12 @@
 :::kiritan{locale=en}
 ## Summary
 
-This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-Layia のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、新しいバージョンの決まりは、それぞれ別の RFC で定めます。
+Layia のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、形式を変えるときの決まりは、それぞれ別の RFC で定めます。
 :::
 
 :::kiritan{locale=en}
@@ -50,7 +48,6 @@ RFC 0002 は Layia の目的を定めましたが、まだ何も書けません�
 ## Guide
 
 ```text
-format: 0
 building: "Example Library"
 
 floor 1 [Ground floor] {
@@ -65,7 +62,7 @@ floor 1 [Ground floor] {
 }
 ```
 
-A file starts with the format version. A floor and a room each take one line, and what belongs to them goes between `{` and `}`.
+A file starts with what is true for the whole building, such as its name. A floor and a room each take one line, and what belongs to them goes between `{` and `}`.
 
 A room is its name in brackets, followed by where it is, how big it is, and what kind of room it is. The reading room starts at the top left corner of the floor, is 12 wide and 8 deep, and is a hall. The printer corner is inside it, so its position is counted from the corner of the reading room. `#reading` is an ID, which tells rooms with the same name apart.
 
@@ -81,7 +78,6 @@ A short block fits on one line. Put `;` between statements that share a line:
 ## 使い方
 
 ```text
-format: 0
 building: "Example Library"
 
 floor 1 [Ground floor] {
@@ -96,7 +92,7 @@ floor 1 [Ground floor] {
 }
 ```
 
-ファイルは、形式のバージョンから始めます。階や部屋は 1 行に 1 つ書き、その中身を `{` と `}` で囲みます。
+ファイルの最初には、名前のような建物全体の情報を書きます。階や部屋は 1 行に 1 つ書き、その中身を `{` と `}` で囲みます。
 
 部屋は、角括弧で囲んだ名前のあとに、位置、大きさ、種類の順に書きます。閲覧室 (Reading room) は、階の左上の角から始まる幅 12、奥行き 8 の部屋で、種類はホールです。印刷コーナー (Printer corner) は閲覧室の中にあるので、閲覧室の角から数えた位置を書きます。`#reading` は、同じ名前の部屋を見分けるための ID です。
 
@@ -115,7 +111,7 @@ floor 1 [Ground floor] {
 The full rules are in the [specification](../../spec/en/layia.md), which this RFC creates. The main ones are:
 
 - A statement ends at a line break or `;`. Blocks are written in braces, on one line or several. Indentation has no meaning.
-- `format: 0` is required and comes first.
+- Nothing is required. An empty file is a building about which nothing is known.
 - The parts of a room are always in the order `[NAME] #ID at X,Y WIDTHxHEIGHT .KIND`. Later RFCs add parts to this order without changing it.
 - Every mistake is an error with a line number. This includes keys that the specification does not define. Keys that start with `x-` are free for authors to use.
 - In names and strings, `{` is reserved for placeholders. In names, `..` is reserved for ranges. RFCs 0005 and 0006 define them. Until then, both are errors unless they are written with `\`.
@@ -128,7 +124,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 すべての決まりは、この RFC で作る[仕様](../../spec/ja/layia.md)にあります。主なものは次のとおりです。
 
 - 文は改行か `;` で終わります。ブロックは波括弧で囲み、1 行に書いても複数の行に分けてもかまいません。字下げに意味はありません。
-- `format: 0` は必須で、最初に書きます。
+- 必ず書かなければならないものはありません。空のファイルは、何も分かっていない建物を表します。
 - 部屋の要素は、必ず `[名前] #ID at X,Y 幅x高さ .種類` の順に書きます。あとの RFC は、この順を変えずに要素を足します。
 - 間違いは、すべて行番号の付いたエラーにします。仕様にないキーもエラーです。`x-` で始まるキーは、書き手が自由に使えます。
 - 名前と文字列の中の `{` は置き換えのため、名前の中の `..` は連番のために取っておきます。それぞれ RFC 0006 と RFC 0005 で定めます。それまでは、`\` を付けずに書くとエラーです。
@@ -139,12 +135,12 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/core/`](../../tests/core) and [`tests/versions/`](../../tests/versions). They cover each rule above with valid files and with files that have one mistake each.
+The files are in [`tests/core/`](../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/core/`](../../tests/core) と [`tests/versions/`](../../tests/versions) にあります。上のそれぞれの決まりについて、正しいファイルと、間違いが 1 つだけあるファイルを用意しました。
+[`tests/core/`](../../tests/core) にあります。上のそれぞれの決まりについて、正しいファイルと、間違いが 1 つだけあるファイルを用意しました。
 :::
 
 :::kiritan{locale=en}
@@ -171,12 +167,12 @@ The braces favor clear structure over the second goal, little effort to write. T
 :::kiritan{locale=en}
 ## Compatibility
 
-There are no earlier Layia files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
+There are no earlier Layia files. Until the first version is final, files may stop working when later RFCs change the format, as RFC 0002 says.
 :::
 :::kiritan{locale=ja}
 ## 互換性
 
-これより前の Layia のファイルはありません。RFC 0002 にあるとおり、バージョン 0 のファイルは、あとの RFC で形式が変わると読めなくなる場合があります。
+これより前の Layia のファイルはありません。RFC 0002 にあるとおり、最初のバージョンが確定するまでは、あとの RFC で形式が変わると、書いたファイルを読めなくなる場合があります。
 :::
 
 :::kiritan{locale=en}

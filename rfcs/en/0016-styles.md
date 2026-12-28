@@ -4,7 +4,6 @@
 
 - Status: Implemented
 - Created: 2026-12-28
-- Format version: 0
 - Discussion: https://github.com/funmary-app/layia/pull/35
 - Supersedes: none
 - Superseded by: none
@@ -24,7 +23,6 @@ The kinds and IDs of rooms already look like selectors in CSS, and consist only 
 Write CSS between the braces of a `style`:
 
 ```text
-format: 0
 building: "Library"
 
 style {

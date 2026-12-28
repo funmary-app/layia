@@ -1,3 +1,2 @@
-format: 0
 style { .a\/* { } .b\\{ } .c\" { } .d\{ { } }
 floor 1

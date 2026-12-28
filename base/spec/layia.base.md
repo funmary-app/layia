@@ -8,14 +8,14 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-This is the specification of format version 0. Version 0 is unfinished and may change in incompatible ways. [RFC 0002](../../rfcs/en/0002-goals-and-scope.md) lists what the first finished version will include.
+This is the specification of Layia. Until version 1.0.0 of the `layia` package, it may change in incompatible ways. [Changes to the format](#changes-to-the-format) says how it changes after that.
 
 If this document and its Japanese version disagree, this document is correct.
 
 The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.
 :::
 :::kiritan{locale=ja}
-形式のバージョン 0 の仕様です。バージョン 0 は未完成で、互換性のない変更をする場合があります。完成した最初のバージョンに入れるものは [RFC 0002](../../rfcs/ja/0002-goals-and-scope.md) にあります。
+Layia の仕様です。`layia` パッケージのバージョンが 1.0.0 になるまでは、互換性のない変更をする場合があります。そのあとの変え方は「[形式の変更](#形式の変更)」で定めます。
 
 この文書と英語版の内容が食い違うときは、英語版が正しいものとします。
 
@@ -30,7 +30,6 @@ The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be in
 :::
 
 ```text
-format: 0
 building: "Example Library"
 
 floor 1 [Ground floor] {
@@ -181,7 +180,6 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | Key | Where | Value | Meaning |
 | --- | --- | --- | --- |
-| `format` | File | `0` | The format version, as digits only. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
 | `language` | File | String | The language of the names and descriptions, such as `"en"`. See [Languages](#languages). |
 | `building-LANGUAGE` | File | String | The name of the building in another language. |
@@ -200,7 +198,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 - `building`, `alt`, `alias`, and translations cannot be empty or contain only spaces and tabs.
 - The same key twice in one file header or one block is an error.
 - The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
-- [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
+- [Extensions](#extensions) explains the keys that start with `x-`.
 :::
 :::kiritan{locale=ja}
 ## 情報
@@ -209,7 +207,6 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | キー | 場所 | 値 | 意味 |
 | --- | --- | --- | --- |
-| `format` | ファイル | `0` | 形式のバージョン。数字だけで書く。必須で、ファイルの最初の文にする。 |
 | `building` | ファイル | 文字列 | 建物の名前。 |
 | `language` | ファイル | 文字列 | 名前や説明の言語。`"ja"` のように書く。「[言語](#言語)」で説明する。 |
 | `building-言語` | ファイル | 文字列 | ほかの言語での建物の名前。 |
@@ -228,7 +225,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 - `building`、`alt`、`alias` と翻訳には、空の文字列や、空白とタブだけの文字列は書けません。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
 - 1 つの `alias` や `allow` に、同じ文字列を 2 回書くとエラーです。`\` と [`{floor}`](#同じ間取りの階) を置き換えたあとの文字列で比べます。
-- `x-` で始まるキーは「[拡張](#拡張)」で、`format` は「[バージョン](#バージョン)」で説明します。
+- `x-` で始まるキーは「[拡張](#拡張)」で説明します。
 :::
 
 :::kiritan{locale=en}
@@ -324,7 +321,6 @@ floor 3,5..7 [{floor}F] {
 ### One file for each floor
 
 ```text
-format: 0
 building: "Museum"
 
 floor 1 [Entrance] from "1.layia"
@@ -334,14 +330,13 @@ floor 2 from "2.layia"
 With `from`, the contents of a floor are in a file of their own, the **floor file**. This one is `1.layia`:
 
 ```text
-format: 0
 [Lobby] #lobby at 0,0 8x8
 [] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
 - After `from` comes a [path](#paths) as a string. A floor with `from` has no block.
-- The first statement of the floor file is `format`, with the same value as in the file of the building. The rest means the same as in the block of the `floor` statement, so the file can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. A comment can come first, as in any file.
+- The floor file means the same as the block of a `floor` statement with these contents. It can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. An empty file is an empty block.
 - The label and the name of the floor are in the file of the building.
 - If one statement lists several floors, they share the plan in the file. With [`{floor}`](#several-floors-with-the-same-plan) in the path, each of them has a file of its own: `floor 1..5 from "{floor}.layia"`.
 - Some floors of a building can have a file while others have a block. Several `floor` statements can use the same file.
@@ -375,7 +370,6 @@ The parts are always in this order. Another order is an error, and the message S
 ### 階ごとのファイル
 
 ```text
-format: 0
 building: "Museum"
 
 floor 1 [Entrance] from "1.layia"
@@ -385,14 +379,13 @@ floor 2 from "2.layia"
 `from` を使うと、階の中身を別のファイルに書けます。このファイルを**階のファイル**と呼びます。次は `1.layia` の例です。
 
 ```text
-format: 0
 [Lobby] #lobby at 0,0 8x8
 [] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
 - `from` の後ろには、[パス](#パス)を文字列で書きます。`from` を書いた階にはブロックを付けられません。
-- 階のファイルの最初の文は `format` です。値は建物のファイルと同じにします。残りの部分は、`floor` のブロックに書いたのと同じ意味になります。そのため、`level` や `name-en` から始められますが、`building`、`floor`、`route`、`style` は書けません。ほかのファイルと同じように、コメントは最初に書いてもかまいません。
+- 階のファイルは、その中身を `floor` のブロックに書いたのと同じ意味になります。`level` や `name-en` から始められますが、`building`、`floor`、`route`、`style` は書けません。空のファイルは、空のブロックと同じです。
 - 階の記号と名前は、建物のファイルに書きます。
 - 1 つの文に複数の階を並べると、どの階もそのファイルの間取りになります。パスに [`{floor}`](#同じ間取りの階) を入れると、`floor 1..5 from "{floor}.layia"` のように、階ごとに別のファイルを指せます。
 - ファイルに分けた階と、ブロックに書いた階が、1 つの建物に混ざっていてもかまいません。複数の `floor` の文から、同じファイルを指すこともできます。
@@ -900,7 +893,6 @@ A `route` is written in the file, not inside a floor. It can come before the flo
 ## Languages
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"
@@ -958,7 +950,6 @@ A path is relative to the file that it is written in. It consists of the names o
 ## Styles
 
 ```text
-format: 0
 building: "Example Library"
 
 style from "library.css"
@@ -1014,7 +1005,7 @@ CSS can load images and other files from the network, and CSS inside a web page 
 
 ## Limits
 
-A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. The contents of floor files count as well, but not their `format`. A file with more is an error on the line where the number is exceeded.
+A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. The contents of floor files count as well. A file with more is an error on the line where the number is exceeded.
 
 A parser MAY also report an error for a file that would need too much time or memory for another reason, such as a very long name that is repeated by a range.
 :::
@@ -1103,7 +1094,6 @@ route [名前] 階#ID 階#ID ... .種類 { ... }
 ## 言語
 
 ```text
-format: 0
 language: "ja"
 building: "本部棟"
 building-en: "Main Building"
@@ -1161,7 +1151,6 @@ floor 2 {
 ## スタイル
 
 ```text
-format: 0
 building: "Example Library"
 
 style from "library.css"
@@ -1217,7 +1206,7 @@ CSS からは、画像などのファイルをネットワークから読み込�
 
 ## 上限
 
-1 つのファイルに書ける文は 100,000 個までです。並びの中の部屋と、まとめて書いた階は、それぞれを別の文とブロックで書いたものとして数えます。階のファイルの中身も数えますが、その `format` は数えません。超えると、超えた行のエラーになります。
+1 つのファイルに書ける文は 100,000 個までです。並びの中の部屋と、まとめて書いた階は、それぞれを別の文とブロックで書いたものとして数えます。階のファイルの中身も数えます。超えると、超えた行のエラーになります。
 
 ほかの理由で読むのに時間やメモリがかかりすぎるファイルも、パーサーはエラーにしてかまいません (MAY)。たとえば、とても長い名前を連番で繰り返したファイルです。
 :::
@@ -1229,7 +1218,6 @@ Anything that does not follow this specification is an error. A parser MUST repo
 
 | Mistake | Line to report |
 | --- | --- |
-| Missing `format` | The first statement, or line 1 if there is none |
 | A block or the CSS of a `style` that is never closed | The line of its `{`. If there are several, the innermost one |
 | A name or string that is not closed on its line | The line where it starts. For a string in CSS that continues with a `\`, the last line of the string |
 | A comment in CSS that is never closed | The line where it starts |
@@ -1299,7 +1287,6 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 
 | 間違い | 知らせる行 |
 | --- | --- |
-| `format` がない | 最初の文の行。文がなければ 1 行目 |
 | 閉じていないブロックや `style` の CSS | `{` のある行。いくつもあれば、いちばん内側のもの |
 | 同じ行で閉じていない名前や文字列 | 名前や文字列が始まる行。CSS で `\` を使って次の行に続けた文字列なら、その最後の行 |
 | 閉じていない CSS のコメント | コメントが始まる行 |
@@ -1399,17 +1386,19 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 :::
 
 :::kiritan{locale=en}
-## Versions
+## Changes to the format
 
-The format version is a whole number. It has nothing to do with the version of a program or package that reads the format.
+A file does not say which version of this specification it follows, and does not need to. From version 1.0.0 of the `layia` package on, the format only changes in these ways:
 
-- Version 0 is for trying out the format. Its rules can change at any time, so the same file can be valid today and an error tomorrow. The first finished version is 1.
-- From version 1 on, the rules of a version stay the same. A change to which files are valid, or to what a valid file means, needs the next number. This includes a new key, because older parsers report an error for it. Corrections that make this document clearer, and changes to the warnings, need no new number.
-- A parser MUST report an error for a `format` that it does not support. It SHOULD NOT report other errors for that file, because the rules of the other version may differ.
-- A parser that supports version 1 or later SHOULD also support every version from 1 up to that one, and MUST read each file by the rules of the version in its `format`. It MUST NOT accept version 0.
-- A program that creates a file SHOULD use the lowest version from 1 on that has everything the file needs, so that older programs can read it.
-- A formatter MUST NOT change `format`.
-- The file of a building and its floor files have the same version.
+- A release can add keys, words, and other syntax. Such an addition only uses what was an error before, so every valid file stays valid and means the same.
+- A part of the format is only removed, or replaced with another way to write it, if there is no other way to solve a problem. Two releases are needed:
+  1. The first one deprecates it. It still works, but a checker reports the warning `deprecated` and says what to write instead. The release contains a command that rewrites files.
+  2. A later release with a new major version removes it. It is an error from then on, and the message SHOULD name the command.
+- What a valid file means never changes. Syntax that was removed is not used again for something else, so an old file can become an error but not a different map.
+
+Corrections that make this document clearer can come with any release, and so can new warnings.
+
+An older program reports an error for an addition that it does not know. The program has to be updated then, not the file.
 
 ## Extensions
 
@@ -1472,17 +1461,19 @@ A path is a list that starts with a point. Each item after it is the end of the 
 Numbers in a result are correct if they differ from the expected ones by less than 0.000001.
 :::
 :::kiritan{locale=ja}
-## バージョン
+## 形式の変更
 
-形式のバージョンは整数です。形式を読むプログラムやパッケージのバージョンとは関係ありません。
+ファイルには、この仕様のどのバージョンに従っているかを書きません。書く必要もありません。`layia` パッケージのバージョン 1.0.0 からは、形式を次のようにだけ変えます。
 
-- バージョン 0 は、形式を試すためのものです。決まりはいつでも変わるので、今日は正しいファイルが、明日はエラーになるかもしれません。完成した最初のバージョンは 1 です。
-- バージョン 1 からは、一度決めたバージョンの決まりを変えません。どのファイルが正しいか、または正しいファイルの意味を変えるときは、次の番号にします。古いパーサーは新しいキーをエラーにするので、キーを足すときも番号を変えます。この文書を分かりやすくする訂正と、警告の変更では、番号を変えません。
-- 対応していない `format` に対して、パーサーはエラーを出さなければなりません (MUST)。別のバージョンでは決まりが違うかもしれないので、そのファイルについてほかのエラーを出すべきではありません (SHOULD NOT)。
-- バージョン 1 以降に対応するパーサーは、1 からそのバージョンまでのすべてに対応すべきです (SHOULD)。それぞれのファイルは、`format` に書かれたバージョンの決まりで読まなければなりません (MUST)。バージョン 0 を受け入れてはなりません (MUST NOT)。
-- ファイルを作るプログラムは、そのファイルに必要なものがすべてそろっているバージョンのうち、1 以降でいちばん小さいものを使うべきです (SHOULD)。古いプログラムでも読めるようにするためです。
-- 整形ツールは、`format` を変えてはなりません (MUST NOT)。
-- 建物のファイルと階のファイルは、同じバージョンにします。
+- キー、単語、そのほかの文法を足すことがあります。足すのは、それまでエラーだった書き方だけです。そのため、正しいファイルは正しいままで、意味も変わりません。
+- 形式の一部を消したり、別の書き方に置き換えたりするのは、ほかに問題を解決する方法がないときだけです。必ず 2 つのリリースに分けます。
+  1. 1 つ目のリリースで非推奨にします。書き方はそのまま使えますが、検査ツールは `deprecated` という警告を出し、代わりの書き方を知らせます。このリリースには、ファイルを書き換えるコマンドを入れます。
+  2. それよりあとの、メジャーバージョンが上がるリリースで削除します。そこからはエラーになります。エラーのメッセージでは、書き換えるコマンドを示すべきです (SHOULD)。
+- 正しいファイルの意味は変えません。削除した書き方に、別の意味を付け直すこともしません。古いファイルがエラーになることはあっても、違う地図になることはありません。
+
+この文書を分かりやすくする訂正と、警告の追加は、どのリリースでも行います。
+
+古いプログラムは、あとから足された書き方を知らないのでエラーにします。そのときに更新するのはプログラムで、ファイルを直す必要はありません。
 
 ## 拡張
 

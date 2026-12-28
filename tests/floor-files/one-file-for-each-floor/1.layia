@@ -1,5 +1,4 @@
 // The ground floor
-format: 0
 name-ja: "入口"
 outline at 0,0 10x8
 [Lobby] #lobby at 0,0 8x8 {

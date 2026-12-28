@@ -4,12 +4,11 @@
 
 - Status: Draft
 - Created: YYYY-MM-DD
-- Format version: 0
 - Discussion: link to the pull request
 - Supersedes: none
 - Superseded by: none
 
-<!-- An RFC that does not change the format sets "Format version" to "none" and drops the sections that do not apply to it. -->
+<!-- An RFC that does not change the format drops the sections that do not apply to it. -->
 
 ## Summary
 

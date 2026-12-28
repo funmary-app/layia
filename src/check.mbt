@@ -39,10 +39,10 @@ pub(all) struct Warning {
 /// ```mbt check
 /// test {
 ///   let building = @layia.parse(
-///     "format: 0\nfloor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}",
+///     "floor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}",
 ///   )
 ///   let warnings = @layia.check(building)
-///   assert_eq(warnings.map(warning => warning.line), [4])
+///   assert_eq(warnings.map(warning => warning.line), [3])
 /// }
 /// ```
 pub fn check(building : Building) -> Array[Warning] raise LayiaError {

@@ -1,1 +1,1 @@
-{ "warnings": [{ "line": 4, "code": "cut-misses" }, { "line": 4, "code": "shape-empty" }] }
+{ "warnings": [{ "line": 3, "code": "cut-misses" }, { "line": 3, "code": "shape-empty" }] }

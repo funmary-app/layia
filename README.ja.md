@@ -26,7 +26,6 @@ npm install layia
 地図をテキストで書きます。
 
 ```text
-format: 0
 building: "Example Aquarium"
 unit: "1m"
 
@@ -164,12 +163,14 @@ const files = new Map(listFiles(source).map((path) => [path, read(path)]))
 parse(source, files)
 ```
 
+`style from "../map.css"` のように、パスがフォルダーの外を指すこともあります。信頼できない人の地図では、`..` で始まるパスを読み込まないでください。
+
 わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
 
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]
-> 形式はまだ完成していません。`format: 0` のファイルは、あとのリリースでは直さないと読めなくなる場合があります。
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 
 ### コマンドラインで使う
 
@@ -213,7 +214,7 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 
 ### ほかの言語から使う
 
-[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Python などの言語から使えます。
+[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
 
 ## 動作環境
 
