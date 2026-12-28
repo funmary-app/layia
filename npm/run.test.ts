@@ -104,6 +104,13 @@ describe('layia check', () => {
     })
   })
 
+  it('takes the file of a floor on its own', () => {
+    writeFileSync('1.layia', overlapInFloor)
+    writeFileSync('2.layia', 'format: 0\n[A] at 0,0 4x4\n[B] at 0\n')
+    const { output } = runWith(['check', '1.layia', '2.layia'])
+    expect(output).toMatch(/^1\.layia:3: warning: .+\n2\.layia:3: error: .+\n$/)
+  })
+
   it('reads the standard input', () => {
     expect(runWith(['check', '-'], broken).output).toMatch(/^-:3: error: /)
   })
@@ -207,6 +214,12 @@ describe('layia draw', () => {
     const { errors, hasProblem } = runWith(['draw', '--output', 'out', ...files])
     expect(errors).toMatch(/: error: two drawings would be written to /)
     expect(hasProblem).toBe(true)
+  })
+
+  it('draws the file of a floor on its own', () => {
+    writeFileSync('ground.layia', 'format: 0\n[Lobby] at 0,0 9x9\n')
+    expect(runWith(['draw', 'ground.layia']).output).toBe('ground.svg: drawn\n')
+    expect(readFileSync('ground.svg', 'utf8')).toContain('Lobby')
   })
 
   it('reads the standard input', () => {
