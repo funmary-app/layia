@@ -112,6 +112,13 @@ pub(all) struct Link {
 }
 
 ///|
+/// How high the floor of a room is at one place, compared with the floor of the building that it is on.
+pub(all) struct Elevation {
+  at : Point
+  elevation : Double
+}
+
+///|
 /// A room covers everything inside at least one of `parts` and not inside any of `cuts`. Without `parts`, it is a point, such as an entrance.
 pub(all) struct Room {
   /// Empty for a room without a name.
@@ -125,6 +132,8 @@ pub(all) struct Room {
   /// `Blocked`, `Up`, or `Down`.
   pass : Pass?
   link : Link?
+  /// Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next.
+  elevations : Array[Elevation]
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
   /// For a point, the places that it is in or next to. Empty for other rooms.

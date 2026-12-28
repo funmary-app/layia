@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [Ramp] at 0,0 4x8 { elevation 0 at 1,7 to 0.5 at 3,1 to 1 at 1,7 }
+}

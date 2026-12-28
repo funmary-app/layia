@@ -1,0 +1,19 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Ramp",
+            "at": [4, 2],
+            "parts": [[[4, 2], [6, 2], [6, 12], [4, 12]]],
+            "kinds": ["ramp"],
+            "elevations": [{ "at": [5, 2], "elevation": 0 }, { "at": [5, 12], "elevation": 0.6 }]
+          }
+        ]
+      }
+    ]
+  }
+}

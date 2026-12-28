@@ -138,6 +138,17 @@ fn room(self : @layia.Room) -> Plain {
           ]
         None => []
       },
+      (
+        "elevations",
+        List(
+          self.elevations.map(place => {
+            Record([
+              ("at", point(place.at)),
+              ("elevation", Number(place.elevation)),
+            ])
+          }),
+        ),
+      ),
       ("at", point(self.at)),
       ("between", List(self.between.map(place))),
       ("parts", paths(self.parts)),
