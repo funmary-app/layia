@@ -1,6 +1,7 @@
 {
   "name": "layia",
   "version": "0.0.0",
+  "private": true,
   "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps",
   "keywords": [
     "layia",
