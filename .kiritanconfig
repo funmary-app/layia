@@ -12,6 +12,11 @@ export default {
       naming: { template: 'wasm/{base}.{locale}.{ext}' },
     },
     {
+      glob: 'base/extensions/vscode/*.base.md',
+      strategy: 'inline',
+      naming: { template: 'extensions/vscode/{base}.{locale}.{ext}' },
+    },
+    {
       glob: 'base/rfcs/*.base.md',
       strategy: 'inline',
       // English also gets its own folder: rfcs/en/ and rfcs/ja/.

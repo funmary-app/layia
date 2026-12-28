@@ -13,4 +13,27 @@ export default defineConfig([
     clean: true,
   },
   { ...shared, entry: ['npm/index.ts'], format: 'cjs', dts: true, clean: false },
+  // The extension also runs in a browser, on vscode.dev, so it cannot use Node.js.
+  {
+    entry: { extension: 'extensions/vscode/src/extension.ts' },
+    outDir: 'dist-vscode/dist',
+    format: 'cjs',
+    platform: 'neutral',
+    target: 'es2022',
+    deps: { neverBundle: ['vscode'] },
+    outExtensions: () => ({ js: '.js' }),
+    dts: false,
+    minify: true,
+    clean: false,
+  },
+  {
+    entry: { preview: 'extensions/vscode/webview/preview.ts' },
+    outDir: 'dist-vscode/dist',
+    format: 'iife',
+    platform: 'browser',
+    target: 'es2022',
+    dts: false,
+    minify: true,
+    clean: false,
+  },
 ])

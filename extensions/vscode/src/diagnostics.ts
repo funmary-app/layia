@@ -1,0 +1,79 @@
+import * as vscode from 'vscode'
+import { isLayia, lineRange, listFilesOf, readerFor, resolvePath } from './documents'
+import { findProblems, type Problem } from './problems'
+
+const delay = 250
+
+const toDiagnostic = (range: vscode.Range, { code, message }: Problem) => {
+  const severity = vscode.DiagnosticSeverity[code ? 'Warning' : 'Error']
+  const diagnostic = new vscode.Diagnostic(range, message, severity)
+  diagnostic.source = 'layia'
+  diagnostic.code = code
+  return diagnostic
+}
+
+const report = async (document: vscode.TextDocument, collection: vscode.DiagnosticCollection) => {
+  const { uri, version } = document
+  const problems = await findProblems(document.getText(), readerFor(uri))
+  if (document.isClosed || document.version !== version) return
+  collection.set(
+    uri,
+    problems.map((problem) => {
+      const { file, line } = problem
+      if (file === undefined) return toDiagnostic(lineRange(document, line), problem)
+      // The mistake is in another file, so it is shown at the first floor here, with a link.
+      const floor = Math.max(document.getText().search(/^[ \t]*floor\b.*\bfrom\b/m), 0)
+      const range = lineRange(document, document.positionAt(floor).line + 1)
+      const diagnostic = toDiagnostic(range, {
+        ...problem,
+        message: `${file}:${line}: ${problem.message}`,
+      })
+      const place = new vscode.Location(resolvePath(uri, file), new vscode.Position(line - 1, 0))
+      diagnostic.relatedInformation = [
+        new vscode.DiagnosticRelatedInformation(place, problem.message),
+      ]
+      return diagnostic
+    }),
+  )
+}
+
+export const registerDiagnostics = (): vscode.Disposable => {
+  const collection = vscode.languages.createDiagnosticCollection('layia')
+  const timers = new Map<string, ReturnType<typeof setTimeout>>()
+
+  const schedule = (document: vscode.TextDocument) => {
+    const key = document.uri.toString()
+    clearTimeout(timers.get(key))
+    timers.set(
+      key,
+      setTimeout(() => {
+        timers.delete(key)
+        void report(document, collection)
+      }, delay),
+    )
+  }
+
+  const update = (changed: vscode.TextDocument) => {
+    if (isLayia(changed)) schedule(changed)
+    if (!isLayia(changed) && changed.languageId !== 'css') return
+    for (const document of vscode.workspace.textDocuments) {
+      if (document === changed || !isLayia(document)) continue
+      const files = listFilesOf(document.uri, document.getText())
+      if (files.some(({ uri }) => uri.toString() === `${changed.uri}`)) schedule(document)
+    }
+  }
+
+  vscode.workspace.textDocuments.forEach(update)
+  return vscode.Disposable.from(
+    collection,
+    vscode.workspace.onDidOpenTextDocument(update),
+    vscode.workspace.onDidSaveTextDocument(update),
+    vscode.workspace.onDidChangeTextDocument(({ document }) => update(document)),
+    vscode.workspace.onDidCloseTextDocument(({ uri }) => {
+      clearTimeout(timers.get(uri.toString()))
+      timers.delete(uri.toString())
+      collection.delete(uri)
+    }),
+    { dispose: () => timers.forEach(clearTimeout) },
+  )
+}

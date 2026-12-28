@@ -1,0 +1,76 @@
+{
+  "floor": {
+    "prefix": "floor",
+    "description": "A floor",
+    "body": ["floor ${1:1} [${2:Ground floor}] {", "\t$0", "}"]
+  },
+  "outline": {
+    "prefix": "outline",
+    "description": "The shape of a floor",
+    "body": "outline at ${1:0,0} ${2:20x12}"
+  },
+  "room": {
+    "prefix": "room",
+    "description": "A room",
+    "body": "[${1:Lobby}] at ${2:0,0} ${3:8x4}"
+  },
+  "door": {
+    "prefix": "door",
+    "description": "A door",
+    "body": "door at ${1:0,0}"
+  },
+  "window": {
+    "prefix": "window",
+    "description": "A window",
+    "body": "window at ${1:0,0} to ${2:2,0}"
+  },
+  "row": {
+    "prefix": "row",
+    "description": "Rooms from left to right",
+    "body": ["row at ${1:0,0} each ${2:4x6} {", "\t[${3:101..105}]$0", "}"]
+  },
+  "column": {
+    "prefix": "column",
+    "description": "Rooms from top to bottom",
+    "body": ["column at ${1:0,0} each ${2:6x4} {", "\t[${3:101..105}]$0", "}"]
+  },
+  "ring": {
+    "prefix": "ring",
+    "description": "Rooms in a circle",
+    "body": [
+      "ring at ${1:0,0} ${2:20x20} inner ${3:10x10} each ${4:30deg} {",
+      "\t[${5:1..12}]$0",
+      "}"
+    ]
+  },
+  "add": {
+    "prefix": "add",
+    "description": "A shape that is added to a room or an outline",
+    "body": "add at ${1:0,0} ${2:4x4}"
+  },
+  "cut": {
+    "prefix": "cut",
+    "description": "A shape that is cut out of a room or an outline",
+    "body": "cut at ${1:0,0} ${2:4x4}"
+  },
+  "skip": {
+    "prefix": "skip",
+    "description": "A gap in a row, a column, or a ring",
+    "body": "skip to ${1:10}"
+  },
+  "route": {
+    "prefix": "route",
+    "description": "A recommended route",
+    "body": "route [${1:Tour}] ${2:1}#${3:lobby} #${4:hall}"
+  },
+  "style": {
+    "prefix": "style",
+    "description": "CSS for the drawing",
+    "body": ["style {", "\t.${1:hall} { fill: ${2:#dcebf5} }$0", "}"]
+  },
+  "style from": {
+    "prefix": "style from",
+    "description": "A CSS file for the drawing",
+    "body": "style from \"${1:map.css}\""
+  }
+}

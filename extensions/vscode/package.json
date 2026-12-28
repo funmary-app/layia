@@ -1,0 +1,129 @@
+{
+  "name": "layia",
+  "displayName": "Layia",
+  "description": "Building guide maps as text: preview, formatting, errors and warnings, syntax highlighting, and completion for .layia files",
+  "version": "0.0.0",
+  "publisher": "layia",
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters",
+    "Visualization"
+  ],
+  "keywords": [
+    "layia",
+    "floor plan",
+    "indoor map",
+    "building",
+    "guide map"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#f1ece4",
+    "theme": "light"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./dist/extension.js",
+  "browser": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.layia"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "layia",
+        "aliases": [
+          "Layia",
+          "layia"
+        ],
+        "extensions": [
+          ".layia"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./file-icon.svg",
+          "dark": "./file-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "layia",
+        "scopeName": "source.layia",
+        "path": "./syntaxes/layia.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.css.embedded.layia": "css"
+        }
+      },
+      {
+        "scopeName": "markdown.layia.codeblock",
+        "path": "./syntaxes/markdown-injection.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.layia": "layia"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "layia",
+        "path": "./snippets/layia.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "layia.showPreview",
+        "title": "Open Preview to the Side",
+        "category": "Layia",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "layia.showPreview",
+          "when": "editorLangId == layia",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "layia.showPreview",
+          "when": "resourceExtname == .layia",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "layia.showPreview",
+          "when": "editorLangId == layia"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "layia.showPreview",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == layia"
+      }
+    ],
+    "configurationDefaults": {
+      "[layia]": {
+        "editor.defaultFormatter": "layia.layia",
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}
