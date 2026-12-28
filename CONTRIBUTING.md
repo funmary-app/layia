@@ -27,7 +27,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
-| `npm/` | The entry point of the `layia` package and its types, in TypeScript |
+| `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `wasm/` | The README of the `@layia/wasm` package |
 | `tests/` | The conformance tests of the format |
 
@@ -38,7 +38,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build both npm packages: `layia` in `dist/`, and `@layia/wasm` in `dist-wasm/` |
-| `pnpm run package:check` | Check that both npm packages would contain every file they need, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run package:check` | Check that both npm packages would contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |

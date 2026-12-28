@@ -84,6 +84,19 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 > [!WARNING]
 > The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
 
+### Command line
+
+`check` prints the errors and warnings of a building, and `format` writes files in the canonical style:
+
+```sh
+npx layia check museum.layia
+npx layia format museum.layia 1.layia
+```
+
+`check` reads the files of the floors by itself. `format` only changes the files that you name.
+
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
+
 ### Other languages
 
 [`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, for use from Python and other languages.
@@ -103,6 +116,7 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 - **Floors that share a plan.** `floor 3..10` describes eight floors at once.
 - **One file or many.** A building can be in one file, or each floor can have its own.
 - **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
+- **A command line.** `npx layia` finds mistakes and formats files.
 - **JavaScript and WebAssembly.** Both run the same parser and give the same results.
 
 ## Contributing

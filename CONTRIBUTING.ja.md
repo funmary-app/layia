@@ -25,7 +25,7 @@ pnpm install
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
-| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイントと型 |
+| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
 
@@ -36,7 +36,7 @@ pnpm install
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm run build` | 2 つの npm パッケージを作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に出力する |
-| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうかと、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |

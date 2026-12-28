@@ -53,7 +53,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
-| `npm/` | The entry point of the `layia` package and its types, in TypeScript |
+| `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `wasm/` | The README of the `@layia/wasm` package |
 | `tests/` | The conformance tests of the format |
 
@@ -69,7 +69,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
-| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイントと型 |
+| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
 
@@ -82,7 +82,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build both npm packages: `layia` in `dist/`, and `@layia/wasm` in `dist-wasm/` |
-| `pnpm run package:check` | Check that both npm packages would contain every file they need, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run package:check` | Check that both npm packages would contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
@@ -109,7 +109,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm run build` | 2 つの npm パッケージを作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に出力する |
-| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうかと、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |

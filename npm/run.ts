@@ -1,0 +1,171 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, join, relative, sep } from 'node:path'
+import { type ParseArgsOptionsConfig, parseArgs } from 'node:util'
+import { version } from '../package.json'
+import { check } from './check'
+import { LayiaError } from './error'
+import { format } from './format'
+import { listFiles } from './list-files'
+
+const help = `Usage: layia check [--deny-warnings] FILE...
+       layia format [--check] FILE...
+
+Commands:
+  check   Report errors and warnings in the files of buildings. The files of
+          their floors are read too.
+  format  Write files again in the canonical style. This works for the files of
+          buildings and of floors.
+
+Options:
+  --deny-warnings  Exit with 1 if there is a warning, not only for errors
+  --check          Only list the files that are not formatted, and exit with 1
+                   if there are any
+  -h, --help       Show this text
+  -v, --version    Show the version
+
+FILE can be - for the standard input. format then writes to the standard output.
+
+Exit status: 0 without problems, 1 with problems in a file, 2 if the command is
+written wrong.
+`
+
+/** The command itself is written wrong. */
+export class UsageError extends Error {}
+
+/** A file cannot be read. */
+class FileError extends Error {}
+
+type Outcome = { output: string; errors: string; hasProblem: boolean }
+
+const success = { output: '', errors: '', hasProblem: false }
+
+/** Keeps a byte order mark, because `format` removes it. A replaced character would be lost when the file is written. */
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+
+const isInside = (folder: string, path: string) => {
+  const way = relative(folder, path)
+  return way !== '..' && !way.startsWith(`..${sep}`) && !isAbsolute(way)
+}
+
+const parseOptions = <T extends ParseArgsOptionsConfig>(args: string[], options: T) => {
+  try {
+    return parseArgs({
+      args,
+      allowPositionals: true,
+      options: { ...options, help: { type: 'boolean', short: 'h' } },
+    })
+  } catch (cause) {
+    if (!(cause instanceof TypeError)) throw cause
+    throw new UsageError(cause.message, { cause })
+  }
+}
+
+const createCommands = (readStandardInput: () => Uint8Array) => {
+  const read = (path: string) => {
+    try {
+      return decoder.decode(path === '-' ? readStandardInput() : readFileSync(path))
+    } catch (cause) {
+      const { message } = cause as Error
+      throw new FileError(`${path}: error: ${message}`, { cause })
+    }
+  }
+
+  const readFloor = (path: string, file: string) => {
+    const floor = join(dirname(path), file)
+    if (![dirname(path), '.'].some((folder) => isInside(folder, floor))) {
+      throw new FileError(
+        `${path}: error: ${file} is outside of the current folder; run layia in a folder that contains both files`,
+      )
+    }
+    return read(floor)
+  }
+
+  /** Runs `work` for each file, and turns a mistake in one of them into a line of `stream`. */
+  const forEachFile = (
+    files: string[],
+    stream: 'output' | 'errors',
+    work: (path: string) => Outcome,
+  ) => {
+    if (files.length === 0) throw new UsageError('name at least one file')
+    const outcomes = files.map((path): Outcome => {
+      const report = (line: string) => ({ ...success, [stream]: `${line}\n`, hasProblem: true })
+      try {
+        return work(path)
+      } catch (error) {
+        if (error instanceof FileError) return report(error.message)
+        if (!(error instanceof LayiaError)) throw error
+        const file = error.file === undefined ? path : join(dirname(path), error.file)
+        // The line is already at the start of the output.
+        const message = error.message.replace(/^line .*?: /, '')
+        return report(`${file}:${error.line}: error: ${message}`)
+      }
+    })
+    return {
+      output: outcomes.map(({ output }) => output).join(''),
+      errors: outcomes.map(({ errors }) => errors).join(''),
+      hasProblem: outcomes.some(({ hasProblem }) => hasProblem),
+    }
+  }
+
+  return {
+    check: (paths: string[], { deniesWarnings }: { deniesWarnings: boolean }) =>
+      forEachFile(paths, 'output', (path) => {
+        const source = read(path)
+        const floors = new Map(listFiles(source).map((file) => [file, readFloor(path, file)]))
+        const warnings = check(source, floors)
+        const lines = warnings.map(({ file, line, code, message }) => {
+          const place = file === undefined ? path : join(dirname(path), file)
+          return `${place}:${line}: warning: ${message} (${code})\n`
+        })
+        return {
+          ...success,
+          output: lines.join(''),
+          hasProblem: deniesWarnings && warnings.length > 0,
+        }
+      }),
+
+    format: (paths: string[], { onlyChecks }: { onlyChecks: boolean }) =>
+      // An editor can replace its text with the output, so errors must not be part of it.
+      forEachFile(paths, 'errors', (path) => {
+        const source = read(path)
+        const formatted = format(source)
+        if (path === '-' && !onlyChecks) return { ...success, output: formatted }
+        if (formatted === source) return success
+        if (onlyChecks) return { ...success, output: `${path}: not formatted\n`, hasProblem: true }
+        writeFileSync(path, formatted)
+        return { ...success, output: `${path}: formatted\n` }
+      }),
+  }
+}
+
+/**
+ * Runs the command line with the arguments after `layia`.
+ *
+ * Throws a {@link UsageError} if they are wrong.
+ */
+export const run = ([command, ...args]: string[], readStandardInput: () => Uint8Array): Outcome => {
+  const commands = createCommands(readStandardInput)
+  const showHelp = { ...success, output: help }
+  switch (command) {
+    case 'check': {
+      const { values, positionals } = parseOptions(args, { 'deny-warnings': { type: 'boolean' } })
+      if (values.help) return showHelp
+      return commands.check(positionals, { deniesWarnings: values['deny-warnings'] === true })
+    }
+    case 'format': {
+      const { values, positionals } = parseOptions(args, { check: { type: 'boolean' } })
+      if (values.help) return showHelp
+      return commands.format(positionals, { onlyChecks: values.check === true })
+    }
+    case '-h':
+    case '--help':
+      return showHelp
+    case '-v':
+    case '--version':
+      return { ...success, output: `${version}\n` }
+    case undefined:
+      throw new UsageError('name a command, check or format')
+    default:
+      throw new UsageError(`there is no command ${command}`)
+  }
+}
