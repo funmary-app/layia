@@ -563,6 +563,7 @@ A program that uses the CSS SHOULD draw SVG, or something with the same CSS prop
 | --- | --- |
 | `.KIND`, such as `.hall` | Every room, door, and window of this kind |
 | `#ID`, such as `#lobby` | The room with this ID |
+| `.layia` | The whole drawing |
 | `.layia-outline` | The shape of the floor |
 | `.layia-room` | Every room that is not a point |
 | `.layia-point` | Every point |

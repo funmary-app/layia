@@ -979,6 +979,7 @@ A program that uses the CSS SHOULD draw SVG, or something with the same CSS prop
 | --- | --- |
 | `.KIND`, such as `.hall` | Every room, door, and window of this kind |
 | `#ID`, such as `#lobby` | The room with this ID |
+| `.layia` | The whole drawing |
 | `.layia-outline` | The shape of the floor |
 | `.layia-room` | Every room that is not a point |
 | `.layia-point` | Every point |
@@ -1167,6 +1168,7 @@ floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
 | --- | --- |
 | `.hall` のような `.種類` | その種類の部屋、扉、窓のすべて |
 | `#lobby` のような `#ID` | その ID の部屋 |
+| `.layia` | 図の全体 |
 | `.layia-outline` | 階の形 |
 | `.layia-room` | 点を除くすべての部屋 |
 | `.layia-point` | すべての点 |

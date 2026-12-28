@@ -5,7 +5,7 @@
 - Status: Implemented
 - Created: 2026-12-28
 - Format version: 0
-- Discussion: https://github.com/funmary-app/layia/pull/34
+- Discussion: https://github.com/funmary-app/layia/pull/35
 - Supersedes: none
 - Superseded by: none
 
