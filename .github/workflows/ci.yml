@@ -34,6 +34,13 @@ jobs:
           PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run package:check'
       - if: matrix.node-version == 24
+        name: Test the plugin for Vim and Neovim
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq --no-install-recommends vim neovim
+          vim -es -Nu scripts/test-vim.vim < /dev/null
+          nvim -es -Nu scripts/test-vim.vim < /dev/null
+      - if: matrix.node-version == 24
         env:
           PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run test:template'

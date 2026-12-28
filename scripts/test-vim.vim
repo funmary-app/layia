@@ -1,0 +1,147 @@
+" Runs in Vim and Neovim after a build, with vim -es -Nu or nvim -es -Nu and the path of this file.
+set nocompatible
+let s:root = expand('<sfile>:p:h:h')
+execute 'set runtimepath^=' . fnameescape(s:root)
+filetype plugin indent on
+syntax on
+runtime plugin/layia.vim
+let g:layia_command = ['node', s:root . '/dist/cli.mjs']
+
+let s:folder = tempname()
+call mkdir(s:folder . '/floors', 'p')
+
+function! s:open(name, lines) abort
+  call writefile(a:lines, s:folder . '/' . a:name)
+  execute 'edit!' fnameescape(s:folder . '/' . a:name)
+endfunction
+
+function! s:group_of(line, text) abort
+  let l:column = stridx(getline(a:line), a:text) + 1
+  return synIDattr(synID(a:line, l:column, 1), 'name')
+endfunction
+
+function! s:complete(line, text) abort
+  call setline(a:line, a:text)
+  call cursor(a:line, 1)
+  " The cursor of a completion is after the text, which normal mode cannot do.
+  let l:virtual = &virtualedit
+  set virtualedit=all
+  call cursor(a:line, len(a:text) + 1)
+  let l:start = layia#complete(1, '')
+  " The editor removes the start of the word before it asks for the words.
+  call setline(a:line, strpart(a:text, 0, l:start))
+  let l:words = layia#complete(0, strpart(a:text, l:start))
+  let &virtualedit = l:virtual
+  return map(copy(l:words), 'type(v:val) == type({}) ? v:val.word : v:val')
+endfunction
+
+function! s:test_syntax() abort
+  call s:open('syntax.layia', [
+        \ 'format: 0',
+        \ 'style {',
+        \ '  .hall { fill: #cde } /* } */',
+        \ '}',
+        \ 'floor 1 [door] {',
+        \ '  [Hall //] #hall at 0,2 8x4 .room // big',
+        \ '  door at 1.5,-2 turn 30deg',
+        \ '}',
+        \ 'route 1#hall to 2',
+        \ ])
+  call assert_equal('layia', &filetype)
+  call assert_equal('layiaProperty', s:group_of(1, 'format'))
+  call assert_equal('layiaNumber', s:group_of(1, '0'))
+  call assert_equal('layiaKeyword', s:group_of(2, 'style'))
+  call assert_match('^css', s:group_of(3, 'hall'))
+  call assert_match('^css', s:group_of(3, 'fill'))
+  call assert_equal('layiaKeyword', s:group_of(5, 'floor'))
+  call assert_equal('layiaName', s:group_of(5, 'door'))
+  call assert_equal('layiaName', s:group_of(6, '//'))
+  call assert_equal('layiaId', s:group_of(6, '#hall'))
+  call assert_equal('layiaOperator', s:group_of(6, 'at'))
+  call assert_equal('layiaNumber', s:group_of(6, '8x4'))
+  call assert_equal('layiaKind', s:group_of(6, '.room'))
+  call assert_equal('layiaComment', s:group_of(6, '// big'))
+  call assert_equal('layiaKeyword', s:group_of(7, 'door'))
+  call assert_equal('layiaNumber', s:group_of(7, '-2'))
+  call assert_equal('layiaNumber', s:group_of(7, '30deg'))
+  call assert_equal('layiaKeyword', s:group_of(9, 'route'))
+endfunction
+
+function! s:test_indent() abort
+  call s:open('indent.layia', ['floor 1 { // {', '[Hall] at 0,0 8x4 {', 'door at 8,2', '}', '}'])
+  normal! gg=G
+  call assert_equal(['floor 1 { // {', '  [Hall] at 0,0 8x4 {', '    door at 8,2', '  }', '}'], getline(1, '$'))
+endfunction
+
+function! s:test_format() abort
+  call s:open('format.layia', ['format:0', 'floor 1 {', '[図書館] at 0,0 8x4', '', '', '', '[Hall] at 9,0 8x4', '}'])
+  LayiaFormat
+  call assert_equal(['format: 0', 'floor 1 {', '  [図書館] at 0,0 8x4', '', '  [Hall] at 9,0 8x4', '}'], getline(1, '$'))
+  let l:wrong = ['format:0', 'floor 1 {']
+  silent %delete _
+  call setline(1, l:wrong)
+  LayiaFormat
+  call assert_equal(l:wrong, getline(1, '$'))
+endfunction
+
+function! s:test_check() abort
+  call s:open('check.layia', ['format: 0', 'floor 1 {', '  [A] at 0,0 8x4', '  [B] at 0,0 8x4', '}'])
+  write
+  let l:warnings = getloclist(0)
+  call assert_equal([[4, 'w']], map(copy(l:warnings), '[v:val.lnum, tolower(v:val.type)]'))
+  call setline(3, '  [A] at 0,0 0x4')
+  write
+  call assert_equal([[3, 'e']], map(getloclist(0), '[v:val.lnum, tolower(v:val.type)]'))
+  if has('nvim')
+    call assert_equal([[2, 1]], map(luaeval('vim.diagnostic.get(0)'), '[v:val.lnum, v:val.severity]'))
+  endif
+  call setline(3, '  [A] at 9,0 8x4')
+  write
+  call assert_equal([], getloclist(0))
+endfunction
+
+function! s:test_preview() abort
+  let g:layia_browser = 'no-such-browser'
+  call s:open('map.layia', ['format: 0', 'floor 2', 'floor 1'])
+  LayiaPreview
+  let l:floors = b:layia_preview.folder . '/floors.js'
+  call assert_match('\["map-2.svg", *"map-1.svg"\]', readfile(l:floors)[0])
+  call setline(3, 'floor')
+  write
+  call assert_match(':3: error: ', readfile(l:floors)[0])
+endfunction
+
+function! s:test_completion() abort
+  call s:open('complete.layia', [
+        \ 'format: 0',
+        \ 'style {',
+        \ '  ',
+        \ '}',
+        \ 'floor 1 {',
+        \ '  [A] #main-hall at 0,0 8x4 .hall .big',
+        \ '  ',
+        \ '}',
+        \ ])
+  call assert_equal(['big', 'hall'], s:complete(7, '  [B] at 9,0 8x4 .'))
+  call assert_equal(['main-hall'], s:complete(7, '  door at 8,2 to 1#ma'))
+  call setline(7, '')
+  call assert_equal(['main-hall'], s:complete(3, '  #'))
+  call assert_equal(['hall'], s:complete(3, '  .ha'))
+  call assert_equal(['layia-room'], s:complete(3, '  .layia-r'))
+  call assert_equal(['--layia-room'], s:complete(3, '  .hall { fill: var(--layia-r'))
+  call assert_true(index(s:complete(3, '  .hall { fill-op'), 'fill-opacity: ') >= 0 || !empty(s:complete(3, '  .hall { col')))
+endfunction
+
+for s:test in ['syntax', 'indent', 'format', 'check', 'preview', 'completion']
+  try
+    call call('s:test_' . s:test, [])
+  catch
+    call add(v:errors, s:test . ': ' . v:exception . ' at ' . v:throwpoint)
+  endtry
+endfor
+
+call delete(s:folder, 'rf')
+enew!
+call setline(1, empty(v:errors) ? ['all tests passed'] : v:errors)
+%print
+execute empty(v:errors) ? 'qall!' : 'cquit!'
