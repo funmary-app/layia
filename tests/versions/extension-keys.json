@@ -1,0 +1,13 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [{ "name": "A", "at": [0, 0], "custom": { "x-level": "x", "x-alt": 0.5 } }],
+        "custom": { "x-format": 9 }
+      }
+    ],
+    "custom": { "x-1": 1, "x--": "two", "x-library-shelf": "A-12" }
+  }
+}
