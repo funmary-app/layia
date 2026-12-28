@@ -45,6 +45,19 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
 }
 
 ///|
+/// Accepts unknown codes, because a checker can have its own and a later one can have more.
+fn Property::warning_codes(self : Property) -> Array[String] raise LayiaError {
+  let codes = self.texts()
+  if codes.iter().any(code => word(code) is None) {
+    reject(
+      self.line,
+      "\{self.key} takes the codes of warnings, such as \"rooms-overlap\"",
+    )
+  }
+  codes
+}
+
+///|
 /// Returns the length in meters.
 fn Property::length(self : Property) -> Double raise LayiaError {
   let (digits, meters) = match self.text() {
@@ -106,14 +119,16 @@ fn Scope::read_contents(
     if statement.block is Some(_) {
       reject(line, "\{key} cannot have a block")
     }
-    if key is [.. "x-", _, ..] {
+    if read(property) {
+      // The caller keeps the value.
+    } else if key is [.. "x-", _, ..] {
       let value : Custom = if value is [Quoted(_), ..] {
         Text(property.text())
       } else {
         Number(property.number())
       }
       custom.push((key, value))
-    } else if !read(property) {
+    } else {
       reject(
         line,
         "\{key} is not a key of a \{place}; keys of your own start with x-",

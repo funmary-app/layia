@@ -179,6 +179,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
 | `alt` | Room | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
+| `allow` | Room, outline | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
 | Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
@@ -198,6 +199,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `level` | 階 | 数 | 階の上下の順序。「[階](#階)」で説明する。 |
 | `alt` | 部屋 | 文字列 | 地図を見られない人に向けた説明。 |
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
+| `allow` | 部屋、階の輪郭 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
 | `x-` で始まるキー | ファイル、階、部屋 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
@@ -441,7 +443,7 @@ floor 1 {
 }
 ```
 
-An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `add` and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
+An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `allow`, `add`, and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 :::
 :::kiritan{locale=ja}
 ## 階の輪郭
@@ -453,7 +455,7 @@ floor 1 {
 }
 ```
 
-階のブロックに `outline` を書くと、階そのものの形を表せます。省いてもかまいません。書き方は `add` と同じです。ブロックには `add` と `cut` だけを書けます。階の範囲は、`outline` のどれかの内側です。`cut` で切り取るのは、それを書いた `outline` の形だけです。
+階のブロックに `outline` を書くと、階そのものの形を表せます。省いてもかまいません。書き方は `add` と同じです。ブロックには `allow`、`add`、`cut` だけを書けます。階の範囲は、`outline` のどれかの内側です。`cut` で切り取るのは、それを書いた `outline` の形だけです。
 :::
 
 :::kiritan{locale=en}
@@ -640,12 +642,32 @@ A warning is about something that is valid but probably a mistake. It has one of
 - Being outside the outline of a floor causes no warning.
 - One warning for each line and code is enough.
 
+### Intended warnings
+
+```text
+floor 1 {
+  [Shop] at 0,0 4x4 .shop {
+    allow: "add-apart"
+    add at 10,0 4x4
+  }
+  [Hall] at 0,5 12x8 .hall
+  [Sign] at 5,6 2x1 { allow: "rooms-overlap" }
+}
+```
+
+`allow` in the block of a room or an outline gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the room or outline itself or for an `add` or a `cut` in its block.
+
+- Rooms in the block of the room are not included. Each of them can have its own `allow`.
+- For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
+- Each string is written like a word. Anything else is an error.
+- A code that a program does not know is not an error and has no effect, because other checkers can have their own codes.
+
 ## Conformance
 
 A file is valid if nothing in it is an error. Warnings make no difference.
 
 - A **parser** reads files. It MUST report an error for a file that is not valid, and MUST NOT report one for a valid file, except as described in [Limits](#limits). What it says about the contents of a file MUST agree with this specification. It does not have to offer all of the contents.
-- A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
+- A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification, except [intended ones](#intended-warnings), and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
 - A **formatter** is a parser that writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style).
 
 Each of them gives the expected outcome for all [conformance tests](#conformance-tests) that apply to it. The tests cannot cover everything, so passing them is not enough. If a test and this document disagree, this document is correct.
@@ -684,12 +706,32 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 - 階の輪郭からはみ出しても、警告はしません。
 - 同じ行の同じコードの警告は、1 つで十分です。
 
+### 警告を止める
+
+```text
+floor 1 {
+  [売店] at 0,0 4x4 .shop {
+    allow: "add-apart"
+    add at 10,0 4x4
+  }
+  [ホール] at 0,5 12x8 .hall
+  [案内板] at 5,6 2x1 { allow: "rooms-overlap" }
+}
+```
+
+わざとそうしているときは、部屋か階の輪郭のブロックに `allow` を書き、警告のコードを並べます。検査ツールは、その部屋や輪郭自身と、ブロックの中の `add` と `cut` について、書かれたコードの警告を出してはなりません (MUST NOT)。
+
+- 部屋のブロックの中にある部屋の警告は止まりません。それぞれの部屋に `allow` を書けます。
+- `rooms-overlap` は、重なっている 2 つの部屋のどちらかに `allow` があれば止まります。その部屋がほかの部屋とも重なっているときは、その警告も止まります。
+- それぞれの文字列は、単語の書き方に従います。従わないものはエラーです。
+- プログラムが知らないコードはエラーにならず、何も起こりません。ほかの検査ツールには独自のコードがあるかもしれないためです。
+
 ## 適合の条件
 
 エラーになるところが 1 つもないファイルを、正しいファイルとします。警告があってもかまいません。
 
 - **パーサー**はファイルを読むプログラムです。正しくないファイルではエラーを知らせなければならず (MUST)、正しいファイルでエラーを出してはなりません (MUST NOT)。例外は「[上限](#上限)」にあるものだけです。ファイルの内容として伝えることは、この仕様と一致しなければなりません (MUST)。内容のすべてを伝えなくてもかまいません。
-- **検査ツール**は、警告も知らせるパーサーです。この仕様にある警告を知らせなければなりません (MUST)。ほかの警告も出すときは、`x-` で始まるコードを付けなければなりません (MUST)。時間がかかりすぎるために検査をやめたときは、そのことを知らせなければなりません (MUST)。
+- **検査ツール**は、警告も知らせるパーサーです。この仕様にある警告を、`allow` で[止めたもの](#警告を止める)を除いて、知らせなければなりません (MUST)。ほかの警告も出すときは、`x-` で始まるコードを付けなければなりません (MUST)。時間がかかりすぎるために検査をやめたときは、そのことを知らせなければなりません (MUST)。
 - **整形ツール**は、ファイルを書き直すパーサーです。書き直したファイルの内容とコメントは、元のファイルと同じでなければなりません (MUST)。書き方は「[標準の書き方](#標準の書き方)」に従うべきです (SHOULD)。
 
 どのプログラムも、自分に当てはまる[適合テスト](#適合テスト)のすべてで、期待どおりの結果を出します。ただし、テストですべてを確かめることはできないので、テストに通るだけでは十分ではありません。テストとこの文書が食い違うときは、この文書が正しいものとします。
@@ -761,10 +803,11 @@ In a result, a key that is missing means that the file does not say anything abo
 | `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
-| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts` |
+| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
 | `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
+| `allow` | Room, outline | A list of codes, in the order of the file |
 | `at` | Room | The position, counted from the origin of the floor |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
@@ -819,10 +862,11 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `unit` | ファイル | 1 の長さ。単位はメートル |
 | `floors` | ファイル | 階。ファイルに書かれた順。まとめて書いた階は、記号を並べた順 |
 | `label`、`level`、`name` | 階 | 記号、`level`、あれば名前。`level` は、記号から決まるときも必ずある |
-| `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持つ |
+| `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持ち、`allow` を持つこともある |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
 | `name` | 部屋 | 名前。名前のない部屋では `""` |
 | `id`、`kinds`、`alt`、`alias` | 部屋 | 順に、文字列、並び、文字列、並び |
+| `allow` | 部屋、階の輪郭 | コードの並び。ファイルに書かれた順 |
 | `at` | 部屋 | 位置。階の原点から数える |
 | `parts` | 部屋、階の輪郭 | 自身の形と、それぞれの `add` の経路。ファイルに書かれた順。点には `parts` がない |
 | `cuts` | 部屋、階の輪郭 | それぞれの `cut` の経路。ファイルに書かれた順 |

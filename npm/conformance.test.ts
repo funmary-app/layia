@@ -38,6 +38,7 @@ const showRoom = (room: Room): unknown => ({
     kinds: room.kinds,
     alt: room.alt,
     alias: room.alias,
+    allow: room.allow,
     ...showArea(room),
     rooms: room.rooms.map(showRoom),
     custom: customOf(room),
@@ -49,7 +50,9 @@ const showFloor = (floor: Floor) => ({
   level: floor.level,
   ...compact({
     name: floor.name,
-    outlines: floor.outlines.map((outline) => compact(showArea(outline))),
+    outlines: floor.outlines.map((outline) =>
+      compact({ allow: outline.allow, ...showArea(outline) }),
+    ),
     rooms: floor.rooms.map(showRoom),
     custom: customOf(floor),
   }),

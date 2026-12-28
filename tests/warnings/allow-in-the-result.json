@@ -1,0 +1,20 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "outlines": [{ "allow": ["add-apart"], "parts": [[[0, 0], [8, 0], [8, 4], [0, 4]]] }],
+        "rooms": [
+          {
+            "name": "Sign",
+            "allow": ["rooms-overlap", "x-own"],
+            "alt": "Opening hours",
+            "at": [5, 2],
+            "parts": [[[5, 2], [7, 2], [7, 3], [5, 3]]]
+          }
+        ]
+      }
+    ]
+  }
+}

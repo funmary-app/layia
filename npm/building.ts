@@ -25,7 +25,11 @@ export type Area = {
   cuts: Path[]
 }
 
-export type Outline = Area & { line: number }
+export type Outline = Area & {
+  /** The codes of the warnings that are intended. */
+  allow: string[]
+  line: number
+}
 
 /** A room without `parts` is a point, such as an entrance. */
 export type Room = Area & {
@@ -35,6 +39,8 @@ export type Room = Area & {
   kinds: string[]
   alt?: string
   alias: string[]
+  /** The codes of the warnings that are intended. They do not apply to `rooms`. */
+  allow: string[]
   at: Point
   rooms: Room[]
   /** The keys that start with `x-`. */

@@ -99,6 +99,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
 | `alt` | Room | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
+| `allow` | Room, outline | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
 | Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
@@ -220,7 +221,7 @@ floor 1 {
 }
 ```
 
-An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `add` and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
+An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `allow`, `add`, and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 
 ## Runs of rooms
 
@@ -324,12 +325,32 @@ A warning is about something that is valid but probably a mistake. It has one of
 - Being outside the outline of a floor causes no warning.
 - One warning for each line and code is enough.
 
+### Intended warnings
+
+```text
+floor 1 {
+  [Shop] at 0,0 4x4 .shop {
+    allow: "add-apart"
+    add at 10,0 4x4
+  }
+  [Hall] at 0,5 12x8 .hall
+  [Sign] at 5,6 2x1 { allow: "rooms-overlap" }
+}
+```
+
+`allow` in the block of a room or an outline gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the room or outline itself or for an `add` or a `cut` in its block.
+
+- Rooms in the block of the room are not included. Each of them can have its own `allow`.
+- For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
+- Each string is written like a word. Anything else is an error.
+- A code that a program does not know is not an error and has no effect, because other checkers can have their own codes.
+
 ## Conformance
 
 A file is valid if nothing in it is an error. Warnings make no difference.
 
 - A **parser** reads files. It MUST report an error for a file that is not valid, and MUST NOT report one for a valid file, except as described in [Limits](#limits). What it says about the contents of a file MUST agree with this specification. It does not have to offer all of the contents.
-- A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
+- A **checker** is a parser that also reports warnings. It MUST report the warnings of this specification, except [intended ones](#intended-warnings), and no others, unless their code starts with `x-`. If it gives up on a file that would take too much time, it MUST say so.
 - A **formatter** is a parser that writes the file again. The new file MUST have the same contents and the same comments, and SHOULD follow the [canonical style](#canonical-style).
 
 Each of them gives the expected outcome for all [conformance tests](#conformance-tests) that apply to it. The tests cannot cover everything, so passing them is not enough. If a test and this document disagree, this document is correct.
@@ -384,10 +405,11 @@ In a result, a key that is missing means that the file does not say anything abo
 | `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
-| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts` |
+| `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
 | `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
+| `allow` | Room, outline | A list of codes, in the order of the file |
 | `at` | Room | The position, counted from the origin of the floor |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |

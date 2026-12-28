@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  [Hall] at 0,0 12x8
+  row at 0,2 each 2x1 {
+    [Sign 1] { allow: "rooms-overlap" }
+    [Sign 2]
+  }
+}

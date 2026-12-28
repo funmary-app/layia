@@ -47,7 +47,7 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
     guard floor.line != checked else { continue }
     checked = floor.line
     for outline in floor.outlines {
-      ignore(checker.check_area(outline.parts, outline.cuts))
+      ignore(checker.check_area(outline.parts, outline.cuts, outline.allow))
     }
     checker.check_rooms(floor.rooms, None)
   }
@@ -65,11 +65,13 @@ priv struct Checker {
 ///|
 fn Checker::warn(
   self : Checker,
+  allow : Array[String],
   line : Int32,
   code : WarningCode,
   message : String,
 ) -> Unit {
-  if is_new(self.reported, "\{line} \{code.name()}") {
+  if !allow.contains(code.name()) &&
+    is_new(self.reported, "\{line} \{code.name()}") {
     self.warnings.push({ line, code, message, })
   }
 }
@@ -91,6 +93,7 @@ fn Checker::check_area(
   self : Checker,
   parts : Array[Path],
   cuts : Array[Path],
+  allow : Array[String],
 ) -> (Region, Bool) raise LayiaError {
   let mut is_simple = parts.length() == 1 && cuts.is_empty()
   let flatten = (path : Path) => {
@@ -100,6 +103,7 @@ fn Checker::check_area(
     if !is_ellipse && self.effort.crosses_itself(shape) {
       is_simple = false
       self.warn(
+        allow,
         path.line,
         SidesCross,
         "the sides of this shape cross each other",
@@ -117,6 +121,7 @@ fn Checker::check_area(
       // The add itself is always one of them.
       if index > 0 && touching.length() == 1 {
         self.warn(
+          allow,
           parts[index].line,
           AddApart,
           "this add does not touch the rest; its position counts from the position of the room or outline",
@@ -130,6 +135,7 @@ fn Checker::check_area(
     let removed = self.effort.shared_area([cut, whole])
     if !is_noticeable(removed, self.effort.shared_area([cut])) {
       self.warn(
+        allow,
         cuts[index].line,
         CutMisses,
         "this cut removes nothing; its position counts from the position of the room or outline",
@@ -160,7 +166,7 @@ fn Checker::check_rooms(
       }
       continue
     }
-    let (region, is_simple) = self.check_area(room.parts, room.cuts)
+    let (region, is_simple) = self.check_area(room.parts, room.cuts, room.allow)
     let area = if is_simple {
       region.parts[0].area
     } else {
@@ -187,6 +193,7 @@ fn Point::bounds(self : Point) -> Bounds {
 ///|
 fn Checker::warn_outside(self : Checker, room : Room, outer : Room) -> Unit {
   self.warn(
+    room.allow,
     room.line,
     RoomOutside,
     "[\{room.name}] is not completely inside [\{outer.name}]; its position counts from the position of that room",
@@ -235,10 +242,15 @@ fn Checker::check_overlaps(
       guard first.region.bounds.shares_area(second.region.bounds) else {
         continue
       }
+      let code = RoomsOverlap.name()
+      if first.room.allow.contains(code) || second.room.allow.contains(code) {
+        continue
+      }
       let shared = self.effort.shared_area([first.region, second.region])
       if is_noticeable(shared, first.area.min(second.area)) {
         is_reported[later] = true
         self.warn(
+          second.room.allow,
           second.room.line,
           RoomsOverlap,
           "[\{second.room.name}] overlaps [\{first.room.name}] on line \{first.room.line}",
