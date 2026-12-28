@@ -8,18 +8,22 @@ import { LayiaError } from './error'
 import { wrapFloorFile, wrappedFloor } from './floor-file'
 import { format } from './format'
 import { listFiles } from './list-files'
+import { parse } from './parse'
 
 const help = `Usage: layia check [--deny-warnings] FILE...
        layia format [--check] FILE...
+       layia migrate FILE...
        layia draw [--output FOLDER] FILE...
 
 Commands:
-  check   Report errors and warnings in the files of buildings. The files of
-          their floors are read too, and CSS files have to exist.
-  format  Write files again in the canonical style. This works for the files of
-          buildings and of floors.
-  draw    Draw each floor of buildings as an SVG file. Floor 1 of museum.layia
-          becomes museum-1.svg.
+  check    Report errors and warnings in the files of buildings. The files of
+           their floors are read too, and CSS files have to exist.
+  format   Write files again in the canonical style. This works for the files of
+           buildings and of floors.
+  migrate  Replace deprecated syntax in the files of buildings and of floors.
+           Nothing is deprecated yet, so no file changes.
+  draw     Draw each floor of buildings as an SVG file. Floor 1 of museum.layia
+           becomes museum-1.svg.
 
 A command also takes the file of a single floor. It then only looks at this floor.
 
@@ -31,8 +35,8 @@ Options:
   -h, --help       Show this text
   -v, --version    Show the version
 
-FILE can be - for the standard input. format then writes to the standard output,
-and draw starts the names of its files with map.
+FILE can be - for the standard input. format and migrate then write to the
+standard output, and draw starts the names of its files with map.
 
 Exit status: 0 without problems, 1 with problems in a file, 2 if the command is
 written wrong.
@@ -118,11 +122,11 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
 
   /** Reads a building with all files that belong to it, or the file of a single floor. */
   const readMap = (path: string) => {
-    const source = read(path)
-    const floor = wrapFloorFile(source)
-    if (floor) return { ...floor, isFloor: true }
-    const files = new Map(listFiles(source).map((file) => [file, readPart(path, file)]))
-    return { source, files, isFloor: false }
+    const text = read(path)
+    const floor = wrapFloorFile(text)
+    if (floor) return { text, ...floor, isFloor: true }
+    const files = new Map(listFiles(text).map((file) => [file, readPart(path, file)]))
+    return { text, source: text, files, isFloor: false }
   }
 
   const placeOf = (path: string, file: string | undefined) =>
@@ -186,6 +190,15 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
         return { ...success, output: `${path}: formatted\n` }
       }),
 
+    /** Nothing is deprecated yet. The first deprecation adds how to replace it here. */
+    migrate: (paths: string[]) =>
+      forEachFile(paths, 'errors', (path) => {
+        // The standard input can only be read once, so its text has to come from here.
+        const { text, source, files } = readMap(path)
+        parse(source, files)
+        return { ...success, output: path === '-' ? text : `${path}: nothing to migrate\n` }
+      }),
+
     draw: (paths: string[], { folder }: { folder: string }) => {
       // Windows and macOS see names that only differ in their case as the same file.
       const written = new Set<string>()
@@ -229,6 +242,11 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
       if (values.help) return showHelp
       return commands.format(positionals, { onlyChecks: values.check === true })
     }
+    case 'migrate': {
+      const { values, positionals } = parseOptions(args, {})
+      if (values.help) return showHelp
+      return commands.migrate(positionals)
+    }
     case 'draw': {
       const { values, positionals } = parseOptions(args, { output: { type: 'string' } })
       if (values.help) return showHelp
@@ -242,7 +260,7 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
     case '--version':
       return { ...success, output: `${version}\n` }
     case undefined:
-      throw new UsageError('name a command: check, format, or draw')
+      throw new UsageError('name a command: check, format, migrate, or draw')
     default:
       throw new UsageError(`there is no command ${command}`)
   }

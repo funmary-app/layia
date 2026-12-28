@@ -186,6 +186,8 @@ npx layia draw --output drawings museum.layia
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
 
+`migrate` replaces [deprecated](./spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+
 ### Editors
 
 All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.

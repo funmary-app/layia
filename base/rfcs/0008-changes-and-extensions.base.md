@@ -92,14 +92,14 @@ floor 1 {
 
 This RFC adds the sections "Changes to the format" and "Extensions" to the [specification](../../spec/en/layia.md).
 
-The command `layia migrate` does not exist yet, because nothing is deprecated. It comes with the first RFC that deprecates something. That RFC also says how the command rewrites it.
+The command `layia migrate` exists from the start, but leaves every file as it is, because nothing is deprecated. An RFC that deprecates something also says how the command rewrites it.
 :::
 :::kiritan{locale=ja}
 ## 仕様
 
 [仕様](../../spec/ja/layia.md)に「形式の変更」と「拡張」の章を加えます。
 
-`layia migrate` というコマンドは、まだありません。非推奨のものがないためです。何かを非推奨にする最初の RFC で、書き換え方と一緒に作ります。
+`layia migrate` というコマンドは最初から用意しますが、非推奨のものがないので、どのファイルも変えません。何かを非推奨にする RFC では、このコマンドでの書き換え方も定めます。
 :::
 
 :::kiritan{locale=en}

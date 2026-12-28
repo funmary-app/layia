@@ -167,6 +167,37 @@ describe('layia format', () => {
   })
 })
 
+describe('layia migrate', () => {
+  it('leaves files without deprecated syntax as they are', () => {
+    writeFileSync('main.layia', untidy)
+    writeFileSync('floor.layia', overlapInFloor)
+    expect(runWith(['migrate', 'main.layia', 'floor.layia'])).toEqual({
+      output: 'main.layia: nothing to migrate\nfloor.layia: nothing to migrate\n',
+      errors: '',
+      hasProblem: false,
+    })
+    expect(readFileSync('main.layia', 'utf8')).toBe(untidy)
+    expect(readFileSync('floor.layia', 'utf8')).toBe(overlapInFloor)
+  })
+
+  it('reports a mistake, because the file may need more than a migration', () => {
+    writeFileSync('main.layia', broken)
+    const { output, errors, hasProblem } = runWith(['migrate', 'main.layia'])
+    expect(output).toBe('')
+    expect(errors).toMatch(/^main\.layia:2: error: .+\n$/)
+    expect(hasProblem).toBe(true)
+  })
+
+  it('writes the standard input to the standard output', () => {
+    const source = '\ufeff' + untidy
+    expect(runWith(['migrate', '-'], source)).toEqual({
+      output: source,
+      errors: '',
+      hasProblem: false,
+    })
+  })
+})
+
 describe('layia draw', () => {
   it('writes a file for each floor, with the floors and the CSS from other files', () => {
     writeFileSync('main.layia', 'style from "map.css"\nfloor B1\nfloor 1 from "1.layia"\n')
