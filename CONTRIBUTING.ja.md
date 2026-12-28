@@ -1,0 +1,71 @@
+# 開発に参加する
+
+[English](CONTRIBUTING.md) | **日本語**
+
+layia の改善に関心を持ってくださり、ありがとうございます。このガイドでは、開発の準備のしかたと、プロジェクトの構成を説明します。分かりにくいところがあれば、Issue で気軽に質問してください。
+
+## 準備
+
+Node.js は、22 系なら 22.18 以上、24 系なら 24.11 以上を使います。次のコマンドで依存パッケージをインストールします。
+
+```sh
+pnpm install
+```
+
+パッケージマネージャーが作るロックファイルもコミットしてください。CI は、ロックファイルを見てインストールの方法を選びます。Dependabot は、依存パッケージと GitHub Actions の更新を、それぞれ週に 1 回の PR にまとめます。TypeScript と `@types/node` のメジャーバージョンは、手動で確認して上げます。サポートしているメジャーバージョンの中の更新は、Dependabot が提案します。どちらかのメジャーバージョンを手動で上げるときは、`.github/dependabot.yml` の対応する ignore の範囲も変えてください。
+
+## スクリプト
+
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm run build` | tsdown で ESM、CJS、型定義を出力する |
+| `pnpm run test` | vitest でテストを 1 回実行する (`pnpm run test:watch` なら実行し続ける) |
+| `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
+| `pnpm run typecheck` | `tsc --noEmit` で型を検査する |
+| `pnpm run format` | コードを整形して書き込む (Biome) |
+| `pnpm run format:check` | 書き込まずに整形を検査する (Biome) |
+| `pnpm run lint` | 書き込まずに lint を実行する (Biome) |
+| `pnpm run lint:fix` | lint を実行し、修正を書き込む (Biome) |
+| `pnpm run check` | lint、整形、import の整理を実行し、修正を書き込む (Biome) |
+| `pnpm run ci` | 同じ検査を、書き込まずに実行する。CI が使う |
+| `pnpm run docs:build` | `base/` から英語と日本語の文書を作る (kiritan) |
+| `pnpm run docs:check` | 文書が `base/` と一致し、両方の言語がそろっているかを検査する (kiritan) |
+
+PR を出す前に、次の検査がすべて通ることを確かめてください。
+
+```sh
+pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run docs:check
+```
+
+## 書き方の決まり
+
+- **整形と lint には Biome を使います** (`biome.json`)。シングルクォート、セミコロンなし、末尾のカンマあり、1 行 100 文字までです。コミットの前に `pnpm run check` を実行すれば、すべて自動でそろいます。
+- **テストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。
+- **コードのコメントは英語で**、短く書きます。
+- **型だけの import には `import type` を使います** (`verbatimModuleSyntax` を有効にしています)。
+
+## 文書
+
+README、このガイド、RFC には、英語版と日本語版があります。2 つの内容が食い違うときは、英語版が正しいものとします。
+
+どちらも、`base/` にある 1 つのファイルから [kiritan](https://github.com/otnc/kiritan) で作っています。`base/` のファイルを編集して `pnpm run docs:build` を実行し、作られたファイルと一緒にコミットしてください。`README.md` や `README.ja.md` のような作られたファイルを直接編集すると、次に文書を作ったときに変更が消えます。
+
+片方の言語が書けなくても、PR を出してかまいません。そのことを PR に書いてください。もう片方は、マージの前にメンテナーが書きます。`pnpm run docs:check` は、文書に片方の言語がまったくなければ失敗しますが、1 つの章だけ訳が抜けていたり古かったりしても検出しません。
+
+## プルリクエスト
+
+1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
+
+文法やエラーなど、LAYIA の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/0001-rfc-process.ja.md) にあります。
+
+## リリース (メンテナー向け)
+
+`main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
+
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で npm に公開し、GitHub Release を作ります。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** で設定します。ワークフローのファイルには `release.yml` を指定してください。
+
+タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、npm に公開済みのバージョンは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
+
+## ライセンス
+
+貢献したコードや文書は、[BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](./LICENSE-APACHE) の両方で提供することに同意したものとします。利用者は、どちらか一方を選んで使えます。

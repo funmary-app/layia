@@ -1,5 +1,7 @@
 # LAYIA RFC 0000: Title
 
+**English** | [日本語](0000-template.ja.md)
+
 - Status: Draft
 - Created: YYYY-MM-DD
 - Format version: 1
