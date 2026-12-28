@@ -44,6 +44,13 @@ pub fn draw(
     )
   }
   let effort : Effort = { spent: 0, limit: MAX_DRAWING_EFFORT, line: 1, }
+  let styles = StringBuilder()
+  // Each sheet has its own element, so that a mistake in one of them does not reach the next.
+  for sheet in sheets {
+    write_element(styles, "style", sheet)
+  }
+  let styles = styles.to_string()
+  let mut size = 0
   let mut previous : (Int32, String?, Plan)? = None
   building.floors.map(floor => {
     let plan = match previous {
@@ -53,7 +60,11 @@ pub fn draw(
       _ => in_file(floor.file, () => effort.plan(floor))
     }
     previous = Some((floor.line, floor.file, plan))
-    let svg = draw_floor(floor, plan, sheets, building.language)
+    let svg = draw_floor(floor, plan, styles, building.language)
+    size += svg.length()
+    if size > MAX_DRAWINGS_SIZE {
+      reject(floor.line, "the drawings of this file are too large")
+    }
     { label: floor.label, name: floor.name, svg, }
   })
 }
@@ -61,6 +72,10 @@ pub fn draw(
 ///|
 /// Drawing takes more work than a check, because it also looks for the places of names.
 const MAX_DRAWING_EFFORT = 20_000_000
+
+///|
+/// The length of all drawings together. A short file can have many floors, and each drawing has its own copy of the CSS.
+const MAX_DRAWINGS_SIZE = 50_000_000
 
 ///|
 /// The names of the variables are part of the specification.
@@ -313,7 +328,7 @@ fn add_marks(
 fn draw_floor(
   floor : Floor,
   plan : Plan,
-  sheets : Array[String],
+  styles : String,
   language : String?,
 ) -> String {
   let { outline, shapes, lines, bounds, extent, precision, } = plan
@@ -358,11 +373,7 @@ fn draw_floor(
   // A shape whose sides cross would otherwise look different from what the format says.
   head.write_string(" fill-rule=\"evenodd\" role=\"img\">")
   write_element(head, "title", floor.name.unwrap_or(floor.label))
-  // Each sheet has its own element, so that a mistake in one of them does not reach the next.
-  for sheet in sheets {
-    write_element(head, "style", sheet)
-  }
-  "\{head}\n\{drawer.svg}</svg>\n"
+  "\{head}\{styles}\n\{drawer.svg}</svg>\n"
 }
 
 ///|

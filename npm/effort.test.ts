@@ -41,6 +41,21 @@ describe('files that would keep a program busy', () => {
     timeout,
   )
 
+  it.each([
+    ['floors', 'format: 0\nfloor 1..99999'],
+    [
+      'copies of the CSS',
+      `format: 0\nstyle {\n${times(20_000, '.hall { fill: gold }').join('\n')}\n}\nfloor 1..500`,
+    ],
+  ])(
+    'are errors in draw if they have too many %s',
+    (_, source) => {
+      expect(check(source)).toEqual([])
+      expect(() => draw(source)).toThrow('the drawings of this file are too large')
+    },
+    timeout,
+  )
+
   it(
     'do not include a tower with many columns',
     () => {
