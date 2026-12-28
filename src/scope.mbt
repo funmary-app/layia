@@ -13,8 +13,26 @@ priv struct Scope {
   /// The language of the file, if its header says it.
   language : String?
   ids : Map[String, Unit]
+  files : FloorFiles
   total : Total
   effort : Effort
+}
+
+///|
+fn Scope::new(files : Map[String, String]) -> Scope {
+  {
+    floor: None,
+    language: None,
+    ids: Map([]),
+    files: { texts: files, read: Map([]), },
+    total: { statements: 0, characters: 0.0, },
+    effort: { spent: 0, line: 1, },
+  }
+}
+
+///|
+fn Scope::on_floor(self : Scope, label : String) -> Scope {
+  { ..self, floor: Some(label), ids: Map([]), }
 }
 
 ///|

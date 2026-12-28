@@ -1,0 +1,9 @@
+// The ground floor
+format: 0
+name-ja: "入口"
+outline at 0,0 10x8
+[Lobby] #lobby at 0,0 8x8 {
+  [Desk] at 1,1 2x1
+}
+[] #stairs at 8,0 2x8 .stairs
+door at 8,4

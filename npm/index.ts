@@ -17,5 +17,6 @@ export type {
 } from './building'
 export { check } from './check'
 export { LayiaError } from './error'
+export { listFiles } from './list-files'
 export { parse } from './parse'
 export type { Warning, WarningCode } from './warning'

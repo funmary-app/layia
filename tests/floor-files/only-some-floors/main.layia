@@ -1,0 +1,5 @@
+format: 0
+floor 1 {
+  [Shop] at 0,0 4x4
+}
+floor G from "floors/ground.layia"

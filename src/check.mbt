@@ -22,13 +22,15 @@ pub(all) enum WarningCode {
 ///|
 /// Something in a valid file that is probably a mistake.
 pub(all) struct Warning {
+  /// The path of the file of a floor, or `None` for the file of the building.
+  file : String?
   line : Int32
   code : WarningCode
   message : String
 }
 
 ///|
-/// Finds what is probably a mistake in a valid file. The warnings are in the order of their lines, with at most one for each line and code.
+/// Finds what is probably a mistake in a valid file. The warnings are in the order of their lines, with at most one for each line and code. Those in the files of floors come after those in the file of the building.
 ///
 /// Raises a `LayiaError` if the file has so many shapes in one place that the check would take too long.
 ///
@@ -45,21 +47,29 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
   let checker = {
     warnings: [],
     reported: Map([]),
+    file: None,
+    files: Map([(None, 0)]),
     effort: { spent: 0, line: 1, },
   }
-  let mut checked = 0
+  let mut checked = (0, None)
   for floor in building.floors {
     // Floors that share a plan have the same line and the same shapes.
-    guard floor.line != checked else { continue }
-    checked = floor.line
-    for outline in floor.outlines {
-      ignore(checker.check_area(outline.parts, outline.cuts, outline.allow))
-    }
-    checker.check_openings(floor.doors, floor.windows, [])
-    checker.check_rooms(floor.rooms, None, [])
+    guard (floor.line, floor.file) != checked else { continue }
+    checked = (floor.line, floor.file)
+    checker.enter_file(floor.file)
+    in_file(floor.file, () => {
+      for outline in floor.outlines {
+        ignore(checker.check_area(outline.parts, outline.cuts, outline.allow))
+      }
+      checker.check_openings(floor.doors, floor.windows, [])
+      checker.check_rooms(floor.rooms, None, [])
+    })
   }
+  checker.enter_file(None)
   checker.check_routes(building)
-  checker.warnings.sort_by((a, b) => a.line.compare(b.line))
+  checker.warnings.sort_by((a, b) => {
+    (checker.files[a.file], a.line).compare((checker.files[b.file], b.line))
+  })
   checker.warnings
 }
 
@@ -67,7 +77,19 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
 priv struct Checker {
   warnings : Array[Warning]
   reported : Map[String, Unit]
+  /// Where the shapes are that are checked at the moment.
+  mut file : String?
+  /// The order of the files.
+  files : Map[String?, Int32]
   effort : Effort
+}
+
+///|
+fn Checker::enter_file(self : Checker, file : String?) -> Unit {
+  self.file = file
+  if !self.files.contains(file) {
+    self.files[file] = self.files.length()
+  }
 }
 
 ///|
@@ -79,8 +101,8 @@ fn Checker::warn(
   message : String,
 ) -> Unit {
   if !allow.contains(code.name()) &&
-    is_new(self.reported, "\{line} \{code.name()}") {
-    self.warnings.push({ line, code, message, })
+    is_new(self.reported, "\{line} \{code.name()} \{self.file.unwrap_or("")}") {
+    self.warnings.push({ file: self.file, line, code, message, })
   }
 }
 

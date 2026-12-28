@@ -56,7 +56,7 @@ floor B1 [Basement] {
 - A file is encoded in UTF-8. A byte order mark at the start is ignored.
 - A line ends with LF or CRLF.
 - Control characters other than tab, LF, and the CR of a CRLF are errors. These are U+0000 to U+001F and U+007F.
-- One file describes one building.
+- One file describes one building. The contents of its floors can be in [files of their own](#one-file-for-each-floor).
 :::
 :::kiritan{locale=ja}
 ## ファイル
@@ -65,7 +65,7 @@ floor B1 [Basement] {
 - ファイルの文字コードは UTF-8 です。先頭の BOM は無視します。
 - 行の終わりは LF か CRLF です。
 - タブ、LF、CRLF の CR を除く制御文字 (U+0000〜U+001F と U+007F) はエラーです。
-- 1 つのファイルに 1 つの建物を書きます。
+- 1 つのファイルに 1 つの建物を書きます。階の中身は、[階ごとのファイル](#階ごとのファイル)に分けられます。
 :::
 
 :::kiritan{locale=en}
@@ -311,6 +311,33 @@ floor 3,5..7 [{floor}F] {
 :::
 
 :::kiritan{locale=en}
+### One file for each floor
+
+```text
+format: 0
+building: "Museum"
+
+floor 1 [Entrance] from "1.layia"
+floor 2 from "2.layia"
+```
+
+With `from`, the contents of a floor are in a file of their own, the **floor file**. This one is `1.layia`:
+
+```text
+format: 0
+[Lobby] #lobby at 0,0 8x8
+[] #stairs at 8,0 2x8 .stairs
+door at 8,4
+```
+
+- After `from` comes a [path](#paths) as a string. A floor with `from` has no block.
+- The first statement of the floor file is `format`, with the same value as in the file of the building. The rest means the same as in the block of the `floor` statement, so the file can start with `level` or `name-en`, but contains no `building`, `floor`, or `route`. A comment can come first, as in any file.
+- The label and the name of the floor are in the file of the building.
+- If one statement lists several floors, they share the plan in the file. With [`{floor}`](#several-floors-with-the-same-plan) in the path, each of them has a file of its own: `floor 1..5 from "{floor}.layia"`.
+- Some floors of a building can have a file while others have a block. Several `floor` statements can use the same file.
+
+A parser reads the file of the building first and then the floor files. It MUST have a way to read them, or to be given their contents by the program that uses it. If a floor file is missing, the `floor` statement is an error.
+
 ## Rooms
 
 ```text
@@ -335,6 +362,33 @@ The parts are always in this order. Another order is an error, and the message S
 - Any word can be a kind. An unknown kind is not an error.
 :::
 :::kiritan{locale=ja}
+### 階ごとのファイル
+
+```text
+format: 0
+building: "Museum"
+
+floor 1 [Entrance] from "1.layia"
+floor 2 from "2.layia"
+```
+
+`from` を使うと、階の中身を別のファイルに書けます。このファイルを**階のファイル**と呼びます。次は `1.layia` の例です。
+
+```text
+format: 0
+[Lobby] #lobby at 0,0 8x8
+[] #stairs at 8,0 2x8 .stairs
+door at 8,4
+```
+
+- `from` の後ろには、[パス](#パス)を文字列で書きます。`from` を書いた階にはブロックを付けられません。
+- 階のファイルの最初の文は `format` です。値は建物のファイルと同じにします。残りの部分は、`floor` のブロックに書いたのと同じ意味になります。そのため、`level` や `name-en` から始められますが、`building`、`floor`、`route` は書けません。ほかのファイルと同じように、コメントは最初に書いてもかまいません。
+- 階の記号と名前は、建物のファイルに書きます。
+- 1 つの文に複数の階を並べると、どの階もそのファイルの間取りになります。パスに [`{floor}`](#同じ間取りの階) を入れると、`floor 1..5 from "{floor}.layia"` のように、階ごとに別のファイルを指せます。
+- ファイルに分けた階と、ブロックに書いた階が、1 つの建物に混ざっていてもかまいません。複数の `floor` の文から、同じファイルを指すこともできます。
+
+パーサーは、建物のファイルを読んでから、階のファイルを読みます。階のファイルを自分で読むか、利用するプログラムから中身を受け取れなければなりません (MUST)。階のファイルが見つからないときは、`floor` の文のエラーになります。
+
 ## 部屋
 
 ```text
@@ -865,7 +919,7 @@ floor 2 {
 
 A file describes one building, but a bridge or a tunnel can lead to another one. `link` in the block of a room says that the room continues there. A point can have a `link` too, for example where two buildings touch.
 
-- The string is the path of the `.layia` file of the other building.
+- The string is the path of the `.layia` file of the other building, even if its floors have files of their own.
 - After it, a stop as in a [route](#recommended-routes) can say which room it is. Without the label, as in `#bridge`, the room is on the floor with the same label as this one.
 - A program that has both files can continue a [way](#ways-through-the-building) from this room to that one. The other direction needs a `link` in the other file, which SHOULD be there unless people cannot go back.
 - A parser does not open the other file. A `link` to a file or a room that does not exist is not an error.
@@ -882,7 +936,7 @@ A path is relative to the file that it is written in. It consists of the names o
 
 ## Limits
 
-A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
+A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. The contents of floor files count as well, but not their `format`. A file with more is an error on the line where the number is exceeded.
 
 A parser MAY also report an error for a file that would need too much time or memory for another reason, such as a very long name that is repeated by a range.
 :::
@@ -1000,7 +1054,7 @@ floor 2 {
 
 1 つのファイルには 1 つの建物を書きますが、渡り廊下や地下通路が別の建物に続いていることがあります。部屋のブロックに `link` を書くと、その部屋の続きが別の建物にあることを表します。2 つの建物が接しているところなどでは、点にも書けます。
 
-- 文字列には、別の建物の `.layia` ファイルのパスを書きます。
+- 文字列には、別の建物の `.layia` ファイルのパスを書きます。階ごとのファイルに分かれた建物でも、建物のファイルを指します。
 - その後ろに、[経路](#勧める経路)の立ち寄り先と同じ書き方で、どの部屋に続くかを書けます。`#bridge` のように階の記号を省くと、この階と同じ記号の階にある部屋を指します。
 - 両方のファイルを持つプログラムは、この部屋からその部屋へ[通り道](#建物の中の通り方)を続けられます。逆の向きには、別の建物のファイルにも `link` が要ります。戻れない場合を除いて、書いておくべきです (SHOULD)。
 - パーサーは、別の建物のファイルを開きません。存在しないファイルや部屋を指していても、エラーにはなりません。
@@ -1017,7 +1071,7 @@ floor 2 {
 
 ## 上限
 
-1 つのファイルに書ける文は 100,000 個までです。並びの中の部屋と、まとめて書いた階は、それぞれを別の文とブロックで書いたものとして数えます。超えると、超えた行のエラーになります。
+1 つのファイルに書ける文は 100,000 個までです。並びの中の部屋と、まとめて書いた階は、それぞれを別の文とブロックで書いたものとして数えます。階のファイルの中身も数えますが、その `format` は数えません。超えると、超えた行のエラーになります。
 
 ほかの理由で読むのに時間やメモリがかかりすぎるファイルも、パーサーはエラーにしてかまいません (MAY)。たとえば、とても長い名前を連番で繰り返したファイルです。
 :::
@@ -1025,7 +1079,7 @@ floor 2 {
 :::kiritan{locale=en}
 ## Errors
 
-Anything that does not follow this specification is an error. A parser MUST report an error with the number of the line it is on, counted from 1, and MUST NOT present the file as valid. It MAY report more than one error.
+Anything that does not follow this specification is an error. A parser MUST report an error with the number of the line it is on, counted from 1, and MUST NOT present the file as valid. If the line is in a floor file, it MUST also say in which one. It MAY report more than one error.
 
 | Mistake | Line to report |
 | --- | --- |
@@ -1033,13 +1087,14 @@ Anything that does not follow this specification is an error. A parser MUST repo
 | A block that is never closed | The line of its `{`. If there are several, the innermost one |
 | A name or string that is not closed on its line | The line where it starts |
 | A key, label, ID, or kind that is used twice | The line of the second one |
+| A floor file that is missing, or a floor file without a `level` that the floor needs | The `floor` statement |
 | Anything else | The line where the mistake is |
 
 The wording of messages is not specified.
 
 ## Warnings
 
-A warning is about something that is valid but probably a mistake. It has one of these codes, and the number of a line:
+A warning is about something that is valid but probably a mistake. It has one of these codes, and the number of a line, with the floor file if the line is in one:
 
 | Code | Condition | Line |
 | --- | --- | --- |
@@ -1092,7 +1147,7 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 :::kiritan{locale=ja}
 ## エラー
 
-この仕様に従っていないものは、すべてエラーです。パーサーは、1 から数えた行番号を付けてエラーを知らせなければならず (MUST)、そのファイルを正しいものとして扱ってはなりません (MUST NOT)。複数のエラーをまとめて知らせてもかまいません (MAY)。
+この仕様に従っていないものは、すべてエラーです。パーサーは、1 から数えた行番号を付けてエラーを知らせなければならず (MUST)、そのファイルを正しいものとして扱ってはなりません (MUST NOT)。階のファイルの行なら、どのファイルかも知らせなければなりません (MUST)。複数のエラーをまとめて知らせてもかまいません (MAY)。
 
 | 間違い | 知らせる行 |
 | --- | --- |
@@ -1100,13 +1155,14 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 | 閉じていないブロック | `{` のある行。いくつもあれば、いちばん内側のもの |
 | 同じ行で閉じていない名前や文字列 | 名前や文字列が始まる行 |
 | 2 回使ったキー、階の記号、ID、種類 | 2 つ目の行 |
+| 見つからない階のファイル。`level` が要るのに書いていない階のファイル | `floor` の文 |
 | そのほか | 間違いのある行 |
 
 メッセージの文面は定めません。
 
 ## 警告
 
-警告は、書き方は正しくても、間違いの疑いが強いところを知らせるものです。次のどれかのコードと、行番号を付けます。
+警告は、書き方は正しくても、間違いの疑いが強いところを知らせるものです。次のどれかのコードと、行番号を付けます。階のファイルの行なら、そのファイルも示します。
 
 | コード | 条件 | 行 |
 | --- | --- | --- |
@@ -1195,6 +1251,7 @@ The format version is a whole number. It has nothing to do with the version of a
 - A parser that supports version 1 or later SHOULD also support every version from 1 up to that one, and MUST read each file by the rules of the version in its `format`. It MUST NOT accept version 0.
 - A program that creates a file SHOULD use the lowest version from 1 on that has everything the file needs, so that older programs can read it.
 - A formatter MUST NOT change `format`.
+- The file of a building and its floor files have the same version.
 
 ## Extensions
 
@@ -1209,9 +1266,9 @@ A parser MUST NOT accept any other addition to the format, not even as an option
 
 ## Conformance tests
 
-[`tests/`](../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one.
+[`tests/`](../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one. A `.layia` file without a `.json` file is a floor file of a test, which refers to it with a path.
 
-- `{ "error": { "line": 4 } }` means that the parser reports an error on that line.
+- `{ "error": { "line": 4 } }` means that the parser reports an error on that line. If the line is in a floor file, there is also a `file` with its path, as in `{ "file": "1.layia", "line": 4 }`. Warnings have it in the same way.
 - `{ "result": ... }` means that the file is valid and has these contents. The shape of this JSON is only for the tests. A parser can offer its results in any form.
 - `{ "warnings": [{ "line": 4, "code": "rooms-overlap" }] }` means that the file is valid and causes exactly these warnings. They are in the order of their lines and, on the same line, in the alphabetical order of their codes. The other tests do not say whether a file causes warnings.
 
@@ -1225,6 +1282,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `unit` | File | The length of 1, in meters |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
+| `file` | Floor | The path of its floor file, if it has one, with `{floor}` replaced |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `routes` | File | The routes, in the order of the file |
 | `rooms` | Floor, room | The rooms, in the order of the file |
@@ -1265,6 +1323,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 - バージョン 1 以降に対応するパーサーは、1 からそのバージョンまでのすべてに対応すべきです (SHOULD)。それぞれのファイルは、`format` に書かれたバージョンの決まりで読まなければなりません (MUST)。バージョン 0 を受け入れてはなりません (MUST NOT)。
 - ファイルを作るプログラムは、そのファイルに必要なものがすべてそろっているバージョンのうち、1 以降でいちばん小さいものを使うべきです (SHOULD)。古いプログラムでも読めるようにするためです。
 - 整形ツールは、`format` を変えてはなりません (MUST NOT)。
+- 建物のファイルと階のファイルは、同じバージョンにします。
 
 ## 拡張
 
@@ -1279,9 +1338,9 @@ Numbers in a result are correct if they differ from the expected ones by less th
 
 ## 適合テスト
 
-[`tests/`](../../tests) には、同じ名前のファイルの組があります。`.layia` が入力で、`.json` が期待する結果です。エラーになる入力には、間違いが 1 つだけあります。
+[`tests/`](../../tests) には、同じ名前のファイルの組があります。`.layia` が入力で、`.json` が期待する結果です。エラーになる入力には、間違いが 1 つだけあります。`.json` のない `.layia` は、テストの階のファイルです。入力の中のパスが、このファイルを指しています。
 
-- `{ "error": { "line": 4 } }` は、パーサーがその行のエラーを知らせることを表します。
+- `{ "error": { "line": 4 } }` は、パーサーがその行のエラーを知らせることを表します。階のファイルの行なら、`{ "file": "1.layia", "line": 4 }` のように、そのパスが `file` に入ります。警告でも同じです。
 - `{ "result": ... }` は、ファイルが正しく、その内容を持つことを表します。この JSON の形はテストだけのもので、パーサーはどんな形で結果を返してもかまいません。
 - `{ "warnings": [{ "line": 4, "code": "rooms-overlap" }] }` は、ファイルが正しく、ちょうどこれらの警告が出ることを表します。行の順に並べ、同じ行ではコードのアルファベット順に並べます。ほかのテストでは、警告が出るかどうかを示しません。
 
@@ -1295,6 +1354,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `unit` | ファイル | 1 の長さ。単位はメートル |
 | `floors` | ファイル | 階。ファイルに書かれた順。まとめて書いた階は、記号を並べた順 |
 | `label`、`level`、`name` | 階 | 記号、`level`、あれば名前。`level` は、記号から決まるときも必ずある |
+| `file` | 階 | 階のファイルがあれば、そのパス。`{floor}` は置き換えてある |
 | `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持ち、`allow` を持つこともある |
 | `routes` | ファイル | 経路。ファイルに書かれた順 |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
@@ -1348,7 +1408,8 @@ statement  = property / floor / outline / room / piece / opening / elevation
            / run / ring / run-room / skip / route
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
            / string 1*WSP [label] "#" word)
-floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
+floor      = %s"floor" 1*WSP labels [1*WSP name]
+             ([*WSP block] / 1*WSP %s"from" 1*WSP string)
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
 room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]

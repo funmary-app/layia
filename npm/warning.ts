@@ -17,4 +17,10 @@ export type WarningCode =
   | 'route-broken'
 
 /** Something in a valid file that is probably a mistake. */
-export type Warning = { line: number; code: WarningCode; message: string }
+export type Warning = {
+  /** The path of the file of a floor. Missing for the file of the building. */
+  file?: string
+  line: number
+  code: WarningCode
+  message: string
+}

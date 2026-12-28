@@ -54,6 +54,20 @@ for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
 
 わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./spec/ja/layia.md#警告を止める)」にあります。
 
+大きい建物では、`floor 1 from "1.layia"` のように、階ごとのファイルに分けられます。`listFiles` がそのパスを返すので、読み込んだテキストを `parse` や `check` に渡します。
+
+```ts
+import { listFiles } from 'layia'
+
+const folder = new URL('./maps/', import.meta.url)
+const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+
+const source = read('museum.layia')
+const files = new Map(listFiles(source).map((path) => [path, read(path)]))
+
+parse(source, files)
+```
+
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]
@@ -82,12 +96,14 @@ def parse(text):
 | エクスポート | 内容 |
 | --- | --- |
 | `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
+| `list_files()` | テキストが指す階のファイルを一覧にし、結果の長さをバイト数で返す |
+| `add_file(path_length, length)` | 階のファイルを 1 つ置く場所を用意し、アドレスを返す。そこにパスを書き、すぐ後ろにテキストを書く。次の `source` で、すべて取り除かれる |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
 | `check()` | テキストを検査し、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
 | `memory` | 2 つのアドレスが指すメモリ |
 
-結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }` になります。間違いがあれば、どちらも `{ "error": { "line": 4, "message": "..." } }` になります。
+結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`list_files()` では `{ "files": ["1.layia"] }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。階のファイルの間違いなら、`file` も付きます。
 
 ## 動作環境
 
@@ -102,6 +118,7 @@ def parse(text):
 - **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
 - **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
+- **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
 - **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
 - **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
 

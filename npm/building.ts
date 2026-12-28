@@ -125,6 +125,9 @@ export type Floor = {
   doors: Opening[]
   windows: Opening[]
   custom: Map<string, string | number>
+  /** The path of the file with the contents of the floor, if it has one of its own. The lines of the rooms, doors, and shapes on the floor are lines of this file. */
+  file?: string
+  /** The line of the `floor` statement. */
   line: number
 }
 

@@ -1,0 +1,2 @@
+format: 0
+[Bridge] at 0,0 4x2 { link: "../../north/main.layia" #bridge }

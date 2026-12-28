@@ -1,0 +1,19 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Bridge",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 2], [0, 2]]],
+            "link": { "file": "../../north/main.layia", "floor": "1", "id": "bridge" }
+          }
+        ],
+        "file": "floors/1.layia"
+      }
+    ]
+  }
+}

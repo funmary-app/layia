@@ -11,13 +11,7 @@ fn Property::link(self : Property) -> Link raise LayiaError {
         "\{self.key} takes the file of another building, and optionally a room in it, such as \"main.layia\" 3#bridge",
       )
   }
-  let file = self.scope.resolve_text(written, self.line)
-  if !is_layia_path(file) {
-    reject(
-      self.line,
-      "\"\{file}\" is not the path of a .layia file, such as \"main.layia\" or \"../north/main.layia\"",
-    )
-  }
+  let file = self.scope.resolve_path(written, self.line)
   match stop {
     Some((label, id)) =>
       {

@@ -1,14 +1,18 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { check } from './check'
+import { readFilesOf, readTest, tests } from './conformance-tests'
 import { LayiaError } from './error'
+import { listFiles } from './list-files'
 import { parse } from './parse'
 
 type Exports = {
   memory: { buffer: ArrayBuffer }
   source: (length: number) => number
+  add_file: (pathLength: number, textLength: number) => number
   parse: () => number
   check: () => number
+  list_files: () => number
   outcome: () => number
 }
 
@@ -17,27 +21,40 @@ declare const WebAssembly: {
   instantiate: (file: Uint8Array) => Promise<{ instance: { exports: unknown } }>
 }
 
-const tests = new URL('../tests/', import.meta.url)
 const file = new URL('../_build/wasm/release/build/wasm/wasm.wasm', import.meta.url)
 const { instance } = await WebAssembly.instantiate(readFileSync(file))
 const wasm = instance.exports as Exports
 
-const runWithWasm = (name: 'parse' | 'check', text: Uint8Array): unknown => {
-  const address = wasm.source(text.length)
-  new Uint8Array(wasm.memory.buffer, address, text.length).set(text)
+type Name = 'parse' | 'check' | 'list_files'
+
+/** The path and the text of the file of a floor. */
+type FloorFile = [path: string, text: Uint8Array]
+
+const write = (address: number, bytes: Uint8Array) =>
+  new Uint8Array(wasm.memory.buffer, address, bytes.length).set(bytes)
+
+const runWithWasm = (name: Name, text: Uint8Array, files: FloorFile[] = []): unknown => {
+  write(wasm.source(text.length), text)
+  for (const [file, content] of files) {
+    const path = Buffer.from(file)
+    write(wasm.add_file(path.length, content.length), Buffer.concat([path, content]))
+  }
   const length = wasm[name]()
   // The call can grow the memory, which replaces its buffer.
   const outcome = new Uint8Array(wasm.memory.buffer, wasm.outcome(), length)
   return JSON.parse(new TextDecoder().decode(outcome))
 }
 
-const runWithJavaScript = (name: 'parse' | 'check', source: string) => {
+const runWithJavaScript = (name: Name, source: string, files: Map<string, string>) => {
   try {
-    return name === 'parse' ? { building: parse(source) } : { warnings: check(source) }
+    if (name === 'list_files') return { files: listFiles(source) }
+    return name === 'parse'
+      ? { building: parse(source, files) }
+      : { warnings: check(source, files) }
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    const { line, message } = error
-    return { error: { line, message: message.replace(`line ${line}: `, '') } }
+    const { file, line, message } = error
+    return { error: { file, line, message: message.replace(/^line .*?: /, '') } }
   }
 }
 
@@ -49,16 +66,18 @@ const toJson = (value: unknown): unknown =>
   )
 
 describe('the WebAssembly build', () => {
-  const inputs = readdirSync(tests, { recursive: true, encoding: 'utf8' }).filter((path) =>
-    path.endsWith('.layia'),
-  )
-
-  it.each(inputs)('gives the same outcome as the JavaScript build for %s', (path) => {
-    const text = readFileSync(new URL(path.replaceAll('\\', '/'), tests))
-    for (const name of ['parse', 'check'] as const) {
-      expect(runWithWasm(name, text)).toEqual(
-        toJson(runWithJavaScript(name, text.toString('utf8'))),
-      )
+  it.each(tests)('gives the same outcome as the JavaScript build for %s', (path) => {
+    const text = readTest(path)
+    const files = readFilesOf(path)
+    const decoded = new Map(files.map(({ file, text }) => [file, text.toString('utf8')]))
+    for (const name of ['parse', 'check', 'list_files'] as const) {
+      expect(
+        runWithWasm(
+          name,
+          text,
+          files.map(({ file, text }) => [file, text]),
+        ),
+      ).toEqual(toJson(runWithJavaScript(name, text.toString('utf8'), decoded)))
     }
   })
 
@@ -69,6 +88,21 @@ describe('the WebAssembly build', () => {
       Buffer.from('\nfloor 1'),
     ])
     expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 3 } })
+  })
+
+  it('reports the line that is not valid UTF-8 in the file of a floor', () => {
+    const text = Buffer.from('format: 0\nfloor 1 from "1.layia"')
+    const broken = Buffer.concat([Buffer.from('format: 0\n// '), Buffer.of(0x90, 0x7d)])
+    expect(runWithWasm('parse', text, [['1.layia', broken]])).toMatchObject({
+      error: { file: '1.layia', line: 2 },
+    })
+  })
+
+  it('forgets the files of floors when it gets another building', () => {
+    const text = Buffer.from('format: 0\nfloor 1 from "1.layia"')
+    const floor = Buffer.from('format: 0')
+    expect(runWithWasm('parse', text, [['1.layia', floor]])).toHaveProperty('building')
+    expect(runWithWasm('parse', text)).toMatchObject({ error: { line: 2 } })
   })
 
   it('can be called again after a long file', () => {

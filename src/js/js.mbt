@@ -43,13 +43,40 @@ fn values(entries : Array[(String, @plain.Plain)]) -> FixedArray[JsValue] {
 }
 
 ///|
+/// A `Map` of JavaScript cannot cross the boundary, so it comes as two lists of the same length.
+fn files(
+  paths : FixedArray[String],
+  texts : FixedArray[String],
+) -> Map[String, String] {
+  let files = Map([])
+  for index, path in paths {
+    files[path] = texts[index]
+  }
+  files
+}
+
+///|
 #export_name("parse")
-pub fn parse(source : String) -> JsValue {
-  convert(@plain.parse(source))
+pub fn parse(
+  source : String,
+  paths : FixedArray[String],
+  texts : FixedArray[String],
+) -> JsValue {
+  convert(@plain.parse(source, files(paths, texts)))
 }
 
 ///|
 #export_name("check")
-pub fn check(source : String) -> JsValue {
-  convert(@plain.check(source))
+pub fn check(
+  source : String,
+  paths : FixedArray[String],
+  texts : FixedArray[String],
+) -> JsValue {
+  convert(@plain.check(source, files(paths, texts)))
+}
+
+///|
+#export_name("listFiles")
+pub fn list_files(source : String) -> JsValue {
+  convert(@plain.list_files(source))
 }
