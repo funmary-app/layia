@@ -2,7 +2,7 @@
 
 [English](../en/0003-core-syntax.md) | **日本語**
 
-- 状態: Accepted
+- 状態: Implemented
 - 作成日: 2026-12-28
 - 対象の形式のバージョン: 0
 - 議論: https://github.com/funmary-app/layia/pull/5

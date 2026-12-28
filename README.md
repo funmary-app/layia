@@ -19,11 +19,33 @@ npm install layia
 
 ## Usage
 
-<!-- Replace with a real usage example. -->
+Write the map as text:
+
+```text
+format: 0
+building: "Example Library"
+
+floor 1 [Ground floor] {
+  [Reading room] at 0,0 12x8 .hall { alias: "Study room" }
+  [Main entrance] at 6,8 .entrance
+}
+```
+
+Then read it. `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
 
 ```ts
-import { greet } from 'layia'
+import { readFileSync } from 'node:fs'
+import { parse } from 'layia'
+
+const building = parse(readFileSync('library.layia', 'utf8'))
+
+building.floors[0].rooms[0].name // 'Reading room'
 ```
+
+The [specification](./spec/en/layia.md) describes everything that a file can contain.
+
+> [!WARNING]
+> The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
 
 ## Requirements
 
