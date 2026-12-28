@@ -1,0 +1,6 @@
+format: 0
+floor 1,2 {
+  outline at 0,0 20x10
+  [Corridor] #corridor at 0,4 18x2
+}
+route [1#corridor 2#corridor] 1#corridor 2#corridor

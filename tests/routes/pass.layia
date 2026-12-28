@@ -8,4 +8,6 @@ floor 1 {
   }
   [Escalator] #up at 4,0 2x4 { pass: "up" }
   [Escalator] #down at 6,0 2x4 { pass: "down" }
+  [Stairs] #stairs at 8,0 2x4 { pass: "up", "down" }
+  [Elevator] #elevator at 10,0 2x4 { pass: "down", "up" }
 }

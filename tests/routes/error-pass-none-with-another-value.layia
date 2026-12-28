@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [A] at 0,0 4x4 { pass: "none", "up" }
+}

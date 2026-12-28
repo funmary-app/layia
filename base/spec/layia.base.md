@@ -184,7 +184,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `alt` | Room, door, window, route | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
 | `allow` | Room, outline, door, window, route | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
-| `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"` | Where people cannot go. See [Where people cannot go](#where-people-cannot-go). |
+| `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"`. A room can have both `"up"` and `"down"`, separated by `,` | Where people can and cannot go. See [Where people can go](#where-people-can-go). |
 | `link` | Room | A path and an optional stop | Where the room continues in another building. See [Links to other buildings](#links-to-other-buildings). |
 | Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
@@ -211,7 +211,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `alt` | 部屋、扉、窓、経路 | 文字列 | 地図を見られない人に向けた説明。 |
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
 | `allow` | 部屋、階の輪郭、扉、窓、経路 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
-| `pass` | 部屋、扉 | `"none"`、`"up"`、`"down"`、`"in"`、`"out"` のどれか | 通れないところ。「[通れないところ](#通れないところ)」で説明する。 |
+| `pass` | 部屋、扉 | `"none"`、`"up"`、`"down"`、`"in"`、`"out"` のどれか。部屋には、`"up"` と `"down"` の両方を `,` で区切って書ける | 通れるところと通れないところ。「[通れるところを決める](#通れるところを決める)」で説明する。 |
 | `link` | 部屋 | パス。後ろに立ち寄り先を付けてもよい | 部屋の続きがある別の建物。「[別の建物とのつながり](#別の建物とのつながり)」で説明する。 |
 | `x-` で始まるキー | ファイル、階、部屋、扉、窓、経路 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
@@ -252,7 +252,7 @@ floor M2 [Mezzanine] { level: 1.5 }
 ```text
 floor 3,5..7 [{floor}F] {
   row at 0,0 each 3x5 .guest-room { [{floor}01..{floor}08] }
-  [Stairs] #stairs at 24,0 2x5 .stairs
+  [Stairs] #stairs at 24,0 2x5 .stairs { pass: "up", "down" }
 }
 ```
 
@@ -296,7 +296,7 @@ floor M2 [Mezzanine] { level: 1.5 }
 ```text
 floor 3,5..7 [{floor}F] {
   row at 0,0 each 3x5 .guest-room { [{floor}01..{floor}08] }
-  [Stairs] #stairs at 24,0 2x5 .stairs
+  [Stairs] #stairs at 24,0 2x5 .stairs { pass: "up", "down" }
 }
 ```
 
@@ -326,7 +326,7 @@ With `from`, the contents of a floor are in a file of their own, the **floor fil
 ```text
 format: 0
 [Lobby] #lobby at 0,0 8x8
-[] #stairs at 8,0 2x8 .stairs
+[] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
@@ -377,7 +377,7 @@ floor 2 from "2.layia"
 ```text
 format: 0
 [Lobby] #lobby at 0,0 8x8
-[] #stairs at 8,0 2x8 .stairs
+[] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
@@ -825,7 +825,10 @@ floor 1 {
   [Escalator] #escalator at 8,0 2x6 { pass: "up" }
 }
 floor 2 {
-  [Escalator] #escalator at 8,0 2x6 { door at 0,3 }
+  [Escalator] #escalator at 8,0 2x6 {
+    pass: "up"
+    door at 0,3
+  }
   [Room A] #room-a at 0,0 8x6
 }
 
@@ -841,7 +844,9 @@ A way goes from place to place. The places are the ones in [What a door connects
 - through a door, between the places that it connects;
 - between a room that no door is on a side of and the place around it, which is the room or the floor whose block it is written in;
 - between a point and each place that it is in or next to;
-- between two rooms or points with the same ID on different floors, if no floor between these two has the same ID. If two floors have the same level, the one that comes first in the file counts as the lower one.
+- between two rooms or points with the same ID on different floors, in the directions that both have in [`pass`](#where-people-can-go). A way goes to the nearest floor in that direction where the ID has `"up"` or `"down"`. If two floors have the same level, the one that comes first in the file counts as the lower one.
+
+The same ID alone does not connect two floors. A corridor that has one ID on every floor does not lead through the ceiling.
 
 A way that comes to a point from a place on the same floor cannot go on to another place on that floor.
 
@@ -849,9 +854,9 @@ The place that a point is in or next to is found in the same way as [the sides o
 
 This specification does not say which way is the best one.
 
-### Where people cannot go
+### Where people can go
 
-`pass` in the block of a door or a room says that a way cannot go everywhere it otherwise could.
+`pass` in the block of a door limits where a way can go. In the block of a room, it also says that the room leads to other floors.
 
 | Value | Where | Meaning |
 | --- | --- | --- |
@@ -859,12 +864,14 @@ This specification does not say which way is the best one.
 | `"in"` | Door | A way only goes through the door into the room whose block it is in. In the block of a floor, it only goes from the outside to other places. |
 | `"out"` | Door | The same in the other direction. |
 | `"none"` | Room | A way can start or end in the room, but not go through it. |
-| `"up"` | Room | From this room and to it, a way that changes floors can only go up, as on an escalator. |
+| `"up"` | Room | The room leads up to the room with the same ID on a higher floor, as an escalator does. That room needs `"up"` too. |
 | `"down"` | Room | The same in the other direction. |
 
-- Any other value is an error, and so is a value in a place that the table does not list.
+- Stairs and elevators lead in both directions, so they have `pass: "up", "down"`. The order does not matter.
+- Any other value is an error, and so is a value in a place that the table does not list. Only `"up"` and `"down"` can be written together, and writing one of them twice is an error.
 - A door with `pass: "none"` still counts as a door of its room, so the room is not open to the place around it.
-- An open space above a hall can have the same ID as the hall and `pass: "none"`. Then no way leads through the air to the floor above.
+- On a floor where an elevator does not stop, leave out its `pass`. A way then goes past that floor.
+- An open space above a hall can have the same ID as the hall. Without `pass`, no way leads through the air to the floor above.
 
 ### Recommended routes
 
@@ -960,7 +967,10 @@ floor 1 {
   [Escalator] #escalator at 8,0 2x6 { pass: "up" }
 }
 floor 2 {
-  [Escalator] #escalator at 8,0 2x6 { door at 0,3 }
+  [Escalator] #escalator at 8,0 2x6 {
+    pass: "up"
+    door at 0,3
+  }
   [Room A] #room-a at 0,0 8x6
 }
 
@@ -976,7 +986,9 @@ route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minu
 - 扉。その扉がつなぐ場所の間を通れます。
 - どの扉も面していない部屋と、そのまわりの場所の間。まわりの場所とは、その部屋を書いたブロックの部屋か階のことです。
 - 点と、その点のある場所や、点が面している場所の間。
-- 違う階にある、同じ ID の部屋や点の間。ただし、2 つの階の間に、同じ ID のある階がほかにないときに限ります。`level` が同じ階どうしでは、ファイルで先に書いたほうを下の階とみなします。
+- 違う階にある、同じ ID の部屋や点の間。両方の [`pass`](#通れるところを決める) にある向きにだけ通れます。行き先は、その ID に `"up"` か `"down"` が付いている階のうち、その向きでいちばん近い階です。`level` が同じ階どうしでは、ファイルで先に書いたほうを下の階とみなします。
+
+同じ ID を付けただけでは、階どうしはつながりません。どの階の廊下にも同じ ID を付けたとき、天井を通り抜けて上の階へ行けることにはなりません。
 
 同じ階の場所から点に来た通り道は、その階の別の場所には進めません。
 
@@ -984,9 +996,9 @@ route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minu
 
 どの通り道がいちばんよいかは、この仕様では定めません。
 
-### 通れないところ
+### 通れるところを決める
 
-扉や部屋のブロックに `pass` を書くと、通れるはずのところの一部を通れなくできます。
+扉のブロックに `pass` を書くと、通れるところを減らせます。部屋のブロックでは、その部屋からほかの階へ行けることも表せます。
 
 | 値 | 場所 | 意味 |
 | --- | --- | --- |
@@ -994,12 +1006,14 @@ route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minu
 | `"in"` | 扉 | 扉を書いたブロックの部屋に入る向きにだけ通れる。階のブロックに書くと、外からほかの場所へ入る向きにだけ通れる。 |
 | `"out"` | 扉 | 逆の向きにだけ通れる。 |
 | `"none"` | 部屋 | その部屋から出発したり、その部屋に着いたりはできるが、通り抜けられない。 |
-| `"up"` | 部屋 | エスカレーターのように、その部屋から、またはその部屋へ階を移るとき、上にだけ進める。 |
-| `"down"` | 部屋 | 逆に、下にだけ進める。 |
+| `"up"` | 部屋 | エスカレーターのように、上の階にある同じ ID の部屋へ行ける。行き先の部屋にも `"up"` が要る。 |
+| `"down"` | 部屋 | 逆に、下の階にある同じ ID の部屋へ行ける。 |
 
-- 表にない値はエラーです。表にない場所に書いた値もエラーです。
+- 階段やエレベーターは上にも下にも行けるので、`pass: "up", "down"` と書きます。どちらを先に書いてもかまいません。
+- 表にない値はエラーです。表にない場所に書いた値もエラーです。一緒に書けるのは `"up"` と `"down"` だけで、同じ値を 2 回書くとエラーです。
 - `pass: "none"` を書いた扉も、部屋に面した扉として数えます。そのため、扉がそれだけの部屋には、まわりの場所からも入れません。
-- ホールの上の吹き抜けには、ホールと同じ ID と `pass: "none"` を付けられます。こうすると、空中を通って上の階へ行くことはなくなります。
+- エレベーターが止まらない階では、`pass` を書きません。通り道は、その階を飛ばして進みます。
+- ホールの上の吹き抜けには、ホールと同じ ID を付けられます。`pass` を書かなければ、空中を通って上の階へ行けることにはなりません。
 
 ### 勧める経路
 
@@ -1291,7 +1305,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `name` | Room, route | The name. It is `""` for a room without a name |
 | `id`, `alias` | Room | A string and a list |
 | `kinds`, `alt` | Room, door, window, route | A list and a string |
-| `pass` | Room, door | The value of `pass` |
+| `pass` | Room, door | For a room, a list of the values, with `"up"` before `"down"`. For a door, a string |
 | `link` | Room | `{ "file": "main.layia", "floor": "3", "id": "bridge" }`. The label of the floor is there even if the file leaves it out. Without a stop, only `file` is there |
 | `stops` | Route | The stops. `{ "floor": 1, "room": [2, 0] }` stands for the first room in the block of the third room of the second floor in `floors`, counted from 0 |
 | `allow` | Room, outline, door, window, route | A list of codes, in the order of the file |
@@ -1363,7 +1377,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `name` | 部屋、経路 | 名前。名前のない部屋では `""` |
 | `id`、`alias` | 部屋 | 順に、文字列、並び |
 | `kinds`、`alt` | 部屋、扉、窓、経路 | 順に、並び、文字列 |
-| `pass` | 部屋、扉 | `pass` の値 |
+| `pass` | 部屋、扉 | 部屋では値の並びで、`"up"` を `"down"` より先に入れる。扉では文字列 |
 | `link` | 部屋 | `{ "file": "main.layia", "floor": "3", "id": "bridge" }`。ファイルで省いた階の記号も入れる。立ち寄り先がなければ `file` だけになる |
 | `stops` | 経路 | 立ち寄り先。`{ "floor": 1, "room": [2, 0] }` は、`floors` の 2 つ目の階の、3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える) |
 | `allow` | 部屋、階の輪郭、扉、窓、経路 | コードの並び。ファイルに書かれた順 |

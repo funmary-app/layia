@@ -9,7 +9,7 @@
             "name": "Gate",
             "at": [0, 0],
             "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
-            "pass": "none",
+            "pass": ["none"],
             "doors": [
               { "at": [4, 1], "pass": "in", "between": [{ "room": [0] }, { "room": [1] }] },
               { "at": [4, 2], "pass": "out", "between": [{ "room": [0] }, { "room": [1] }] },
@@ -21,14 +21,28 @@
             "at": [4, 0],
             "parts": [[[4, 0], [6, 0], [6, 4], [4, 4]]],
             "id": "up",
-            "pass": "up"
+            "pass": ["up"]
           },
           {
             "name": "Escalator",
             "at": [6, 0],
             "parts": [[[6, 0], [8, 0], [8, 4], [6, 4]]],
             "id": "down",
-            "pass": "down"
+            "pass": ["down"]
+          },
+          {
+            "name": "Stairs",
+            "at": [8, 0],
+            "parts": [[[8, 0], [10, 0], [10, 4], [8, 4]]],
+            "id": "stairs",
+            "pass": ["up", "down"]
+          },
+          {
+            "name": "Elevator",
+            "at": [10, 0],
+            "parts": [[[10, 0], [12, 0], [12, 4], [10, 4]]],
+            "id": "elevator",
+            "pass": ["up", "down"]
           }
         ]
       }

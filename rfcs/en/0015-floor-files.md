@@ -38,7 +38,7 @@ A floor file starts with `format: 0` like every other file. After that comes wha
 ```text
 format: 0
 [Lobby] #lobby at 0,0 8x8
-[] #stairs at 8,0 2x8 .stairs
+[] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 

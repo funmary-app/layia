@@ -51,7 +51,8 @@ pub(all) enum Place {
 }
 
 ///|
-/// The value of `pass`, which says where people cannot go.
+/// A value of `pass`, which says where people can go.
+#derive(Eq)
 pub(all) enum Pass {
   /// `none`: nobody goes through.
   Blocked
@@ -59,7 +60,7 @@ pub(all) enum Pass {
   In
   /// A door that only leads out of it.
   Out
-  /// A room that only leads to a higher floor, such as an escalator.
+  /// A room that leads to the same room on a higher floor, such as an escalator. Stairs have both `Up` and `Down`.
   Up
   Down
 }
@@ -135,8 +136,8 @@ pub(all) struct Room {
   alias_ : Array[String]
   /// The codes of the warnings that are intended. They do not apply to `rooms`.
   allow : Array[String]
-  /// `Blocked`, `Up`, or `Down`.
-  pass : Pass?
+  /// Empty, `Blocked`, `Up`, `Down`, or `Up` and `Down` in this order.
+  pass : Array[Pass]
   link : Link?
   /// Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next.
   elevations : Array[Elevation]

@@ -193,7 +193,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 
 - **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
 - **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
-- **Routes.** A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
+- **Routes.** Doors, and `pass: "up", "down"` on stairs, say where people can go. A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
 - **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
 - **Names in several languages.** `name-en: "Library"` gives a room an English name in addition to its own.
 - **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
@@ -207,7 +207,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 
 - **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
 - **部屋が分かる扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
-- **経路:** `route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
+- **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
 - **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
 - **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
 - **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。

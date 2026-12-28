@@ -38,7 +38,7 @@ route [見学] 1#lobby 2#hall
 ```text
 format: 0
 [ロビー] #lobby at 0,0 8x8
-[] #stairs at 8,0 2x8 .stairs
+[] #stairs at 8,0 2x8 .stairs { pass: "up", "down" }
 door at 8,4
 ```
 
