@@ -2,6 +2,7 @@ export type {
   Arc,
   Area,
   Building,
+  Elevation,
   Floor,
   Link,
   Opening,

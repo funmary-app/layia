@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [Stage] at 3,1 6x4 { elevation 0.6 }
+  [Pit] at 3,5 6x2 { elevation -1.2 }
+  [Hall] at 3,7 6x9 { elevation 0 }
+}

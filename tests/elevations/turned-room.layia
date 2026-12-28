@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [Ramp] at 10,5 turn 90deg 2x6 { elevation 0 at 1,0 to 0.5 at 1,6 }
+}

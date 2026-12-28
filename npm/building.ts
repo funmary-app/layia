@@ -74,6 +74,9 @@ export type Link = {
   id?: string
 }
 
+/** How high the floor of a room is at one place, compared with the floor of the building that it is on. */
+export type Elevation = { at: Point; elevation: number }
+
 /** A room without `parts` is a point, such as an entrance. */
 export type Room = Area & {
   /** `''` for a room without a name. */
@@ -90,6 +93,8 @@ export type Room = Area & {
    */
   pass?: 'none' | 'up' | 'down'
   link?: Link
+  /** Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next. */
+  elevations: Elevation[]
   at: Point
   /** For a point, the places that it is in or next to. Empty for other rooms. */
   between: Place[]

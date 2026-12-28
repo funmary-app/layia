@@ -235,6 +235,11 @@ fn Scope::read_contents_of_room(
         "allow" => allow = property.warning_codes()
         "pass" => pass = Some(property.pass([Blocked, Up, Down]))
         "link" => link = Some(property.link())
+        "elevation" =>
+          reject(
+            property.line,
+            "write elevation without a colon, such as elevation 0.6",
+          )
         _ => return false
       }
       true
@@ -248,12 +253,22 @@ fn Scope::read_contents_of_room(
   let rooms = []
   let doors = []
   let windows = []
+  let mut elevations = []
   for inner in others {
     match inner.keyword() {
       "add" => parts.push(read_inner_piece(inner, frame))
       "cut" => cuts.push(read_inner_piece(inner, frame))
       "door" => doors.push(self.read_opening(inner, frame))
       "window" => windows.push(self.read_opening(inner, frame))
+      "elevation" => {
+        if !elevations.is_empty() {
+          reject(
+            inner.line,
+            "a room can only have one elevation; join several places with to",
+          )
+        }
+        elevations = read_elevations(inner, frame)
+      }
       _ => self.read_rooms(inner, frame, rooms)
     }
   }
@@ -267,6 +282,7 @@ fn Scope::read_contents_of_room(
     allow,
     pass,
     link,
+    elevations,
     at,
     between: [],
     parts,

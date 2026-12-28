@@ -242,6 +242,24 @@ floor 1 {
 
 An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `allow`, `add`, and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 
+## Elevations
+
+```text
+[Stage] at 3,1 6x4 { elevation 0.6 }
+[Ramp] at 4,8 2x10 .ramp { elevation 0 at 1,0 to 0.5 at 1,10 }
+```
+
+`elevation` in the block of a room says how high the floor of the room is, compared with the floor of the building that it is on. It has the same unit as positions. A negative number is below that floor.
+
+- With only a number, the whole room has this elevation.
+- With places, the elevation changes evenly from each place to the next, along a straight line. After the second place, more can follow with `to`, for example for a ramp with a landing: `elevation 0 at 1,7 to 0.5 at 1,1 to 0.5 at 3,1 to 1 at 3,7`.
+- Every other place in the room has the elevation of the nearest place on these lines. So a ramp with two places is level from side to side, and level before its first and after its last place. If several places on the lines are equally near, the first one counts.
+- The places count from the position of the room and turn with it. They can be outside the room. Two neighboring places are different.
+- A room has at most one `elevation`. A point and a floor have none.
+- A room without `elevation` has the elevation of the room whose block it is in, at the same place. If it is not in the block of a room, its elevation is 0.
+
+The distance between two floors is not part of a file. If a ramp is on several floors, its elevation on each of them counts from that floor.
+
 ## Doors and windows
 
 ```text
@@ -567,6 +585,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `routes` | File | The routes, in the order of the file |
 | `rooms` | Floor, room | The rooms, in the order of the file |
+| `elevations` | Room | A list with the places in its `elevation`, such as `{ "at": [5, 2], "elevation": 0.6 }`. If the elevation is only a number, `at` is the position of the room |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room, route | The name. It is `""` for a room without a name |
 | `id`, `alias` | Room | A string and a list |
@@ -604,8 +623,8 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / outline / room / piece / opening / run
-           / ring / run-room / skip / route
+statement  = property / floor / outline / room / piece / opening / elevation
+           / run / ring / run-room / skip / route
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
            / string 1*WSP [label] "#" word)
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
@@ -615,6 +634,9 @@ room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
              *(1*WSP "." word) [*WSP block]
 opening    = (%s"door" / %s"window") 1*WSP %s"at" 1*WSP point
              [1*WSP %s"to" 1*WSP point] *(1*WSP "." word) [*WSP block]
+elevation  = %s"elevation" 1*WSP number
+             [1*WSP %s"at" 1*WSP point
+             1*(1*WSP %s"to" 1*WSP number 1*WSP %s"at" 1*WSP point)]
 run        = (%s"row" / %s"column") 1*WSP %s"at" 1*WSP point
              [1*WSP %s"each" 1*WSP size] *(1*WSP "." word) [*WSP block]
 ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent

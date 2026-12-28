@@ -81,6 +81,8 @@ fn Scope::read_floor(
       "outline" => outlines.push(self.read_outline(inner))
       "door" => doors.push(self.read_opening(inner, floor_frame))
       "window" => windows.push(self.read_opening(inner, floor_frame))
+      "elevation" =>
+        reject(inner.line, "write elevation in the block of a room")
       _ => self.read_rooms(inner, floor_frame, rooms)
     }
   }

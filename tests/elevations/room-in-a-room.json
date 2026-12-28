@@ -1,0 +1,26 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [2, 2],
+            "parts": [[[2, 2], [22, 2], [22, 22], [2, 22]]],
+            "elevations": [{ "at": [12, 22], "elevation": 0 }, { "at": [12, 6], "elevation": 2 }],
+            "rooms": [
+              {
+                "name": "Stage",
+                "at": [8, 2],
+                "parts": [[[8, 2], [16, 2], [16, 6], [8, 6]]],
+                "elevations": [{ "at": [8, 2], "elevation": 0.5 }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

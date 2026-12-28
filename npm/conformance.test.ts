@@ -54,6 +54,7 @@ const showRoom = (room: Room): unknown => ({
     allow: room.allow,
     pass: room.pass,
     link: room.link,
+    elevations: room.elevations,
     between: room.between,
     ...showArea(room),
     rooms: room.rooms.map(showRoom),

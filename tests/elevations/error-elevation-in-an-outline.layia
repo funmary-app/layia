@@ -1,0 +1,4 @@
+format: 0
+floor 2 {
+  outline at 0,0 4x4 { elevation 4 }
+}
