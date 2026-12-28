@@ -47,7 +47,7 @@
   "scripts": {
     "setup": "node scripts/setup.js",
     "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
-    "build": "npm run build:moonbit && tsdown",
+    "build": "npm run build:moonbit && tsdown && node scripts/write-third-party-licenses.js",
     "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
     "test:coverage": "npm run build:moonbit && vitest run --coverage",
@@ -60,6 +60,7 @@
     "ci": "moon fmt --check && biome ci",
     "docs:build": "kiritan build",
     "docs:check": "kiritan verify && kiritan check",
+    "package:check": "node scripts/check-package.js",
     "prepublishOnly": "npm run build",
     "test:template": "node --test scripts/setup.test.js scripts/release/next-version.test.js",
     "release:version": "node scripts/release/next-version.js"

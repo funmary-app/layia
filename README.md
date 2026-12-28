@@ -105,3 +105,5 @@ Licensed under either of the following, at your option:
 
 - [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE)
 - [Apache License, Version 2.0](./LICENSE-APACHE)
+
+The npm package also contains compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in `dist/THIRD-PARTY-LICENSES.txt` of the package.
