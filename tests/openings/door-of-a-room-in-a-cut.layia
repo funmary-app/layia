@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  [Hall] at 0,0 12x8 {
+    cut at 4,3 2x2
+    [Pillar room] at 4,3 2x2
+    door at 6,4
+  }
+}

@@ -1,0 +1,7 @@
+format: 0
+floor 1 {
+  [Hall] at 0,0 4x8
+  [Closet] at 4,0 4x2
+  [Office] at 4,2 4x6
+  door at 4,1 to 4,5  // the middle is on the wall of the office
+}

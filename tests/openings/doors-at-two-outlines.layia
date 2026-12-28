@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  outline at 0,0 10x8 { cut at 2,2 2x2 }
+  outline at 8,2 10x4
+  door at 18,4
+  door at 4,3    // to the courtyard
+  door at 10,1   // the second outline does not reach this wall
+}

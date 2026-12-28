@@ -44,7 +44,7 @@ A file is a list of statements. A statement is a property, a floor, a room, or o
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor, a room, an outline, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
+- A floor, a room, an outline, a door, a window, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
 - In the file and in every block, properties come before all other statements.
@@ -97,10 +97,10 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | File | String | The name of the building. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
-| `alt` | Room | String | A description for people who cannot see the map. |
+| `alt` | Room, door, window | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
-| `allow` | Room, outline | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
-| Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
+| `allow` | Room, outline, door, window | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
+| Starts with `x-` | File, floor, room, door, window | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
@@ -224,6 +224,53 @@ floor 1 {
 
 An `outline` in the block of a floor gives the shape of the floor itself. It is optional. It is written like an `add`, and its block can contain `allow`, `add`, and `cut` but nothing else. The floor is everything inside at least one of its outlines. A `cut` only removes a shape from the outline that it is in.
 
+## Doors and windows
+
+```text
+floor 1 {
+  outline at 0,0 12x8
+  row at 0,0 each 3x4 .guest-room {
+    [101..104] { door at 1,4 }
+  }
+  [Lounge] at 8,4 4x4 .hall {
+    door at 0,2 to 0,3 .wide { alt: "Opens by itself" }
+    window at 1,4 to 3,4
+  }
+  door at 0,6 .entrance
+}
+```
+
+```text
+door at X,Y to X,Y .KIND { ... }
+window at X,Y to X,Y .KIND { ... }
+```
+
+A `door` is a place in a wall where people can go through, with or without a door in it. A `window` is one where they can only look through. Both are written in the block of a floor or a room.
+
+- The parts are always in this order. Only `at` is required.
+- `at` is the position of the door or window. With `to`, it extends from the first position to the second in a straight line. Both count from the same place, like the position of a room in that block. They are different.
+- A door or window can have several different kinds, like a room. Its block contains only properties.
+- A door or window has no name, ID, `turn`, or shape.
+
+### What a door connects
+
+A door connects the places on its two sides. The file does not name them, because they follow from the positions. The same rules say what is on the sides of a window.
+
+There are three sorts of places: a room that is not a point, the part of the floor that is in no room, and the outside. A place inside several rooms, one in the block of the other, belongs to the innermost one.
+
+Positions on slanted and round walls are rounded, so a door does not have to be exactly on the wall. Each room is compared with a small square around the middle of the door. The sides of the square are horizontal and vertical. They are 2% as long as the shorter side of the smallest rectangle around the whole shape of that room, including every `add`, with horizontal and vertical sides. A part of the square only counts if it is more than 0.1% of the square.
+
+1. A room is on a side of the door if a part of its square is inside the room, but not inside any of the rooms directly in its block.
+2. If there are two such rooms or more, the door connects them.
+3. If there is one, and a part of its square is not inside it, the door connects this room with the floor around it. If the floor has outlines and no such part is inside any of them, it connects the room with the outside instead.
+4. If there is none, the door can be on the edge of the floor. The square then belongs to the smallest rectangle around all outlines. If a part of it is inside an outline and another part is not inside any, the door connects the floor with the outside.
+5. In all other cases, the door is not on a wall and connects nothing.
+
+- The outside only exists on a floor with an outline.
+- Everything on a floor that is in no room counts as one place, even if it consists of separate parts. A corridor that has to be told apart from others is written as a room.
+
+Close to the limits of 2% and 0.1%, programs can disagree, because they may calculate arcs in different ways.
+
 ## Runs of rooms
 
 ```text
@@ -318,6 +365,8 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `cut-misses` | A `cut` has nothing in common with the shape and the `add` statements of its room or outline. | The `cut` |
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
+| `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
+| `door-unclear` | A door connects more than two places. | The door |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
 - An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
@@ -339,9 +388,9 @@ floor 1 {
 }
 ```
 
-`allow` in the block of a room or an outline gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the room or outline itself or for an `add` or a `cut` in its block.
+`allow` in the block of a room, an outline, a door, or a window gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
 
-- Rooms in the block of the room are not included. Each of them can have its own `allow`.
+- Rooms, doors, and windows in the block of the room are not included. Each of them can have its own `allow`.
 - For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
 - Each string is written like a word. Anything else is an error.
 - A code that a program does not know is not an error and has no effect, because other checkers can have their own codes.
@@ -408,13 +457,17 @@ In a result, a key that is missing means that the file does not say anything abo
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
+| `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
-| `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
-| `allow` | Room, outline | A list of codes, in the order of the file |
-| `at` | Room | The position, counted from the origin of the floor |
+| `id`, `alias` | Room | A string and a list |
+| `kinds`, `alt` | Room, door, window | A list and a string |
+| `allow` | Room, outline, door, window | A list of codes, in the order of the file |
+| `at` | Room, door, window | The position, counted from the origin of the floor |
+| `to` | Door, window | The second position, counted in the same way |
+| `between` | Door, window | The [places on its sides](#what-a-door-connects), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
-| `custom` | File, floor, room | The keys that start with `x-`, and their values |
+| `custom` | File, floor, room, door, window | The keys that start with `x-`, and their values |
 
 A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
 
@@ -438,14 +491,16 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / outline / room / piece / run / ring
-           / run-room / skip
+statement  = property / floor / outline / room / piece / opening / run
+           / ring / run-room / skip
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
 room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
              *(1*WSP "." word) [*WSP block]
+opening    = (%s"door" / %s"window") 1*WSP %s"at" 1*WSP point
+             [1*WSP %s"to" 1*WSP point] *(1*WSP "." word) [*WSP block]
 run        = (%s"row" / %s"column") 1*WSP %s"at" 1*WSP point
              [1*WSP %s"each" 1*WSP size] *(1*WSP "." word) [*WSP block]
 ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent

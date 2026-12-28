@@ -9,6 +9,10 @@ export type WarningCode =
   | 'add-apart'
   /** The sides of a polygon cross each other. */
   | 'sides-cross'
+  /** A door or a window is not on a wall. */
+  | 'wall-missing'
+  /** A door is where more than two places meet. */
+  | 'door-unclear'
 
 /** Something in a valid file that is probably a mistake. */
 export type Warning = { line: number; code: WarningCode; message: string }

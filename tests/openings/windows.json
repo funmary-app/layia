@@ -1,0 +1,38 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "outlines": [{ "parts": [[[0, 0], [10, 0], [10, 8], [0, 8]]] }],
+        "rooms": [
+          {
+            "name": "Office",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+            "windows": [
+              {
+                "at": [1, 0],
+                "to": [3, 0],
+                "kinds": ["stained-glass"],
+                "alt": "Made in 1920",
+                "between": [{ "room": [0] }, "outside"]
+              },
+              {
+                "at": [4, 2],
+                "between": [{ "room": [0] }, "floor"]
+              }
+            ]
+          }
+        ],
+        "windows": [
+          {
+            "at": [6, 8],
+            "to": [9, 8],
+            "between": ["floor", "outside"]
+          }
+        ]
+      }
+    ]
+  }
+}

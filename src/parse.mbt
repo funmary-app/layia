@@ -20,6 +20,7 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
     floor: None,
     ids: Map([]),
     total: { statements: 0, characters: 0.0, },
+    effort: { spent: 0, line: 1, },
   }
   guard first.property(scope) is Some({ key: "format", .. }) else {
     reject(first.line, "start the file with format: 0")
@@ -225,13 +226,32 @@ fn Scope::read_contents_of_room(
   let parts = if path is Some(path) { [path] } else { [] }
   let cuts = []
   let rooms = []
+  let doors = []
+  let windows = []
   for inner in others {
     match inner.keyword() {
       "add" => parts.push(read_inner_piece(inner, frame))
       "cut" => cuts.push(read_inner_piece(inner, frame))
+      "door" => doors.push(self.read_opening(inner, frame))
+      "window" => windows.push(self.read_opening(inner, frame))
       _ => self.read_rooms(inner, frame, rooms)
     }
   }
   let at = frame.origin
-  { name, id, kinds, alt, alias_, allow, at, parts, cuts, rooms, custom, line, }
+  {
+    name,
+    id,
+    kinds,
+    alt,
+    alias_,
+    allow,
+    at,
+    parts,
+    cuts,
+    rooms,
+    doors,
+    windows,
+    custom,
+    line,
+  }
 }

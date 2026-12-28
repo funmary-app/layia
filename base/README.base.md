@@ -169,6 +169,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 ## Features
 
 - **Rooms of any shape.** Rectangles, circles, arcs, and polygons can be turned, added together, and cut out.
+- **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
 - **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
 - **Floors that share a plan.** `floor 3..10` describes eight floors at once.
 - **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
@@ -178,6 +179,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 ## 特徴
 
 - **部屋の形が自由:** 長方形、円、円弧、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
+- **部屋が分かる扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
 - **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
 - **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。

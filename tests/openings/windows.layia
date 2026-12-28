@@ -1,0 +1,9 @@
+format: 0
+floor 1 {
+  outline at 0,0 10x8
+  window at 6,8 to 9,8
+  [Office] at 0,0 4x4 {
+    window at 1,0 to 3,0 .stained-glass { alt: "Made in 1920" }
+    window at 4,2
+  }
+}

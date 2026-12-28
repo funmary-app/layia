@@ -1,0 +1,28 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Entrance",
+            "at": [2, 4],
+            "kinds": ["entrance"]
+          },
+          {
+            "name": "House",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+            "doors": [
+              {
+                "at": [2, 4],
+                "between": [{ "room": [1] }, "floor"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

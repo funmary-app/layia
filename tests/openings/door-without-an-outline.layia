@@ -1,0 +1,5 @@
+format: 0
+floor 1 {
+  [House] at 0,0 4x4
+  door at 2,4
+}

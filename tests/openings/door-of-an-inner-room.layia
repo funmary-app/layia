@@ -1,0 +1,12 @@
+format: 0
+floor 1 {
+  [Hall] at 2,0 10x8 {
+    [Kiosk] at 7,2 3x3 {
+      door at 0,1  // to the hall
+      door at 3,1  // both rooms end here, and the kitchen begins
+      door at 3,2.9
+    }
+    door at 0,4
+  }
+  [Kitchen] at 12,0 4x4
+}

@@ -1,0 +1,7 @@
+format: 0
+floor 1 {
+  [A] at 0,0 4x4
+  [B] at 4,0 4x4
+  [C] at 0,4 8x4
+  door at 4,4
+}
