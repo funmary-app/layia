@@ -6,27 +6,44 @@ layia の改善に関心を持ってくださり、ありがとうございま�
 
 ## 準備
 
-Node.js は、22 系なら 22.18 以上、24 系なら 24.11 以上を使います。次のコマンドで依存パッケージをインストールします。
+Node.js は、22 系なら 22.18 以上、24 系なら 24.11 以上を使います。パーサーは [MoonBit](https://www.moonbitlang.com) で書いているので、[MoonBit のツール](https://www.moonbitlang.com/download)もインストールしてください。CI が使うバージョンは `scripts/install-moonbit.sh` にあります。
+
+次のコマンドで依存パッケージをインストールします。
 
 ```sh
 pnpm install
 ```
 
-パッケージマネージャーが作るロックファイルもコミットしてください。CI は、ロックファイルを見てインストールの方法を選びます。Dependabot は、依存パッケージと GitHub Actions の更新を、それぞれ週に 1 回の PR にまとめます。TypeScript と `@types/node` のメジャーバージョンは、手動で確認して上げます。サポートしているメジャーバージョンの中の更新は、Dependabot が提案します。どちらかのメジャーバージョンを手動で上げるときは、`.github/dependabot.yml` の対応する ignore の範囲も変えてください。
+パッケージマネージャーが作るロックファイルもコミットしてください。CI は、ロックファイルを見てインストールの方法を選びます。Dependabot は、依存パッケージと GitHub Actions の更新を、それぞれ週に 1 回の PR にまとめます。TypeScript と `@types/node` のメジャーバージョンは、手動で確認して上げます。サポートしているメジャーバージョンの中の更新は、Dependabot が提案します。どちらかのメジャーバージョンを手動で上げるときは、`.github/dependabot.yml` の対応する ignore の範囲も変えてください。MoonBit は Dependabot の対象外です。バージョンを上げるときは、`scripts/install-moonbit.sh` のバージョンとチェックサムを書き換えます。
+
+## プロジェクトの構成
+
+1 つのパーサーを、JavaScript と WebAssembly の 2 つの形で公開します。
+
+| フォルダー | 内容 |
+| --- | --- |
+| `src/` | MoonBit で書いたパーサー |
+| `src/plain/` | 2 つのビルドに共通する、結果の形 |
+| `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `npm/` | TypeScript で書いた、npm パッケージのエントリーポイントと型 |
+| `tests/` | 形式の適合テスト |
+
+型は手で書いているので、結果の形を変えるときは `src/plain/` と `npm/building.ts` の両方を直してください。
 
 ## スクリプト
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | tsdown で ESM、CJS、型定義を出力する |
-| `pnpm run test` | vitest でテストを 1 回実行する (`pnpm run test:watch` なら実行し続ける) |
+| `pnpm run build` | ESM、CJS、型定義、WebAssembly を `dist/` に出力する |
+| `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
+| `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
-| `pnpm run typecheck` | `tsc --noEmit` で型を検査する |
-| `pnpm run format` | コードを整形して書き込む (Biome) |
-| `pnpm run format:check` | 書き込まずに整形を検査する (Biome) |
-| `pnpm run lint` | 書き込まずに lint を実行する (Biome) |
-| `pnpm run lint:fix` | lint を実行し、修正を書き込む (Biome) |
-| `pnpm run check` | lint、整形、import の整理を実行し、修正を書き込む (Biome) |
+| `pnpm run typecheck` | `moon check` と `tsc --noEmit` で型を検査する |
+| `pnpm run format` | コードを整形して書き込む (`moon fmt` と Biome) |
+| `pnpm run format:check` | 書き込まずに整形を検査する (`moon fmt` と Biome) |
+| `pnpm run lint` | 書き込まずに TypeScript の lint を実行する (Biome) |
+| `pnpm run lint:fix` | TypeScript の lint を実行し、修正を書き込む (Biome) |
+| `pnpm run check` | lint、整形、import の整理を実行し、修正を書き込む (`moon fmt` と Biome) |
 | `pnpm run ci` | 同じ検査を、書き込まずに実行する。CI が使う |
 | `pnpm run docs:build` | `base/` から英語と日本語の文書を作る (kiritan) |
 | `pnpm run docs:check` | 文書が `base/` と一致し、両方の言語がそろっているかを検査する (kiritan) |
@@ -39,8 +56,9 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 ## 書き方の決まり
 
-- **整形と lint には Biome を使います** (`biome.json`)。シングルクォート、セミコロンなし、末尾のカンマあり、1 行 100 文字までです。コミットの前に `pnpm run check` を実行すれば、すべて自動でそろいます。
-- **テストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。ほかの言語のパーサーでも使えます。詳しくは[仕様](./spec/ja/layia.md#適合テスト)にあります。
+- **MoonBit のコードは `moon fmt` で整形します。** `moon check` の警告も残さないでください。
+- **TypeScript の整形と lint には Biome を使います** (`biome.json`)。シングルクォート、セミコロンなし、末尾のカンマあり、1 行 100 文字までです。コミットの前に `pnpm run check` を実行すれば、すべて自動でそろいます。
+- **TypeScript のテストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。JavaScript 版と WebAssembly 版の両方で実行します。ほかのパーサーでも使えます。詳しくは[仕様](./spec/ja/layia.md#適合テスト)にあります。
 - **コードのコメントは英語で**、短く書きます。
 - **型だけの import には `import type` を使います** (`verbatimModuleSyntax` を有効にしています)。
 

@@ -8,7 +8,3 @@ export class LayiaError extends Error {
     this.line = line
   }
 }
-
-export const fail: (line: number, message: string) => never = (line, message) => {
-  throw new LayiaError(message, line)
-}

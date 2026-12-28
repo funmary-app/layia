@@ -1,6 +1,8 @@
 .private/
 node_modules/
 dist/
+_build/
+pkg.generated.mbti
 coverage/
 *.log
 .DS_Store

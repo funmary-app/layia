@@ -1,5 +1,5 @@
 name: Install dependencies
-description: Install from the project's lockfile with the selected Node.js version
+description: Install MoonBit, and the project's lockfile with the selected Node.js version
 inputs:
   node-version:
     description: Node.js version to install
@@ -35,3 +35,5 @@ runs:
         PACKAGE_MANAGER: ${{ steps.lockfile.outputs.manager }}
         COREPACK_ENABLE_AUTO_PIN: '0'
       run: bash scripts/install.sh
+    - shell: bash
+      run: bash scripts/install-moonbit.sh

@@ -1,0 +1,75 @@
+///|
+/// Takes the parts of a statement from left to right, in their fixed order.
+priv struct Elements {
+  line : Int32
+  order : String
+  mut unread : ArrayView[Token]
+}
+
+///|
+fn Statement::elements(
+  self : Statement,
+  order : String,
+) -> Elements raise LayiaError {
+  if self.crowded is Some(token) {
+    reject(self.line, "put a space before \{token.show()}")
+  }
+  { line: self.line, order, unread: self.tokens[:], }
+}
+
+///|
+/// Takes the next part if `read` accepts it.
+fn[T] Elements::take(self : Elements, read : (StringView) -> T?) -> T? {
+  guard self.unread is [Word(text), .. rest] else { None }
+  let value = read(text)
+  if value is Some(_) {
+    self.unread = rest
+  }
+  value
+}
+
+///|
+fn[T] Elements::require(
+  self : Elements,
+  read : (StringView) -> T?,
+  expected : String,
+) -> T raise LayiaError {
+  match self.take(read) {
+    Some(value) => value
+    None => reject(self.line, "write \{expected}")
+  }
+}
+
+///|
+fn Elements::take_keyword(self : Elements, keyword : StringView) -> Bool {
+  self.take(text => if text == keyword { Some(()) } else { None }) is Some(_)
+}
+
+///|
+fn Elements::take_name(self : Elements) -> String? raise LayiaError {
+  guard self.unread is [Name(written), .. rest] else { None }
+  self.unread = rest
+  Some(resolve_name(written, self.line))
+}
+
+///|
+fn Elements::take_kinds(self : Elements) -> Array[String] raise LayiaError {
+  let kinds = []
+  while self.take(text => prefixed_word(text, '.')) is Some(kind) {
+    if kinds.contains(kind) {
+      reject(self.line, ".\{kind} appears twice")
+    }
+    kinds.push(kind)
+  }
+  kinds
+}
+
+///|
+fn Elements::finish(self : Elements) -> Unit raise LayiaError {
+  if self.unread is [token, ..] {
+    reject(
+      self.line,
+      "cannot read \{token.show()} here; the order is \{self.order}",
+    )
+  }
+}
