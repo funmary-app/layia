@@ -93,7 +93,11 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 
 ## Features
 
-<!-- Some description ... -->
+- **Rooms of any shape.** Rectangles, circles, arcs, and polygons can be turned, added together, and cut out.
+- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
+- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
+- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
+- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
 
 ## Contributing
 
