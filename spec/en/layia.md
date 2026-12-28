@@ -104,6 +104,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
+- The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
 - [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
 
 ## Floors

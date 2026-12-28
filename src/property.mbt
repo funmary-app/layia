@@ -25,22 +25,22 @@ fn Property::text(self : Property) -> String raise LayiaError {
 ///|
 fn Property::texts(self : Property) -> Array[String] raise LayiaError {
   let texts = []
+  let seen = Map([])
   for unread = self.value[:] {
-    match unread {
-      [Quoted(written)] => {
-        texts.push(self.scope.resolve_text(written, self.line))
-        break texts
-      }
-      [Quoted(written), Word(","), .. rest] => {
-        texts.push(self.scope.resolve_text(written, self.line))
-        continue rest
-      }
-      _ =>
-        reject(
-          self.line,
-          "\{self.key} takes strings in quotation marks, separated by ,",
-        )
+    guard unread is [Quoted(written), .. rest] &&
+      rest is ([] | [Word(","), _, ..]) else {
+      reject(
+        self.line,
+        "\{self.key} takes strings in quotation marks, separated by ,",
+      )
     }
+    let text = self.scope.resolve_text(written, self.line)
+    if !is_new(seen, text) {
+      reject(self.line, "\"\{text}\" appears twice in \{self.key}")
+    }
+    texts.push(text)
+    guard rest is [_, .. rest] else { break texts }
+    continue rest
   }
 }
 
