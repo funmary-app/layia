@@ -86,15 +86,19 @@ fn Effort::measure(self : Effort, path : Path) -> Loop raise LayiaError {
 /// Returns the corners of the path, with arcs replaced by short straight lines.
 fn Effort::flatten(self : Effort, path : Path) -> Array[Point] raise LayiaError {
   let points = [path.start]
+  let mut arc_points = 0
   let mut from = path.start
   for side in path.sides {
     if side.arc is Some(arc) {
-      points.append(arc.points_between(from, side.to))
+      let between = arc.points_between(from, side.to)
+      arc_points += between.length()
+      points.append(between)
     }
     points.push(side.to)
     from = side.to
   }
-  self.spend(points.length() / 4 + 1)
+  // Each point on an arc needs a sine and a cosine.
+  self.spend(points.length() / 4 + arc_points + 1)
   points
 }
 
@@ -291,19 +295,24 @@ fn Effort::shared_area(
   let bottom = regions.fold(init=regions[0].bounds.bottom, (y, region) => {
     y.min(region.bounds.bottom)
   })
-  self.area_where(regions, top, bottom, is_inside => {
-    for index in 0..<regions.length() {
-      guard is_inside(index) else { return false }
+  let count = regions.length()
+  let groups = Array::makei(count, index => index)
+  self.area_where(regions, groups, top, bottom, is_inside => {
+    for group in 0..<count {
+      guard is_inside(group) else { return false }
     }
     true
   })
 }
 
 ///|
-/// Returns the area between two heights where `is_counted` holds. It asks for regions by their index.
+/// Returns the area between two heights where `is_counted` holds. It asks for groups of regions by their number.
+///
+/// `groups` has the number of the group of each region, and a group can be empty. A place is inside a group if it is inside at least one of its regions.
 fn Effort::area_where(
   self : Effort,
   regions : Array[Region],
+  groups : Array[Int32],
   top : Double,
   bottom : Double,
   is_counted : ((Int32) -> Bool) -> Bool,
@@ -322,21 +331,29 @@ fn Effort::area_where(
     }
   }
   let mut area = 0.0
+  let group_count = groups.fold(init=0, (count, group) => count.max(group + 1))
   self.sweep(loops, top, bottom, (crossings, height) => {
     let is_inside = Array::make(loops.length(), false)
     let parts = Array::make(regions.length(), 0)
     let cuts = Array::make(regions.length(), 0)
+    // For each group, how many of its regions the place is inside.
+    let depths = Array::make(group_count, 0)
     let mut left = 0.0
     for crossing in crossings {
-      if is_counted(index => parts[index] > 0 && cuts[index] == 0) {
+      if is_counted(group => depths.get(group) is Some(1..<_)) {
         area += (crossing.x - left) * height
       }
       left = crossing.x
       let owner = crossing.owner
       is_inside[owner] = !is_inside[owner]
       let (region, is_cut) = roles[owner]
+      let was_inside = parts[region] > 0 && cuts[region] == 0
       let counts = if is_cut { cuts } else { parts }
       counts[region] += if is_inside[owner] { 1 } else { -1 }
+      let is_now_inside = parts[region] > 0 && cuts[region] == 0
+      if was_inside != is_now_inside {
+        depths[groups[region]] += if is_now_inside { 1 } else { -1 }
+      }
     }
   })
   area

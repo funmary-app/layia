@@ -1,0 +1,7 @@
+format: 0
+floor 1 {
+  [Hall] at 0,0 4x4 {
+    add at 2,0 4x4  // overlaps the hall
+    door at 6,2
+  }
+}

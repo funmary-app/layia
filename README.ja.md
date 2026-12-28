@@ -68,6 +68,8 @@ const files = new Map(listFiles(source).map((path) => [path, read(path)]))
 parse(source, files)
 ```
 
+わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
+
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]

@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest'
+import { check } from './check'
+import { parse } from './parse'
+
+const tooLong = 'the shapes in this file take too long to check'
+const inFloor = (labels: string, statements: string[]) =>
+  `format: 0\nfloor ${labels} {\n${statements.join('\n')}\n}`
+const times = (count: number, statement: string) => Array.from({ length: count }, () => statement)
+const door = 'door at 4,2'
+
+// CI is several times slower than a desktop computer.
+const timeout = 30_000
+
+describe('files that would keep a program busy', () => {
+  it.each([
+    ['circles', [...times(40_000, '[] at 0,0 4x4 round'), door]],
+    ['doors', [...times(5_000, '[] at 0,0 4x4'), ...times(5_000, door)]],
+  ])(
+    'are errors in parse if they have too many %s in one place',
+    (_, statements) => {
+      expect(() => parse(inFloor('1', statements))).toThrow(tooLong)
+    },
+    timeout,
+  )
+
+  it(
+    'are errors in check if they have too many rooms in one place',
+    () => {
+      expect(() => check(inFloor('1', times(40_000, '[] at 0,0 4x4')))).toThrow(tooLong)
+    },
+    timeout,
+  )
+
+  it(
+    'do not include a tower with many columns',
+    () => {
+      const columns = Array.from({ length: 110 }, (_, index) => `[] at ${index * 2},0 1x1 round`)
+      const room = '[Lobby] at 0,9 4x4 { door at 4,2 }'
+      expect(check(inFloor('1..100', [...columns, room]))).toEqual([])
+    },
+    timeout,
+  )
+})

@@ -111,12 +111,16 @@ parse(source, files)
 ```
 
 :::kiritan{locale=en}
+A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
+
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
 > The format is not finished. Files use `format: 0`, and a later release may not be able to read them without changes.
 :::
 :::kiritan{locale=ja}
+わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
+
 ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
 
 > [!WARNING]

@@ -68,6 +68,8 @@ const files = new Map(listFiles(source).map((path) => [path, read(path)]))
 parse(source, files)
 ```
 
+A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
+
 The [specification](./spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]

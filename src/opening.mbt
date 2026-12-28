@@ -209,6 +209,7 @@ fn Effort::places_beside(
     [] => {
       let only_floor = if spot.is_point { [Place::Floor] } else { [] }
       guard !outlines.is_empty() else { return only_floor }
+      self.spend(outlines.length() / 4 + 1)
       let bounds = Bounds::around(outlines.map(outline => outline.bounds))
       let square = self.square_around(spot, bounds)
       let has_floor = self.is_partly(square, [outlines], is_inside => {
@@ -265,6 +266,7 @@ fn Effort::is_partly(
   let regions = [Region::new([square], [])]
   let group_of = [0]
   for index, group in groups {
+    self.spend(group.length() / 8 + 1)
     for region in group {
       if region.bounds.touches(square.bounds) {
         regions.push(region)
@@ -273,16 +275,8 @@ fn Effort::is_partly(
     }
   }
   let { top, bottom, .. } = square.bounds
-  let area = self.area_where(regions, top, bottom, is_inside => {
-    is_inside(0) &&
-    is_counted(group => {
-      for index, other in group_of {
-        if other == group && is_inside(index) {
-          return true
-        }
-      }
-      false
-    })
+  let area = self.area_where(regions, group_of, top, bottom, is_inside => {
+    is_inside(0) && is_counted(is_inside)
   })
   is_noticeable(area, square.area)
 }

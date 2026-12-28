@@ -177,7 +177,14 @@ fn Scope::read_room(
   let line = statement.line
   let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
   guard elements.take_name() is Some(written) else {
-    reject(line, "a room starts with its name, such as [Lobby]")
+    match statement.keyword() {
+      "route" | "floor" as keyword =>
+        reject(
+          line,
+          "write \{keyword} in the file of the building and outside of all floors",
+        )
+      _ => reject(line, "a room starts with its name, such as [Lobby]")
+    }
   }
   let name = self.resolve_name(written, line)
   if elements.unread is [Name(_), ..] {
