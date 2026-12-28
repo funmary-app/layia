@@ -32,6 +32,7 @@ let floors: PreviewFloor[] = []
 let current = ''
 let selection: Selection | undefined
 const views = new Map<string, View>()
+let shownSvg: string | undefined
 
 const drawing = () => shadow.querySelector('svg')
 
@@ -81,10 +82,14 @@ const showSelection = () => {
 
 const showFloor = () => {
   const floor = floors.find(({ label }) => label === current)
-  drawing()?.remove()
-  if (!floor) return
-  const { documentElement } = new DOMParser().parseFromString(floor.svg, 'image/svg+xml')
-  shadow.append(document.importNode(documentElement, true))
+  // Replacing the same drawing in the middle of a click would lose the click.
+  if (floor?.svg !== shownSvg) {
+    shownSvg = floor?.svg
+    drawing()?.remove()
+    if (!floor) return
+    const { documentElement } = new DOMParser().parseFromString(floor.svg, 'image/svg+xml')
+    shadow.append(document.importNode(documentElement, true))
+  }
   const view = views.get(current)
   if (view) setView(view)
   showSelection()
@@ -123,7 +128,10 @@ window.addEventListener('message', ({ data }: MessageEvent<ToPreview>) => {
   if (data.type === 'problem') problem.textContent = data.message
   if (data.type === 'select') select(data.selection)
   if (data.type === 'map') {
-    if (data.title !== title) views.clear()
+    if (data.title !== title) {
+      views.clear()
+      shownSvg = undefined
+    }
     title = data.title
     showMap(data.floors)
     if (data.selection) select(data.selection)
@@ -137,6 +145,7 @@ chooser.addEventListener('change', () => {
 
 const fit = () => {
   views.delete(current)
+  shownSvg = undefined
   showFloor()
 }
 
