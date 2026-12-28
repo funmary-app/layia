@@ -80,6 +80,9 @@ fn check_format(source : StringView) -> Unit raise LayiaError {
 }
 
 ///|
+const OUTLINE_CONTENTS = "an outline can only contain allow, add, and cut"
+
+///|
 fn Scope::read_outline(
   self : Scope,
   statement : Statement,
@@ -87,15 +90,26 @@ fn Scope::read_outline(
   let (frame, path) = read_piece(statement, floor_frame)
   let parts = [path]
   let cuts = []
-  for inner in statement.block.unwrap_or([]) {
-    self.enter(inner)
+  let mut allow = []
+  let { others, .. } = self.read_contents(
+    statement.block.unwrap_or([]),
+    "outline",
+    property => {
+      guard property.key == "allow" else {
+        reject(property.line, OUTLINE_CONTENTS)
+      }
+      allow = property.warning_codes()
+      true
+    },
+  )
+  for inner in others {
     match inner.keyword() {
       "add" => parts.push(read_inner_piece(inner, frame))
       "cut" => cuts.push(read_inner_piece(inner, frame))
-      _ => reject(inner.line, "an outline can only contain add and cut")
+      _ => reject(inner.line, OUTLINE_CONTENTS)
     }
   }
-  { parts, cuts, line: statement.line, }
+  { parts, cuts, allow, line: statement.line, }
 }
 
 ///|
@@ -191,6 +205,7 @@ fn Scope::read_contents_of_room(
   }
   let mut alt = None
   let mut alias_ = []
+  let mut allow = []
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "room",
@@ -198,6 +213,7 @@ fn Scope::read_contents_of_room(
       match property.key {
         "alt" => alt = Some(property.text())
         "alias" => alias_ = property.texts()
+        "allow" => allow = property.warning_codes()
         _ => return false
       }
       true
@@ -217,5 +233,5 @@ fn Scope::read_contents_of_room(
     }
   }
   let at = frame.origin
-  { name, id, kinds, alt, alias_, at, parts, cuts, rooms, custom, line, }
+  { name, id, kinds, alt, alias_, allow, at, parts, cuts, rooms, custom, line, }
 }

@@ -27,12 +27,12 @@
 :::kiritan{locale=en}
 ## Summary
 
-This RFC defines five warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification.
+This RFC defines five warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification. The key `allow` marks a warning as intended.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-2 つの部屋が重なっているような、書き方は正しくても間違いの疑いが強いファイルのために、5 種類の警告を定めます。また、パーサー、検査ツール、整形ツールがこの仕様に適合するための条件も定めます。
+2 つの部屋が重なっているような、書き方は正しくても間違いの疑いが強いファイルのために、5 種類の警告を定めます。また、パーサー、検査ツール、整形ツールがこの仕様に適合するための条件も定めます。わざとそうしているところでは、`allow` というキーで警告を止められます。
 :::
 
 :::kiritan{locale=en}
@@ -71,9 +71,19 @@ floor 1 {
 - Line 3, `cut-misses`: the `cut` is at 44,22 of the floor, far away from the hall. `cut at 4,2 2x2` was meant.
 - Line 5, `rooms-overlap`: the hall ends at X 32, but the office starts at 31.
 
-The file is still valid, and a program can show it. If the overlap is intended, the author can leave it.
+The file is still valid, and a program can show it.
 
 A room that lies inside another on purpose, such as a counter in a hall, belongs in the block of the hall. It then causes no warning.
+
+Other things that look like mistakes can be intended too, such as a shop in two separate places or a sign that is drawn over a hallway. `allow` says so, and the warning no longer appears:
+
+```text
+[Shop] at 0,0 4x4 .shop {
+  allow: "add-apart"
+  add at 10,0 4x4
+}
+[Sign] at 3,2 2x1 { allow: "rooms-overlap" }
+```
 :::
 :::kiritan{locale=ja}
 ## 使い方
@@ -92,31 +102,41 @@ floor 1 {
 - 3 行目の `cut-misses`: `cut` は階の 44,22 にあり、ホールから遠く離れています。書きたかったのは `cut at 4,2 2x2` です。
 - 5 行目の `rooms-overlap`: ホールは X が 32 のところまでありますが、オフィスは 31 から始まっています。
 
-それでもファイルは正しいので、プログラムは地図を表示できます。わざと重ねたのなら、そのままでかまいません。
+それでもファイルは正しいので、プログラムは地図を表示できます。
 
 ホールの中の受付のように、ほかの部屋の中に置く部屋は、外側の部屋のブロックに書きます。そうすれば警告は出ません。
+
+離れた 2 か所からなる売店や、通路に重ねて描く案内板のように、ほかにも、間違いに見えてもわざとそうしていることがあります。そのときは `allow` を書くと、警告が出なくなります。
+
+```text
+[売店] at 0,0 4x4 .shop {
+  allow: "add-apart"
+  add at 10,0 4x4
+}
+[案内板] at 3,2 2x1 { allow: "rooms-overlap" }
+```
 :::
 
 :::kiritan{locale=en}
 ## Specification
 
-This RFC adds the sections "Warnings" and "Conformance" to the [specification](../../spec/en/layia.md). It does not change which files are valid.
+This RFC adds the sections "Warnings" and "Conformance" to the [specification](../../spec/en/layia.md), and the key `allow` to rooms and outlines.
 :::
 :::kiritan{locale=ja}
 ## 仕様
 
-[仕様](../../spec/ja/layia.md)に「警告」と「適合の条件」の章を加えます。どのファイルが正しいかは変わりません。
+[仕様](../../spec/ja/layia.md)に「警告」と「適合の条件」の章を加えます。また、部屋と階の輪郭に `allow` というキーを加えます。
 :::
 
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/warnings/`](../../tests/warnings). Their expected outcome lists the warnings instead of the contents.
+The files are in [`tests/warnings/`](../../tests/warnings). The expected outcome of a valid file lists the warnings instead of the contents, except in one test that shows `allow` in a result.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/warnings/`](../../tests/warnings) にあります。期待する結果には、内容の代わりに警告を書きます。
+[`tests/warnings/`](../../tests/warnings) にあります。正しいファイルの期待する結果には、内容の代わりに警告を書きます。`allow` が結果にどう表れるかを示すテストだけは、内容を書きます。
 :::
 
 :::kiritan{locale=en}
@@ -124,31 +144,32 @@ The files are in [`tests/warnings/`](../../tests/warnings). Their expected outco
 
 - **Writing by people and AI models.** The warnings find typical slips in numbers without anyone looking at the map. Every warning has a line, so a model can correct the file by itself.
 - **No dialects.** All checkers use the same conditions and codes. Their own warnings are recognizable by `x-`, like the keys that authors define.
-- **Any building.** Nothing that is unusual in a building becomes an error. The warnings can be ignored one by one.
+- **Any building.** Nothing that is unusual in a building becomes an error, and `allow` stops a warning that does not fit.
 :::
 :::kiritan{locale=ja}
 ## 目標との関係
 
 - **人も AI も書きやすい:** 数の書き間違いのうち、よくあるものを、地図を見なくても見つけられます。どの警告にも行番号があるので、AI が自分でファイルを直せます。
 - **方言を作らない:** どの検査ツールも、同じ条件と同じコードを使います。ツールが独自に出す警告は、書き手が決めるキーと同じように `x-` で見分けられます。
-- **どの建物も書ける:** 変わった建物だからといって、エラーになることはありません。警告は 1 つずつ無視できます。
+- **どの建物も書ける:** 変わった建物だからといって、エラーになることはありません。当てはまらない警告は `allow` で止められます。
 :::
 
 :::kiritan{locale=en}
 ## Compatibility
 
-All files keep their meaning, and no valid file becomes an error. Parsers do not have to change.
+All files keep their meaning, and no valid file becomes an error. Parsers have to accept the new key `allow`.
 :::
 :::kiritan{locale=ja}
 ## 互換性
 
-すべてのファイルの意味は変わりません。正しかったファイルがエラーになることもありません。パーサーを直す必要はありません。
+すべてのファイルの意味は変わりません。正しかったファイルがエラーになることもありません。パーサーは、新しいキー `allow` を受け入れる必要があります。
 :::
 
 :::kiritan{locale=en}
 ## Drawbacks
 
-- A file cannot say that something is intended, so its warning comes back at every check. This also affects a room that consists of two separate places on purpose, which the specification allows.
+- `allow` also hides mistakes that are made later. A sign that may overlap the hallway can also move over another room without a warning.
+- A misspelled code in `allow` is not an error. The author only notices it because the warning is still there.
 - A checker needs to calculate with areas and arcs, which is more work than the parser itself.
 - Two programs can disagree about an area that is almost exactly 0.1%.
 - A wrong width in a run moves the rooms after it. If they still fit, there is no warning.
@@ -156,7 +177,8 @@ All files keep their meaning, and no valid file becomes an error. Parsers do not
 :::kiritan{locale=ja}
 ## 欠点
 
-- わざとそうしていることをファイルに書く方法がないので、検査のたびに同じ警告が出ます。仕様で認めている、離れた 2 か所からなる部屋でも警告が出ます。
+- `allow` を書くと、後からできた間違いの警告も止まります。通路に重ねてよいことにした案内板は、ほかの部屋に重なっても警告が出ません。
+- `allow` のコードを書き間違えても、エラーにはなりません。警告が消えないことで初めて気づきます。
 - 検査ツールには面積と円弧の計算が必要で、作る手間はパーサーより大きくなります。
 - 面積がちょうど 0.1% に近いところでは、プログラムによって結果が分かれることがあります。
 - 並びの中の幅を間違えると、後ろの部屋がずれます。それでもまわりに収まっていれば、警告は出ません。
@@ -172,7 +194,11 @@ All files keep their meaning, and no valid file becomes an error. Parsers do not
 - **Warn about rooms outside the outline of the floor.** Balconies, outdoor stairs, and entrances often lie there, and an outline is optional anyway.
 - **Do not warn about an `add` that is apart.** It can be intended. However, an `add` whose position counts from the floor looks exactly the same, and this is the more likely reason.
 - **Measure the exact distance for `add-apart`.** Whether an arc touches another shape depends on tiny rounding errors. Rectangles give the same answer in every program, but they miss an `add` that is only slightly apart next to a slanted side.
-- **Let a file turn off a warning.** It needs new syntax, and it is not clear yet how often authors would use it.
+- **Do not let a file stop a warning.** The format would have one key less, but the same warnings would come back at every check of a building that has such places.
+- **Write `add apart` instead of `allow`.** It is short and explains itself, but it only helps with `add-apart`.
+- **Stop warnings with a comment**, as many linters do. The syntax would stay the same, but comments would have a meaning, and every parser would have to keep them.
+- **Make an unknown code in `allow` an error.** This finds misspelled codes. However, a file could then not mention the codes of another checker, and a new warning would change which files are valid.
+- **Only look at the `allow` of the room that comes later.** The warning is on the line of that room. However, a hall that comes after its sign would then have to allow every overlap.
 - **Define levels of conformance.** Programs could then support only a part of the format, which leads to files that only some of them can read.
 :::
 :::kiritan{locale=ja}
@@ -185,7 +211,11 @@ All files keep their meaning, and no valid file becomes an error. Parsers do not
 - **階の輪郭からはみ出した部屋も警告する。** バルコニー、屋外の階段、入口は輪郭の外に置くことがよくあります。輪郭そのものも省けます。
 - **離れた `add` は警告しない。** わざと離すこともあります。しかし、位置を階の原点から数えてしまった `add` もまったく同じ見た目になり、こちらのほうが起こりやすい原因です。
 - **`add-apart` で正確な距離を測る。** 円弧がほかの形に接しているかどうかは、ごく小さな丸め誤差で変わります。長方形で調べれば、どのプログラムでも同じ答えになります。その代わり、斜めの辺からわずかに離れた `add` は見逃します。
-- **ファイルの中で警告を止められるようにする。** 新しい文法が必要です。どのくらい使われるのかも、まだ分かりません。
+- **ファイルの中では警告を止められないようにする。** キーが 1 つ減ります。しかし、このような場所のある建物では、検査のたびに同じ警告が出ます。
+- **`allow` の代わりに `add apart` と書く。** 短く、読めば意味が分かります。しかし、止められるのは `add-apart` だけです。
+- **多くのリンターのように、コメントで警告を止める。** 文法は増えません。しかし、コメントが意味を持つことになり、どのパーサーもコメントを読み取らなければならなくなります。
+- **`allow` の知らないコードをエラーにする。** コードの書き間違いが見つかります。しかし、ほかの検査ツールのコードを書けなくなります。警告を増やすだけで、どのファイルが正しいかも変わってしまいます。
+- **後に書いた部屋の `allow` だけを調べる。** 警告の行はその部屋の行です。しかし、案内板の後にホールを書くと、ホールのほうですべての重なりを認めなければなりません。
 - **適合の段階を分ける。** 一部だけに対応するプログラムを認めると、一部のプログラムでしか読めないファイルが生まれます。
 :::
 
@@ -216,12 +246,10 @@ None.
 :::kiritan{locale=en}
 ## Future possibilities
 
-- A way to mark an overlap or a separate `add` as intended.
 - Warnings for doors without a room and for rooms that cannot be reached, once the format has doors.
 :::
 :::kiritan{locale=ja}
 ## 今後の可能性
 
-- 重なりや離れた `add` が意図したものだと示す方法。
 - 扉を書けるようになったら、部屋につながっていない扉や、行けない部屋への警告。
 :::

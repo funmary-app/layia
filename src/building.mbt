@@ -34,6 +34,8 @@ pub(all) struct Arc {
 pub(all) struct Outline {
   parts : Array[Path]
   cuts : Array[Path]
+  /// The codes of the warnings that are intended.
+  allow : Array[String]
   line : Int32
 }
 
@@ -53,6 +55,8 @@ pub(all) struct Room {
   kinds : Array[String]
   alt : String?
   alias_ : Array[String]
+  /// The codes of the warnings that are intended. They do not apply to `rooms`.
+  allow : Array[String]
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
   parts : Array[Path]

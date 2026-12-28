@@ -70,6 +70,7 @@ fn floor(floor : @layia.Floor) -> Plain {
             Record([
               ("parts", paths(outline.parts)),
               ("cuts", paths(outline.cuts)),
+              ("allow", texts(outline.allow)),
               ("line", int(outline.line)),
             ])
           }),
@@ -91,6 +92,7 @@ fn room(self : @layia.Room) -> Plain {
       ("kinds", texts(self.kinds)),
       ..optional("alt", self.alt),
       ("alias", texts(self.alias_)),
+      ("allow", texts(self.allow)),
       ("at", point(self.at)),
       ("parts", paths(self.parts)),
       ("cuts", paths(self.cuts)),

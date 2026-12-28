@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  outline at 0,0 8x4 { allow: "add-apart" }
+  [Sign] at 5,2 2x1 {
+    allow: "rooms-overlap", "x-own"
+    alt: "Opening hours"
+  }
+}

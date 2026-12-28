@@ -1,0 +1,9 @@
+format: 0
+
+floor 1 {
+  [Stage] at 0,0 8x4 {
+    allow: "cut-misses", "add-apart"
+    add at 0,9 8x1
+    cut at 20,0 1x1
+  }
+}

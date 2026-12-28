@@ -1,0 +1,8 @@
+format: 0
+
+floor 1 {
+  [Shop] at 0,0 4x4 .shop {
+    allow: "add-apart"
+    add at 10,0 4x4
+  }
+}
