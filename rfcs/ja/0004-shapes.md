@@ -2,10 +2,10 @@
 
 [English](../en/0004-shapes.md) | **日本語**
 
-- 状態: Draft
+- 状態: Accepted
 - 作成日: 2026-12-28
 - 対象の形式のバージョン: 0
-- 議論: PULL\_REQUEST
+- 議論: https://github.com/funmary-app/layia/pull/7
 - 置き換える RFC: なし
 - 置き換えられた RFC: なし
 
