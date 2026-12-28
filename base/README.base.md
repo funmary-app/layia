@@ -168,7 +168,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 :::kiritan{locale=en}
 ## Features
 
-- **Rooms of any shape.** Rectangles, circles, arcs, and polygons can be turned, added together, and cut out.
+- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
 - **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
 - **Routes.** A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
 - **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
@@ -180,7 +180,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 :::kiritan{locale=ja}
 ## 特徴
 
-- **部屋の形が自由:** 長方形、円、円弧、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
+- **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
 - **部屋が分かる扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
 - **経路:** `route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
 - **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。

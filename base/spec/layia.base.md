@@ -360,6 +360,8 @@ The parts are always in this order. Another order is an error, and the message S
 | `8x6 round` | The circle or ellipse that fits in that rectangle. |
 | `shape 0,0 6,0 6,4 0,4` | A polygon with these points. A straight line joins the last point to the first. |
 | `shape 0,0 6,0 ~8,2 6,4 0,4` | The same, with an arc. A point with `~` is not a corner. The points before and after it are joined by an arc that passes through it. |
+| `shape 0,0 ~2,-2 ~6,2 8,0 8,6 0,6` | The same, with a [curve](#curves). Several points with `~` in a row make a smooth curve that passes through all of them. |
+| `shape ~0,2 ~4,0 ~9,3 ~5,5 ~3,7` | A curve around the whole shape. No point is a corner. |
 
 The position of a rectangle is its top left corner. A circle and an ellipse have the position of the rectangle that they fit in. The points of a polygon count from the position, so moving a room does not change them.
 
@@ -367,13 +369,27 @@ For a polygon:
 
 - There are at least three points, counting those with `~`. They are not all on one line.
 - Two neighboring points are different. The first and the last point are neighbors too, so the first point is not repeated at the end.
-- The first point has no `~`, and two points with `~` are not neighbors.
-- The last point can have `~`. The arc then ends at the first point.
-- A point with `~` is not on the straight line through the points before and after it.
+- If the shape has a corner, the first point is one. It has no `~`.
+- The last point can have `~`. The arc or curve then ends at the first point.
+- A single point with `~` between two corners is not on the straight line through them.
 - The arc is the part of the circle through the three points that contains the point with `~`.
 - If sides cross each other, a place is inside when a line from it to the outside crosses the sides an odd number of times.
 
 Distances smaller than 0.000001 count as zero in these rules.
+
+### Curves
+
+Two or more points with `~` in a row make a curve, together with the corner before them and the corner after them. If all points of a shape have `~`, the curve is closed, and the first point follows the last.
+
+- The points of a curve are not all on one line.
+- Each point with `~` lies between its neighbors: in the triangle of the three points, the angles at both neighbors are less than 90 degrees. Otherwise the curve turns too sharply, which is an error. The message SHOULD say at which point.
+
+A program that draws a shape can take the curve from the results, where it consists of arcs. The arcs are found like this:
+
+1. At a point with `~`, the curve has the direction of the circle through this point and its neighbors, or of the line if they are on one.
+2. At a corner, the curve has the direction of the circle through the corner and the two nearest points of the curve, or of the line if they are on one.
+3. Between two neighboring points P and Q, the curve consists of two arcs that meet at `M = (P + Q + D * (p - q)) / 2`. Here p and q are the directions at P and Q as vectors of length 1, and D is the positive number for which the distance between `P + D * p` and `Q - D * q` is `2 * D`.
+4. The first arc leaves P in the direction p and ends at M. The second arc starts at M and reaches Q in the direction q. If the direction is that of the line to M, the arc is a straight side.
 :::
 :::kiritan{locale=ja}
 ## 形
@@ -384,6 +400,8 @@ Distances smaller than 0.000001 count as zero in these rules.
 | `8x6 round` | その長方形にちょうど収まる円か楕円。 |
 | `shape 0,0 6,0 6,4 0,4` | これらの点を結ぶ多角形。最後の点と最初の点も直線で結ぶ。 |
 | `shape 0,0 6,0 ~8,2 6,4 0,4` | 円弧のある多角形。`~` の付いた点は角にならない。その前後の点を、`~` の点を通る円弧で結ぶ。 |
+| `shape 0,0 ~2,-2 ~6,2 8,0 8,6 0,6` | [曲線](#曲線)のある多角形。`~` の付いた点を続けて書くと、そのすべてを通るなめらかな曲線になる。 |
+| `shape ~0,2 ~4,0 ~9,3 ~5,5 ~3,7` | 周りのすべてが曲線の形。角はない。 |
 
 長方形の位置は、左上の角です。円と楕円の位置は、収まる長方形の左上の角です。多角形の点は部屋の位置から数えるので、部屋を動かしても点は変わりません。
 
@@ -391,13 +409,27 @@ Distances smaller than 0.000001 count as zero in these rules.
 
 - 点は、`~` の付いたものも含めて 3 つ以上書きます。すべての点が 1 本の直線に乗っていてはいけません。
 - 隣り合う 2 つの点は、違う位置にします。最初と最後の点も隣り合うものとして扱うので、最後に最初の点をもう一度書く必要はありません。
-- 最初の点に `~` は付けられません。`~` の付いた点を 2 つ続けて書くこともできません。
-- 最後の点には `~` を付けられます。円弧は最初の点で終わります。
-- `~` の付いた点は、前後の点を通る直線の上には置けません。
+- 角のある形は、角から書き始めます。最初の点に `~` は付けられません。
+- 最後の点には `~` を付けられます。円弧や曲線は最初の点で終わります。
+- 2 つの角の間に `~` の付いた点が 1 つだけあるとき、その点は 2 つの角を通る直線の上には置けません。
 - 円弧は、3 つの点を通る円のうち、`~` の付いた点を含む側です。
 - 辺どうしが交わるときは、ある場所から外へ引いた線が辺と奇数回交われば、その場所を内側とします。
 
 これらの決まりでは、0.000001 より小さい距離を 0 とみなします。
+
+### 曲線
+
+`~` の付いた点を 2 つ以上続けて書くと、その前後の角と合わせて 1 本の曲線になります。すべての点に `~` を付けると閉じた曲線になり、最後の点の次に最初の点が続きます。
+
+- 曲線の点は、すべてが 1 本の直線に乗っていてはいけません。
+- `~` の付いた点は、隣の 2 つの点の間に置きます。3 つの点が作る三角形で、隣の点の角度がどちらも 90 度より小さいという意味です。そうでなければ曲がり方が急すぎるので、エラーになります。エラーの文では、どの点かを示すべきです (SHOULD)。
+
+形を描くプログラムは、曲線を結果から読み取れます。結果の中では、曲線は円弧の並びになっています。円弧は次のように求めます。
+
+1. `~` の付いた点での曲線の向きは、その点と隣の 2 つの点を通る円の向きと同じです。3 つの点が直線に乗っていれば、その直線の向きです。
+2. 角での曲線の向きは、その角と、曲線の点のうち角に近い 2 つを通る円の向きと同じです。3 つの点が直線に乗っていれば、その直線の向きです。
+3. 隣り合う 2 つの点 P と Q の間は、2 つの円弧で結びます。2 つの円弧は `M = (P + Q + D * (p - q)) / 2` でつながります。p と q は、P と Q での向きを表す長さ 1 のベクトルです。D は、`P + D * p` と `Q - D * q` の距離が `2 * D` になる正の数です。
+4. 1 つ目の円弧は、P から p の向きに出て M で終わります。2 つ目の円弧は、M から始まり、q の向きで Q に着きます。M への直線と向きが同じなら、円弧ではなく直線の辺になります。
 :::
 
 :::kiritan{locale=en}
@@ -1226,7 +1258,7 @@ route      = %s"route" 1*WSP name 1*WSP label "#" word
              1*(1*WSP [label] "#" word) *(1*WSP "." word) [*WSP block]
 skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
-shape      = size / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)
+shape      = size / %s"shape" 3*(1*WSP ["~"] point)
 size       = extent [1*WSP %s"round"]
 extent     = number %s"x" number
 point      = number "," number

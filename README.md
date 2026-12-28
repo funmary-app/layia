@@ -95,7 +95,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 
 ## Features
 
-- **Rooms of any shape.** Rectangles, circles, arcs, and polygons can be turned, added together, and cut out.
+- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
 - **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
 - **Routes.** A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
 - **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.

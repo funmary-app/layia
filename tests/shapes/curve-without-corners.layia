@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [Pond] at 0,0 shape ~0,2 ~4,0 ~9,3 ~5,5 ~3,7
+}
