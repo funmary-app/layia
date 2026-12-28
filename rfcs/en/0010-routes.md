@@ -11,7 +11,7 @@
 
 ## Summary
 
-This RFC defines which ways lead through a building, so that every program finds the same ones. They follow from the doors, from rooms with the same ID on several floors, and from the new key `pass`, which closes a door or a room or limits it to one direction. A new statement `route` names a route that the author recommends.
+This RFC defines which ways lead through a building, so that every program finds the same ones. They follow from the doors and from the new key `pass`, which connects a room such as stairs with the same room on other floors, and closes a door or a room or limits it to one direction. A new statement `route` names a route that the author recommends.
 
 ## Motivation
 
@@ -21,17 +21,22 @@ Some routes do not follow from the building at all. A museum has an order in whi
 
 ## Guide
 
-Nothing has to be written for ordinary ways. If the rooms have doors, and the stairs have the same ID on every floor, a program can find a way:
+A program can find a way if the rooms have doors, and if the stairs have the same ID on every floor and say that they lead up and down:
 
 ```text
 floor 1,2 {
   row at 0,0 each 4x4 .office { [{floor}01..{floor}04] { door at 2,4 } }
-  [Stairs] #stairs at 16,0 2x4 .stairs { door at 1,4 }
+  [Stairs] #stairs at 16,0 2x4 .stairs {
+    pass: "up", "down"
+    door at 1,4
+  }
   [Corridor] #corridor at 0,4 18x2 .corridor
 }
 ```
 
-`pass` marks the exceptions:
+The corridor has the same ID on both floors as well. It has no `pass`, so nobody gets from one corridor to the other without the stairs.
+
+`pass` also marks what is closed or leads in one direction:
 
 ```text
 [Exit gate] at 0,0 2x2 { door at 2,1 { pass: "out" } }
@@ -60,18 +65,19 @@ The files are in [`tests/routes/`](../../tests/routes). Which ways there are is 
 ## Design goals
 
 - **Small diffs.** A closed door is one more word on its line. Moving a room does not change the routes that stop there.
-- **Little effort to write.** Most buildings need no `pass`. A route lists only the stops, not the corridors and stairs between them.
+- **Little effort to write.** Stairs and elevators need one `pass` each, and most other rooms and doors need none. Floors with the same plan share it. A route lists only the stops, not the corridors and stairs between them.
 - **Readable as text.** The stops of a route can be read in order. The IDs only help if they are chosen well.
 - **Any building.** Escalators, ticket gates, open halls, and one-way tours can be described without a special statement for each.
 - **No dialects.** The specification says where a way can go. It does not say which one is the best, because this depends on the visitor.
 
 ## Compatibility
 
-All files keep their meaning, and `pass` and `route` were errors before. In a file with doors or shared IDs, programs can now rely on what these mean for a way through the building. A checker reports `door-unclear` in one more case, which only concerns the new key.
+All files keep their meaning, and `pass` and `route` were errors before. In a file with doors, programs can now rely on what these mean for a way through the building. Rooms that share an ID across floors are not connected until they get a `pass`. A checker reports `door-unclear` in one more case, which only concerns the new key.
 
 ## Drawbacks
 
 - A room without a door counts as open to the floor around it. If the author forgot the door, a way can lead through a wall. If a corridor is a room and has doors, a room that lacks one cannot be reached from it, and only a `route` shows this.
+- If the author forgets the `pass` of the stairs, or writes it on only one of two floors, no way leads from one floor to the other. Only a `route` shows this.
 - Everything on a floor that is in no room is one place, so a way can jump between two parts of it that do not touch.
 - There are no distances in the rules. A program has to measure them itself, and the result can differ between programs.
 - A route needs IDs, so rooms in a run with one statement cannot be stops.
@@ -79,20 +85,23 @@ All files keep their meaning, and `pass` and `route` were errors before. In a fi
 
 ## Alternatives
 
-- **Only compute ways, without `route`.** The format would be smaller. The order of an exhibition does not follow from the building, so it would have to be kept somewhere else.
+- **Only compute ways, without `route`.** The format would be smaller. The order of an exhibition does not follow from the building, so it would have to be kept somewhere else. The maintainer chose both because some buildings have a tour to show, and because the computed way may not be the one that people should take.
 - **Only write routes, without rules for ways.** A program could then only show the routes that the author thought of. A building with 100 rooms has thousands of pairs.
 - **Write every room that a route goes through.** This would need no rules, but a new door or a moved staircase would change many routes.
 - **Write a route as a line with coordinates.** It could be drawn at once, but it would not follow a room that is moved, and it would not say where it leads.
 - **Write the stops one below the other in a block.** A new stop would be a line of its own. Short routes would take several lines, though, and most routes have only a few stops.
 - **Let a route start with an ID alone, if only one floor has it.** An ID that is added on another floor would then make the route an error.
 - **Tell stairs and open halls apart by their kind.** Any word can be a kind, and no kind has a meaning in the format. A program would have to know the words for stairs in every language.
-- **Let rooms with the same ID be connected only if a key says so.** Stairs and elevators are far more common than open halls, so most files would need the key.
+- **Connect all rooms with the same ID, and close the others with a key.** The first version of this RFC did so, because stairs are more common than open halls. But IDs are also there for routes and links, and a room in a plan that several floors share has the same ID on each of them. A corridor or a meeting room in such a plan would lead through the ceiling, and an ID cannot contain `{floor}` to prevent this. A forgotten key would then give a wrong way without any warning. Now it gives no way.
+- **Write `pass: "up-down"` for stairs.** It is shorter. It would be a third word for what `"up"` and `"down"` already say, and `alias` and `allow` also take several values separated by `,`.
+- **Use a new key for the floors, such as `climb: "both"`.** It would keep `pass` for closed places only, but there would be one more key to learn.
+- **Connect two floors if only one of the rooms has the `pass`.** A mistake on one floor would then go unnoticed, and an escalator could be marked `"up"` on one floor and `"down"` on the other.
 - **Use words such as `one-way` instead of `"in"` and `"out"`.** A one-way door needs a direction, and the block it is in already gives one.
 - **Treat a room without a door as closed.** A map without any doors would then have no ways at all, and a counter inside a hall would need a door.
 
 ## Prior art
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. LAYIA derives most of this from positions and IDs, and `pass` covers the direction.
+- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. LAYIA derives most of this from positions, and `pass` covers the floors and the direction.
 - [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) gives stairs and elevators a list of the levels that they serve. In LAYIA, they appear on each floor with the same ID.
 - [ArchLang](https://github.com/ChanMeng666/archlang) has a statement `route` with coordinates, for example for fire engines. The routes in this RFC go from room to room instead.
 

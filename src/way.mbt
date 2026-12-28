@@ -2,7 +2,7 @@
 /// A place with the ways that lead from it. The number of a place is its index in `Ways::places`.
 priv struct WayPlace {
   is_point : Bool
-  pass : Pass?
+  pass : Array[Pass]
   /// The places on the same floor that can be reached directly.
   next : Array[Int32]
   mut above : Int32?
@@ -44,7 +44,7 @@ fn Ways::new(building : Building) -> Ways {
   for floor in building.floors {
     floors.push(places.length())
     for _ in 0..<2 {
-      places.push(WayPlace::new(is_point=false, None))
+      places.push(WayPlace::new(is_point=false, []))
     }
     rooms.push(number_rooms(floor.rooms, places))
   }
@@ -72,7 +72,7 @@ fn Ways::new(building : Building) -> Ways {
 }
 
 ///|
-fn WayPlace::new(is_point~ : Bool, pass : Pass?) -> WayPlace {
+fn WayPlace::new(is_point~ : Bool, pass : Array[Pass]) -> WayPlace {
   { is_point, pass, next: [], above: None, below: None, }
 }
 
@@ -180,7 +180,7 @@ fn Ways::connect_rooms(
 }
 
 ///|
-/// Connects the rooms that have the same ID on different floors.
+/// Connects the rooms that have the same ID on different floors and lead to other floors.
 fn Ways::connect_floors(self : Ways, building : Building) -> Unit {
   let order = Array::makei(building.floors.length(), index => index)
   order.sort_by((a, b) => {
@@ -210,13 +210,17 @@ fn Ways::connect_to_lower_floors(
 ) -> Unit {
   for index, room in rooms {
     let { number, inner, } = numbers[index]
-    if room.id is Some(id) {
+    if room.id is Some(id) &&
+      (room.pass.contains(Up) || room.pass.contains(Down)) {
       if latest.get(id) is Some(lower) {
-        let passes = [self.places[lower].pass, room.pass]
-        if !passes.iter().any(pass => pass is Some(Down)) {
+        let lead = direction => {
+          room.pass.contains(direction) &&
+          self.places[lower].pass.contains(direction)
+        }
+        if lead(Up) {
           self.places[lower].above = Some(number)
         }
-        if !passes.iter().any(pass => pass is Some(Up)) {
+        if lead(Down) {
           self.places[number].below = Some(lower)
         }
       }
@@ -255,7 +259,7 @@ fn Ways::is_reachable(
       return true
     }
     let { is_point, pass, next, above, below, } = self.places[number]
-    if pass is Some(Blocked) && !(arrival is Departure) {
+    if pass.contains(Blocked) && !(arrival is Departure) {
       continue
     }
     effort.spend(next.length() / 4 + 1)

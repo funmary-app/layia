@@ -1,5 +1,0 @@
-format: 0
-floor 1 { [Down] #down at 0,0 2x2 { pass: "down" }; [Lobby] #lobby at 4,0 2x2 }
-floor 2 { [Down] #down at 0,0 2x2; [Cafe] #cafe at 4,0 2x2 }
-route [1#lobby 2#cafe] 1#lobby 2#cafe
-route [2#cafe 1#lobby] 2#cafe 1#lobby

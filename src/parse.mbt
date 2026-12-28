@@ -220,7 +220,7 @@ fn Scope::read_contents_of_room(
   let alts = Translations::new("alt")
   let mut alias_ = []
   let mut allow = []
-  let mut pass = None
+  let mut pass = []
   let mut link = None
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
@@ -230,7 +230,7 @@ fn Scope::read_contents_of_room(
         "alt" => alt = Some(property.text())
         "alias" => alias_ = property.texts()
         "allow" => allow = property.warning_codes()
-        "pass" => pass = Some(property.pass([Blocked, Up, Down]))
+        "pass" => pass = property.pass_of_room()
         "link" => link = Some(property.link())
         "elevation" =>
           reject(

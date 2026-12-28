@@ -36,7 +36,7 @@ fn Scope::read_opening(
         "alt" => alt = Some(property.text())
         "allow" => allow = property.warning_codes()
         "pass" if keyword == "door" =>
-          pass = Some(property.pass([Blocked, In, Out]))
+          pass = Some(property.pass(property.text(), [Blocked, In, Out]))
         _ => return alts.read(property)
       }
       true

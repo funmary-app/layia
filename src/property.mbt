@@ -47,9 +47,9 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
 ///|
 fn Property::pass(
   self : Property,
+  text : String,
   known : Array[Pass],
 ) -> Pass raise LayiaError {
-  let text = self.text()
   match known.search_by(pass => pass.name() == text) {
     Some(index) => known[index]
     None => {
@@ -57,6 +57,16 @@ fn Property::pass(
       reject(self.line, "\{self.key} takes one of \{names} here")
     }
   }
+}
+
+///|
+/// Returns `Up` before `Down`, although a file can have them in any order.
+fn Property::pass_of_room(self : Property) -> Array[Pass] raise LayiaError {
+  let written = self.texts().map(text => self.pass(text, [Blocked, Up, Down]))
+  if written.length() > 1 && written.contains(Blocked) {
+    reject(self.line, "\"none\" has to be the only value of \{self.key}")
+  }
+  [Blocked, Up, Down].filter(pass => written.contains(pass))
 }
 
 ///|

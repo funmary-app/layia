@@ -1,0 +1,15 @@
+format: 0
+floor 1,2 {
+  outline at 0,0 20x10
+  [Corridor] #corridor at 0,4 18x2
+  [Stairs] #stairs at 16,0 2x4 {
+    pass: "up", "down"
+    door at 1,4
+  }
+}
+floor 3 {
+  [Stairs] #stairs at 16,0 2x4 { pass: "down", "up" }
+  [Loft] #loft at 0,0 4x4
+}
+route [1#corridor 3#loft] 1#corridor 3#loft
+route [3#loft 1#corridor] 3#loft 1#corridor

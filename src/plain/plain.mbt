@@ -153,7 +153,7 @@ fn room(self : @layia.Room) -> Plain {
       ("alts", translations(self.alts)),
       ("alias", texts(self.alias_)),
       ("allow", texts(self.allow)),
-      ..optional("pass", self.pass.map(pass => pass.name())),
+      ("pass", texts(self.pass.map(pass => pass.name()))),
       ..match self.link {
         Some({ file, floor, id, }) =>
           [

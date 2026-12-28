@@ -1,0 +1,10 @@
+format: 0
+floor 3..5 {
+  outline at 0,0 20x10
+  [Meeting room] #meeting at 0,0 4x4 { door at 4,2 }
+  [Stairs] #stairs at 16,0 4x4 {
+    pass: "up", "down"
+    door at 0,2 { pass: "none" }
+  }
+}
+route [3#meeting 5#meeting] 3#meeting 5#meeting

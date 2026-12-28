@@ -94,10 +94,11 @@ export type Room = Area & {
   /** The codes of the warnings that are intended. They do not apply to `rooms`. */
   allow: string[]
   /**
-   * - `'none'`: a way can start or end in this room, but not go through it.
-   * - `'up'` and `'down'`: it only leads to a higher or a lower floor, such as an escalator.
+   * - `['none']`: a way can start or end in this room, but not go through it.
+   * - `['up']` or `['down']`: it leads to the same room on a higher or a lower floor, such as an escalator.
+   * - `['up', 'down']`: it leads to both, such as stairs. The order is always this one.
    */
-  pass?: 'none' | 'up' | 'down'
+  pass: ('none' | 'up' | 'down')[]
   link?: Link
   /** Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next. */
   elevations: Elevation[]
