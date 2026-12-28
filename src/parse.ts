@@ -1,15 +1,16 @@
-import type { Building, Floor, Path, Point, Room } from './building'
-import { createElements } from './elements'
+import type { Area, Building, Floor, Outline, Room } from './building'
+import { createElements, type Elements } from './elements'
 import { fail } from './error'
-import { NUMBER, readNumber, readString, readStrings, takeProperties, toNumber } from './property'
+import type { Frame } from './geometry'
+import { readLength, readNumber, readString, readStrings, takeProperties } from './property'
+import { takePlace, takeShape } from './shape'
 import { lineAt, readStatements, type Statement } from './statement'
 import { resolveName } from './text'
 
 const FORMAT = 0
 const LEADING_FORMAT = /^\uFEFF?(?:[ \t\r\n]|\/\/[^\n]*\n)*format:[ \t]*([0-9]+)/
 const LABEL = /^[A-Za-z0-9-]+$/
-const PAIR = new RegExp(`^(${NUMBER}),(${NUMBER})$`)
-const SIZE = new RegExp(`^(${NUMBER})x(${NUMBER})$`)
+const FLOOR_FRAME: Frame = { origin: [0, 0], turn: 0 }
 
 const isWord = (statement: Statement | undefined, pattern: RegExp) =>
   statement?.tokens[0].type === 'word' && pattern.test(statement.tokens[0].text)
@@ -43,6 +44,7 @@ export const parse = (source: string): Building => {
   const { known, custom, others } = takeProperties(statements, 'file', {
     format: readNumber,
     building: readString,
+    unit: readLength,
   })
   if (known.format !== FORMAT) fail(statements[0].line, `write format: ${FORMAT}`)
 
@@ -54,7 +56,7 @@ export const parse = (source: string): Building => {
     }
     floors.push(floor)
   }
-  return { name: known.building, floors, custom }
+  return { name: known.building, unit: known.unit, floors, custom }
 }
 
 const readFloor = (statement: Statement): Floor => {
@@ -68,21 +70,56 @@ const readFloor = (statement: Statement): Floor => {
   if (name === '') fail(line, 'the name of a floor cannot be empty')
 
   const { custom, others } = takeProperties(block, 'floor', {})
+  const outlines: Outline[] = []
+  const rooms: Room[] = []
   const ids = new Set<string>()
-  return { label, name, rooms: others.map((room) => readRoom(room, [0, 0], ids)), custom, line }
+  for (const inner of others) {
+    if (isWord(inner, /^outline$/)) outlines.push(readOutline(inner))
+    else rooms.push(readRoom(inner, FLOOR_FRAME, ids))
+  }
+  return { label, name, outlines, rooms, custom, line }
 }
 
-const readRoom = (statement: Statement, [originX, originY]: Point, ids: Set<string>): Room => {
+const readOutline = (statement: Statement): Outline => {
   const { line, block = [] } = statement
-  const elements = createElements(statement, '[NAME] #ID at X,Y WIDTHxHEIGHT .KIND')
+  const { frame, path } = readPiece(statement)
+  const area: Area = { parts: [path], cuts: [] }
+  for (const inner of block) {
+    if (!isWord(inner, /^(add|cut)$/)) fail(inner.line, 'an outline can only contain add and cut')
+    addPiece(area, inner, frame)
+  }
+  return { ...area, line }
+}
+
+/** Reads the position and the shape of an `outline`, an `add`, or a `cut`. */
+const readPiece = (statement: Statement, outer = FLOOR_FRAME) => {
+  const { line, tokens } = statement
+  const elements = createElements(statement, `${tokens[0].text} at X,Y turn ANGLE SHAPE`)
+  elements.takeWord(/./)
+  const { frame } = takePlace(elements, outer)
+  const path = takeShape(elements, frame, line)
+  elements.finish()
+  return { frame, path: path ?? fail(line, `${tokens[0].text} needs a shape, such as 4x3`) }
+}
+
+const addPiece = ({ parts, cuts }: Area, statement: Statement, outer: Frame) => {
+  const [{ text }] = statement.tokens
+  if (statement.block) fail(statement.line, `${text} cannot have a block`)
+  const { path } = readPiece(statement, outer)
+  if (text === 'add') parts.push(path)
+  else cuts.push(path)
+}
+
+const readRoom = (statement: Statement, outer: Frame, ids: Set<string>): Room => {
+  const { line, block = [] } = statement
+  const elements = createElements(statement, '[NAME] #ID at X,Y turn ANGLE SHAPE .KIND')
   const written = elements.takeName() ?? fail(line, 'a room starts with its name, such as [Lobby]')
   const id = elements.takeWord(/^#([a-z][a-z0-9-]*)$/)?.[1]
-  elements.requireWord(/^at$/, 'the position of the room, such as at 0,0')
-  const [, x, y] = elements.requireWord(PAIR, 'a position without spaces after at, such as at 0,0')
-  const at: Point = [originX + toNumber(x), originY + toNumber(y)]
-  const size = elements.takeWord(SIZE)
+  const { frame, turned } = takePlace(elements, outer)
+  const path = takeShape(elements, frame, line)
   const kinds = [...takeKinds(elements, line)]
   elements.finish()
+  if (turned && !path) fail(line, 'a point cannot be turned; give it a shape')
 
   if (id !== undefined) {
     if (ids.has(id)) fail(line, `#${id} is already used on this floor`)
@@ -92,22 +129,28 @@ const readRoom = (statement: Statement, [originX, originY]: Point, ids: Set<stri
     alt: readString,
     alias: readStrings,
   })
-  if (!size && others[0]) fail(others[0].line, 'a point cannot contain rooms; give it a size')
+  if (!path && others[0]) fail(others[0].line, 'a point cannot contain anything; give it a shape')
+  const area: Area = { parts: path ? [path] : [], cuts: [] }
+  const rooms: Room[] = []
+  for (const inner of others) {
+    if (isWord(inner, /^(add|cut)$/)) addPiece(area, inner, frame)
+    else rooms.push(readRoom(inner, frame, ids))
+  }
   return {
     name: resolveName(written, line),
     id,
     kinds,
     alt: known.alt,
     alias: known.alias ?? [],
-    at,
-    parts: size ? [rectangle(at, toNumber(size[1]), toNumber(size[2]), line)] : [],
-    rooms: others.map((room) => readRoom(room, at, ids)),
+    at: frame.origin,
+    ...area,
+    rooms,
     custom,
     line,
   }
 }
 
-function* takeKinds({ takeWord }: ReturnType<typeof createElements>, line: number) {
+function* takeKinds({ takeWord }: Elements, line: number) {
   const seen = new Set<string>()
   for (;;) {
     const kind = takeWord(/^\.([a-z][a-z0-9-]*)$/)?.[1]
@@ -115,13 +158,5 @@ function* takeKinds({ takeWord }: ReturnType<typeof createElements>, line: numbe
     if (seen.has(kind)) fail(line, `.${kind} appears twice`)
     seen.add(kind)
     yield kind
-  }
-}
-
-const rectangle = ([x, y]: Point, width: number, height: number, line: number): Path => {
-  if (width <= 0 || height <= 0) fail(line, 'the width and the height must be greater than 0')
-  return {
-    start: [x, y],
-    sides: [{ to: [x + width, y] }, { to: [x + width, y + height] }, { to: [x, y + height] }],
   }
 }

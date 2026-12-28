@@ -1,7 +1,9 @@
 import { fail } from './error'
 import type { Statement, Token } from './statement'
 
-/** Takes the parts of a floor or a room from left to right, in their fixed order. */
+export type Elements = ReturnType<typeof createElements>
+
+/** Takes the parts of a statement from left to right, in their fixed order. */
 export const createElements = ({ line, tokens }: Statement, order: string) => {
   const unread: Token[] = [...tokens]
   const crowded = tokens.find((token, index) => index > 0 && !token.spaced)

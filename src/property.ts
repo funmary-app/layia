@@ -33,6 +33,18 @@ export const readStrings = ({ key, line, tokens }: Value) => {
     .map((token) => resolveText(token.text, line))
 }
 
+const LENGTH = new RegExp(`^(${NUMBER})(mm|cm|m|in|ft)$`)
+const METERS = { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048 }
+
+/** Returns the length in meters. */
+export const readLength = (value: Value) => {
+  const written = LENGTH.exec(readString(value))
+  if (!written || toNumber(written[1]) <= 0) {
+    return fail(value.line, `${value.key} takes a length in mm, cm, m, in, or ft, such as "1m"`)
+  }
+  return toNumber(written[1]) * METERS[written[2] as keyof typeof METERS]
+}
+
 const readCustom = (value: Value) =>
   value.tokens[0]?.type === 'string' ? readString(value) : readNumber(value)
 
@@ -46,7 +58,7 @@ const splitProperty = ({ line, tokens: [first, ...rest] }: Statement): Value | u
 type Readers = Record<string, (value: Value) => unknown>
 type Known<R extends Readers> = { [Key in keyof R]?: ReturnType<R[Key]> }
 
-/** Separates the properties at the start of a block from the floors and rooms after them. */
+/** Separates the properties at the start of a block from the statements after them. */
 export const takeProperties = <R extends Readers>(
   statements: Statement[],
   place: string,
@@ -73,7 +85,7 @@ export const takeProperties = <R extends Readers>(
     } else {
       fail(line, `${key} is not a key of a ${place}; keys of your own start with x-`)
     }
-    if (others.length > 0) fail(line, `write ${key} before the floors and rooms`)
+    if (others.length > 0) fail(line, `write ${key} before everything else in this ${place}`)
   }
   return { known, custom, others }
 }

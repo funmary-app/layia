@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { Building, Floor, Path, Room } from './building'
+import type { Area, Building, Floor, Path, Room } from './building'
 import { LayiaError } from './error'
 import { parse } from './parse'
 
@@ -17,7 +17,17 @@ const compact = (entries: Record<string, unknown>) =>
 const customOf = ({ custom }: Building | Floor | Room) =>
   custom.size > 0 ? Object.fromEntries(custom) : undefined
 
-const showPath = ({ start, sides }: Path) => [start, ...sides.map(({ to }) => to)]
+const showPath = ({ start, sides }: Path) => [
+  start,
+  ...sides.map(({ to, arc }) =>
+    arc ? { arc: arc.radii, turn: arc.turn, clockwise: arc.clockwise, to } : to,
+  ),
+]
+
+const showArea = ({ parts, cuts }: Area) => ({
+  parts: parts.map(showPath),
+  cuts: cuts.map(showPath),
+})
 
 const showRoom = (room: Room): unknown => ({
   name: room.name,
@@ -27,7 +37,7 @@ const showRoom = (room: Room): unknown => ({
     kinds: room.kinds,
     alt: room.alt,
     alias: room.alias,
-    parts: room.parts.map(showPath),
+    ...showArea(room),
     rooms: room.rooms.map(showRoom),
     custom: customOf(room),
   }),
@@ -35,12 +45,18 @@ const showRoom = (room: Room): unknown => ({
 
 const showFloor = (floor: Floor) => ({
   label: floor.label,
-  ...compact({ name: floor.name, rooms: floor.rooms.map(showRoom), custom: customOf(floor) }),
+  ...compact({
+    name: floor.name,
+    outlines: floor.outlines.map((outline) => compact(showArea(outline))),
+    rooms: floor.rooms.map(showRoom),
+    custom: customOf(floor),
+  }),
 })
 
 const showBuilding = (building: Building) =>
   compact({
     building: building.name,
+    unit: building.unit,
     floors: building.floors.map(showFloor),
     custom: customOf(building),
   })
