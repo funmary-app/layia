@@ -1,0 +1,4 @@
+format: 0
+
+floor E1 { level: 1 }
+floor W1 { level: 1 }

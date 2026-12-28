@@ -1,0 +1,10 @@
+{
+  "result": {
+    "floors": [
+      { "label": "G", "level": 0 },
+      { "label": "M2", "level": 1.5 },
+      { "label": "3", "level": 2 },
+      { "label": "R", "level": 4 }
+    ]
+  }
+}

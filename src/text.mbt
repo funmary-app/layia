@@ -1,11 +1,24 @@
 ///|
 /// Turns the written text of a string into what it stands for.
-fn resolve_text(written : StringView, line : Int32) -> String raise LayiaError {
+fn Scope::resolve_text(
+  self : Scope,
+  written : StringView,
+  line : Int32,
+) -> String raise LayiaError {
   let text = StringBuilder()
   for rest = written {
     match rest {
       [] => break text.to_string()
-      ['{', ..] => reject(line, "write { as \\{ in a name or a string")
+      [.. "{floor}", .. rest] => {
+        guard self.floor is Some(floor) else {
+          reject(line, "{floor} only has a meaning inside a floor")
+        }
+        self.count_text(1, floor.length(), line)
+        text.write_string(floor)
+        continue rest
+      }
+      ['{', ..] =>
+        reject(line, "write { as \\{; {floor} is the only placeholder")
       ['\\', character, .. rest] | [character, .. rest] => {
         text.write_char(character)
         continue rest
@@ -15,18 +28,17 @@ fn resolve_text(written : StringView, line : Int32) -> String raise LayiaError {
 }
 
 ///|
-fn resolve_name(written : StringView, line : Int32) -> String raise LayiaError {
-  for rest = written {
-    match rest {
-      [] => break
-      ['.', '.', ..] =>
-        reject(
-          line, "a range such as [101..108] can only be used in a row, a column, or a ring; otherwise write .. as \\.\\.",
-        )
-      ['\\', _, .. rest] | [_, .. rest] => continue rest
-    }
+fn Scope::resolve_name(
+  self : Scope,
+  written : StringView,
+  line : Int32,
+) -> String raise LayiaError {
+  if find_dots(written) is Some(_) {
+    reject(
+      line, "a range such as [101..108] can only be used in a row, a column, or a ring; otherwise write .. as \\.\\.",
+    )
   }
-  resolve_text(written.trim_by(is_blank), line)
+  self.resolve_text(written.trim_by(is_blank), line)
 }
 
 ///|

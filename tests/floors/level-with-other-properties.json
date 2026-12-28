@@ -1,0 +1,13 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "G",
+        "level": 0,
+        "name": "Ground",
+        "rooms": [{ "name": "A", "at": [0, 0] }],
+        "custom": { "x-color": "blue" }
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@
     "floors": [
       {
         "label": "1",
+        "level": 1,
         "name": "Ground floor",
         "rooms": [
           {
@@ -35,6 +36,7 @@
       },
       {
         "label": "B1",
+        "level": -1,
         "name": "Basement",
         "rooms": [
           {

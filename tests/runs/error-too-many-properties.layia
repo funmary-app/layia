@@ -4,7 +4,6 @@ floor 1 {
   row at 0,0 each 1x1 {
     [1..60000] {
       x-a: 1
-      x-b: 2
     }
   }
 }

@@ -45,6 +45,7 @@ const showRoom = (room: Room): unknown => ({
 
 const showFloor = (floor: Floor) => ({
   label: floor.label,
+  level: floor.level,
   ...compact({
     name: floor.name,
     outlines: floor.outlines.map((outline) => compact(showArea(outline))),

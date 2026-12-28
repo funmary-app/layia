@@ -19,9 +19,8 @@ fn[T] Scope::read_run_rooms(
   let line = statement.line
   let elements = statement.elements(order)
   let names = []
-  while elements.unread is [Name(written), .. rest] {
-    names.append(self.expand_name(written, line))
-    elements.unread = rest
+  while elements.take_name() is Some(written) {
+    self.expand_name(written, names, line)
   }
   if names.is_empty() {
     reject(line, "only rooms and skip can be written here")
@@ -109,6 +108,7 @@ fn Scope::read_row(
   let is_row = keyword == "row"
   let mut position = if is_row { start.x } else { start.y }
   for inner in statement.block.unwrap_or([]) {
+    self.enter(inner)
     if inner.skip_target(number, "skip to 12") is Some(target) {
       reject_skip_back(target, position, inner.line)
       position = target
@@ -187,6 +187,7 @@ fn Scope::read_ring(
   let frame = { ..outer, origin: outer.locate(start.x, start.y), }
   let mut position = 0.0
   for inner in statement.block.unwrap_or([]) {
+    self.enter(inner)
     if inner.skip_target(angle, "skip to 90deg") is Some(target) {
       reject_skip_back(target, position, inner.line)
       reject_past_full_turn(target, inner.line)

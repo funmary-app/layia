@@ -3,6 +3,7 @@
     "floors": [
       {
         "label": "1",
+        "level": 1,
         "rooms": [
           { "name": "A // B", "at": [0, 0], "alt": "http://example.com" },
           { "name": "C", "at": [1, 0] }

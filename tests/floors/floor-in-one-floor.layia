@@ -1,0 +1,6 @@
+format: 0
+
+floor M2 [Level {floor}] {
+  level: 1.5
+  [Exit {floor}-1] at 0,0 { alt: "Leaves {floor}"; alias: "{floor}{floor}", "\{floor}"; x-code: "{floor}" }
+}

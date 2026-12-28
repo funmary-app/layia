@@ -1,8 +1,8 @@
 {
   "result": {
     "floors": [
-      { "label": "1", "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] },
-      { "label": "2", "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] }
+      { "label": "1", "level": 1, "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] },
+      { "label": "2", "level": 2, "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] }
     ]
   }
 }

@@ -1,0 +1,12 @@
+{
+  "result": {
+    "floors": [
+      { "label": "12", "level": 12 },
+      { "label": "0", "level": 0 },
+      { "label": "B1", "level": -1 },
+      { "label": "B02", "level": -2 },
+      { "label": "-3", "level": -3 },
+      { "label": "007", "level": 7 }
+    ]
+  }
+}

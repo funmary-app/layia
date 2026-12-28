@@ -16,6 +16,13 @@ fn Token::show(self : Token) -> String {
 }
 
 ///|
+fn Token::length(self : Token) -> Int32 {
+  match self {
+    Name(text) | Quoted(text) | Word(text) => text.length()
+  }
+}
+
+///|
 priv struct Statement {
   line : Int32
   /// Never empty.

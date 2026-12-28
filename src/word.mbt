@@ -14,6 +14,7 @@ fn prefixed_word(text : StringView, prefix : Char) -> String? {
 
 ///|
 fn label(text : StringView) -> String? {
+  guard !text.is_empty() else { None }
   guard text.iter().all(c => c is ('A'..<='Z' | 'a'..<='z' | '0'..<='9' | '-')) else {
     None
   }

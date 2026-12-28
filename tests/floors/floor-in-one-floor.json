@@ -1,0 +1,20 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "M2",
+        "level": 1.5,
+        "name": "Level M2",
+        "rooms": [
+          {
+            "name": "Exit M2-1",
+            "alt": "Leaves M2",
+            "alias": ["M2M2", "{floor}"],
+            "at": [0, 0],
+            "custom": { "x-code": "M2" }
+          }
+        ]
+      }
+    ]
+  }
+}

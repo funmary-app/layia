@@ -4,6 +4,7 @@
     "floors": [
       {
         "label": "1",
+        "level": 1,
         "custom": { "x-color": 3 },
         "rooms": [{ "name": "A", "at": [0, 0], "custom": { "x-1": -0.5, "x-constructor": "c" } }]
       }
