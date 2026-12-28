@@ -88,7 +88,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release with `layia.wasm` and `THIRD-PARTY-LICENSES.txt` attached. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
 
 The version commit and the tag are pushed by a GitHub App, which is the only one that may push to `main` without a pull request. The workflow reads its client ID from the variable `RELEASE_APP_CLIENT_ID` and its private key from the secret `RELEASE_APP_PRIVATE_KEY`.
 

@@ -194,7 +194,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release with `layia.wasm` and `THIRD-PARTY-LICENSES.txt` attached. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
 
 The version commit and the tag are pushed by a GitHub App, which is the only one that may push to `main` without a pull request. The workflow reads its client ID from the variable `RELEASE_APP_CLIENT_ID` and its private key from the secret `RELEASE_APP_PRIVATE_KEY`.
 
@@ -205,7 +205,7 @@ To resume after the tag was pushed, dispatch the workflow with the latest tag as
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作ります。どちらのバージョンも `package.json` のものです。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作ります。GitHub Release には `layia.wasm` と `THIRD-PARTY-LICENSES.txt` を添付します。どちらのバージョンも `package.json` のものです。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
 
 バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 

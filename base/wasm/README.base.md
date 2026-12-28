@@ -3,14 +3,14 @@
 
 The parser of [LAYIA](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. In JavaScript and TypeScript, use the [`layia`](https://www.npmjs.com/package/layia) package instead. Both are released together with the same version.
 
-The package has one file to load, `layia.wasm`. It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
+The package has one file to load, `layia.wasm`. If you do not use npm, download it from a [release on GitHub](https://github.com/funmary-app/layia/releases). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
 :::
 :::kiritan{locale=ja}
 # @layia/wasm
 
 建物の案内図をテキストで書く形式 [LAYIA](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。JavaScript と TypeScript では、代わりに [`layia`](https://www.npmjs.com/package/layia) を使ってください。2 つのパッケージは、同じバージョンで同時に公開します。
 
-読み込むファイルは `layia.wasm` だけです。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
+読み込むファイルは `layia.wasm` だけです。npm を使わないときは、[GitHub のリリース](https://github.com/funmary-app/layia/releases)からダウンロードできます。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
 :::
 
 ```python

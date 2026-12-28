@@ -4,7 +4,7 @@
 
 建物の案内図をテキストで書く形式 [LAYIA](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。JavaScript と TypeScript では、代わりに [`layia`](https://www.npmjs.com/package/layia) を使ってください。2 つのパッケージは、同じバージョンで同時に公開します。
 
-読み込むファイルは `layia.wasm` だけです。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
+読み込むファイルは `layia.wasm` だけです。npm を使わないときは、[GitHub のリリース](https://github.com/funmary-app/layia/releases)からダウンロードできます。外から渡す関数は要らないので、WebAssembly を実行できる言語ならどれでも使えます。次は、Python で [wasmtime](https://pypi.org/project/wasmtime/) を使う例です。
 
 ```python
 import json
