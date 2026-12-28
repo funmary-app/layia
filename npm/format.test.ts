@@ -151,6 +151,16 @@ floor 1 {
     ['a missing space', 'format: 0\nfloor 1 {\n  [A]at 0,0\n}', 3],
     ['a block that is never closed', 'format: 0\nfloor 1 {', 2],
     ['a block after skip', 'format: 0\nfloor 1 {\n  row at 0,0 {\n    skip to 1 {}\n  }\n}', 4],
+    [
+      'a block after add',
+      'format: 0\nfloor 1 {\n  [A] at 0,0 2x2 {\n    add at 1,1 2x2 {}\n  }\n}',
+      4,
+    ],
+    [
+      'a block after elevation',
+      'format: 0\nfloor 1 {\n  [A] at 0,0 2x2 {\n    elevation 1 {}\n  }\n}',
+      4,
+    ],
     ['a block after the path of a floor', 'format: 0\nfloor 1 from "1.layia" {}', 2],
     [
       'a { without \\',
