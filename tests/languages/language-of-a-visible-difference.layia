@@ -1,0 +1,5 @@
+format: 0
+language: "pt"
+floor 1 {
+  [Casa de banho] at 0,0 4x3 { name-pt-br: "Banheiro" }
+}

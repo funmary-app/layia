@@ -1,0 +1,6 @@
+format: 0
+language: "ja"
+floor 1 {
+  [図書館] at 0,0 4x3
+  door at 4,1 { alt: "自動ドア"; alt-ja: "自動ドア" }
+}

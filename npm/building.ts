@@ -47,6 +47,8 @@ export type Opening = {
   to?: Point
   kinds: string[]
   alt?: string
+  /** `alt` in other languages, by language tag. */
+  alts: Map<string, string>
   /** The codes of the warnings that are intended. */
   allow: string[]
   /**
@@ -81,9 +83,13 @@ export type Elevation = { at: Point; elevation: number }
 export type Room = Area & {
   /** `''` for a room without a name. */
   name: string
+  /** The name in other languages, by language tag. */
+  names: Map<string, string>
   id?: string
   kinds: string[]
   alt?: string
+  /** `alt` in other languages, by language tag. */
+  alts: Map<string, string>
   alias: string[]
   /** The codes of the warnings that are intended. They do not apply to `rooms`. */
   allow: string[]
@@ -111,6 +117,8 @@ export type Floor = {
   /** Orders the floors. A higher floor has a larger number. */
   level: number
   name?: string
+  /** The name in other languages, by language tag. */
+  names: Map<string, string>
   /** The shape of the floor itself. Outlines that overlap form one shape. */
   outlines: Outline[]
   rooms: Room[]
@@ -126,10 +134,14 @@ export type Stop = { floor: number; room: number[] }
 /** A route that the author recommends, such as a tour. The way between two stops is not part of it. */
 export type Route = {
   name: string
+  /** The name in other languages, by language tag. */
+  names: Map<string, string>
   /** At least two. */
   stops: Stop[]
   kinds: string[]
   alt?: string
+  /** `alt` in other languages, by language tag. */
+  alts: Map<string, string>
   /** The codes of the warnings that are intended. */
   allow: string[]
   /** The keys that start with `x-`. */
@@ -138,7 +150,11 @@ export type Route = {
 }
 
 export type Building = {
+  /** The language tag of all names and texts without one of their own. */
+  language?: string
   name?: string
+  /** The name in other languages, by language tag. */
+  names: Map<string, string>
   /** The length of 1 in meters. Without it, the file only gives proportions. */
   unit?: number
   floors: Floor[]

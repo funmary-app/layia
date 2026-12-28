@@ -50,12 +50,13 @@ fn Scope::read_floor(
   if name is Some("") {
     reject(line, "the name of a floor cannot be empty")
   }
+  let names = Translations::new("name")
   let mut level = level_of(label)
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "floor",
     property => {
-      guard property.key == "level" else { return false }
+      guard property.key == "level" else { return names.read(property) }
       if is_shared {
         reject(
           property.line,
@@ -90,6 +91,7 @@ fn Scope::read_floor(
     label,
     level,
     name,
+    names: names.finish(name, self.language),
     outlines,
     rooms,
     doors,

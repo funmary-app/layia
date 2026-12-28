@@ -75,7 +75,7 @@ describe('the WebAssembly build', () => {
     const long = Buffer.from(`format: 0\n${'// 図書館\n'.repeat(100_000)}floor`)
     expect(runWithWasm('parse', long)).toMatchObject({ error: { line: 100_002 } })
     expect(runWithWasm('parse', Buffer.from('format: 0'))).toEqual({
-      building: { floors: [], routes: [], custom: {} },
+      building: { names: {}, floors: [], routes: [], custom: {} },
     })
   })
 })

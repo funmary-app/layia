@@ -1,0 +1,50 @@
+{
+  "result": {
+    "language": "ja",
+    "building": "本部棟",
+    "names": { "en": "Main Building", "zh-hant": "本部大樓" },
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "name": "1階",
+        "names": { "en": "First floor" },
+        "doors": [
+          {
+            "at": [4, 1],
+            "alt": "自動ドア",
+            "alts": { "en": "Automatic door" },
+            "between": [{ "room": [0] }, "floor"]
+          }
+        ],
+        "rooms": [
+          {
+            "name": "図書館",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 3], [0, 3]]],
+            "names": { "en": "Library", "fr": "Bibliothèque" },
+            "id": "library",
+            "alt": "入口は東側",
+            "alts": { "en": "The entrance is on the east side" }
+          },
+          {
+            "name": "受付",
+            "at": [6, 1],
+            "names": { "en": "Reception" },
+            "id": "desk",
+            "between": ["floor"]
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "name": "見学",
+        "names": { "en": "Visit" },
+        "stops": [{ "floor": 0, "room": [1] }, { "floor": 0, "room": [0] }],
+        "alt": "約5分",
+        "alts": { "en": "About 5 minutes" }
+      }
+    ]
+  }
+}

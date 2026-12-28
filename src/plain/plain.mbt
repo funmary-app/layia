@@ -45,7 +45,9 @@ fn warning(warning : @layia.Warning) -> Plain {
 fn building(building : @layia.Building) -> Plain {
   Record(
     [
+      ..optional("language", building.language),
       ..optional("name", building.name),
+      ("names", translations(building.names)),
       ..match building.unit {
         Some(unit) => [("unit", Number(unit))]
         None => []
@@ -64,6 +66,7 @@ fn floor(floor : @layia.Floor) -> Plain {
       ("label", Text(floor.label)),
       ("level", Number(floor.level)),
       ..optional("name", floor.name),
+      ("names", translations(floor.names)),
       (
         "outlines",
         List(
@@ -91,6 +94,7 @@ fn route(route : @layia.Route) -> Plain {
   Record(
     [
       ("name", Text(route.name)),
+      ("names", translations(route.names)),
       (
         "stops",
         List(
@@ -104,6 +108,7 @@ fn route(route : @layia.Route) -> Plain {
       ),
       ("kinds", texts(route.kinds)),
       ..optional("alt", route.alt),
+      ("alts", translations(route.alts)),
       ("allow", texts(route.allow)),
       ("custom", custom(route.custom)),
       ("line", int(route.line)),
@@ -116,9 +121,11 @@ fn room(self : @layia.Room) -> Plain {
   Record(
     [
       ("name", Text(self.name)),
+      ("names", translations(self.names)),
       ..optional("id", self.id),
       ("kinds", texts(self.kinds)),
       ..optional("alt", self.alt),
+      ("alts", translations(self.alts)),
       ("alias", texts(self.alias_)),
       ("allow", texts(self.allow)),
       ..optional("pass", self.pass.map(pass => pass.name())),
@@ -173,6 +180,7 @@ fn opening(opening : @layia.Opening) -> Plain {
       },
       ("kinds", texts(opening.kinds)),
       ..optional("alt", opening.alt),
+      ("alts", translations(opening.alts)),
       ("allow", texts(opening.allow)),
       ..optional("pass", opening.pass.map(pass => pass.name())),
       ("between", List(opening.between.map(place))),
@@ -261,4 +269,9 @@ fn optional(key : String, value : String?) -> Array[(String, Plain)] {
     Some(text) => [(key, Text(text))]
     None => []
   }
+}
+
+///|
+fn translations(texts : Array[(String, String)]) -> Plain {
+  Dictionary(texts.map(text => (text.0, Text(text.1))))
 }

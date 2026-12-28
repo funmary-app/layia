@@ -1,0 +1,19 @@
+{
+  "result": {
+    "language": "pt",
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Casa de banho",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 3], [0, 3]]],
+            "names": { "pt-br": "Banheiro" }
+          }
+        ]
+      }
+    ]
+  }
+}

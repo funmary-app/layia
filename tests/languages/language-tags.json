@@ -1,0 +1,25 @@
+{
+  "result": {
+    "language": "sr-latn-rs",
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Biblioteka",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 3], [0, 3]]],
+            "names": {
+              "fil": "0",
+              "es-419": "1",
+              "de-ch-1996": "2",
+              "ca-valencia": "3",
+              "sr-cyrl": "4"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
