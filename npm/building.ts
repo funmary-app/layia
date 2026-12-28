@@ -64,6 +64,16 @@ export type Opening = {
   line: number
 }
 
+/** Where a room continues in another building. The parser does not open the other file, so the target may not exist. */
+export type Link = {
+  /** Relative to the file that contains the link. */
+  file: string
+  /** The label of a floor. Present if there is an `id`. */
+  floor?: string
+  /** The ID of a room on that floor. */
+  id?: string
+}
+
 /** A room without `parts` is a point, such as an entrance. */
 export type Room = Area & {
   /** `''` for a room without a name. */
@@ -79,6 +89,7 @@ export type Room = Area & {
    * - `'up'` and `'down'`: it only leads to a higher or a lower floor, such as an escalator.
    */
   pass?: 'none' | 'up' | 'down'
+  link?: Link
   at: Point
   /** For a point, the places that it is in or next to. Empty for other rooms. */
   between: Place[]

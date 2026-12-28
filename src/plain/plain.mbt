@@ -122,6 +122,22 @@ fn room(self : @layia.Room) -> Plain {
       ("alias", texts(self.alias_)),
       ("allow", texts(self.allow)),
       ..optional("pass", self.pass.map(pass => pass.name())),
+      ..match self.link {
+        Some({ file, floor, id, }) =>
+          [
+            (
+              "link",
+              Record(
+                [
+                  ("file", Text(file)),
+                  ..optional("floor", floor),
+                  ..optional("id", id),
+                ],
+              ),
+            ),
+          ]
+        None => []
+      },
       ("at", point(self.at)),
       ("between", List(self.between.map(place))),
       ("parts", paths(self.parts)),

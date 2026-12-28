@@ -1,0 +1,31 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Bridge",
+            "at": [0, 0],
+            "parts": [[[0, 0], [8, 0], [8, 2], [0, 2]]],
+            "id": "bridge",
+            "link": { "file": "main.layia", "floor": "3", "id": "bridge" }
+          },
+          {
+            "name": "To the station",
+            "at": [9, 4],
+            "link": { "file": "station.layia" },
+            "between": ["floor"]
+          },
+          {
+            "name": "Tunnel",
+            "at": [0, 2],
+            "parts": [[[0, 2], [8, 2], [8, 4], [0, 4]]],
+            "link": { "file": "../north/B-1 (old).layia", "floor": "1", "id": "tunnel" }
+          }
+        ]
+      }
+    ]
+  }
+}

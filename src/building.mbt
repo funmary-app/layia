@@ -101,6 +101,17 @@ pub(all) enum Custom {
 }
 
 ///|
+/// Where a room continues in another building. Nothing here is checked, because the parser does not open other files.
+pub(all) struct Link {
+  /// Relative to the file that contains the link.
+  file : String
+  /// The label of a floor. Present if there is an `id`.
+  floor : String?
+  /// The ID of a room on that floor.
+  id : String?
+}
+
+///|
 /// A room covers everything inside at least one of `parts` and not inside any of `cuts`. Without `parts`, it is a point, such as an entrance.
 pub(all) struct Room {
   /// Empty for a room without a name.
@@ -113,6 +124,7 @@ pub(all) struct Room {
   allow : Array[String]
   /// `Blocked`, `Up`, or `Down`.
   pass : Pass?
+  link : Link?
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
   /// For a point, the places that it is in or next to. Empty for other rooms.

@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [Bridge] #bridge at 0,0 8x2 { link: "main.layia" 3#bridge }
+  [To the station] at 9,4 { link: 'station.layia' }
+  [Tunnel] at 0,2 8x2 { link: "../north/B-1 (old).layia" #tunnel }
+}

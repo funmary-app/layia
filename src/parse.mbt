@@ -224,6 +224,7 @@ fn Scope::read_contents_of_room(
   let mut alias_ = []
   let mut allow = []
   let mut pass = None
+  let mut link = None
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "room",
@@ -233,6 +234,7 @@ fn Scope::read_contents_of_room(
         "alias" => alias_ = property.texts()
         "allow" => allow = property.warning_codes()
         "pass" => pass = Some(property.pass([Blocked, Up, Down]))
+        "link" => link = Some(property.link())
         _ => return false
       }
       true
@@ -264,6 +266,7 @@ fn Scope::read_contents_of_room(
     alias_,
     allow,
     pass,
+    link,
     at,
     between: [],
     parts,
