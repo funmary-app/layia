@@ -27,25 +27,82 @@ Write the map as text:
 
 ```text
 format: 0
-building: "Example Library"
+building: "Example Aquarium"
+unit: "1m"
+
+style {
+  .tank { fill: #cfe6f5 }
+  .animals { fill: #e3f1dc }
+  .food { fill: #fbe6cd }
+}
 
 floor 1 [Ground floor] {
-  [Reading room] at 0,0 12x8 .hall { alias: "Study room" }
-  [Main entrance] at 6,8 .entrance
+  outline at 0,0 shape 0,0 32,0 ~42,10 32,20 0,20  // the east wall is round
+
+  column at 0,0 each 8x6 {
+    [Shop] .shop { door at 8,3 }
+    [Lobby] #lobby 8x8 {
+      [Tickets] at 5,6 .desk
+      door at 0,3 to 0,5 .entrance
+      door at 8,4
+    }
+    [Stairs] #stairs .stairs {
+      pass: "up", "down"
+      door at 8,3
+    }
+  }
+
+  [Great hall] #hall at 8,0 24x20 {
+    ring at 3,1 18x18 inner 12x12 each 60deg .tank {
+      [Coral reef]
+      skip to 120deg  // a way through to the penguins
+      [Kelp forest] [Deep sea]
+      skip to 300deg
+      [Jellyfish] { alt: "Glowing jellyfish in a dark room" }
+    }
+    [Ocean tank] at 8,6 8x8 round .tank
+    window at 0,0 to 24,0
+  }
+
+  [Penguin beach] #penguins at 32,0 shape 0,0 ~10,10 0,20 .animals {
+    [Pool] at 1,6 shape ~0,1 ~3,0 ~6,4 ~4,8 ~1,7 ~2,4 .tank
+    door at 0,10
+  }
 }
+
+floor 2 [Upper floor] {
+  outline at 0,0 shape 0,0 32,0 ~42,10 32,20 0,20 {
+    cut at 11,1 18x18 round  // the great hall is two floors high
+  }
+  column at 0,0 each 8x7 {
+    [Classroom 1..Classroom 2] { door at 8,3 }
+  }
+  [Stairs] #stairs at 0,14 8x6 .stairs {
+    pass: "up", "down"
+    door at 8,3
+  }
+  [Café] #cafe at 32,0 shape 0,0 ~10,10 0,20 .food { door at 0,10 }
+}
+
+route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an hour" }
 ```
 
-<img src="./examples/library-1.svg" alt="" width="480" />
+`draw` turns it into one SVG file for each floor:
 
-Then read it. `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+<p>
+  <img src="./examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
+  <img src="./examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
+</p>
+
+To use the map in a program, `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
 
 ```ts
 import { readFileSync } from 'node:fs'
 import { parse } from 'layia'
 
-const building = parse(readFileSync('library.layia', 'utf8'))
+const building = parse(readFileSync('aquarium.layia', 'utf8'))
 
-building.floors[0].rooms[0].name // 'Reading room'
+building.floors[0].rooms[0].name // 'Shop'
 ```
 
 A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
@@ -53,7 +110,7 @@ A file can be valid and still contain a slip, such as two rooms that overlap. `c
 ```ts
 import { check } from 'layia'
 
-for (const { line, message } of check(readFileSync('library.layia', 'utf8'))) {
+for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
   console.warn(`line ${line}: ${message}`)
 }
 ```
@@ -66,7 +123,7 @@ If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block sto
 import { readFileSync, writeFileSync } from 'node:fs'
 import { format } from 'layia'
 
-writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
+writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
 ```
 
 `draw` turns the map into SVG, with one drawing for each floor:
@@ -74,17 +131,17 @@ writeFileSync('library.layia', format(readFileSync('library.layia', 'utf8')))
 ```ts
 import { draw } from 'layia'
 
-for (const { label, svg } of draw(readFileSync('library.layia', 'utf8'))) {
-  writeFileSync(`library-${label}.svg`, svg)
+for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
+  writeFileSync(`aquarium-${label}.svg`, svg)
 }
 ```
 
-A `style` in the file contains CSS for the drawing. Kinds such as `.hall` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
+A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
 
 ```text
 style {
   .layia { --layia-floor: white }
-  .hall { fill: #dcebf5 }
+  .tank { fill: #dcebf5 }
 }
 ```
 
