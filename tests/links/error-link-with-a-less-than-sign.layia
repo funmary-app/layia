@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [Bridge] at 0,0 { link: 'a<b.layia' }
+}

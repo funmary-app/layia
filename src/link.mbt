@@ -35,13 +35,18 @@ fn is_layia_path(path : StringView) -> Bool {
 
 ///|
 fn is_path_downward(path : StringView) -> Bool {
-  if path.iter().any(c => c is ('\\' | ':' | '?' | '#' | '%')) {
+  if path
+    .iter()
+    .any(c => {
+      c is ('\\' | ':' | '?' | '#' | '%' | '*' | '<' | '>' | '|' | '"' | '\t')
+    }) {
     return false
   }
   for rest = path {
     match split(rest, '/') {
       Some((folder, rest)) => {
-        if folder is ("" | "." | "..") {
+        // Windows removes a space or a dot at the end. This also covers `.` and `..`.
+        if folder is ("" | [.., ' ' | '.']) {
           break false
         }
         continue rest

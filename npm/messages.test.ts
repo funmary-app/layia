@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { LayiaError } from './error'
 import { parse } from './parse'
 
-const errorOf = (source: string) => {
+const errorOf = (source: string, files?: Map<string, string>) => {
   try {
-    parse(source)
+    parse(source, files)
   } catch (error) {
     if (error instanceof LayiaError) return error
     throw error
@@ -55,6 +55,16 @@ describe('error messages', () => {
     ['row at 0,0 { [A] .office }', 'needs a size'],
   ])('name what is missing in %s', (statement, message) => {
     expect(errorOf(onFloor(statement)).message).toContain(message)
+  })
+
+  it.each([
+    ['route', 'route [Tour] 1#a 1#b'],
+    ['floor', 'floor 2 { [B] at 0,0 }'],
+  ])('say where a %s belongs', (keyword, statement) => {
+    const message = `write ${keyword} in the file of the building`
+    expect(errorOf(onFloor(statement)).message).toContain(message)
+    const files = new Map([['1.layia', `format: 0\n${statement}`]])
+    expect(errorOf('format: 0\nfloor 1 from "1.layia"', files).message).toContain(message)
   })
 
   it('show how to write a floor without a level', () => {

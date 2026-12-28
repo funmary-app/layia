@@ -517,7 +517,7 @@ A path is relative to the file that it is written in. It consists of the names o
 
 - The name of the file ends with `.layia` and has at least one character before that.
 - `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
-- A path has no empty part, so it does not start with `/`. It does not contain `\`, `:`, `?`, `#`, or `%`. This rules out addresses of websites and the names of drives.
+- A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and names that Windows cannot store.
 - A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
 
 ## Limits
