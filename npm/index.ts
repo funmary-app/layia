@@ -1,4 +1,16 @@
-export type { Arc, Area, Building, Floor, Outline, Path, Point, Room, Side } from './building'
+export type {
+  Arc,
+  Area,
+  Building,
+  Floor,
+  Opening,
+  Outline,
+  Path,
+  Place,
+  Point,
+  Room,
+  Side,
+} from './building'
 export { check } from './check'
 export { LayiaError } from './error'
 export { parse } from './parse'

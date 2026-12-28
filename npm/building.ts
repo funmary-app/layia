@@ -31,6 +31,31 @@ export type Outline = Area & {
   line: number
 }
 
+/**
+ * One side of a door or a window.
+ *
+ * - `room` is the way to a room: an index into the `rooms` of the floor, then one into the `rooms` of that room, and so on.
+ * - `'floor'` is the part of the floor that is in no room.
+ * - `'outside'` is outside all outlines of the floor.
+ */
+export type Place = { room: number[] } | 'floor' | 'outside'
+
+/** A door or a window. */
+export type Opening = {
+  /** Counted from the origin of the floor. One end, if there is a `to`. */
+  at: Point
+  to?: Point
+  kinds: string[]
+  alt?: string
+  /** The codes of the warnings that are intended. */
+  allow: string[]
+  /** What is on its sides. A door connects these places. Empty if it is not on a wall. */
+  between: Place[]
+  /** The keys that start with `x-`. */
+  custom: Map<string, string | number>
+  line: number
+}
+
 /** A room without `parts` is a point, such as an entrance. */
 export type Room = Area & {
   /** `''` for a room without a name. */
@@ -43,6 +68,8 @@ export type Room = Area & {
   allow: string[]
   at: Point
   rooms: Room[]
+  doors: Opening[]
+  windows: Opening[]
   /** The keys that start with `x-`. */
   custom: Map<string, string | number>
   line: number
@@ -56,6 +83,8 @@ export type Floor = {
   /** The shape of the floor itself. Outlines that overlap form one shape. */
   outlines: Outline[]
   rooms: Room[]
+  doors: Opening[]
+  windows: Opening[]
   custom: Map<string, string | number>
   line: number
 }

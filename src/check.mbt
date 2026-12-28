@@ -11,6 +11,10 @@ pub(all) enum WarningCode {
   AddApart
   /// The sides of a polygon cross each other.
   SidesCross
+  /// A door or a window is not on a wall.
+  WallMissing
+  /// A door is where more than two places meet.
+  DoorUnclear
 }
 
 ///|
@@ -49,7 +53,8 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
     for outline in floor.outlines {
       ignore(checker.check_area(outline.parts, outline.cuts, outline.allow))
     }
-    checker.check_rooms(floor.rooms, None)
+    checker.check_openings(floor.doors, floor.windows, [])
+    checker.check_rooms(floor.rooms, None, [])
   }
   checker.warnings.sort_by((a, b) => a.line.compare(b.line))
   checker.warnings
@@ -84,6 +89,8 @@ pub fn WarningCode::name(self : WarningCode) -> String {
     CutMisses => "cut-misses"
     AddApart => "add-apart"
     SidesCross => "sides-cross"
+    WallMissing => "wall-missing"
+    DoorUnclear => "door-unclear"
   }
 }
 
@@ -157,9 +164,10 @@ fn Checker::check_rooms(
   self : Checker,
   rooms : Array[Room],
   outer : CheckedRoom?,
+  outer_path : Array[Int32],
 ) -> Unit raise LayiaError {
   let checked = []
-  for room in rooms {
+  for index, room in rooms {
     if room.parts.is_empty() {
       if outer is Some(outer) && !outer.region.bounds.touches(room.at.bounds()) {
         self.warn_outside(room, outer.room)
@@ -180,9 +188,48 @@ fn Checker::check_rooms(
         self.warn_outside(room, outer.room)
       }
     }
-    self.check_rooms(room.rooms, Some(current))
+    let path = [..outer_path, index]
+    self.check_openings(room.doors, room.windows, path)
+    self.check_rooms(room.rooms, Some(current), path)
   }
   self.check_overlaps(checked)
+}
+
+///|
+/// Checks the doors and windows in one block. `outer` is the path of its room, or empty for a floor.
+fn Checker::check_openings(
+  self : Checker,
+  doors : Array[Opening],
+  windows : Array[Opening],
+  outer : Array[Int32],
+) -> Unit {
+  for opening in [..doors, ..windows] {
+    let has_wall = if outer.is_empty() {
+      !opening.between.is_empty()
+    } else {
+      opening.between
+      .iter()
+      .any(place => place is Room(path) && path.has_prefix(outer))
+    }
+    if !has_wall {
+      let message = if outer.is_empty() {
+        "there is no wall here"
+      } else {
+        "this room has no wall here; the position counts from the position of the room"
+      }
+      self.warn(opening.allow, opening.line, WallMissing, message)
+    }
+  }
+  for door in doors {
+    if door.between.length() > 2 {
+      self.warn(
+        door.allow,
+        door.line,
+        DoorUnclear,
+        "\{door.between.length()} rooms meet here, so it is unclear which ones the door connects",
+      )
+    }
+  }
 }
 
 ///|

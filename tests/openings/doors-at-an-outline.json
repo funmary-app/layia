@@ -1,0 +1,23 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "outlines": [{ "parts": [[[0, 0], [10, 0], [10, 8], [0, 8]]] }],
+        "rooms": [
+          {
+            "name": "Shop",
+            "at": [0, 0],
+            "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]]
+          }
+        ],
+        "doors": [
+          { "at": [0, 2], "between": [{ "room": [0] }, "outside"] },
+          { "at": [4, 2], "between": [{ "room": [0] }, "floor"] },
+          { "at": [10, 6], "between": ["floor", "outside"] }
+        ]
+      }
+    ]
+  }
+}

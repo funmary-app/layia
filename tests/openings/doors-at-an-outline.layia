@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  outline at 0,0 10x8
+  [Shop] at 0,0 4x4
+  door at 0,2    // from the shop to the street
+  door at 4,2    // from the shop to the rest of the floor
+  door at 10,6   // from the rest of the floor to the street
+}

@@ -74,14 +74,29 @@ fn Scope::read_floor(
   }
   let outlines = []
   let rooms = []
+  let doors = []
+  let windows = []
   for inner in others {
-    if inner.keyword() == "outline" {
-      outlines.push(self.read_outline(inner))
-    } else {
-      self.read_rooms(inner, floor_frame, rooms)
+    match inner.keyword() {
+      "outline" => outlines.push(self.read_outline(inner))
+      "door" => doors.push(self.read_opening(inner, floor_frame))
+      "window" => windows.push(self.read_opening(inner, floor_frame))
+      _ => self.read_rooms(inner, floor_frame, rooms)
     }
   }
-  { label, level, name, outlines, rooms, custom, line, }
+  let floor = {
+    label,
+    level,
+    name,
+    outlines,
+    rooms,
+    doors,
+    windows,
+    custom,
+    line,
+  }
+  self.effort.locate_openings(floor)
+  floor
 }
 
 ///|

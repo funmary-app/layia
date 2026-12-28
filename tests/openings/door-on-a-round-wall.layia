@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  // 4 + 4 * cos 30deg is 7.464...
+  [Dome] at 0,0 8x8 round
+  door at 7.46,2
+}

@@ -77,6 +77,8 @@ fn floor(floor : @layia.Floor) -> Plain {
         ),
       ),
       ("rooms", List(floor.rooms.map(room))),
+      ("doors", List(floor.doors.map(opening))),
+      ("windows", List(floor.windows.map(opening))),
       ("custom", custom(floor.custom)),
       ("line", int(floor.line)),
     ],
@@ -97,10 +99,40 @@ fn room(self : @layia.Room) -> Plain {
       ("parts", paths(self.parts)),
       ("cuts", paths(self.cuts)),
       ("rooms", List(self.rooms.map(room))),
+      ("doors", List(self.doors.map(opening))),
+      ("windows", List(self.windows.map(opening))),
       ("custom", custom(self.custom)),
       ("line", int(self.line)),
     ],
   )
+}
+
+///|
+fn opening(opening : @layia.Opening) -> Plain {
+  Record(
+    [
+      ("at", point(opening.at)),
+      ..match opening.to {
+        Some(to) => [("to", point(to))]
+        None => []
+      },
+      ("kinds", texts(opening.kinds)),
+      ..optional("alt", opening.alt),
+      ("allow", texts(opening.allow)),
+      ("between", List(opening.between.map(place))),
+      ("custom", custom(opening.custom)),
+      ("line", int(opening.line)),
+    ],
+  )
+}
+
+///|
+fn place(place : @layia.Place) -> Plain {
+  match place {
+    Room(path) => Record([("room", List(path.map(int)))])
+    Floor => Text("floor")
+    Outside => Text("outside")
+  }
 }
 
 ///|

@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [Wing] at 10,0 turn 90deg 6x4 {
+    door at 1,4 to 3,4
+  }
+}

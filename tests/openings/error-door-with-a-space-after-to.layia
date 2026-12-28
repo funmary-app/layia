@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  door at 4,2 to 4, 3
+}

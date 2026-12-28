@@ -40,6 +40,33 @@ pub(all) struct Outline {
 }
 
 ///|
+/// One side of a door or a window.
+pub(all) enum Place {
+  /// The way to a room: an index into the `rooms` of the floor, then one into the `rooms` of that room, and so on.
+  Room(Array[Int32])
+  /// The part of the floor that is in no room.
+  Floor
+  /// Outside all outlines of the floor.
+  Outside
+}
+
+///|
+/// A door or a window.
+pub(all) struct Opening {
+  /// Counted from the origin of the floor. One end, if there is a `to`.
+  at : Point
+  to : Point?
+  kinds : Array[String]
+  alt : String?
+  /// The codes of the warnings that are intended.
+  allow : Array[String]
+  /// What is on its sides. A door connects these places. Empty if it is not on a wall.
+  between : Array[Place]
+  custom : Array[(String, Custom)]
+  line : Int32
+}
+
+///|
 /// The value of a key that starts with `x-`. The keys of one `custom` are all different.
 pub(all) enum Custom {
   Text(String)
@@ -62,6 +89,8 @@ pub(all) struct Room {
   parts : Array[Path]
   cuts : Array[Path]
   rooms : Array[Room]
+  doors : Array[Opening]
+  windows : Array[Opening]
   custom : Array[(String, Custom)]
   line : Int32
 }
@@ -75,6 +104,8 @@ pub(all) struct Floor {
   /// The shape of the floor itself. Outlines that overlap form one shape.
   outlines : Array[Outline]
   rooms : Array[Room]
+  doors : Array[Opening]
+  windows : Array[Opening]
   custom : Array[(String, Custom)]
   line : Int32
 }

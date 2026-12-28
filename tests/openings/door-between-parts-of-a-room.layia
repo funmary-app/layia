@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  [Hall] at 0,0 4x4 {
+    add at 4,0 4x4
+    door at 4,2 { allow: "wall-missing" }  // inside the hall
+    door at 4,4
+  }
+}

@@ -1,0 +1,10 @@
+format: 0
+floor 1 {
+  [Office] at 0,0 4x4
+  [Hall] at 4,0 8x4
+  door at 4,1 to 4,3 .automatic .wide {
+    alt: "Opens by itself"
+    allow: "door-unclear"
+    x-key: 12
+  }
+}

@@ -12,6 +12,7 @@ priv struct Scope {
   floor : String?
   ids : Map[String, Unit]
   total : Total
+  effort : Effort
 }
 
 ///|

@@ -285,6 +285,29 @@ fn Effort::shared_area(
   self : Effort,
   regions : Array[Region],
 ) -> Double raise LayiaError {
+  let top = regions.fold(init=regions[0].bounds.top, (y, region) => {
+    y.max(region.bounds.top)
+  })
+  let bottom = regions.fold(init=regions[0].bounds.bottom, (y, region) => {
+    y.min(region.bounds.bottom)
+  })
+  self.area_where(regions, top, bottom, is_inside => {
+    for index in 0..<regions.length() {
+      guard is_inside(index) else { return false }
+    }
+    true
+  })
+}
+
+///|
+/// Returns the area between two heights where `is_counted` holds. It asks for regions by their index.
+fn Effort::area_where(
+  self : Effort,
+  regions : Array[Region],
+  top : Double,
+  bottom : Double,
+  is_counted : ((Int32) -> Bool) -> Bool,
+) -> Double raise LayiaError {
   let loops = []
   // For each loop, the index of its region and whether it is a cut.
   let roles = []
@@ -298,12 +321,6 @@ fn Effort::shared_area(
       roles.push((index, true))
     }
   }
-  let top = regions.fold(init=regions[0].bounds.top, (y, region) => {
-    y.max(region.bounds.top)
-  })
-  let bottom = regions.fold(init=regions[0].bounds.bottom, (y, region) => {
-    y.min(region.bounds.bottom)
-  })
   let mut area = 0.0
   self.sweep(loops, top, bottom, (crossings, height) => {
     let is_inside = Array::make(loops.length(), false)
@@ -311,8 +328,7 @@ fn Effort::shared_area(
     let cuts = Array::make(regions.length(), 0)
     let mut left = 0.0
     for crossing in crossings {
-      if parts.iter().all(count => count > 0) &&
-        cuts.iter().all(count => count == 0) {
+      if is_counted(index => parts[index] > 0 && cuts[index] == 0) {
         area += (crossing.x - left) * height
       }
       left = crossing.x

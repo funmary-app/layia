@@ -1,0 +1,29 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "parts": [[[0, 0], [20, 0], [20, 10], [0, 10]]]
+          }
+        ],
+        "doors": [
+          {
+            "at": [20.09, 5],
+            "between": [{ "room": [0] }, "floor"]
+          },
+          {
+            "at": [19.91, 5],
+            "between": [{ "room": [0] }, "floor"]
+          },
+          { "at": [20.11, 5], "allow": ["wall-missing"] },
+          { "at": [19.89, 5], "allow": ["wall-missing"] }
+        ]
+      }
+    ]
+  }
+}

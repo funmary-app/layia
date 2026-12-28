@@ -1,0 +1,42 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Lift",
+            "at": [0, 0],
+            "parts": [[[0, 0], [2, 0], [2, 2], [0, 2]]],
+            "doors": [
+              {
+                "at": [2, 1],
+                "alt": "Lift on floor 1",
+                "between": [{ "room": [0] }, "floor"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "level": 2,
+        "rooms": [
+          {
+            "name": "Lift",
+            "at": [0, 0],
+            "parts": [[[0, 0], [2, 0], [2, 2], [0, 2]]],
+            "doors": [
+              {
+                "at": [2, 1],
+                "alt": "Lift on floor 2",
+                "between": [{ "room": [0] }, "floor"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

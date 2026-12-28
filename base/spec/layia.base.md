@@ -75,7 +75,7 @@ A file is a list of statements. A statement is a property, a floor, a room, or o
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor, a room, an outline, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
+- A floor, a room, an outline, a door, a window, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
 - In the file and in every block, properties come before all other statements.
@@ -90,7 +90,7 @@ These two rooms have the same contents:
 
 - 文は、改行、`;`、その文を囲むブロックの `}`、ファイルの終わりのどれかで終わります。改行や `}` の前に `;` を書いてもかまいません。
 - 前に文のない `;` はエラーです。`;;` や、`;` で始まる行がこれに当たります。ブロックの `}` のあとに同じ行で次の文を書くときは、間に `;` が要ります。
-- 階、部屋、階の輪郭、部屋の並びにはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける文と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
+- 階、部屋、階の輪郭、扉、窓、部屋の並びにはブロックを付けられます。ブロックは、`{` と `}` で囲んだ文の並びです。`{` は、ブロックを付ける文と同じ行に書きます。ブロックは 1 行に書いても、複数の行に分けてもかまいません。
 - 空のブロックは、ブロックがないのと同じ意味です。
 - ブロックの入れ子は 64 段までです。階のブロックを 1 段目と数えます。
 - ファイルでもブロックでも、情報はほかの文より前に書きます。
@@ -177,10 +177,10 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | File | String | The name of the building. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
-| `alt` | Room | String | A description for people who cannot see the map. |
+| `alt` | Room, door, window | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
-| `allow` | Room, outline | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
-| Starts with `x-` | File, floor, room | String or number | Information that the author defines. At least one character follows `x-`. |
+| `allow` | Room, outline, door, window | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
+| Starts with `x-` | File, floor, room, door, window | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
@@ -198,10 +198,10 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | ファイル | 文字列 | 建物の名前。 |
 | `unit` | ファイル | 文字列 | 1 の長さ。`"1m"` のように、0 より大きい数のすぐ後ろに `mm`、`cm`、`m`、`in`、`ft` のどれかを書く。省くと、大きさの比率だけを表す。 |
 | `level` | 階 | 数 | 階の上下の順序。「[階](#階)」で説明する。 |
-| `alt` | 部屋 | 文字列 | 地図を見られない人に向けた説明。 |
+| `alt` | 部屋、扉、窓 | 文字列 | 地図を見られない人に向けた説明。 |
 | `alias` | 部屋 | 1 つ以上の文字列。`,` で区切る | 検索用の別名。 |
-| `allow` | 部屋、階の輪郭 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
-| `x-` で始まるキー | ファイル、階、部屋 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
+| `allow` | 部屋、階の輪郭、扉、窓 | 1 つ以上の文字列。`,` で区切る | 意図したものとして止める警告のコード。「[警告を止める](#警告を止める)」で説明する。 |
+| `x-` で始まるキー | ファイル、階、部屋、扉、窓 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
@@ -461,6 +461,53 @@ floor 1 {
 :::
 
 :::kiritan{locale=en}
+## Doors and windows
+
+```text
+floor 1 {
+  outline at 0,0 12x8
+  row at 0,0 each 3x4 .guest-room {
+    [101..104] { door at 1,4 }
+  }
+  [Lounge] at 8,4 4x4 .hall {
+    door at 0,2 to 0,3 .wide { alt: "Opens by itself" }
+    window at 1,4 to 3,4
+  }
+  door at 0,6 .entrance
+}
+```
+
+```text
+door at X,Y to X,Y .KIND { ... }
+window at X,Y to X,Y .KIND { ... }
+```
+
+A `door` is a place in a wall where people can go through, with or without a door in it. A `window` is one where they can only look through. Both are written in the block of a floor or a room.
+
+- The parts are always in this order. Only `at` is required.
+- `at` is the position of the door or window. With `to`, it extends from the first position to the second in a straight line. Both count from the same place, like the position of a room in that block. They are different.
+- A door or window can have several different kinds, like a room. Its block contains only properties.
+- A door or window has no name, ID, `turn`, or shape.
+
+### What a door connects
+
+A door connects the places on its two sides. The file does not name them, because they follow from the positions. The same rules say what is on the sides of a window.
+
+There are three sorts of places: a room that is not a point, the part of the floor that is in no room, and the outside. A place inside several rooms, one in the block of the other, belongs to the innermost one.
+
+Positions on slanted and round walls are rounded, so a door does not have to be exactly on the wall. Each room is compared with a small square around the middle of the door. The sides of the square are horizontal and vertical. They are 2% as long as the shorter side of the smallest rectangle around the whole shape of that room, including every `add`, with horizontal and vertical sides. A part of the square only counts if it is more than 0.1% of the square.
+
+1. A room is on a side of the door if a part of its square is inside the room, but not inside any of the rooms directly in its block.
+2. If there are two such rooms or more, the door connects them.
+3. If there is one, and a part of its square is not inside it, the door connects this room with the floor around it. If the floor has outlines and no such part is inside any of them, it connects the room with the outside instead.
+4. If there is none, the door can be on the edge of the floor. The square then belongs to the smallest rectangle around all outlines. If a part of it is inside an outline and another part is not inside any, the door connects the floor with the outside.
+5. In all other cases, the door is not on a wall and connects nothing.
+
+- The outside only exists on a floor with an outline.
+- Everything on a floor that is in no room counts as one place, even if it consists of separate parts. A corridor that has to be told apart from others is written as a room.
+
+Close to the limits of 2% and 0.1%, programs can disagree, because they may calculate arcs in different ways.
+
 ## Runs of rooms
 
 ```text
@@ -492,6 +539,53 @@ A room in a run is written as `[NAME] #ID SIZE .KIND { ... }`:
 The rooms of a run belong to the floor or room whose block contains the run, in the order of the file. The run itself is not part of the result.
 :::
 :::kiritan{locale=ja}
+## 扉と窓
+
+```text
+floor 1 {
+  outline at 0,0 12x8
+  row at 0,0 each 3x4 .guest-room {
+    [101..104] { door at 1,4 }
+  }
+  [Lounge] at 8,4 4x4 .hall {
+    door at 0,2 to 0,3 .wide { alt: "Opens by itself" }
+    window at 1,4 to 3,4
+  }
+  door at 0,6 .entrance
+}
+```
+
+```text
+door at X,Y to X,Y .種類 { ... }
+window at X,Y to X,Y .種類 { ... }
+```
+
+`door` は、壁のうち人が通れるところです。扉が付いていなくてもかまいません。`window` は、通れずに向こうが見えるだけのところです。どちらも、階か部屋のブロックに書きます。
+
+- 要素は、いつもこの順に書きます。必須なのは `at` だけです。
+- `at` は扉や窓の位置です。`to` を書くと、1 つ目の位置から 2 つ目の位置までまっすぐに広がります。どちらの位置も、同じブロックに書いた部屋の位置と同じところから数えます。2 つの位置は違うものにします。
+- 部屋と同じように、違う種類をいくつも付けられます。ブロックには情報だけを書けます。
+- 名前、ID、`turn`、形は付けられません。
+
+### 扉がつなぐ場所
+
+扉は、その両側にある場所をつなぎます。どこをつなぐかは位置から決まるので、ファイルには書きません。窓の両側に何があるかも、同じ決まりで決まります。
+
+場所には、点ではない部屋、階のうちどの部屋でもないところ、階の外の 3 種類があります。部屋の中に部屋があるところは、いちばん内側の部屋に属します。
+
+斜めの壁や丸い壁の上の位置は丸めて書くことになるので、扉は壁からわずかにずれていてもかまいません。部屋ごとに、扉の真ん中を中心とする小さな正方形と比べます。正方形の辺は水平と垂直です。辺の長さは、`add` も含めた部屋の形全体を水平と垂直の辺でちょうど囲む長方形の、短いほうの辺の 2% です。正方形の一部は、正方形の面積の 0.1% を超えるときだけ数えます。
+
+1. 正方形の一部が、部屋の内側にあり、その部屋のブロックに直接書いたどの部屋の内側でもないとき、その部屋は扉に面しています。
+2. 面している部屋が 2 つ以上あれば、扉はそれらをつなぎます。
+3. 1 つだけで、正方形の一部がその部屋の外にあれば、扉はその部屋と、まわりの階をつなぎます。階に輪郭があり、部屋の外にある部分がどの輪郭の内側にもなければ、代わりに階の外とつなぎます。
+4. 1 つもなければ、扉は階の縁にあるかもしれません。このときの正方形の大きさは、すべての輪郭をちょうど囲む長方形から決めます。輪郭の内側にある部分と、どの輪郭の内側でもない部分の両方があれば、扉は階とその外をつなぎます。
+5. どれにも当てはまらなければ、扉は壁の上になく、何もつなぎません。
+
+- 階の外という場所があるのは、輪郭のある階だけです。
+- 階のうちどの部屋でもないところは、離れていくつかに分かれていても、1 つの場所とみなします。ほかと区別したい廊下は、部屋として書きます。
+
+円弧の計算方法はプログラムによって違ってもよいので、2% と 0.1% の境目の近くでは結果が分かれることがあります。
+
 ## 部屋の並び
 
 ```text
@@ -636,6 +730,8 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `cut-misses` | A `cut` has nothing in common with the shape and the `add` statements of its room or outline. | The `cut` |
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
+| `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
+| `door-unclear` | A door connects more than two places. | The door |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
 - An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
@@ -657,9 +753,9 @@ floor 1 {
 }
 ```
 
-`allow` in the block of a room or an outline gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the room or outline itself or for an `add` or a `cut` in its block.
+`allow` in the block of a room, an outline, a door, or a window gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
 
-- Rooms in the block of the room are not included. Each of them can have its own `allow`.
+- Rooms, doors, and windows in the block of the room are not included. Each of them can have its own `allow`.
 - For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
 - Each string is written like a word. Anything else is an error.
 - A code that a program does not know is not an error and has no effect, because other checkers can have their own codes.
@@ -700,6 +796,8 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 | `cut-misses` | `cut` が、部屋や階の輪郭自身の形にも `add` にも重なっていない。 | `cut` |
 | `add-apart` | `add` が、同じ部屋や階の輪郭のほかの部分に接していない。 | `add` |
 | `sides-cross` | 多角形の辺どうしが交わり、2 重に囲まれた場所か、逆向きに囲まれた場所ができている。 | 多角形のある文 |
+| `wall-missing` | 扉や窓が壁の上にない。部屋のブロックに書いた扉や窓では、その部屋にも、その中の部屋にも面していない。 | 扉か窓 |
+| `door-unclear` | 扉が 3 つ以上の場所をつないでいる。 | 扉 |
 
 - 壁を共有するだけの部屋は、重なっているとはみなしません。並びの中の部屋は、並びを書いたブロックの部屋として扱います。
 - 面積が 0.1% を超えるときだけ警告します。比べる相手は、小さいほうの部屋、中の部屋、`cut`、多角形の辺が囲む全体です。円弧の計算方法はプログラムによって違ってもよいので、この境目の近くでは結果が分かれることがあります。
@@ -721,9 +819,9 @@ floor 1 {
 }
 ```
 
-わざとそうしているときは、部屋か階の輪郭のブロックに `allow` を書き、警告のコードを並べます。検査ツールは、その部屋や輪郭自身と、ブロックの中の `add` と `cut` について、書かれたコードの警告を出してはなりません (MUST NOT)。
+わざとそうしているときは、部屋、階の輪郭、扉、窓のブロックに `allow` を書き、警告のコードを並べます。検査ツールは、そのブロックを付けた文自身と、ブロックの中の `add` と `cut` について、書かれたコードの警告を出してはなりません (MUST NOT)。
 
-- 部屋のブロックの中にある部屋の警告は止まりません。それぞれの部屋に `allow` を書けます。
+- 部屋のブロックの中にある部屋、扉、窓の警告は止まりません。それぞれに `allow` を書けます。
 - `rooms-overlap` は、重なっている 2 つの部屋のどちらかに `allow` があれば止まります。その部屋がほかの部屋とも重なっているときは、その警告も止まります。
 - それぞれの文字列は、単語の書き方に従います。従わないものはエラーです。
 - プログラムが知らないコードはエラーにならず、何も起こりません。ほかの検査ツールには独自のコードがあるかもしれないためです。
@@ -807,13 +905,17 @@ In a result, a key that is missing means that the file does not say anything abo
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
 | `rooms` | Floor, room | The rooms, in the order of the file |
+| `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room | The name. It is `""` for a room without a name |
-| `id`, `kinds`, `alt`, `alias` | Room | A string, a list, a string, and a list |
-| `allow` | Room, outline | A list of codes, in the order of the file |
-| `at` | Room | The position, counted from the origin of the floor |
+| `id`, `alias` | Room | A string and a list |
+| `kinds`, `alt` | Room, door, window | A list and a string |
+| `allow` | Room, outline, door, window | A list of codes, in the order of the file |
+| `at` | Room, door, window | The position, counted from the origin of the floor |
+| `to` | Door, window | The second position, counted in the same way |
+| `between` | Door, window | The [places on its sides](#what-a-door-connects), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
-| `custom` | File, floor, room | The keys that start with `x-`, and their values |
+| `custom` | File, floor, room, door, window | The keys that start with `x-`, and their values |
 
 A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
 
@@ -866,13 +968,17 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `label`、`level`、`name` | 階 | 記号、`level`、あれば名前。`level` は、記号から決まるときも必ずある |
 | `outlines` | 階 | 階の輪郭。ファイルに書かれた順。それぞれ `parts` と `cuts` を持ち、`allow` を持つこともある |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
+| `doors`、`windows` | 階、部屋 | そのブロックに書いた扉と窓。ファイルに書かれた順 |
 | `name` | 部屋 | 名前。名前のない部屋では `""` |
-| `id`、`kinds`、`alt`、`alias` | 部屋 | 順に、文字列、並び、文字列、並び |
-| `allow` | 部屋、階の輪郭 | コードの並び。ファイルに書かれた順 |
-| `at` | 部屋 | 位置。階の原点から数える |
+| `id`、`alias` | 部屋 | 順に、文字列、並び |
+| `kinds`、`alt` | 部屋、扉、窓 | 順に、並び、文字列 |
+| `allow` | 部屋、階の輪郭、扉、窓 | コードの並び。ファイルに書かれた順 |
+| `at` | 部屋、扉、窓 | 位置。階の原点から数える |
+| `to` | 扉、窓 | 2 つ目の位置。数え方は同じ |
+| `between` | 扉、窓 | [両側にある場所](#扉がつなぐ場所)。先に、部屋をファイルに書かれた順に並べる。部屋は `{ "room": [2, 0] }` のように表す。これは、階の 3 つ目の部屋の、ブロックの中の 1 つ目の部屋を指す (0 から数える)。残りは `"floor"`、`"outside"` の順に並べる |
 | `parts` | 部屋、階の輪郭 | 自身の形と、それぞれの `add` の経路。ファイルに書かれた順。点には `parts` がない |
 | `cuts` | 部屋、階の輪郭 | それぞれの `cut` の経路。ファイルに書かれた順 |
-| `custom` | ファイル、階、部屋 | `x-` で始まるキーとその値 |
+| `custom` | ファイル、階、部屋、扉、窓 | `x-` で始まるキーとその値 |
 
 経路は、点から始まる並びです。2 つ目からは、次の辺の終わりを表します。直線なら点、円弧ならオブジェクトです。位置は、すべての `turn` を当てはめたあとのもので、階の原点から数えます。
 
@@ -904,14 +1010,16 @@ gap        = *(WSP / [comment] newline)
 comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
-statement  = property / floor / outline / room / piece / run / ring
-           / run-room / skip
+statement  = property / floor / outline / room / piece / opening / run
+           / ring / run-room / skip
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
 piece      = (%s"add" / %s"cut") 1*WSP place 1*WSP shape
 room       = name [1*WSP "#" word] 1*WSP place [1*WSP shape]
              *(1*WSP "." word) [*WSP block]
+opening    = (%s"door" / %s"window") 1*WSP %s"at" 1*WSP point
+             [1*WSP %s"to" 1*WSP point] *(1*WSP "." word) [*WSP block]
 run        = (%s"row" / %s"column") 1*WSP %s"at" 1*WSP point
              [1*WSP %s"each" 1*WSP size] *(1*WSP "." word) [*WSP block]
 ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent

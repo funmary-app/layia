@@ -1,0 +1,9 @@
+format: 0
+floor 1 {
+  // A door can be up to 0.1 away from this wall, because the shorter side is 10.
+  [Hall] at 0,0 20x10
+  door at 20.09,5
+  door at 19.91,5
+  door at 20.11,5 { allow: "wall-missing" }
+  door at 19.89,5 { allow: "wall-missing" }
+}

@@ -1,0 +1,17 @@
+format: 0
+floor 1 {
+  outline at 0,0 20x20
+  [Hall] at 4,4 10x8 {
+    door at 14,6     // counts from the floor
+    window at 5,4
+    [Kiosk] at 0,0 2x2
+    door at 2,1      // on the wall of the kiosk
+  }
+  [Office] at 14,4 4x8 {
+    door at 10,2     // on no wall of the office
+    door at 0,2
+  }
+  door at 2,2
+  window at 20,30
+  window at 4,8
+}
