@@ -55,6 +55,8 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `wasm/` | The README of the `@layia/wasm` package |
+| `extensions/vscode/` | The extension for Visual Studio Code. It uses the code in `npm/` |
+| `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
 | `assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
@@ -72,6 +74,8 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `wasm/` | `@layia/wasm` パッケージの README |
+| `extensions/vscode/` | Visual Studio Code の拡張機能。`npm/` のコードを使う |
+| `autoload/`、`doc/`、`ftdetect/`、`ftplugin/`、`indent/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
 | `tests/` | 形式の適合テスト |
 | `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
@@ -83,8 +87,8 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build both npm packages: `layia` in `dist/`, and `@layia/wasm` in `dist-wasm/` |
-| `pnpm run package:check` | Check that both npm packages would contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run build` | Build both npm packages and the extension: `layia` in `dist/`, `@layia/wasm` in `dist-wasm/`, and the extension for Visual Studio Code in `dist-vscode/` |
+| `pnpm run package:check` | Check that both npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
@@ -110,8 +114,8 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | 2 つの npm パッケージを作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に出力する |
-| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run build` | 2 つの npm パッケージと拡張機能を作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に、Visual Studio Code の拡張機能は `dist-vscode/` に出力する |
+| `pnpm run package:check` | 2 つの npm パッケージと拡張機能に必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
@@ -196,22 +200,26 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release with `layia.wasm` and `THIRD-PARTY-LICENSES.txt` attached. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
+
+The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Prereleases of the extension are skipped, because neither registry accepts a version such as `1.0.0-rc.0`.
 
 The version commit and the tag are pushed by a GitHub App, which is the only one that may push to `main` without a pull request. The workflow reads its client ID from the variable `RELEASE_APP_CLIENT_ID` and its private key from the secret `RELEASE_APP_PRIVATE_KEY`.
 
-To resume after the tag was pushed, dispatch the workflow with the latest tag as an explicit version, including the prerelease number if there is one. The workflow uses the tagged commit, skips a package whose version is already on npm, and leaves an existing GitHub Release in place. By default, npm uses `latest` for stable releases and the prerelease identifier for prereleases. Pass `dist_tag` to override the npm dist-tag when needed.
+To resume after the tag was pushed, dispatch the workflow with the latest tag as an explicit version, including the prerelease number if there is one. The workflow uses the tagged commit, skips every package and registry that already has this version, and leaves an existing GitHub Release in place. By default, npm uses `latest` for stable releases and the prerelease identifier for prereleases. Pass `dist_tag` to override the npm dist-tag when needed.
 :::
 :::kiritan{locale=ja}
 ## リリース (メンテナー向け)
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作ります。GitHub Release には `layia.wasm` と `THIRD-PARTY-LICENSES.txt` を添付します。どちらのバージョンも `package.json` のものです。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
+
+拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は公開しません。
 
 バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 
-タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、そのバージョンを npm に公開済みのパッケージは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
+タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、そのバージョンを公開済みのパッケージと公開先は飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
 :::
 
 :::kiritan{locale=en}
