@@ -1,0 +1,253 @@
+:::kiritan{locale=en}
+# LAYIA RFC 0002: Goals and scope
+:::
+:::kiritan{locale=ja}
+# LAYIA RFC 0002: 目標と範囲
+:::
+
+::kiritan{switcher}
+
+:::kiritan{locale=en}
+- Status: Draft
+- Created: 2026-12-28
+- Format version: none
+- Discussion: https://github.com/funmary-app/layia/pull/1
+- Supersedes: none
+- Superseded by: none
+:::
+:::kiritan{locale=ja}
+- 状態: Draft
+- 作成日: 2026-12-28
+- 対象の形式のバージョン: なし
+- 議論: https://github.com/funmary-app/layia/pull/1
+- 置き換える RFC: なし
+- 置き換えられた RFC: なし
+:::
+
+:::kiritan{locale=en}
+## Summary
+
+LAYIA (Layout Annotation for Yards, Interiors and Areas) is a plain-text format for building guide maps: the kind of map that shows visitors which floor a room is on and what is next to it. This document sets the goals that later RFCs are judged against, and draws the line between what the format covers and what it leaves to other tools. It does not define any syntax.
+:::
+:::kiritan{locale=ja}
+## 概要
+
+LAYIA (Layout Annotation for Yards, Interiors and Areas) は、建物の案内図を書くためのテキスト形式です。案内図とは、部屋が何階にあり、隣に何があるかを来訪者に示す地図のことです。この文書では、あとの RFC を評価する基準になる目標を定め、形式が扱うものと、ほかのツールに任せるものを分けます。文法は定めません。
+:::
+
+:::kiritan{locale=en}
+## Motivation
+
+LAYIA started from the campus map in [Funmary](https://github.com/funmary-app/funmary), an unofficial app for students of Future University Hakodate. That map is written as coordinates in TypeScript source code. Only a programmer working on the app can edit it, no other tool can read it, and a reviewer cannot tell from a line of numbers which room has moved.
+
+Other buildings have the same problem. A guide map is usually kept as an image or a drawing file. When a room is renamed, someone has to find the original file and the program that opens it, and the change cannot be reviewed as text.
+
+A guide map needs much less than an architectural drawing. It needs floors, rooms, names, and rough shapes. A format limited to those can be small enough to write in a text editor.
+:::
+:::kiritan{locale=ja}
+## 動機
+
+LAYIA は、公立はこだて未来大学の学生向けの非公式アプリ [Funmary](https://github.com/funmary-app/funmary) の学内マップから始まりました。このマップは、TypeScript のソースコードに座標で書かれています。編集できるのはアプリを開発するプログラマーだけで、ほかのツールでは読めません。レビューする人が数字の行を見ても、どの部屋が動いたのかは分かりません。
+
+ほかの建物にも同じ問題があります。案内図は、画像や作図ソフトのファイルで管理されることがほとんどです。部屋の名前が変わると、元のファイルとそれを開けるソフトを探すことになり、変更をテキストとしてレビューすることもできません。
+
+案内図に必要な情報は、建築の図面よりずっと少なく、階、部屋、名前、おおまかな形で足ります。それだけに絞った形式なら、テキストエディターで書けるほど小さくできます。
+:::
+
+:::kiritan{locale=en}
+## Goals
+
+1. **Small diffs.** A small change to a building is a small change to the file. Renaming a room changes one line.
+2. **Little effort to write.** People and AI models can both write it without calculating the corners of every room or repeating the same information.
+3. **Readable as text.** A reader can tell which rooms a floor has and how they are arranged without drawing the map. The text does not have to look like the map.
+4. **Any building.** The format works for homes, hotels, museums, schools, and stadiums. It handles round rooms, slanted wings, courtyards, and floors that are not numbered 1, 2, 3. No type of building gets special treatment.
+5. **Room to extend.** Authors can add comments, descriptions for people who cannot see the map, and information of their own.
+6. **One format.** There is one way to write each thing. Mistakes are reported as errors instead of being guessed at, and every parser gives the same result for the same file.
+
+These goals can conflict. A shorthand may make a file shorter and also add a second way to write the same thing. An RFC that favors one goal over another says so and gives the reason.
+
+The second goal is not a claim about how well AI models write LAYIA today. That has to be measured, by giving a model only the specification and a description of a building.
+:::
+:::kiritan{locale=ja}
+## 目標
+
+1. **差分が小さい。** 建物の小さな変更は、ファイルでも小さな変更になります。部屋の名前を変えると、1 行だけが変わります。
+2. **書く手間が少ない。** 人も AI モデルも、すべての部屋の角の座標を計算したり、同じ情報を繰り返したりせずに書けます。
+3. **テキストのまま読める。** 地図を描かなくても、その階にどんな部屋があり、どう並んでいるかが分かります。テキストが地図の形に見える必要はありません。
+4. **どんな建物でも書ける。** 住宅、ホテル、美術館、学校、競技場に使えます。丸い部屋、斜めの棟、中庭、1、2、3 と番号の付いていない階も扱えます。特定の種類の建物を特別扱いしません。
+5. **拡張できる。** コメント、地図を見られない人に向けた説明、書き手が独自に決めた情報を足せます。
+6. **形式は 1 つ。** 同じことを書く方法は 1 つだけです。間違いは推測で補わずにエラーとして知らせ、同じファイルからはどのパーサーでも同じ結果が得られます。
+
+これらの目標は、互いにぶつかることがあります。たとえば省略した書き方を足すと、ファイルは短くなりますが、同じことを書く方法が 2 つになる場合があります。ある目標を別の目標より優先する RFC では、そのことと理由を書きます。
+
+2 つ目の目標は、AI モデルが今の LAYIA をうまく書けるという意味ではありません。それは、仕様と建物の説明だけをモデルに渡して確かめる必要があります。
+:::
+
+:::kiritan{locale=en}
+## Scope
+:::
+:::kiritan{locale=ja}
+## 範囲
+:::
+
+:::kiritan{locale=en}
+### What LAYIA describes
+
+- One building, its floors, and the order of the floors from bottom to top
+- Rooms and other areas: their names, kinds, shapes, and approximate positions
+- Outdoor areas that belong to the building, such as courtyards and yards
+- Points without an area, such as entrances
+- Things that continue across floors, such as stairs, elevators, and open halls
+- Extra information about any of these, such as other names to search for
+
+Positions and sizes may be approximate. A file can use a real unit such as meters, or only proportions.
+:::
+:::kiritan{locale=ja}
+### LAYIA で書くもの
+
+- 1 つの建物と、その階、下から上への階の順序
+- 部屋などの区画の名前、種類、形、おおよその位置
+- 中庭や庭のような、建物に付属する屋外の区画
+- 入口のような、広さのない点
+- 階段、エレベーター、吹き抜けのような、複数の階にまたがるもの
+- 検索用の別名のような、上のそれぞれに付ける情報
+
+位置と大きさは、おおよそのものでかまいません。メートルのような実際の単位を使うことも、比率だけで書くこともできます。
+:::
+
+:::kiritan{locale=en}
+### What later versions may add
+
+The first version leaves these out. It should not prevent a later RFC from adding them.
+
+- Doors, windows, and which rooms connect to each other
+- Routes from one place to another
+- Links between separate buildings
+- Walls that follow free-form curves
+- The height of ramps and sloped floors
+:::
+:::kiritan{locale=ja}
+### あとのバージョンで足す可能性があるもの
+
+最初のバージョンには入れません。ただし、あとの RFC で足せなくなるような決め方はしません。
+
+- 扉、窓、どの部屋どうしがつながっているか
+- ある場所から別の場所への経路
+- 別の建物とのつながり
+- 自由曲線の壁
+- スロープや傾いた床の高さ
+:::
+
+:::kiritan{locale=en}
+### What LAYIA does not do
+
+- **Design or construction drawings.** Wall thickness, structure, materials, and the exact dimensions needed to build something are out of scope.
+- **Geographic data.** LAYIA uses the building's own coordinates, not latitude and longitude.
+- **Appearance.** The format says that a room is a classroom, not that it is blue. Colors, fonts, line widths, and the placement of labels belong to the program that draws the map.
+- **Programming.** There are no variables, conditions, or functions. The format may have shorthand for repetition, such as a run of numbered rooms, but reading a file never means running a program.
+:::
+:::kiritan{locale=ja}
+### LAYIA で扱わないもの
+
+- **設計や施工の図面。** 壁の厚さ、構造、材料、建てるために必要な正確な寸法は対象外です。
+- **地理データ。** LAYIA では、緯度と経度ではなく建物の中だけで使う座標を使います。
+- **見た目。** 形式で表すのは、部屋が教室であることまでです。それを青く塗るかどうかは表しません。色、フォント、線の太さ、文字の位置は、地図を描くプログラムが決めます。
+- **プログラミング。** 変数、条件、関数はありません。番号の続く部屋のような繰り返しを短く書く方法は用意するかもしれませんが、ファイルを読むためにプログラムを実行することはありません。
+:::
+
+:::kiritan{locale=en}
+## Relationship to other formats
+
+LAYIA does not replace any of these.
+
+| Format | What it is for | How LAYIA differs |
+| --- | --- | --- |
+| [IMDF](https://docs.ogc.org/cs/20-094/) | Indoor maps for apps, with orientation and navigation. An OGC Community Standard based on GeoJSON. | IMDF data is geographic and is normally produced with mapping tools. LAYIA is written by hand and does not need to know where the building is on Earth. |
+| [IndoorGML](https://docs.ogc.org/is/19-011r4/19-011r4.html) | An OGC standard for the spatial information that indoor navigation needs, based on XML. | LAYIA describes a map for people to read, not a network for finding routes. |
+| [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) | Tags for mapping the inside of buildings in OpenStreetMap. | The data is part of OpenStreetMap. A LAYIA file stands alone and can be kept next to the project that uses it. |
+| [ArchLang](https://github.com/ChanMeng666/archlang) | A language that compiles text into floor-plan drawings. | See below. |
+
+ArchLang is the closest of these. It is also plain text meant for version control and for AI models, and it also handles round rooms, curved walls, and several floors. The difference is the purpose. ArchLang produces dimensioned drawings, so it works in millimeters and covers walls, doors, windows, furniture, paper sizes, and scripting. LAYIA stops at what a visitor needs, which keeps the format small enough for others to write their own parsers. Floors show this difference as well: ArchLang identifies its levels by integers, with an optional name, while a guide map has to identify them by what is on the signs, such as G, M2, or B1.
+
+If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
+:::
+:::kiritan{locale=ja}
+## ほかの形式との関係
+
+LAYIA は、次の形式のどれも置き換えません。
+
+| 形式 | 目的 | LAYIA との違い |
+| --- | --- | --- |
+| [IMDF](https://docs.ogc.org/cs/20-094/) | 現在地の把握やナビゲーションができるアプリ向けの屋内地図。GeoJSON に基づく OGC Community Standard。 | IMDF は地理データで、ふつうは地図用のツールで作る。LAYIA は手で書き、建物が地球上のどこにあるかを知らなくてよい。 |
+| [IndoorGML](https://docs.ogc.org/is/19-011r4/19-011r4.html) | 屋内ナビゲーションに必要な空間情報のための、XML に基づく OGC の標準。 | LAYIA が表すのは人が読む地図で、経路を探すためのネットワークではない。 |
+| [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) | OpenStreetMap で建物の中を描くためのタグ。 | データは OpenStreetMap の一部になる。LAYIA のファイルは単独で使え、利用するプロジェクトと同じ場所に置ける。 |
+| [ArchLang](https://github.com/ChanMeng666/archlang) | テキストを間取り図に変換する言語。 | 下で説明する。 |
+
+いちばん近いのは ArchLang です。ArchLang も、バージョン管理と AI モデルでの利用を考えたテキスト形式で、丸い部屋、曲がった壁、複数の階を扱えます。違うのは目的です。ArchLang は寸法の入った図面を作るので、ミリメートル単位で書き、壁、扉、窓、家具、用紙の大きさ、スクリプトまで扱います。LAYIA は来訪者に必要な情報だけを扱うので、ほかの人が自分でパーサーを書けるほど形式を小さく保てます。この違いは階の書き方にも表れます。ArchLang では階を整数で区別し、必要なら名前を添えます。案内図では、G、M2、B1 のように、案内板にある表記で階を区別する必要があります。
+
+壁や寸法の入った図面が必要なら、ArchLang か CAD を使ってください。
+:::
+
+:::kiritan{locale=en}
+## Drawbacks
+
+- It is one more format. People who already have IMDF or CAD data gain little from writing LAYIA by hand.
+- Leaving out doors and routes means that the first version cannot answer "how do I get there?".
+- Without geographic coordinates, a LAYIA map cannot be placed on a world map unless something else supplies the location.
+:::
+:::kiritan{locale=ja}
+## 欠点
+
+- 形式がまた 1 つ増えます。すでに IMDF や CAD のデータを持っている人には、LAYIA を手で書く利点はほとんどありません。
+- 扉と経路を入れないので、最初のバージョンでは「そこへどう行くか」に答えられません。
+- 地理座標がないので、位置の情報をほかから補わない限り、LAYIA の地図を世界地図の上に置けません。
+:::
+
+:::kiritan{locale=en}
+## Alternatives
+
+- **Write IMDF by hand.** This would avoid a new format. However, every corner of every room is a pair of geographic coordinates in JSON, which conflicts with the first three goals.
+- **Use a subset of ArchLang.** This would reuse an existing language and its tools. However, files that leave the subset would still be valid ArchLang, so readers would have to support all of it or reject some files. That is the split into variants that LAYIA tries to avoid.
+- **Define a JSON or YAML schema.** Parsers already exist for both. However, most of each file would be keys, brackets, and coordinates, and the names and arrangement of the rooms would be hard to see among them.
+- **Draw the map as a grid of characters.** The text looks like the map, but moving one room changes every line it covers, and adding a column changes every line of the floor. Slanted and round shapes cannot be drawn.
+- **Make a general layout format, not limited to buildings.** Such a format could also describe a campsite or a seating chart. An early draft tried this. Without floors and rooms, the format had no words for the things a building always has, so LAYIA is limited to buildings.
+- **Do nothing.** Each app keeps its map in its own source code.
+:::
+:::kiritan{locale=ja}
+## ほかの案
+
+- **IMDF を手で書く。** 新しい形式は要りません。しかし、すべての部屋のすべての角を JSON の地理座標で書くことになり、最初の 3 つの目標に反します。
+- **ArchLang の一部だけを使う。** すでにある言語とツールを使えます。しかし、決めた範囲を外れたファイルも ArchLang としては正しいので、読む側は、全体に対応するか、一部のファイルを拒否するかを選ぶことになります。これは、LAYIA が避けようとしている変種への分裂そのものです。
+- **JSON や YAML のスキーマを定める。** どちらにもパーサーがあります。しかし、ファイルのほとんどがキー、括弧、座標になり、部屋の名前と並びが見えにくくなります。
+- **文字の升目で地図を描く。** テキストは地図の形に見えますが、部屋を 1 つ動かすと、その部屋がかかる行がすべて変わり、列を足すと、その階の行がすべて変わります。斜めの形や丸い形は書けません。
+- **建物に限らない、配置全般の形式にする。** キャンプ場や座席表も書けます。初期の案で試しましたが、階と部屋をなくすと、どの建物にもあるものを表す言葉が形式からなくなりました。そのため、対象を建物に絞りました。
+- **何もしない。** それぞれのアプリが、自分のソースコードの中に地図を持ち続けます。
+:::
+
+:::kiritan{locale=en}
+## Unresolved questions
+
+- Are the items under "What later versions may add" the right ones to leave out of the first version?
+- Should a file be able to describe an outdoor area with no building, such as a park? This draft says no.
+- Is it right to rule out variables, conditions, and functions permanently, not only in the first version?
+:::
+:::kiritan{locale=ja}
+## 未解決の問題
+
+- 「あとのバージョンで足す可能性があるもの」に挙げたものを、最初のバージョンに入れないことでよいか。
+- 公園のような、建物のない屋外だけの区画も書けるようにするか。この下書きでは、書けないことにしている。
+- 変数、条件、関数を、最初のバージョンだけでなく、この先もずっと入れないことでよいか。
+:::
+
+:::kiritan{locale=en}
+## Future possibilities
+
+- Converting LAYIA to IMDF, given the location and orientation of the building.
+- A list of recommended kinds that matches the IMDF categories where possible, so that conversion loses less.
+:::
+:::kiritan{locale=ja}
+## 今後の可能性
+
+- 建物の位置と向きを与えて、LAYIA を IMDF に変換する。
+- 推奨する種類の一覧を、できるだけ IMDF の分類に合わせる。変換で失われる情報を減らせる。
+:::

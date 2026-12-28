@@ -1,5 +1,7 @@
 # LAYIA RFC 0002: Goals and scope
 
+**English** | [日本語](0002-goals-and-scope.ja.md)
+
 - Status: Draft
 - Created: 2026-12-28
 - Format version: none
