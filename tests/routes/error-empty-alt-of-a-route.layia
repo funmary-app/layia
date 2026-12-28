@@ -1,0 +1,8 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0
+  [B] #b at 1,0
+}
+route [Way] 1#a #b {
+  alt: ""
+}

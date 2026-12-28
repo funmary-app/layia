@@ -102,12 +102,16 @@ floor 3,5..10 [{floor}F] {
 
 This RFC adds the key `level`, the sections "Order of the floors" and "Several floors with the same plan", and the section "Limits" to the [specification](../../spec/en/layia.md).
 
+Labels that differ only in uppercase and lowercase, such as `G` and `g`, are now errors. In the name of a file, `{floor}` would turn both into the same name on Windows and macOS.
+
 It changes the limit of RFC 0005. That RFC counts properties, floors, rooms, and shapes. Now every statement counts, including runs and `skip to`, because a block that is repeated can contain many of those too.
 :::
 :::kiritan{locale=ja}
 ## 仕様
 
 [仕様](../../spec/ja/layia.md)に、`level` のキーと、「階の順序」「同じ間取りの階」「上限」の章を加えます。
+
+`G` と `g` のように、大文字と小文字だけが違う記号は、一緒に使うとエラーになります。`{floor}` をファイルの名前に使うと、Windows と macOS では同じ名前になってしまうためです。
 
 また、RFC 0005 の上限を変えます。RFC 0005 では、情報、階、部屋、形だけを数えます。繰り返されるブロックには並びや `skip to` もたくさん書けるので、これからはすべての文を数えます。
 :::

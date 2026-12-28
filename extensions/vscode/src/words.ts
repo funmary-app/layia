@@ -42,6 +42,7 @@ export const warningCodes = {
   'cut-misses': 'A cut removes nothing',
   'add-apart': 'An add does not touch the rest of its room or outline',
   'sides-cross': 'The sides of a polygon cross each other',
+  'shape-empty': 'The sides of a polygon surround nothing, or cuts remove a whole room or outline',
   'wall-missing': 'A door or a window is not on a wall',
   'door-unclear': 'It is unclear what a door connects, or in which direction',
   'route-broken': 'There is no way from one stop of a route to the next',

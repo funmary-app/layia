@@ -65,7 +65,7 @@ fn read_file_with_comments(
     is Some({ key: "format", .. } as format) else {
     reject(first.line, "start the file with format: 0")
   }
-  if format.number() != 0.0 {
+  if !(format.value is [Word("0")]) {
     reject(first.line, "write format: 0")
   }
   if first.block is Some(_) {

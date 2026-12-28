@@ -34,11 +34,11 @@ fn Translations::read(
       "write a language tag after \{self.text}-, such as \{self.text}-en, \{self.text}-ja, or \{self.text}-zh-hant",
     )
   }
-  let text = property.text()
-  if text.trim_by(is_blank).is_empty() {
-    reject(line, "\{key} cannot be empty")
-  }
-  self.found.push({ language: language.to_owned(), text, line, })
+  self.found.push({
+    language: language.to_owned(),
+    text: property.filled_text(),
+    line,
+  })
   true
 }
 

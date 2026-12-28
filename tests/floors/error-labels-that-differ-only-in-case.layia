@@ -1,0 +1,4 @@
+format: 0
+floor G { level: 0 }
+floor 1
+floor g { level: 2 }

@@ -11,6 +11,8 @@ pub(all) enum WarningCode {
   AddApart
   /// The sides of a polygon cross each other.
   SidesCross
+  /// The sides of a polygon surround nothing, or `cut` statements remove a whole room or outline.
+  ShapeEmpty
   /// A door or a window is not on a wall.
   WallMissing
   /// It is unclear what a door connects, or in which direction.
@@ -59,7 +61,14 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
     checker.enter_file(floor.file)
     in_file(floor.file, () => {
       for outline in floor.outlines {
-        ignore(checker.check_area(outline.parts, outline.cuts, outline.allow))
+        ignore(
+          checker.check_area(
+            outline.parts,
+            outline.cuts,
+            outline.allow,
+            outline.parts[0].line,
+          ),
+        )
       }
       checker.check_openings(floor.doors, floor.windows, [])
       checker.check_rooms(floor.rooms, None, [])
@@ -115,6 +124,7 @@ pub fn WarningCode::name(self : WarningCode) -> String {
     CutMisses => "cut-misses"
     AddApart => "add-apart"
     SidesCross => "sides-cross"
+    ShapeEmpty => "shape-empty"
     WallMissing => "wall-missing"
     DoorUnclear => "door-unclear"
     RouteBroken => "route-broken"
@@ -122,26 +132,39 @@ pub fn WarningCode::name(self : WarningCode) -> String {
 }
 
 ///|
-/// Checks the shapes of one room or outline, and returns the region that they form and whether it is a single path that does not cross itself.
+/// Checks the shapes of one room or outline on this line, and returns the region that they form and its area.
 fn Checker::check_area(
   self : Checker,
   parts : Array[Path],
   cuts : Array[Path],
   allow : Array[String],
-) -> (Region, Bool) raise LayiaError {
+  line : Int32,
+) -> (Region, Double) raise LayiaError {
   let mut is_simple = parts.length() == 1 && cuts.is_empty()
   let flatten = (path : Path) => {
     self.effort.line = path.line
     let shape = self.effort.measure(path)
     let is_ellipse = path.sides is [{ arc: Some(_), .. }, { arc: Some(_), .. }]
-    if !is_ellipse && self.effort.crosses_itself(shape) {
-      is_simple = false
-      self.warn(
-        allow,
-        path.line,
-        SidesCross,
-        "the sides of this shape cross each other",
-      )
+    if !is_ellipse {
+      let { inside, once, total, } = self.effort.surrounded_areas(shape)
+      if is_noticeable(total - once, total) {
+        is_simple = false
+        self.warn(
+          allow,
+          path.line,
+          SidesCross,
+          "the sides of this shape cross each other",
+        )
+      }
+      if !is_noticeable(inside, total) ||
+        inside <= shape.bounds.rounding_error() {
+        self.warn(
+          allow,
+          path.line,
+          ShapeEmpty,
+          "the sides of this shape surround nothing",
+        )
+      }
     }
     shape
   }
@@ -176,7 +199,14 @@ fn Checker::check_area(
       )
     }
   }
-  (region, is_simple)
+  if is_simple {
+    return (region, region.parts[0].area)
+  }
+  let area = self.effort.shared_area([region])
+  if !cuts.is_empty() && !is_noticeable(area, self.effort.shared_area([whole])) {
+    self.warn(allow, line, ShapeEmpty, "nothing is left of this after its cuts")
+  }
+  (region, area)
 }
 
 ///|
@@ -201,12 +231,12 @@ fn Checker::check_rooms(
       }
       continue
     }
-    let (region, is_simple) = self.check_area(room.parts, room.cuts, room.allow)
-    let area = if is_simple {
-      region.parts[0].area
-    } else {
-      self.effort.shared_area([region])
-    }
+    let (region, area) = self.check_area(
+      room.parts,
+      room.cuts,
+      room.allow,
+      room.line,
+    )
     let current = { room, region, area, }
     checked.push(current)
     if outer is Some(outer) {

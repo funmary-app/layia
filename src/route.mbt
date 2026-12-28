@@ -21,8 +21,13 @@ fn Scope::read_route(
   while elements.take(written_stop) is Some((label, id)) {
     let floor = match (label, stops) {
       (Some(label), _) =>
-        match numbers.get(label) {
-          Some(floor) => floor
+        match numbers.get(label.to_lower()) {
+          Some(floor) if floors[floor].label == label => floor
+          Some(floor) =>
+            reject(
+              line,
+              "there is no floor \{label}; write \{floors[floor].label}",
+            )
           None => reject(line, "there is no floor \{label}")
         }
       (None, [.., { floor, .. }]) => floor
@@ -53,7 +58,7 @@ fn Scope::read_route(
     "route",
     property => {
       match property.key {
-        "alt" => alt = Some(property.text())
+        "alt" => alt = Some(property.filled_text())
         "allow" => allow = property.warning_codes()
         _ => return names.read(property) || alts.read(property)
       }

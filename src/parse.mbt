@@ -25,7 +25,7 @@ pub fn parse(
     match property.key {
       // The file cannot be read without it, so it has already been checked.
       "format" => ()
-      "building" => name = Some(property.text())
+      "building" => name = Some(property.filled_text())
       "language" => language = Some(property.language())
       "unit" => unit = Some(property.length())
       _ => return names.read(property)
@@ -235,7 +235,7 @@ fn Scope::read_contents_of_room(
     "room",
     property => {
       match property.key {
-        "alt" => alt = Some(property.text())
+        "alt" => alt = Some(property.filled_text())
         "alias" => alias_ = property.texts()
         "allow" => allow = property.warning_codes()
         "pass" => pass = property.pass_of_room()

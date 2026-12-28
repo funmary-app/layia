@@ -56,6 +56,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 - The parts of a room are always in the order `[NAME] #ID at X,Y WIDTHxHEIGHT .KIND`. Later RFCs add parts to this order without changing it.
 - Every mistake is an error with a line number. This includes keys that the specification does not define. Keys that start with `x-` are free for authors to use.
 - In names and strings, `{` is reserved for placeholders. In names, `..` is reserved for ranges. RFCs 0005 and 0006 define them. Until then, both are errors unless they are written with `\`.
+- Characters that cannot be seen and that programs treat in different ways are errors, such as control characters and the line separator U+2028. The number of a line is then the same in every editor.
 - Numbers have at most 9 digits before the decimal point and 6 after it, and blocks are at most 64 deep. With fixed limits, a file that one parser accepts is not too large or too deep for another.
 
 ### Test cases

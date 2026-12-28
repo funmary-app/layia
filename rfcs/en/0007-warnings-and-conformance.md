@@ -11,7 +11,7 @@
 
 ## Summary
 
-This RFC defines five warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification. The key `allow` marks a warning as intended.
+This RFC defines six warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification. The key `allow` marks a warning as intended.
 
 ## Motivation
 

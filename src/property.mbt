@@ -23,6 +23,23 @@ fn Property::text(self : Property) -> String raise LayiaError {
 }
 
 ///|
+fn Property::filled_text(self : Property) -> String raise LayiaError {
+  let text = self.text()
+  self.reject_empty(text)
+  text
+}
+
+///|
+fn Property::reject_empty(
+  self : Property,
+  text : String,
+) -> Unit raise LayiaError {
+  if text.trim_by(is_blank).is_empty() {
+    reject(self.line, "\{self.key} cannot be empty")
+  }
+}
+
+///|
 fn Property::texts(self : Property) -> Array[String] raise LayiaError {
   let texts = []
   let seen = Map([])
@@ -35,6 +52,7 @@ fn Property::texts(self : Property) -> Array[String] raise LayiaError {
       )
     }
     let text = self.scope.resolve_text(written, self.line)
+    self.reject_empty(text)
     if !is_new(seen, text) {
       reject(self.line, "\"\{text}\" appears twice in \{self.key}")
     }

@@ -27,12 +27,12 @@
 :::kiritan{locale=en}
 ## Summary
 
-This RFC defines five warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification. The key `allow` marks a warning as intended.
+This RFC defines six warnings for files that are valid but probably contain a mistake, such as two rooms that overlap. It also says what a parser, a checker, and a formatter have to do to conform to the specification. The key `allow` marks a warning as intended.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-2 つの部屋が重なっているような、書き方は正しくても間違いの疑いが強いファイルのために、5 種類の警告を定めます。また、パーサー、検査ツール、整形ツールがこの仕様に適合するための条件も定めます。わざとそうしているところでは、`allow` というキーで警告を止められます。
+2 つの部屋が重なっているような、書き方は正しくても間違いの疑いが強いファイルのために、6 種類の警告を定めます。また、パーサー、検査ツール、整形ツールがこの仕様に適合するための条件も定めます。わざとそうしているところでは、`allow` というキーで警告を止められます。
 :::
 
 :::kiritan{locale=en}

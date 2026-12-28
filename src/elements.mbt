@@ -76,6 +76,12 @@ fn Elements::take_kinds(self : Elements) -> Array[String] raise LayiaError {
     if !is_new(seen, kind) {
       reject(self.line, ".\{kind} appears twice")
     }
+    if kind is ("layia" | [.. "layia-", ..]) {
+      reject(
+        self.line,
+        ".\{kind} cannot be used, because drawings have classes that start with layia",
+      )
+    }
     kinds.push(kind)
   }
   kinds

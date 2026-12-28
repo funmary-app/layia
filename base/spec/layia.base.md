@@ -51,18 +51,20 @@ floor B1 [Basement] { [Archive] at 0,0 16x8 .storage }
 ## Files
 
 - The file name ends with `.layia`.
-- A file is encoded in UTF-8. A byte order mark at the start is ignored.
+- A file is encoded in UTF-8. A byte order mark at the start is ignored. Bytes that are not valid UTF-8 are an error on the line of the first one.
 - A line ends with LF or CRLF.
-- Control characters other than tab, LF, and the CR of a CRLF are errors. These are U+0000 to U+001F and U+007F.
+- Control characters other than tab, LF, and the CR of a CRLF are errors. These are U+0000 to U+001F and U+007F to U+009F.
+- U+2028, U+2029, U+FFFE, U+FFFF, and a U+FEFF that is not at the start of the file are errors too. Some editors start a new line at the first two, and the others cannot be seen.
 - One file describes one building. The contents of its floors can be in [files of their own](#one-file-for-each-floor).
 :::
 :::kiritan{locale=ja}
 ## ファイル
 
 - ファイル名は `.layia` で終わります。
-- ファイルの文字コードは UTF-8 です。先頭の BOM は無視します。
+- ファイルの文字コードは UTF-8 です。先頭の BOM は無視します。UTF-8 として正しくないバイトがあれば、その最初の行のエラーです。
 - 行の終わりは LF か CRLF です。
-- タブ、LF、CRLF の CR を除く制御文字 (U+0000〜U+001F と U+007F) はエラーです。
+- タブ、LF、CRLF の CR を除く制御文字 (U+0000〜U+001F と U+007F〜U+009F) はエラーです。
+- U+2028、U+2029、U+FFFE、U+FFFF と、ファイルの先頭にない U+FEFF もエラーです。初めの 2 つは、エディターによっては改行として扱われます。残りは目に見えません。
 - 1 つのファイルに 1 つの建物を書きます。階の中身は、[階ごとのファイル](#階ごとのファイル)に分けられます。
 :::
 
@@ -144,6 +146,8 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
 
+Programs can calculate with 64-bit floating-point numbers (IEEE 754). `-0` means the same as `0`.
+
 Names, strings, and words are case-sensitive and are compared character by character, without Unicode normalization.
 :::
 :::kiritan{locale=ja}
@@ -165,6 +169,8 @@ Names, strings, and words are case-sensitive and are compared character by chara
 
 `//`、`;`、`}` は、名前や文字列の中でも `\` なしで書けます。
 
+計算には、64 ビットの浮動小数点数 (IEEE 754) を使ってかまいません。`-0` は `0` と同じ意味です。
+
 名前、文字列、単語では大文字と小文字を区別します。Unicode の正規化はせずに、文字ごとに比べます。
 :::
 
@@ -175,7 +181,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | Key | Where | Value | Meaning |
 | --- | --- | --- | --- |
-| `format` | File | `0` | The format version. Required, and the first statement of the file. |
+| `format` | File | `0` | The format version, as digits only. Required, and the first statement of the file. |
 | `building` | File | String | The name of the building. |
 | `language` | File | String | The language of the names and descriptions, such as `"en"`. See [Languages](#languages). |
 | `building-LANGUAGE` | File | String | The name of the building in another language. |
@@ -191,6 +197,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
+- `building`, `alt`, `alias`, and translations cannot be empty or contain only spaces and tabs.
 - The same key twice in one file header or one block is an error.
 - The same string twice in one `alias` or one `allow` is an error. The strings are compared after every `\` and [`{floor}`](#several-floors-with-the-same-plan) is replaced.
 - [Extensions](#extensions) explains the keys that start with `x-`, and [Versions](#versions) explains `format`.
@@ -202,7 +209,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 
 | キー | 場所 | 値 | 意味 |
 | --- | --- | --- | --- |
-| `format` | ファイル | `0` | 形式のバージョン。必須で、ファイルの最初の文にする。 |
+| `format` | ファイル | `0` | 形式のバージョン。数字だけで書く。必須で、ファイルの最初の文にする。 |
 | `building` | ファイル | 文字列 | 建物の名前。 |
 | `language` | ファイル | 文字列 | 名前や説明の言語。`"ja"` のように書く。「[言語](#言語)」で説明する。 |
 | `building-言語` | ファイル | 文字列 | ほかの言語での建物の名前。 |
@@ -218,6 +225,7 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `x-` で始まるキー | ファイル、階、部屋、扉、窓、経路 | 文字列か数 | 書き手が独自に決めた情報。`x-` の後ろに 1 文字以上が要る。 |
 
 - 表にないキーはエラーです。表にない場所に書いたキーもエラーです。
+- `building`、`alt`、`alias` と翻訳には、空の文字列や、空白とタブだけの文字列は書けません。
 - ファイルの冒頭や 1 つのブロックに、同じキーを 2 回書くとエラーです。
 - 1 つの `alias` や `allow` に、同じ文字列を 2 回書くとエラーです。`\` と [`{floor}`](#同じ間取りの階) を置き換えたあとの文字列で比べます。
 - `x-` で始まるキーは「[拡張](#拡張)」で、`format` は「[バージョン](#バージョン)」で説明します。
@@ -233,7 +241,7 @@ floor M2 [Mezzanine] { level: 1.5 }
 ```
 
 - The label is what the building uses to tell its floors apart, such as `1`, `B1`, `M2`, or `G`. It consists of ASCII letters, digits, and `-`.
-- Two floors in one file cannot have the same label.
+- Two floors in one file cannot have the same label, or labels that differ only in uppercase and lowercase, such as `G` and `g`. On many computers, the names of their files would be the same. Everywhere else, the label is written exactly as in the `floor` statement.
 - The name is what the map shows. Without a name, the map shows the label. An empty name is an error.
 - Floors are written in the file, not inside other floors or rooms. A file can have no floors.
 - All floors have the same origin. A place with the same X and Y on two floors is at the same spot of the building.
@@ -277,7 +285,7 @@ floor M2 [Mezzanine] { level: 1.5 }
 ```
 
 - 記号は、`1`、`B1`、`M2`、`G` のように、その建物で階を区別するためのものです。ASCII の英字、数字、`-` を使います。
-- 1 つのファイルの中で、同じ記号の階は 1 つだけです。
+- 1 つのファイルの中で、同じ記号の階は 1 つだけです。`G` と `g` のように、大文字と小文字だけが違う記号も、一緒には使えません。階ごとのファイルの名前が、多くのコンピューターで同じになってしまうためです。ほかの場所では、`floor` の文に書いたとおりの記号を書きます。
 - 名前は地図に表示するものです。名前がなければ、記号を表示します。空の名前はエラーです。
 - 階はファイルに直接書きます。ほかの階や部屋の中には書けません。階のないファイルもエラーにはなりません。
 - 原点はどの階も同じです。違う階でも、X と Y が同じなら、建物の同じ場所を表します。
@@ -361,7 +369,7 @@ The parts are always in this order. Another order is an error, and the message S
 - Rooms are written in the block of a floor or of another room, either one by one or in a [run](#runs-of-rooms). The block of a point can only contain properties.
 - X and Y count from the origin of the floor. In the block of a room, they count from the position of that room. If the room is turned, everything in its block turns with it.
 - The same ID cannot be used twice on one floor, including the rooms inside other rooms. The same ID on several floors stands for one thing that continues across them, such as a staircase.
-- Any word can be a kind. An unknown kind is not an error.
+- Any word can be a kind. An unknown kind is not an error. The exceptions are `layia` and words that start with `layia-`, which are the [classes of a drawing](#what-the-css-applies-to).
 :::
 :::kiritan{locale=ja}
 ### 階ごとのファイル
@@ -412,7 +420,7 @@ door at 8,4
 - 部屋は、階かほかの部屋のブロックに、1 つずつ書くか、[並び](#部屋の並び)にして書きます。点のブロックには、情報だけを書けます。
 - X と Y は階の原点から数えます。部屋のブロックの中では、その部屋の位置から数えます。部屋を回すと、ブロックの中身も一緒に回ります。
 - 1 つの階で同じ ID を 2 回使うことはできません。ほかの部屋の中にある部屋も含めて数えます。違う階で同じ ID を使うと、階段のように、それらの階にまたがる 1 つのものを表します。
-- 種類には、どんな単語でも使えます。知らない種類はエラーになりません。
+- 種類には、どんな単語でも使えます。知らない種類はエラーになりません。ただし、`layia` と、`layia-` で始まる単語は使えません。[図のクラス](#css-が当たるもの)に使います。
 :::
 
 :::kiritan{locale=en}
@@ -760,7 +768,7 @@ row at 0,0 each 3x5 .guest-room {
 
 - In a `row` it is followed by an X, and in a `column` by a Y. Both count like the position of the run itself, not from the start of the run.
 - In a `ring` it is followed by an angle, counted clockwise from the top and at most `360deg`.
-- It cannot go back to a place that the run has already passed.
+- It cannot go back to a place before the start of the run or before the end of the last room.
 - It has no block.
 :::
 :::kiritan{locale=ja}
@@ -770,7 +778,7 @@ row at 0,0 each 3x5 .guest-room {
 
 - `row` では X を、`column` では Y を書きます。どちらも、並びの先頭からではなく、並びの位置と同じ原点から数えます。
 - `ring` では、真上から時計回りに数えた角度を書きます。`360deg` を超える角度は書けません。
-- 並びがすでに通った場所には戻れません。
+- 並びの始まりや、直前の部屋の終わりより前には戻れません。
 - ブロックは付けられません。
 :::
 
@@ -943,7 +951,8 @@ A path is relative to the file that it is written in. It consists of the names o
 
 - The name of the file ends with `.layia`, or with `.css` in a [`style`](#styles), and has at least one character before that.
 - `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
-- A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and names that Windows cannot store.
+- A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and characters that Windows does not allow in names.
+- Uppercase and lowercase letters are written as in the names of the folders and the file. A different case only works on some computers.
 - A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
 
 ## Styles
@@ -968,7 +977,8 @@ A `style` contains CSS for programs that draw the map, or names a file with it. 
 - The text between `{` and `}` is CSS, not Layia. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
 - The `{` is closed by the first `}` that is not escaped with a `\` and is not in a string, a comment, or another pair of braces of the CSS.
 - A string or a comment in the CSS that is not closed is an error, and a string can only continue on the next line after a `\`. A parser does not look for other mistakes in the CSS.
-- A file can have several `style` statements. They count as one style sheet, in the order of the file.
+- An address in `url()` that contains a quotation mark, a brace, or `/*` is written in quotation marks. Without them, these characters mean the same as everywhere else in the CSS.
+- A file can have several `style` statements. Each of them is a style sheet of its own, like several `<style>` elements of a web page. They apply in the order of the file, so a later one can replace what an earlier one says.
 - A parser does not need the CSS files. A `style` with a file that does not exist is not an error, but a program that draws the map SHOULD report it.
 
 ### What the CSS applies to
@@ -1144,7 +1154,8 @@ floor 2 {
 
 - ファイルの名前は、`.layia` で終わります。[`style`](#スタイル) では `.css` で終わります。どちらも、その前に 1 文字以上が要ります。
 - `..` は 1 つ上のフォルダーを表します。`"../../main.layia"` のように、先頭にだけ書けます。`.` はフォルダーとして書けません。
-- 空の部分は作れないので、`/` で始まるパスは書けません。タブと、`\`、`:`、`?`、`#`、`%`、`*`、`<`、`>`、`|`、`"` も使えません。フォルダー名の末尾に、空白と `.` は書けません。そのため、Web サイトのアドレスやドライブの名前、Windows で保存できない名前は書けません。
+- 空の部分は作れないので、`/` で始まるパスは書けません。タブと、`\`、`:`、`?`、`#`、`%`、`*`、`<`、`>`、`|`、`"` も使えません。フォルダー名の末尾に、空白と `.` は書けません。そのため、Web サイトのアドレス、ドライブの名前、Windows の名前に使えない文字は書けません。
+- 大文字と小文字は、フォルダーやファイルの実際の名前のとおりに書きます。違っていても読めるのは、一部のコンピューターだけです。
 - ファイルを開くプログラムは、利用者が選んだフォルダーの外へ出るパスをたどるべきではありません (SHOULD NOT)。
 
 ## スタイル
@@ -1169,7 +1180,8 @@ floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
 - `{` と `}` の間は、Layia ではなく CSS です。コメントは `/* ... */` と書き、`;` と `//` の意味も CSS と同じです。`from` と波括弧は、どちらか一方だけを書きます。
 - `{` を閉じるのは、`\` でエスケープされていない `}` のうち、CSS の文字列、コメント、別の波括弧の組のどれにも入っていない最初のものです。
 - 閉じていない文字列とコメントはエラーです。文字列を次の行に続けられるのは、`\` の後ろだけです。CSS のほかの間違いは、パーサーは調べません。
-- `style` はいくつでも書けます。ファイルに書いた順につないだ、1 つのスタイルシートとして扱います。
+- `url()` のアドレスに引用符、波括弧、`/*` が入るときは、アドレスを引用符で囲みます。囲まなければ、これらの文字は CSS のほかの場所と同じ意味になります。
+- `style` はいくつでも書けます。Web ページにいくつも書いた `<style>` と同じように、それぞれを別のスタイルシートとして、ファイルに書いた順に使います。後ろの `style` で、前の `style` の指定を上書きできます。
 - パーサーに CSS ファイルは要りません。存在しないファイルを指していても、エラーにはなりません。ただし、地図を描くプログラムは知らせるべきです (SHOULD)。
 
 ### CSS が当たるもの
@@ -1238,12 +1250,13 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `cut-misses` | A `cut` has nothing in common with the shape and the `add` statements of its room or outline. | The `cut` |
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
+| `shape-empty` | A polygon has no inside, because its sides go back the same way. Or the `cut` statements of a room or an outline leave nothing of it. | The statement with the polygon, or the room or outline |
 | `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
 | `door-unclear` | A door connects more than two places, or its `pass` is `"in"` or `"out"` and gives no direction. This is so if the room whose block it is in is not on a side of the door. In the block of a floor, it is so if the outside is not on a side of it. | The door |
 | `route-broken` | There is no way from one stop of a `route` to the next. | The `route` |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
-- An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
+- An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, everything that the sides of the polygon surround, or the shape before the `cut` statements. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
 - For `add-apart`, a part stands for the smallest rectangle around it with horizontal and vertical sides. Two parts touch if their rectangles have at least one point in common.
 - A point does not overlap anything. It is outside a room if it is outside the smallest rectangle around the whole shape of that room, including every `add`, with horizontal and vertical sides.
 - Being outside the outline of a floor causes no warning.
@@ -1307,12 +1320,13 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 | `cut-misses` | `cut` が、部屋や階の輪郭自身の形にも `add` にも重なっていない。 | `cut` |
 | `add-apart` | `add` が、同じ部屋や階の輪郭のほかの部分に接していない。 | `add` |
 | `sides-cross` | 多角形の辺どうしが交わり、2 重に囲まれた場所か、逆向きに囲まれた場所ができている。 | 多角形のある文 |
+| `shape-empty` | 多角形の辺が同じところを戻っていて、内側がない。または、部屋や階の輪郭が `cut` ですべて切り取られている。 | 多角形のある文。または、部屋か階の輪郭 |
 | `wall-missing` | 扉や窓が壁の上にない。部屋のブロックに書いた扉や窓では、その部屋にも、その中の部屋にも面していない。 | 扉か窓 |
 | `door-unclear` | 扉が 3 つ以上の場所をつないでいる。または、`pass` が `"in"` か `"out"` なのに向きが決まらない。部屋のブロックに書いた扉ではその部屋が、階のブロックに書いた扉では階の外が、扉に面していないときである。 | 扉 |
 | `route-broken` | `route` の立ち寄り先から次の立ち寄り先まで、通り道がない。 | `route` |
 
 - 壁を共有するだけの部屋は、重なっているとはみなしません。並びの中の部屋は、並びを書いたブロックの部屋として扱います。
-- 面積が 0.1% を超えるときだけ警告します。比べる相手は、小さいほうの部屋、中の部屋、`cut`、多角形の辺が囲む全体です。円弧の計算方法はプログラムによって違ってもよいので、この境目の近くでは結果が分かれることがあります。
+- 面積は、0.1% を超えるときだけ、あるものとして扱います。比べる相手は、小さいほうの部屋、中の部屋、`cut`、多角形の辺が囲む全体、`cut` で切り取る前の形です。円弧の計算方法はプログラムによって違ってもよいので、この境目の近くでは結果が分かれることがあります。
 - `add-apart` では、それぞれの部分を、水平と垂直の辺でちょうど囲む長方形に置き換えて調べます。長方形どうしに共通の点が 1 つでもあれば、接しているとみなします。
 - 点は、何とも重なりません。`add` も含めた部屋の形全体を、水平と垂直の辺でちょうど囲む長方形の外にあるときに、はみ出しているとみなします。
 - 階の輪郭からはみ出しても、警告はしません。
@@ -1608,5 +1622,6 @@ lower      = %x61-7A
 labels     = label [".." label] *("," label [".." label])
 label      = 1*(ALPHA / DIGIT / "-")
 number     = ["-"] ("0" / %x31-39 *8DIGIT) ["." 1*6DIGIT]
-non-ascii  = %x80-D7FF / %xE000-10FFFF
+non-ascii  = %xA0-2027 / %x202A-D7FF / %xE000-FEFE / %xFF00-FFFD
+           / %x10000-10FFFF
 ```

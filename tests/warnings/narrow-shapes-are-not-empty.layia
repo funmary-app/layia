@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [A] at 0,0 900x0.01
+  [B] at 0,9 turn 45deg 0.000001x4
+  [C] at 0,20 shape 0,0 900,0 0,0.01
+}

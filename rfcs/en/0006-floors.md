@@ -45,6 +45,8 @@ floor 3,5..10 [{floor}F] {
 
 This RFC adds the key `level`, the sections "Order of the floors" and "Several floors with the same plan", and the section "Limits" to the [specification](../../spec/en/layia.md).
 
+Labels that differ only in uppercase and lowercase, such as `G` and `g`, are now errors. In the name of a file, `{floor}` would turn both into the same name on Windows and macOS.
+
 It changes the limit of RFC 0005. That RFC counts properties, floors, rooms, and shapes. Now every statement counts, including runs and `skip to`, because a block that is repeated can contain many of those too.
 
 ### Test cases

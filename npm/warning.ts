@@ -9,6 +9,8 @@ export type WarningCode =
   | 'add-apart'
   /** The sides of a polygon cross each other. */
   | 'sides-cross'
+  /** The sides of a polygon surround nothing, or `cut` statements remove a whole room or outline. */
+  | 'shape-empty'
   /** A door or a window is not on a wall. */
   | 'wall-missing'
   /** It is unclear what a door connects, or in which direction. */

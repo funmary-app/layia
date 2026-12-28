@@ -1,0 +1,14 @@
+format: 0
+floor 1 {
+  outline at 0,0 9x9 {
+    cut at 0,0 9x9
+  }
+  [A] at 0,0 4x4 {
+    add at 4,0 4x4
+    cut at 0,0 4x4
+    cut at 3,0 5x9
+  }
+  [B] at 0,20 4x4 {
+    cut at 0,0 4x3.99
+  }
+}

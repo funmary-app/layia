@@ -51,6 +51,27 @@ const success = { output: '', errors: '', hasProblem: false }
 /** Keeps a byte order mark, because `format` removes it. A replaced character would be lost when the file is written. */
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
 
+/** Raises an error with the number of the first line that is not valid UTF-8. */
+const decode = (path: string, bytes: Uint8Array) => {
+  try {
+    return decoder.decode(bytes)
+  } catch (cause) {
+    let line = 1
+    let start = 0
+    for (;;) {
+      const end = bytes.indexOf(0x0a, start)
+      try {
+        decoder.decode(bytes.subarray(start, end < 0 ? bytes.length : end))
+      } catch {
+        throw new FileError(`${path}:${line}: error: this line is not valid UTF-8`, { cause })
+      }
+      if (end < 0) throw cause
+      start = end + 1
+      line += 1
+    }
+  }
+}
+
 const attempt = <T>(path: string, access: () => T) => {
   try {
     return access()
@@ -80,7 +101,10 @@ const parseOptions = <T extends ParseArgsOptionsConfig>(args: string[], options:
 
 const createCommands = (readStandardInput: () => Uint8Array) => {
   const read = (path: string) =>
-    attempt(path, () => decoder.decode(path === '-' ? readStandardInput() : readFileSync(path)))
+    decode(
+      path,
+      attempt(path, () => (path === '-' ? readStandardInput() : readFileSync(path))),
+    )
 
   const readPart = (path: string, file: string) => {
     const part = join(dirname(path), file)

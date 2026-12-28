@@ -1,0 +1,4 @@
+format: 0
+floor 1 {
+  [A￿B] at 0,0
+}
