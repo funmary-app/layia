@@ -22,7 +22,8 @@ describe('scan', () => {
       }
     })
     expect(compared.length).toBeGreaterThan(5)
-  })
+    // Windows can take several seconds to read all tests for the first time after a clone.
+  }, 30_000)
 
   it('reads CSS that is not closed yet up to the end', () => {
     expect(cssOf('style {\n  .hall { fill:')).toEqual(['\n  .hall { fill:'])
