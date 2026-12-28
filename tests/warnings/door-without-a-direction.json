@@ -1,0 +1,7 @@
+{
+  "warnings": [
+    { "line": 7, "code": "door-unclear" },
+    { "line": 12, "code": "door-unclear" },
+    { "line": 14, "code": "door-unclear" }
+  ]
+}

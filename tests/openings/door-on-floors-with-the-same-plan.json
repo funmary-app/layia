@@ -10,11 +10,7 @@
             "at": [0, 0],
             "parts": [[[0, 0], [2, 0], [2, 2], [0, 2]]],
             "doors": [
-              {
-                "at": [2, 1],
-                "alt": "Lift on floor 1",
-                "between": [{ "room": [0] }, "floor"]
-              }
+              { "at": [2, 1], "alt": "Lift on floor 1", "between": [{ "room": [0] }, "floor"] }
             ]
           }
         ]
@@ -28,11 +24,7 @@
             "at": [0, 0],
             "parts": [[[0, 0], [2, 0], [2, 2], [0, 2]]],
             "doors": [
-              {
-                "at": [2, 1],
-                "alt": "Lift on floor 2",
-                "between": [{ "room": [0] }, "floor"]
-              }
+              { "at": [2, 1], "alt": "Lift on floor 2", "between": [{ "room": [0] }, "floor"] }
             ]
           }
         ]

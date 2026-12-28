@@ -40,11 +40,11 @@ floor B1 [Basement] {
 
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, or `row`.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, `row`, or `route`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
-- A floor, a room, an outline, a door, a window, or a run can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
+- A floor, a room, an outline, a door, a window, a run, or a route can have a block, which is a list of statements between `{` and `}`. The `{` is on the same line as the statement it belongs to. The block can be on one line or span several.
 - An empty block means the same as no block.
 - Blocks can be nested up to 64 deep. The block of a floor counts as the first.
 - In the file and in every block, properties come before all other statements.
@@ -97,10 +97,11 @@ A property is a key, a `:`, and a value. The key is a word. Numbers are written 
 | `building` | File | String | The name of the building. |
 | `unit` | File | String | The length of 1, as a number greater than 0 followed by `mm`, `cm`, `m`, `in`, or `ft`, such as `"1m"`. Without it, the file only gives proportions. |
 | `level` | Floor | Number | The place of the floor in the vertical order. See [Floors](#floors). |
-| `alt` | Room, door, window | String | A description for people who cannot see the map. |
+| `alt` | Room, door, window, route | String | A description for people who cannot see the map. |
 | `alias` | Room | One or more strings, separated by `,` | Other names to search for. |
-| `allow` | Room, outline, door, window | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
-| Starts with `x-` | File, floor, room, door, window | String or number | Information that the author defines. At least one character follows `x-`. |
+| `allow` | Room, outline, door, window, route | One or more strings, separated by `,` | The codes of warnings that are intended. See [Intended warnings](#intended-warnings). |
+| `pass` | Room, door | `"none"`, `"up"`, `"down"`, `"in"`, or `"out"` | Where people cannot go. See [Where people cannot go](#where-people-cannot-go). |
+| Starts with `x-` | File, floor, room, door, window, route | String or number | Information that the author defines. At least one character follows `x-`. |
 
 - Any other key is an error, and so is a key in a place that the table does not list.
 - The same key twice in one file header or one block is an error.
@@ -334,6 +335,71 @@ In a run, `[101..108]` stands for the eight names `[101]` to `[108]`. In the lab
 - If a number has extra zeros at the start, as in `[E01..E12]`, both ends need the same number of digits, and every number in the range gets that many.
 - There is no space next to the `..`.
 
+## Routes
+
+```text
+floor 1 {
+  [Lobby] #lobby at 0,0 8x6 {
+    door at 8,3
+  }
+  [Escalator] #escalator at 8,0 2x6 { pass: "up" }
+}
+floor 2 {
+  [Escalator] #escalator at 8,0 2x6 { door at 0,3 }
+  [Room A] #room-a at 0,0 8x6
+}
+
+route [Highlights] 1#lobby 2#escalator #room-a .tour { alt: "Takes about 40 minutes" }
+```
+
+Which ways lead from one place to another follows from the rooms, the doors, and `pass`. A program can find a way by itself, for example from the entrance to a room that a visitor is looking for. With `route`, the author can also recommend one, such as the order in which to see an exhibition.
+
+### Ways through the building
+
+A way goes from place to place. The places are the ones in [What a door connects](#what-a-door-connects), and also points. A way can go
+
+- through a door, between the places that it connects;
+- between a room that no door is on a side of and the place around it, which is the room or the floor whose block it is written in;
+- between a point and each place that it is in or next to;
+- between two rooms or points with the same ID on different floors, if no floor between these two has the same ID. If two floors have the same level, the one that comes first in the file counts as the lower one.
+
+A way that comes to a point from a place on the same floor cannot go on to another place on that floor.
+
+The place that a point is in or next to is found in the same way as [the sides of a door](#what-a-door-connects), with two differences. If its square is completely inside one room, it is in that room. If no room is on a side of it and it is not on the edge of the floor, it is in the floor, or outside if the floor has outlines and it is inside none of them.
+
+This specification does not say which way is the best one.
+
+### Where people cannot go
+
+`pass` in the block of a door or a room says that a way cannot go everywhere it otherwise could.
+
+| Value | Where | Meaning |
+| --- | --- | --- |
+| `"none"` | Door | No way goes through the door. |
+| `"in"` | Door | A way only goes through the door into the room whose block it is in. In the block of a floor, it only goes from the outside to other places. |
+| `"out"` | Door | The same in the other direction. |
+| `"none"` | Room | A way can start or end in the room, but not go through it. |
+| `"up"` | Room | From this room and to it, a way that changes floors can only go up, as on an escalator. |
+| `"down"` | Room | The same in the other direction. |
+
+- Any other value is an error, and so is a value in a place that the table does not list.
+- A door with `pass: "none"` still counts as a door of its room, so the room is not open to the place around it.
+- An open space above a hall can have the same ID as the hall and `pass: "none"`. Then no way leads through the air to the floor above.
+
+### Recommended routes
+
+```text
+route [NAME] FLOOR#ID FLOOR#ID ... .KIND { ... }
+```
+
+A `route` is written in the file, not inside a floor. It can come before the floors that it mentions.
+
+- The parts are always in this order. The name and at least two stops are required. An empty name is an error, but several routes can have the same name.
+- A stop is the label of a floor, `#`, and the ID of a room or a point on that floor, without spaces. Without the label, as in `#cafe`, the stop is on the same floor as the one before it. The first stop needs a label.
+- A stop that does not exist is an error. The same stop twice in a row is an error too, but a route can come back to a stop later.
+- A route can have several different kinds. Its block contains only properties.
+- A route does not say how to get from one stop to the next. That follows from the [ways through the building](#ways-through-the-building).
+
 ## Limits
 
 A file can contain 100,000 statements, counted as if every room of a run and every floor had its own statement with its own block. A file with more is an error on the line where the number is exceeded.
@@ -366,7 +432,8 @@ A warning is about something that is valid but probably a mistake. It has one of
 | `add-apart` | An `add` touches no other part of its room or outline. | The `add` |
 | `sides-cross` | The sides of a polygon cross, so that they surround some place more than once or in both directions. | The statement with the polygon |
 | `wall-missing` | A door or a window is not on a wall. In the block of a room, none of the places on its sides is that room or a room inside it. | The door or window |
-| `door-unclear` | A door connects more than two places. | The door |
+| `door-unclear` | A door connects more than two places, or its `pass` is `"in"` or `"out"` and gives no direction. This is so if the room whose block it is in is not on a side of the door. In the block of a floor, it is so if the outside is not on a side of it. | The door |
+| `route-broken` | There is no way from one stop of a `route` to the next. | The `route` |
 
 - Rooms that only share a wall do not overlap. The rooms of a run count as rooms of the block that contains the run.
 - An area only counts if it is more than 0.1% of the smaller room, the inner room, the `cut`, or everything that the sides of the polygon surround. Close to this limit, programs can disagree, because they may calculate arcs in different ways.
@@ -388,7 +455,7 @@ floor 1 {
 }
 ```
 
-`allow` in the block of a room, an outline, a door, or a window gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
+`allow` in the block of a room, an outline, a door, a window, or a route gives the codes of warnings that are intended. A checker MUST NOT report these warnings for the statement with the block itself or for an `add` or a `cut` in the block.
 
 - Rooms, doors, and windows in the block of the room are not included. Each of them can have its own `allow`.
 - For `rooms-overlap`, it is enough if one of the two rooms has the `allow`. If the room also overlaps others, those overlaps are allowed too.
@@ -456,18 +523,21 @@ In a result, a key that is missing means that the file does not say anything abo
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `outlines` | Floor | The outlines, in the order of the file. Each has `parts` and `cuts`, and can have `allow` |
+| `routes` | File | The routes, in the order of the file |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
-| `name` | Room | The name. It is `""` for a room without a name |
+| `name` | Room, route | The name. It is `""` for a room without a name |
 | `id`, `alias` | Room | A string and a list |
-| `kinds`, `alt` | Room, door, window | A list and a string |
-| `allow` | Room, outline, door, window | A list of codes, in the order of the file |
+| `kinds`, `alt` | Room, door, window, route | A list and a string |
+| `pass` | Room, door | The value of `pass` |
+| `stops` | Route | The stops. `{ "floor": 1, "room": [2, 0] }` stands for the first room in the block of the third room of the second floor in `floors`, counted from 0 |
+| `allow` | Room, outline, door, window, route | A list of codes, in the order of the file |
 | `at` | Room, door, window | The position, counted from the origin of the floor |
 | `to` | Door, window | The second position, counted in the same way |
-| `between` | Door, window | The [places on its sides](#what-a-door-connects), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
+| `between` | Door, window, point | The [places on its sides](#what-a-door-connects), or the places that a point is [in or next to](#ways-through-the-building), first the rooms in the order of the file. A room is `{ "room": [2, 0] }`, which stands for the first room in the block of the third room of the floor, counted from 0. The rest is `"floor"` and `"outside"`, in this order |
 | `parts` | Room, outline | The paths of its own shape and of each `add`, in the order of the file. A point has no `parts` |
 | `cuts` | Room, outline | The paths of each `cut`, in the order of the file |
-| `custom` | File, floor, room, door, window | The keys that start with `x-`, and their values |
+| `custom` | File, floor, room, door, window, route | The keys that start with `x-`, and their values |
 
 A path is a list that starts with a point. Each item after it is the end of the next side: a point for a straight line, or an object for an arc. Positions count from the origin of the floor, after every `turn`.
 
@@ -492,7 +562,7 @@ comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / run
-           / ring / run-room / skip
+           / ring / run-room / skip / route
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string))
 floor      = %s"floor" 1*WSP labels [1*WSP name] [*WSP block]
 outline    = %s"outline" 1*WSP place 1*WSP shape [*WSP block]
@@ -508,6 +578,8 @@ ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent
              *(1*WSP "." word) [*WSP block]
 run-room   = name *(1*WSP name) [1*WSP "#" word] [1*WSP (size / angle)]
              *(1*WSP "." word) [*WSP block]
+route      = %s"route" 1*WSP name 1*WSP label "#" word
+             1*(1*WSP [label] "#" word) *(1*WSP "." word) [*WSP block]
 skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
 shape      = size / %s"shape" 1*WSP point 2*(1*WSP ["~"] point)

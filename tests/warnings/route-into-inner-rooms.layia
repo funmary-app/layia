@@ -1,0 +1,13 @@
+format: 0
+floor 1 {
+  [Hall] #hall at 0,0 12x8 {
+    [Desk] #desk at 1,1 2x2  // open to the hall
+    [Kiosk] #kiosk at 5,1 2x2 { door at 0,1 }
+    [Safe] #safe at 9,1 3x3 { door at 3,1 }  // only from the yard
+    door at 6,8
+  }
+  [Yard] #yard at 12,0 4x8
+}
+route [1#desk #kiosk] 1#desk #kiosk
+route [1#hall #safe] 1#hall #safe
+route [1#yard #safe] 1#yard #safe

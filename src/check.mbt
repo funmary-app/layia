@@ -13,8 +13,10 @@ pub(all) enum WarningCode {
   SidesCross
   /// A door or a window is not on a wall.
   WallMissing
-  /// A door is where more than two places meet.
+  /// It is unclear what a door connects, or in which direction.
   DoorUnclear
+  /// There is no way from one stop of a route to the next.
+  RouteBroken
 }
 
 ///|
@@ -56,6 +58,7 @@ pub fn check(building : Building) -> Array[Warning] raise LayiaError {
     checker.check_openings(floor.doors, floor.windows, [])
     checker.check_rooms(floor.rooms, None, [])
   }
+  checker.check_routes(building)
   checker.warnings.sort_by((a, b) => a.line.compare(b.line))
   checker.warnings
 }
@@ -91,6 +94,7 @@ pub fn WarningCode::name(self : WarningCode) -> String {
     SidesCross => "sides-cross"
     WallMissing => "wall-missing"
     DoorUnclear => "door-unclear"
+    RouteBroken => "route-broken"
   }
 }
 
@@ -228,6 +232,58 @@ fn Checker::check_openings(
         DoorUnclear,
         "\{door.between.length()} rooms meet here, so it is unclear which ones the door connects",
       )
+    }
+    if door.pass is Some(In | Out) && !door.between.is_empty() {
+      let has_direction = door.between
+        .iter()
+        .any(place => {
+          match place {
+            Room(path) => !outer.is_empty() && path == outer
+            Outside => outer.is_empty()
+            Floor => false
+          }
+        })
+      if !has_direction {
+        let message = if outer.is_empty() {
+          "\"in\" and \"out\" need a door that leads outside, or a door in the block of a room"
+        } else {
+          "\"in\" and \"out\" need a door on the wall of the room whose block it is in"
+        }
+        self.warn(door.allow, door.line, DoorUnclear, message)
+      }
+    }
+  }
+}
+
+///|
+fn Checker::check_routes(
+  self : Checker,
+  building : Building,
+) -> Unit raise LayiaError {
+  guard !building.routes.is_empty() else { return }
+  let ways = Ways::new(building)
+  let show = (stop : Stop) => {
+    let floor = building.floors[stop.floor]
+    let mut room = floor.rooms[stop.room[0]]
+    for index in stop.room[1:] {
+      room = room.rooms[index]
+    }
+    "\{floor.label}#\{room.id.unwrap_or("")}"
+  }
+  for route in building.routes {
+    self.effort.line = route.line
+    for index in 1..<route.stops.length() {
+      let from = route.stops[index - 1]
+      let to = route.stops[index]
+      if !ways.is_reachable(self.effort, from, to) {
+        self.warn(
+          route.allow,
+          route.line,
+          RouteBroken,
+          "there is no way from \{show(from)} to \{show(to)}",
+        )
+        break
+      }
     }
   }
 }

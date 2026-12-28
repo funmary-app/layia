@@ -11,18 +11,8 @@
             "parts": [
               [
                 [4, 0],
-                {
-                  "arc": [4, 4],
-                  "turn": 0,
-                  "clockwise": true,
-                  "to": [4, 8]
-                },
-                {
-                  "arc": [4, 4],
-                  "turn": 0,
-                  "clockwise": true,
-                  "to": [4, 0]
-                }
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [4, 8] },
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [4, 0] }
               ]
             ]
           }

@@ -4,7 +4,9 @@
       {
         "label": "1",
         "level": 1,
-        "rooms": [{ "name": "図書館　１階 📚", "at": [0, 0], "alias": ["としょかん", "café"] }]
+        "rooms": [
+          { "name": "図書館　１階 📚", "at": [0, 0], "alias": ["としょかん", "café"], "between": ["floor"] }
+        ]
       }
     ]
   }

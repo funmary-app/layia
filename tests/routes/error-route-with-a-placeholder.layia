@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  [Hall] #hall at 0,0 4x4
+  [Cafe] #cafe at 4,0 4x4
+}
+route [Tour of {floor}] 1#hall #cafe

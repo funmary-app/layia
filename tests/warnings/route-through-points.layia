@@ -1,0 +1,26 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4
+  [B] #b at 4,0 4x4
+  [C] #c at 0,4 8x4
+  door at 2,4
+  door at 6,8
+  [Lift] #lift at 4,2 .elevator  // on the wall, but not a door
+  door at 8,2 { pass: "none" }
+}
+floor 2 {
+  [Lift] #lift at 4,2 .elevator
+  [D] #d at 0,0 4x4
+}
+floor 3 {
+  [Lift] #lift at 4,2 { pass: "none" }
+  [E] #e at 0,0 4x4
+}
+route [1#a #lift] 1#a #lift
+route [1#lift #b] 1#lift #b
+route [1#a #b] 1#a #b
+route [1#a 2#d] 1#a 2#d
+route [2#d 1#b] 2#d 1#b
+route [1#a 3#lift] 1#a 3#lift
+route [1#a 3#e] 1#a 3#e
+route [3#lift #e] 3#lift #e

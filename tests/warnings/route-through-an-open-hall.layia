@@ -1,0 +1,13 @@
+format: 0
+floor 1 {
+  [Atrium] #atrium at 0,0 8x8
+  [Shop] #shop at 8,0 4x4
+}
+floor 2 {
+  [Atrium] #atrium at 0,0 8x8 { pass: "none" }  // the space above the hall
+  [Gallery] #gallery at 8,0 4x4
+}
+route [1#shop #atrium] 1#shop #atrium
+route [1#shop 2#gallery] 1#shop 2#gallery
+route [2#gallery 1#shop] 2#gallery 1#shop
+route [1#shop 2#atrium] 1#shop 2#atrium

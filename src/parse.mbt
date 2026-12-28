@@ -41,10 +41,26 @@ pub fn parse(source : StringView) -> Building raise LayiaError {
   })
   let labels = Map([])
   let floors = []
+  let written_routes = []
   for statement in others {
-    scope.read_floors(statement, labels, floors)
+    if statement.keyword() == "route" {
+      written_routes.push(statement)
+    } else {
+      scope.read_floors(statement, labels, floors)
+    }
   }
-  { name, unit, floors, custom, }
+  let routes = []
+  if !written_routes.is_empty() {
+    let ids = floors.map(floor => {
+      let ids = Map([])
+      collect_ids(floor.rooms, [], ids)
+      ids
+    })
+    for statement in written_routes {
+      routes.push(scope.read_route(statement, floors, ids))
+    }
+  }
+  { name, unit, floors, routes, custom, }
 }
 
 ///|
@@ -207,6 +223,7 @@ fn Scope::read_contents_of_room(
   let mut alt = None
   let mut alias_ = []
   let mut allow = []
+  let mut pass = None
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "room",
@@ -215,6 +232,7 @@ fn Scope::read_contents_of_room(
         "alt" => alt = Some(property.text())
         "alias" => alias_ = property.texts()
         "allow" => allow = property.warning_codes()
+        "pass" => pass = Some(property.pass([Blocked, Up, Down]))
         _ => return false
       }
       true
@@ -245,7 +263,9 @@ fn Scope::read_contents_of_room(
     alt,
     alias_,
     allow,
+    pass,
     at,
+    between: [],
     parts,
     cuts,
     rooms,

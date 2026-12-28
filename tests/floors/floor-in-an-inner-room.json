@@ -9,7 +9,7 @@
             "name": "Hall",
             "at": [0, 0],
             "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
-            "rooms": [{ "name": "Desk 1", "at": [1, 1] }]
+            "rooms": [{ "name": "Desk 1", "at": [1, 1], "between": [{ "room": [0] }] }]
           }
         ],
         "custom": { "x-sign": "1" }
@@ -22,7 +22,7 @@
             "name": "Hall",
             "at": [0, 0],
             "parts": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
-            "rooms": [{ "name": "Desk 2", "at": [1, 1] }]
+            "rooms": [{ "name": "Desk 2", "at": [1, 1], "between": [{ "room": [0] }] }]
           }
         ],
         "custom": { "x-sign": "2" }

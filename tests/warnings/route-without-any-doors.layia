@@ -1,0 +1,13 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4 {
+    [Desk] #desk at 1,1 2x2 { [Bell] #bell at 1,1 }
+  }
+  [B] #b at 4,0 4x4
+}
+floor 2 {
+  [C] #c at 0,0 4x4
+}
+route [1#a #b] 1#a #b
+route [1#bell #b] 1#bell #b
+route [1#a 2#c] 1#a 2#c

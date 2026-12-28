@@ -8,9 +8,10 @@
         "rooms": [
           {
             "name": "Exit M2-1",
+            "at": [0, 0],
             "alt": "Leaves M2",
             "alias": ["M2M2", "{floor}"],
-            "at": [0, 0],
+            "between": ["floor"],
             "custom": { "x-code": "M2" }
           }
         ]

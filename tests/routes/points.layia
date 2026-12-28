@@ -1,0 +1,13 @@
+format: 0
+floor 1 {
+  outline at 0,0 12x8
+  [Hall] at 0,0 8x8 {
+    [Desk] at 2,2 2x2 { [Bell] at 1,1 }
+    [Sign] at 5,5
+  }
+  [Main entrance] at 0,4
+  [Side entrance] at 12,4
+  [Telephone] at 8,4
+  [Bench] at 10,4
+  [Bus stop] at 14,4
+}

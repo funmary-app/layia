@@ -1,0 +1,11 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4
+  [B] #b at 4,0 4x4
+  [Telephone] #telephone at 4,2  // both rooms reach it, but nobody can climb through
+  door at 2,4
+  door at 6,4 { pass: "none" }
+}
+route [1#a #telephone] 1#a #telephone
+route [1#telephone #b] 1#telephone #b
+route [1#a #b] 1#a #b

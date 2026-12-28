@@ -10,45 +10,21 @@
             "at": [0, 0],
             "parts": [[[0, 0], [3, 0], [3, 4], [0, 4]]],
             "kinds": ["guest-room"],
-            "doors": [
-              {
-                "at": [1, 4],
-                "between": [
-                  { "room": [0] },
-                  { "room": [3] }
-                ]
-              }
-            ]
+            "doors": [{ "at": [1, 4], "between": [{ "room": [0] }, { "room": [3] }] }]
           },
           {
             "name": "102",
             "at": [3, 0],
             "parts": [[[3, 0], [6, 0], [6, 4], [3, 4]]],
             "kinds": ["guest-room"],
-            "doors": [
-              {
-                "at": [4, 4],
-                "between": [
-                  { "room": [1] },
-                  { "room": [3] }
-                ]
-              }
-            ]
+            "doors": [{ "at": [4, 4], "between": [{ "room": [1] }, { "room": [3] }] }]
           },
           {
             "name": "103",
             "at": [6, 0],
             "parts": [[[6, 0], [9, 0], [9, 4], [6, 4]]],
             "kinds": ["guest-room"],
-            "doors": [
-              {
-                "at": [7, 4],
-                "between": [
-                  { "room": [2] },
-                  { "room": [3] }
-                ]
-              }
-            ]
+            "doors": [{ "at": [7, 4], "between": [{ "room": [2] }, { "room": [3] }] }]
           },
           {
             "name": "Corridor",

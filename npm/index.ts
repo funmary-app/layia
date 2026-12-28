@@ -9,7 +9,9 @@ export type {
   Place,
   Point,
   Room,
+  Route,
   Side,
+  Stop,
 } from './building'
 export { check } from './check'
 export { LayiaError } from './error'

@@ -1,0 +1,12 @@
+format: 0
+floor 1 {
+  [A] #a at 0,0 4x4
+  [B] #b at 4,0 4x4
+  [C] #c at 8,0 4x4
+  door at 4,2
+}
+route [1#a #b] 1#a #b
+route [1#b #a] 1#b #a
+route [1#a #c] 1#a #c
+route [1#a #b #a] 1#a #b #a
+route [1#a #c #b #c] 1#a #c #b #c

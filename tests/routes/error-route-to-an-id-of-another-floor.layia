@@ -1,0 +1,4 @@
+format: 0
+floor 1 { [A] #a at 0,0 }
+floor 2 { [B] #b at 0,0 }
+route [Tour] 1#a #b

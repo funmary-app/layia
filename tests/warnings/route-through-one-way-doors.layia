@@ -1,0 +1,19 @@
+format: 0
+floor 1 {
+  outline at 0,0 12x8
+  [Shop] #shop at 0,0 4x4 { door at 4,2 { pass: "out" } }
+  [Bar] #bar at 4,0 4x4 { door at 4,2 { pass: "in" } }
+  [Gym] #gym at 8,0 4x4
+  [Vault] #vault at 0,4 4x4 { door at 0,2; door at 2,0 { pass: "none" } }
+  [Lobby] #lobby at 8,4 4x4
+  door at 12,6 { pass: "out" }  // from the lobby to the street
+  door at 12,2                  // from the gym to the street
+}
+route [1#shop #bar] 1#shop #bar
+route [1#bar #shop] 1#bar #shop
+route [1#gym #bar] 1#gym #bar
+route [1#bar #gym] 1#bar #gym
+route [1#lobby #gym] 1#lobby #gym
+route [1#gym #lobby] 1#gym #lobby
+route [1#shop #vault] 1#shop #vault
+route [1#lobby #vault] 1#lobby #vault

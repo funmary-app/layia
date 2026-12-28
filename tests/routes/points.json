@@ -1,0 +1,32 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "outlines": [{ "parts": [[[0, 0], [12, 0], [12, 8], [0, 8]]] }],
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "parts": [[[0, 0], [8, 0], [8, 8], [0, 8]]],
+            "rooms": [
+              {
+                "name": "Desk",
+                "at": [2, 2],
+                "parts": [[[2, 2], [4, 2], [4, 4], [2, 4]]],
+                "rooms": [{ "name": "Bell", "at": [3, 3], "between": [{ "room": [0, 0] }] }]
+              },
+              { "name": "Sign", "at": [5, 5], "between": [{ "room": [0] }] }
+            ]
+          },
+          { "name": "Main entrance", "at": [0, 4], "between": [{ "room": [0] }, "outside"] },
+          { "name": "Side entrance", "at": [12, 4], "between": ["floor", "outside"] },
+          { "name": "Telephone", "at": [8, 4], "between": [{ "room": [0] }, "floor"] },
+          { "name": "Bench", "at": [10, 4], "between": ["floor"] },
+          { "name": "Bus stop", "at": [14, 4], "between": ["outside"] }
+        ]
+      }
+    ]
+  }
+}
