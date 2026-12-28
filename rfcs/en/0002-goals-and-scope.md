@@ -46,6 +46,7 @@ The second goal is not a claim about how well AI models write LAYIA today. That 
 - Doors and windows, which rooms connect to each other, and routes from one place to another
 - Links to other buildings, such as a bridge between two of them
 - Walls that follow free-form curves, and the height of ramps and sloped floors
+- Names in more than one language
 - Extra information about any of these, such as other names to search for
 
 Positions and sizes may be approximate. A file can use a real unit such as meters, or only proportions.
@@ -59,8 +60,9 @@ The first version of the format covers everything listed above. The core syntax,
 - Links between separate buildings
 - Walls that follow free-form curves
 - The height of ramps and sloped floors
+- Names in more than one language
 
-The first version is not final until all of them are part of it.
+The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
 
 ### What LAYIA does not do
 
@@ -81,7 +83,7 @@ LAYIA does not replace any of these.
 | [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) | Tags for mapping the inside of buildings in OpenStreetMap. | The data is part of OpenStreetMap. A LAYIA file stands alone and can be kept next to the project that uses it. |
 | [ArchLang](https://github.com/ChanMeng666/archlang) | A language that compiles text into floor-plan drawings. | See below. |
 
-ArchLang is the closest of these. It is also plain text meant for version control and for AI models, and it also handles round rooms, curved walls, and several floors. The difference is the purpose. ArchLang produces dimensioned drawings, so it works in millimeters and covers furniture, paper sizes, and scripting. LAYIA stops at what a visitor needs. It shows where a door is and what it connects, not the measurements needed to build it, which keeps the format small enough for others to write their own parsers. Floors show this difference as well: ArchLang identifies its levels by integers, with an optional name, while a guide map has to identify them by what is on the signs, such as G, M2, or B1.
+ArchLang is the closest of these. It is also plain text meant for version control and for AI models, and it also handles round rooms, curved walls, several floors, connections between rooms, and routes. The difference is the purpose. ArchLang produces dimensioned drawings, so it works in millimeters and covers furniture, paper sizes, and scripting. LAYIA stops at what a visitor needs. Both can say which rooms a door connects, but LAYIA leaves out the measurements needed to build the door, which keeps the format small enough for others to write their own parsers. Floors show this difference as well: ArchLang identifies its levels by integers, with an optional name, while a guide map has to identify them by what is on the signs, such as G, M2, or B1.
 
 If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
 
@@ -99,7 +101,7 @@ If you need a drawing with walls and dimensions, use ArchLang or a CAD tool.
 - **List one room per line as plain values: its kind, coordinates, and name.** Changing a room would change one line, and the parser would be simple. However, readers would have to remember what each number stands for, the arrangement of the rooms would not be visible, and authors would have to calculate the coordinates of the corners.
 - **Draw the map as a grid of characters.** The text looks like the map, but moving one room changes every line it covers, and adding a column changes every line of the floor. Slanted and round shapes cannot be drawn.
 - **Make a general layout format, not limited to buildings.** Such a format could also describe a campsite or a seating chart. An early draft tried this. Without floors and rooms, the format had no words for the things a building always has, so LAYIA is limited to buildings.
-- **Leave doors, routes, links between buildings, free-form curves, and slopes for a later version.** The first version would be smaller and finished sooner. However, it could not answer "how do I get there?".
+- **Leave doors, routes, links between buildings, free-form curves, and slopes for a later version.** The first version would be smaller and finished sooner. However, it could not answer "how do I get there?". Free-form curves are included so that buildings with unusual shapes can be described from the start. The maintainer chose to include slopes as well.
 - **Do nothing.** Each app keeps its map in its own source code.
 
 ## Unresolved questions
