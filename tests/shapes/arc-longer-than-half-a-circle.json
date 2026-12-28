@@ -1,0 +1,25 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Keyhole",
+            "at": [10, 10],
+            "parts": [
+              [
+                [7, 14],
+                [7, 19],
+                [13, 19],
+                [13, 14],
+                { "arc": [5, 5], "turn": 0, "clockwise": false, "to": [10, 5] },
+                { "arc": [5, 5], "turn": 0, "clockwise": false, "to": [7, 14] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

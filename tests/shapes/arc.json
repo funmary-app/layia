@@ -1,0 +1,35 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Bay window",
+            "at": [1, 18],
+            "parts": [
+              [
+                [1, 18],
+                [7, 18],
+                { "arc": [2.5625, 2.5625], "turn": 0, "clockwise": true, "to": [7, 23] },
+                [1, 23]
+              ]
+            ]
+          },
+          {
+            "name": "Lecture hall",
+            "at": [0, 0],
+            "parts": [
+              [
+                [3, 0],
+                [7, 0],
+                [10, 8],
+                { "arc": [7.25, 7.25], "turn": 0, "clockwise": true, "to": [0, 8] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

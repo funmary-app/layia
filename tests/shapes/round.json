@@ -1,0 +1,34 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [1, 2],
+            "kinds": ["hall"],
+            "parts": [
+              [
+                [5, 2],
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [5, 10] },
+                { "arc": [4, 4], "turn": 0, "clockwise": true, "to": [5, 2] }
+              ]
+            ]
+          },
+          {
+            "name": "Oval",
+            "at": [-10, 0],
+            "parts": [
+              [
+                [-5, 0],
+                { "arc": [5, 3], "turn": 0, "clockwise": true, "to": [-5, 6] },
+                { "arc": [5, 3], "turn": 0, "clockwise": true, "to": [-5, 0] }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

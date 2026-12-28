@@ -1,0 +1,29 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Wing",
+            "at": [10, 10],
+            "parts": [[[10, 10], [10, 18], [6, 18], [6, 10]]],
+            "rooms": [
+              {
+                "name": "Oval",
+                "at": [10, 12],
+                "parts": [
+                  [
+                    [8, 12],
+                    { "arc": [2, 1], "turn": 180, "clockwise": true, "to": [8, 10] },
+                    { "arc": [2, 1], "turn": 180, "clockwise": true, "to": [8, 12] }
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

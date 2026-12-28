@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  add at 0,0 4x4
+}

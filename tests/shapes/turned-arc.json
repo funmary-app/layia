@@ -1,0 +1,16 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [
+          {
+            "name": "Stage",
+            "at": [0, 0],
+            "parts": [[[0, 0], [0, 8], { "arc": [4, 4], "turn": 90, "clockwise": true, "to": [0, 0] }]]
+          }
+        ]
+      }
+    ]
+  }
+}
