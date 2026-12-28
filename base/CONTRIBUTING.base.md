@@ -53,7 +53,8 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
-| `npm/` | The entry point of the npm package and its types, in TypeScript |
+| `npm/` | The entry point of the `layia` package and its types, in TypeScript |
+| `wasm/` | The README of the `@layia/wasm` package |
 | `tests/` | The conformance tests of the format |
 
 A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
@@ -68,7 +69,8 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
-| `npm/` | TypeScript で書いた、npm パッケージのエントリーポイントと型 |
+| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイントと型 |
+| `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
@@ -79,8 +81,9 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build everything in `dist/`: ESM, CJS, type declarations, and WebAssembly |
-| `pnpm run package:check` | Check that the npm package would contain every file it needs, including the license of the MoonBit standard library |
+| `pnpm run build` | Build both npm packages: `layia` in `dist/`, and `@layia/wasm` in `dist-wasm/` |
+| `pnpm run package:check` | Check that both npm packages would contain every file they need, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
@@ -105,8 +108,9 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | ESM、CJS、型定義、WebAssembly を `dist/` に出力する |
-| `pnpm run package:check` | npm パッケージに必要なファイルがそろうかを確かめる。MoonBit の標準ライブラリのライセンス文も含む |
+| `pnpm run build` | 2 つの npm パッケージを作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に出力する |
+| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうかと、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
@@ -150,7 +154,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 :::kiritan{locale=en}
 ## Documents
 
-The README, this guide, the [specification](./spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
+The READMEs, this guide, the [specification](./spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
 
 Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `base/`. Edit the file in `base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
 
@@ -190,22 +194,22 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes to npm through trusted publishing, then creates the GitHub Release. Configure the trusted publisher on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, then creates the GitHub Release. Both packages get the version from `package.json`. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`.
 
 The version commit and the tag are pushed by a GitHub App, which is the only one that may push to `main` without a pull request. The workflow reads its client ID from the variable `RELEASE_APP_CLIENT_ID` and its private key from the secret `RELEASE_APP_PRIVATE_KEY`.
 
-To resume after the tag was pushed, dispatch the workflow with the latest tag as an explicit version, including the prerelease number if there is one. The workflow uses the tagged commit, skips a version already on npm, and leaves an existing GitHub Release in place. By default, npm uses `latest` for stable releases and the prerelease identifier for prereleases. Pass `dist_tag` to override the npm dist-tag when needed.
+To resume after the tag was pushed, dispatch the workflow with the latest tag as an explicit version, including the prerelease number if there is one. The workflow uses the tagged commit, skips a package whose version is already on npm, and leaves an existing GitHub Release in place. By default, npm uses `latest` for stable releases and the prerelease identifier for prereleases. Pass `dist_tag` to override the npm dist-tag when needed.
 :::
 :::kiritan{locale=ja}
 ## リリース (メンテナー向け)
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で npm に公開し、GitHub Release を作ります。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** で設定します。ワークフローのファイルには `release.yml` を指定してください。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作ります。どちらのバージョンも `package.json` のものです。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
 
 バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 
-タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、npm に公開済みのバージョンは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
+タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、そのバージョンを npm に公開済みのパッケージは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
 :::
 
 :::kiritan{locale=en}

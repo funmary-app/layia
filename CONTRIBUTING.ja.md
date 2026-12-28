@@ -25,7 +25,8 @@ pnpm install
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
-| `npm/` | TypeScript で書いた、npm パッケージのエントリーポイントと型 |
+| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイントと型 |
+| `wasm/` | `@layia/wasm` パッケージの README |
 | `tests/` | 形式の適合テスト |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
@@ -34,8 +35,9 @@ pnpm install
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | ESM、CJS、型定義、WebAssembly を `dist/` に出力する |
-| `pnpm run package:check` | npm パッケージに必要なファイルがそろうかを確かめる。MoonBit の標準ライブラリのライセンス文も含む |
+| `pnpm run build` | 2 つの npm パッケージを作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に出力する |
+| `pnpm run package:check` | 2 つの npm パッケージに必要なファイルがそろうかと、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
@@ -83,11 +85,11 @@ README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で npm に公開し、GitHub Release を作ります。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** で設定します。ワークフローのファイルには `release.yml` を指定してください。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作ります。どちらのバージョンも `package.json` のものです。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定してください。
 
 バージョンのコミットとタグは、GitHub App が push します。PR を通さずに `main` へ push できるのは、この App だけです。App の Client ID は変数 `RELEASE_APP_CLIENT_ID` に、秘密鍵は secret の `RELEASE_APP_PRIVATE_KEY` に置きます。
 
-タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、npm に公開済みのバージョンは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
+タグを push したあとで止まった処理を再開するには、最新のタグのバージョンを指定して、もう一度ワークフローを実行します。プレリリースなら番号まで指定してください。ワークフローはタグの付いたコミットを使い、そのバージョンを npm に公開済みのパッケージは飛ばし、すでにある GitHub Release は変えません。npm の dist-tag は、安定版なら `latest`、プレリリースならその識別子になります。変えたいときは `dist_tag` を指定します。
 
 ## ライセンス
 

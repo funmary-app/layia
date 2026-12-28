@@ -75,35 +75,7 @@ The [specification](./spec/en/layia.md) describes everything that a file can con
 
 ### Other languages
 
-The package also contains the same parser as a WebAssembly module, `dist/layia.wasm` (`layia/layia.wasm` in an import). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
-
-```python
-import json
-from wasmtime import Instance, Module, Store
-
-store = Store()
-layia = Instance(store, Module.from_file(store.engine, "layia.wasm"), []).exports(store)
-
-
-def parse(text):
-    source = text.encode()
-    layia["memory"].write(store, source, layia["source"](store, len(source)))
-    length = layia["parse"](store)
-    start = layia["outcome"](store)
-    return json.loads(layia["memory"].read(store, start, start + length))
-```
-
-| Export | What it does |
-| --- | --- |
-| `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
-| `list_files()` | Lists the files of the floors in the text, and returns the length of the outcome in bytes |
-| `add_file(path_length, length)` | Makes room for one of these files, and returns the address to write its path and then its text to. The next `source` removes all of them |
-| `parse()` | Parses the text, and returns the length of the outcome in bytes |
-| `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
-| `outcome()` | Returns the address of the outcome |
-| `memory` | The memory that both addresses are in |
-
-The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with the same contents as in JavaScript. After `check()`, it is `{ "warnings": [...] }`, and after `list_files()`, `{ "files": ["1.layia"] }`. If there is a mistake, all of them give `{ "error": { "line": 4, "message": "..." } }`, with a `file` if it is in the file of a floor.
+[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, for use from Python and other languages.
 
 ## Requirements
 
@@ -133,4 +105,4 @@ Licensed under either of the following, at your option:
 - [BSD 3-Clause License](./LICENSE-BSD-3-CLAUSE)
 - [Apache License, Version 2.0](./LICENSE-APACHE)
 
-The npm package also contains compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in `dist/THIRD-PARTY-LICENSES.txt` of the package.
+The npm packages also contain compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt).

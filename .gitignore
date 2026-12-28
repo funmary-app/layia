@@ -1,6 +1,7 @@
 .private/
 node_modules/
 dist/
+dist-wasm/
 _build/
 pkg.generated.mbti
 coverage/

@@ -7,6 +7,11 @@ export default {
   sources: [
     { glob: 'base/*.base.md', strategy: 'inline' },
     {
+      glob: 'base/wasm/*.base.md',
+      strategy: 'inline',
+      naming: { template: 'wasm/{base}.{locale}.{ext}' },
+    },
+    {
       glob: 'base/rfcs/*.base.md',
       strategy: 'inline',
       // English also gets its own folder: rfcs/en/ and rfcs/ja/.
