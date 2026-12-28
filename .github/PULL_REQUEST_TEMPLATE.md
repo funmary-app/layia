@@ -31,7 +31,7 @@ closes
 - [ ] Run `pnpm run check` (lint & format)
 - [ ] Run `pnpm run typecheck` (types)
 - [ ] Run `pnpm run test` (functions test)
-- [ ] Run `pnpm run build` (`dist/` and `dist-wasm/`)
-- [ ] Run `pnpm run package:check` after the build (contents of the npm packages)
+- [ ] Run `pnpm run build` (`dist/`, `dist-wasm/`, and `dist-vscode/`)
+- [ ] Run `pnpm run package:check` after the build (contents of the npm packages and the extension)
 - [ ] Run `pnpm run docs:check` (generated documents)
 - [ ] (optional) Run `pnpm run test:coverage` and check nothing new went uncovered

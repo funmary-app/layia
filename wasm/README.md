@@ -1,13 +1,194 @@
-**English** | [日本語](README.ja.md)
-
 # @layia/wasm
 
-The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. In JavaScript and TypeScript, use the [`layia`](https://www.npmjs.com/package/layia) package instead. Both are released together with the same version.
+The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. It finds mistakes, draws maps, and formats files in Go, Python, Rust, and any other language with a WebAssembly runtime.
 
-The package has one file to load, `layia.wasm`. If you do not use npm, download it from a [release on GitHub](https://github.com/funmary-app/layia/releases). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
+The module is one file, `layia.wasm`, and imports nothing. Download it from a [release on GitHub](https://github.com/funmary-app/layia/releases), or install it with npm:
+
+```sh
+npm install @layia/wasm
+```
+
+In JavaScript and TypeScript, the [`layia`](https://www.npmjs.com/package/layia) package is easier to use. Both packages are released together with the same version, and give the same results.
+
+## Go
+
+This program draws a map of each floor of `museum.layia`, and reads the files that the map refers to. It uses [wazero](https://wazero.io), which needs no C compiler. Put `layia.wasm` next to it, and run `go get github.com/tetratelabs/wazero`.
+
+```go
+package main
+
+import (
+	"cmp"
+	"context"
+	_ "embed"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/tetratelabs/wazero"
+	"github.com/tetratelabs/wazero/api"
+)
+
+//go:embed layia.wasm
+var binary []byte
+
+type Outcome struct {
+	Files    []string
+	Drawings []struct{ Label, SVG string }
+	Error    *struct {
+		File    string
+		Line    int
+		Message string
+	}
+}
+
+type Layia struct{ module api.Module }
+
+func (l Layia) call(ctx context.Context, name string, arguments ...uint64) (uint32, error) {
+	results, err := l.module.ExportedFunction(name).Call(ctx, arguments...)
+	if err != nil {
+		return 0, err
+	}
+	return uint32(results[0]), nil
+}
+
+// Open starts with the text of a new map.
+func (l Layia) Open(ctx context.Context, text []byte) error {
+	address, err := l.call(ctx, "source", uint64(len(text)))
+	if err != nil {
+		return err
+	}
+	l.module.Memory().Write(address, text)
+	return nil
+}
+
+// Add passes a file that the map refers to.
+func (l Layia) Add(ctx context.Context, path string, text []byte) error {
+	address, err := l.call(ctx, "add_file", uint64(len(path)), uint64(len(text)))
+	if err != nil {
+		return err
+	}
+	l.module.Memory().Write(address, append([]byte(path), text...))
+	return nil
+}
+
+// Run calls list_files, parse, check, draw, or format.
+func (l Layia) Run(ctx context.Context, name string) (outcome Outcome, err error) {
+	length, err := l.call(ctx, name)
+	if err != nil {
+		return outcome, err
+	}
+	address, err := l.call(ctx, "outcome")
+	if err != nil {
+		return outcome, err
+	}
+	text, _ := l.module.Memory().Read(address, length)
+	if err := json.Unmarshal(text, &outcome); err != nil {
+		return outcome, err
+	}
+	if e := outcome.Error; e != nil {
+		return outcome, fmt.Errorf("%s:%d: %s", cmp.Or(e.File, "map"), e.Line, e.Message)
+	}
+	return outcome, nil
+}
+
+func draw(ctx context.Context, layia Layia, folder *os.Root, name string) error {
+	text, err := folder.ReadFile(name)
+	if err != nil {
+		return err
+	}
+	if err := layia.Open(ctx, text); err != nil {
+		return err
+	}
+
+	list, err := layia.Run(ctx, "list_files")
+	if err != nil {
+		return err
+	}
+	for _, file := range list.Files {
+		text, err := folder.ReadFile(file)
+		if err != nil {
+			return err
+		}
+		if err := layia.Add(ctx, file, text); err != nil {
+			return err
+		}
+	}
+
+	outcome, err := layia.Run(ctx, "draw")
+	if err != nil {
+		return err
+	}
+	for _, drawing := range outcome.Drawings {
+		if err := folder.WriteFile(drawing.Label+".svg", []byte(drawing.SVG), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func main() {
+	ctx := context.Background()
+	runtime := wazero.NewRuntime(ctx)
+	defer runtime.Close(ctx)
+
+	module, err := runtime.Instantiate(ctx, binary)
+	if err != nil {
+		log.Fatal(err)
+	}
+	folder, err := os.OpenRoot(".")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := draw(ctx, Layia{module}, folder, "museum.layia"); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+`os.OpenRoot` keeps the program inside the folder, because the path of a floor or a CSS file can start with `..`. Its `ReadFile` needs Go 1.25 or newer.
+
+An instance of the module does one thing at a time. If several goroutines read maps, give each of them its own.
+
+## JavaScript and TypeScript
+
+This and the following examples only read a map. The other functions work as in Go.
+
+```ts
+import { readFileSync } from 'node:fs'
+
+type Exports = {
+  memory: WebAssembly.Memory
+  source: (length: number) => number
+  parse: () => number
+  outcome: () => number
+}
+
+const file = readFileSync(new URL(import.meta.resolve('@layia/wasm/layia.wasm')))
+const { instance } = await WebAssembly.instantiate(file)
+const layia = instance.exports as Exports
+
+const parse = (text: string) => {
+  const source = new TextEncoder().encode(text)
+  const address = layia.source(source.length)
+  new Uint8Array(layia.memory.buffer, address).set(source)
+
+  const length = layia.parse()
+  const outcome = new Uint8Array(layia.memory.buffer, layia.outcome(), length)
+  return JSON.parse(new TextDecoder().decode(outcome))
+}
+```
+
+## Python
+
+**English** | [日本語](README.ja.md)
+
+With [wasmtime](https://pypi.org/project/wasmtime/), after `pip install wasmtime`:
 
 ```python
 import json
+
 from wasmtime import Instance, Module, Store
 
 store = Store()
@@ -21,6 +202,46 @@ def parse(text):
     start = layia["outcome"](store)
     return json.loads(layia["memory"].read(store, start, start + length))
 ```
+
+## Rust
+
+With [wasmtime](https://crates.io/crates/wasmtime), after `cargo add wasmtime serde_json`:
+
+```rust
+use serde_json::Value;
+use wasmtime::{Engine, Instance, Module, Result, Store};
+
+fn parse(text: &str) -> Result<Value> {
+    let engine = Engine::default();
+    let module = Module::from_file(&engine, "layia.wasm")?;
+    let mut store = Store::new(&engine, ());
+    let layia = Instance::new(&mut store, &module, &[])?;
+    let memory = layia.get_memory(&mut store, "memory").unwrap();
+
+    let source = layia.get_typed_func::<i32, i32>(&mut store, "source")?;
+    let address = source.call(&mut store, text.len() as i32)?;
+    memory.write(&mut store, address as usize, text.as_bytes())?;
+
+    let parse = layia.get_typed_func::<(), i32>(&mut store, "parse")?;
+    let length = parse.call(&mut store, ())? as usize;
+    let outcome = layia.get_typed_func::<(), i32>(&mut store, "outcome")?;
+    let start = outcome.call(&mut store, ())? as usize;
+    Ok(serde_json::from_slice(&memory.data(&store)[start..start + length])?)
+}
+```
+
+To read many maps, create the `Module` once, because compiling it takes most of the time.
+
+## Other languages
+
+There are runtimes for many more languages, such as [Wasmtime for .NET](https://github.com/bytecodealliance/wasmtime-dotnet), [Wasmtime for Ruby](https://rubygems.org/gems/wasmtime), and [Chicory](https://github.com/dylibso/chicory) for Java. The steps are the same in all of them:
+
+1. Call `source` with the length of the text in bytes, and write the text to the address that it returns.
+2. If the map refers to other files, call `list_files` for their paths, and `add_file` for each of them.
+3. Call `parse`, `check`, `draw`, or `format`, which returns the length of the outcome.
+4. Call `outcome` for its address, and read the JSON there.
+
+## Exports
 
 | Export | What it does |
 | --- | --- |
