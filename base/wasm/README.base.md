@@ -33,7 +33,7 @@ def parse(text):
 | Export | What it does |
 | --- | --- |
 | `source(length)` | Makes room for the UTF-8 text of a file, and returns the address to write it to |
-| `list_files()` | Lists the files of the floors in the text, and returns the length of the outcome in bytes |
+| `list_files()` | Lists the files of floors and the CSS files that the text refers to, and returns the length of the outcome in bytes |
 | `add_file(path_length, length)` | Makes room for one of these files, and returns the address to write its path and then its text to. The next `source` removes all of them |
 | `parse()` | Parses the text, and returns the length of the outcome in bytes |
 | `check()` | Looks for warnings in the text, and returns the length of the outcome in bytes |
@@ -47,7 +47,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 | エクスポート | 内容 |
 | --- | --- |
 | `source(length)` | ファイルのテキスト (UTF-8) を置く場所を用意し、書き込むアドレスを返す |
-| `list_files()` | テキストが指す階のファイルを一覧にし、結果の長さをバイト数で返す |
+| `list_files()` | テキストが指す階のファイルと CSS ファイルを一覧にし、結果の長さをバイト数で返す |
 | `add_file(path_length, length)` | 階のファイルを 1 つ置く場所を用意し、アドレスを返す。そこにパスを書き、すぐ後ろにテキストを書く。次の `source` で、すべて取り除かれる |
 | `parse()` | テキストを読み、結果の長さをバイト数で返す |
 | `check()` | テキストを検査し、結果の長さをバイト数で返す |

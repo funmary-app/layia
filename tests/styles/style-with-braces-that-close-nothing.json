@@ -1,0 +1,15 @@
+{
+  "result": {
+    "styles": [
+      {
+        "css": "\n  @media print { .a { fill: none; } }\n  /* } \" ' { */\n  .b::after { content: \"}\"; }\n  .c::after { content: '{ \\' }'; }\n  .d\\} { fill: url(https://example.com/a.svg#b) }\n  .e::after { content: \"\\\n  }\"; }\n"
+      }
+    ],
+    "floors": [
+      {
+        "label": "1",
+        "level": 1
+      }
+    ]
+  }
+}

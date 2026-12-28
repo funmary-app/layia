@@ -58,6 +58,17 @@ fn Elements::take_name(self : Elements) -> StringView? {
 }
 
 ///|
+/// Takes `from` and the string after it.
+fn Elements::take_path(self : Elements) -> StringView? raise LayiaError {
+  guard self.take_keyword("from") else { None }
+  guard self.unread is [Quoted(path), .. rest] else {
+    reject(self.line, "write the path of a file in quotation marks after from")
+  }
+  self.unread = rest
+  Some(path)
+}
+
+///|
 fn Elements::take_kinds(self : Elements) -> Array[String] raise LayiaError {
   let kinds = []
   let seen = Map([])

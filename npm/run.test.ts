@@ -71,6 +71,16 @@ describe('layia check', () => {
     expect(hasProblem).toBe(true)
   })
 
+  it('names a CSS file that is missing', () => {
+    writeFileSync('main.layia', 'format: 0\nstyle from "map.css"\n')
+    expect(runWith(['check', 'main.layia'])).toMatchObject({
+      output: expect.stringContaining('map.css: error: ENOENT'),
+      hasProblem: true,
+    })
+    writeFileSync('map.css', '')
+    expect(runWith(['check', 'main.layia']).output).toBe('')
+  })
+
   it('reads no floor outside of the current folder', () => {
     writeFileSync('main.layia', 'format: 0\nfloor 1 from "../1.layia"\n')
     writeFileSync('../1.layia', tidy)

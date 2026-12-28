@@ -6,3 +6,4 @@
 # These conformance tests depend on their exact line breaks.
 tests/core/crlf.layia -text
 tests/core/error-carriage-return.layia -text
+tests/styles/style-with-crlf.layia -text

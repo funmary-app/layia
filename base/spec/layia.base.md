@@ -69,7 +69,7 @@ floor B1 [Basement] { [Archive] at 0,0 16x8 .storage }
 :::kiritan{locale=en}
 ## Statements and blocks
 
-A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, `row`, or `route`.
+A file is a list of statements. A statement is a property, a floor, a room, or one of the statements that start with a word such as `outline`, `cut`, `row`, `route`, or `style`.
 
 - A statement ends at a line break, at `;`, at the `}` of the block it is in, or at the end of the file. A `;` can also be written before a line break or a `}`.
 - A `;` with no statement before it is an error, as in `;;` or a line that starts with `;`. After the `}` of a block, another statement on the same line needs a `;` before it.
@@ -84,7 +84,7 @@ These two rooms have the same contents:
 :::kiritan{locale=ja}
 ## 文とブロック
 
-ファイルは文の並びです。文には、情報、階、部屋と、`outline`、`cut`、`row`、`route` のような単語で始まるものがあります。
+ファイルは文の並びです。文には、情報、階、部屋と、`outline`、`cut`、`row`、`route`、`style` のような単語で始まるものがあります。
 
 - 文は、改行、`;`、その文を囲むブロックの `}`、ファイルの終わりのどれかで終わります。改行や `}` の前に `;` を書いてもかまいません。
 - 前に文のない `;` はエラーです。`;;` や、`;` で始まる行がこれに当たります。ブロックの `}` のあとに同じ行で次の文を書くときは、間に `;` が要ります。
@@ -112,6 +112,8 @@ These two rooms have the same contents:
 `//` starts a comment that runs to the end of the line. It can follow a statement, a `{`, or a `}`. Inside a name or a string, `//` is ordinary text.
 
 A comment also hides a `}` that comes after it on the same line.
+
+The CSS of a [`style`](#styles) has its own comments, strings, and braces.
 :::
 :::kiritan{locale=ja}
 ## コメント
@@ -119,6 +121,8 @@ A comment also hides a `}` that comes after it on the same line.
 `//` から行の終わりまではコメントです。文、`{`、`}` の後ろにも書けます。名前や文字列の中の `//` は、普通の文字として扱います。
 
 同じ行でコメントの後ろにある `}` も、コメントの一部になります。
+
+[`style`](#スタイル) の CSS では、コメント、文字列、波括弧も CSS の書き方になります。
 :::
 
 :::kiritan{locale=en}
@@ -329,7 +333,7 @@ door at 8,4
 ```
 
 - After `from` comes a [path](#paths) as a string. A floor with `from` has no block.
-- The first statement of the floor file is `format`, with the same value as in the file of the building. The rest means the same as in the block of the `floor` statement, so the file can start with `level` or `name-en`, but contains no `building`, `floor`, or `route`. A comment can come first, as in any file.
+- The first statement of the floor file is `format`, with the same value as in the file of the building. The rest means the same as in the block of the `floor` statement, so the file can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. A comment can come first, as in any file.
 - The label and the name of the floor are in the file of the building.
 - If one statement lists several floors, they share the plan in the file. With [`{floor}`](#several-floors-with-the-same-plan) in the path, each of them has a file of its own: `floor 1..5 from "{floor}.layia"`.
 - Some floors of a building can have a file while others have a block. Several `floor` statements can use the same file.
@@ -380,7 +384,7 @@ door at 8,4
 ```
 
 - `from` の後ろには、[パス](#パス)を文字列で書きます。`from` を書いた階にはブロックを付けられません。
-- 階のファイルの最初の文は `format` です。値は建物のファイルと同じにします。残りの部分は、`floor` のブロックに書いたのと同じ意味になります。そのため、`level` や `name-en` から始められますが、`building`、`floor`、`route` は書けません。ほかのファイルと同じように、コメントは最初に書いてもかまいません。
+- 階のファイルの最初の文は `format` です。値は建物のファイルと同じにします。残りの部分は、`floor` のブロックに書いたのと同じ意味になります。そのため、`level` や `name-en` から始められますが、`building`、`floor`、`route`、`style` は書けません。ほかのファイルと同じように、コメントは最初に書いてもかまいません。
 - 階の記号と名前は、建物のファイルに書きます。
 - 1 つの文に複数の階を並べると、どの階もそのファイルの間取りになります。パスに [`{floor}`](#同じ間取りの階) を入れると、`floor 1..5 from "{floor}.layia"` のように、階ごとに別のファイルを指せます。
 - ファイルに分けた階と、ブロックに書いた階が、1 つの建物に混ざっていてもかまいません。複数の `floor` の文から、同じファイルを指すこともできます。
@@ -937,10 +941,54 @@ A file describes one building, but a bridge or a tunnel can lead to another one.
 
 A path is relative to the file that it is written in. It consists of the names of folders and the name of the file, separated by `/`, as in `"north/main.layia"`.
 
-- The name of the file ends with `.layia` and has at least one character before that.
+- The name of the file ends with `.layia`, or with `.css` in a [`style`](#styles), and has at least one character before that.
 - `..` stands for the folder above. It can only be used at the start, as in `"../../main.layia"`. `.` cannot be used as a folder.
 - A path has no empty part, so it does not start with `/`. It does not contain a tab or any of `\ : ? # % * < > | "`, and the name of a folder does not end with a space or `.`. This rules out addresses of websites, the names of drives, and names that Windows cannot store.
 - A program that opens files SHOULD NOT follow a path out of the folder that its user chose.
+
+## Styles
+
+```text
+format: 0
+building: "Example Library"
+
+style from "library.css"
+style {
+  .hall { fill: #cfe3f5 }
+  #lobby { stroke: crimson }
+}
+
+floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
+```
+
+A `style` contains CSS for programs that draw the map, or names a file with it. It only changes how the map looks. Without it, everything else in the file means the same.
+
+- A `style` is written in the file, not inside a floor. It can come before or after the floors.
+- After `from` comes the [path](#paths) of a CSS file as a string. A program MUST NOT use a CSS file that no `style` names, even if it is in the same folder.
+- The text between `{` and `}` is CSS, not LAYIA. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
+- The `{` is closed by the first `}` that is not escaped with a `\` and is not in a string, a comment, or another pair of braces of the CSS.
+- A string or a comment in the CSS that is not closed is an error, and a string can only continue on the next line after a `\`. A parser does not look for other mistakes in the CSS.
+- A file can have several `style` statements. They count as one style sheet, in the order of the file.
+- A parser does not need the CSS files. A `style` with a file that does not exist is not an error, but a program that draws the map SHOULD report it.
+
+### What the CSS applies to
+
+A program that uses the CSS SHOULD draw SVG, or something with the same CSS properties, and give its elements these classes and IDs:
+
+| Selector | Element |
+| --- | --- |
+| `.KIND`, such as `.hall` | Every room, door, and window of this kind |
+| `#ID`, such as `#lobby` | The room with this ID |
+| `.layia` | The whole drawing |
+| `.layia-outline` | The shape of the floor |
+| `.layia-room` | Every room that is not a point |
+| `.layia-point` | Every point |
+| `.layia-door`, `.layia-window` | Every door, every window |
+| `.layia-name` | The name of a room or a point |
+
+The CSS comes after the program's own style sheet, so that it wins with the same specificity. A program can let its user replace the CSS or turn it off.
+
+CSS can load images and other files from the network, and CSS inside a web page also changes the rest of the page. A program that draws maps from people it does not trust SHOULD prevent both.
 
 ## Limits
 
@@ -1082,10 +1130,54 @@ floor 2 {
 
 パスは、それを書いたファイルを基準にします。`"north/main.layia"` のように、フォルダーの名前とファイルの名前を `/` で区切って並べます。
 
-- ファイルの名前は `.layia` で終わり、その前に 1 文字以上が要ります。
+- ファイルの名前は、`.layia` で終わります。[`style`](#スタイル) では `.css` で終わります。どちらも、その前に 1 文字以上が要ります。
 - `..` は 1 つ上のフォルダーを表します。`"../../main.layia"` のように、先頭にだけ書けます。`.` はフォルダーとして書けません。
 - 空の部分は作れないので、`/` で始まるパスは書けません。タブと、`\`、`:`、`?`、`#`、`%`、`*`、`<`、`>`、`|`、`"` も使えません。フォルダー名の末尾に、空白と `.` は書けません。そのため、Web サイトのアドレスやドライブの名前、Windows で保存できない名前は書けません。
 - ファイルを開くプログラムは、利用者が選んだフォルダーの外へ出るパスをたどるべきではありません (SHOULD NOT)。
+
+## スタイル
+
+```text
+format: 0
+building: "Example Library"
+
+style from "library.css"
+style {
+  .hall { fill: #cfe3f5 }
+  #lobby { stroke: crimson }
+}
+
+floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
+```
+
+`style` には、地図を描くプログラムのための CSS か、CSS ファイルのパスを書きます。変わるのは地図の見た目だけです。`style` がなくても、ファイルのほかの部分の意味は同じです。
+
+- `style` は、階の中ではなく、ファイルに直接書きます。階より前にも後ろにも書けます。
+- `from` の後ろには、CSS ファイルの[パス](#パス)を文字列で書きます。`style` に書いていない CSS ファイルは、同じフォルダーにあっても使ってはなりません (MUST NOT)。
+- `{` と `}` の間は、LAYIA ではなく CSS です。コメントは `/* ... */` と書き、`;` と `//` の意味も CSS と同じです。`from` と波括弧は、どちらか一方だけを書きます。
+- `{` を閉じるのは、`\` でエスケープされていない `}` のうち、CSS の文字列、コメント、別の波括弧の組のどれにも入っていない最初のものです。
+- 閉じていない文字列とコメントはエラーです。文字列を次の行に続けられるのは、`\` の後ろだけです。CSS のほかの間違いは、パーサーは調べません。
+- `style` はいくつでも書けます。ファイルに書いた順につないだ、1 つのスタイルシートとして扱います。
+- パーサーに CSS ファイルは要りません。存在しないファイルを指していても、エラーにはなりません。ただし、地図を描くプログラムは知らせるべきです (SHOULD)。
+
+### CSS が当たるもの
+
+この CSS を使うプログラムは、SVG か、同じ CSS のプロパティを使えるもので地図を描き、次のクラスと ID を付けるべきです (SHOULD)。
+
+| セレクター | 要素 |
+| --- | --- |
+| `.hall` のような `.種類` | その種類の部屋、扉、窓のすべて |
+| `#lobby` のような `#ID` | その ID の部屋 |
+| `.layia` | 図の全体 |
+| `.layia-outline` | 階の形 |
+| `.layia-room` | 点を除くすべての部屋 |
+| `.layia-point` | すべての点 |
+| `.layia-door`、`.layia-window` | すべての扉、すべての窓 |
+| `.layia-name` | 部屋か点の名前 |
+
+この CSS は、プログラムが持つスタイルシートの後ろに置きます。詳細度が同じなら、この CSS が優先されます。利用者が CSS を差し替えたり、使わないようにしたりできてもかまいません。
+
+CSS からは、画像などのファイルをネットワークから読み込めます。また、Web ページに入れた CSS は、ページのほかの部分も変えます。信頼できない人の地図を描くプログラムは、どちらも防ぐべきです (SHOULD)。
 
 ## 上限
 
@@ -1102,8 +1194,9 @@ Anything that does not follow this specification is an error. A parser MUST repo
 | Mistake | Line to report |
 | --- | --- |
 | Missing `format` | The first statement, or line 1 if there is none |
-| A block that is never closed | The line of its `{`. If there are several, the innermost one |
-| A name or string that is not closed on its line | The line where it starts |
+| A block or the CSS of a `style` that is never closed | The line of its `{`. If there are several, the innermost one |
+| A name or string that is not closed on its line | The line where it starts. For a string in CSS that continues with a `\`, the last line of the string |
+| A comment in CSS that is never closed | The line where it starts |
 | A key, label, ID, or kind that is used twice | The line of the second one |
 | A floor file that is missing, or a floor file without a `level` that the floor needs | The `floor` statement |
 | Anything else | The line where the mistake is |
@@ -1170,8 +1263,9 @@ Each of them gives the expected outcome for all [conformance tests](#conformance
 | 間違い | 知らせる行 |
 | --- | --- |
 | `format` がない | 最初の文の行。文がなければ 1 行目 |
-| 閉じていないブロック | `{` のある行。いくつもあれば、いちばん内側のもの |
-| 同じ行で閉じていない名前や文字列 | 名前や文字列が始まる行 |
+| 閉じていないブロックや `style` の CSS | `{` のある行。いくつもあれば、いちばん内側のもの |
+| 同じ行で閉じていない名前や文字列 | 名前や文字列が始まる行。CSS で `\` を使って次の行に続けた文字列なら、その最後の行 |
+| 閉じていない CSS のコメント | コメントが始まる行 |
 | 2 回使ったキー、階の記号、ID、種類 | 2 つ目の行 |
 | 見つからない階のファイル。`level` が要るのに書いていない階のファイル | `floor` の文 |
 | そのほか | 間違いのある行 |
@@ -1246,6 +1340,7 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - Parts of a statement are separated by one space. There is one space after `:` and after the `,` between strings, and two spaces before a comment that follows something else on the line.
 - Comments and single blank lines stay. Several blank lines in a row become one. Blank lines at the start and the end of a file or a block are removed.
 - Each line ends with a line feed, without spaces before it, and the file does not start with a byte order mark.
+- The CSS between the braces of a `style` stays as it is, except that its lines end with a line feed. The braces stay even if there is no CSS.
 :::
 :::kiritan{locale=ja}
 ## 標準の書き方
@@ -1262,6 +1357,7 @@ A file can be written in any style that the rules above allow. A formatter SHOUL
 - 文の要素は 1 つの空白で区切ります。`:` の後ろと、文字列を区切る `,` の後ろには空白を 1 つ、行の途中から始まるコメントの前には空白を 2 つ置きます。
 - コメントと 1 行の空行は残します。続いた空行は 1 行にまとめます。ファイルとブロックの最初と最後の空行は取り除きます。
 - どの行も改行 (LF) で終わり、その前に空白を残しません。ファイルの先頭に BOM は付けません。
+- `style` の波括弧の中の CSS は、行の終わりを LF にするほかは、元のまま残します。CSS が空でも、波括弧は残します。
 :::
 
 :::kiritan{locale=en}
@@ -1304,6 +1400,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `building` | File | The name of the building |
 | `names`, `alts` | File, floor, room, door, window, route | The translations of the name and of `alt`, with the language tags as keys: `{ "en": "Library" }`. Doors and windows only have `alts`, and files and floors only `names` |
 | `unit` | File | The length of 1, in meters |
+| `styles` | File | The `style` statements, in the order of the file: `{ "css": "..." }` with the text between the braces, in which every line ends with a line feed, or `{ "file": "library.css" }` |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `file` | Floor | The path of its floor file, if it has one, with `{floor}` replaced |
@@ -1376,6 +1473,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `building` | ファイル | 建物の名前 |
 | `names`、`alts` | ファイル、階、部屋、扉、窓、経路 | 名前と `alt` の翻訳。`{ "en": "Library" }` のように、言語タグをキーにする。扉と窓には `alts` だけ、ファイルと階には `names` だけがある |
 | `unit` | ファイル | 1 の長さ。単位はメートル |
+| `styles` | ファイル | `style` の文。ファイルに書かれた順。波括弧の中のテキストなら `{ "css": "..." }` で、行の終わりはどれも LF にする。ファイルなら `{ "file": "library.css" }` |
 | `floors` | ファイル | 階。ファイルに書かれた順。まとめて書いた階は、記号を並べた順 |
 | `label`、`level`、`name` | 階 | 記号、`level`、あれば名前。`level` は、記号から決まるときも必ずある |
 | `file` | 階 | 階のファイルがあれば、そのパス。`{floor}` は置き換えてある |
@@ -1429,7 +1527,7 @@ comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / elevation
-           / run / ring / run-room / skip / route
+           / run / ring / run-room / skip / route / style
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
            / string 1*WSP [label] "#" word)
 floor      = %s"floor" 1*WSP labels [1*WSP name]
@@ -1452,6 +1550,7 @@ run-room   = name *(1*WSP name) [1*WSP "#" word] [1*WSP (size / angle)]
              *(1*WSP "." word) [*WSP block]
 route      = %s"route" 1*WSP name 1*WSP label "#" word
              1*(1*WSP [label] "#" word) *(1*WSP "." word) [*WSP block]
+style      = %s"style" (1*WSP %s"from" 1*WSP string / *WSP "{" css "}")
 skip       = %s"skip" 1*WSP %s"to" 1*WSP (number / angle)
 place      = %s"at" 1*WSP point [1*WSP %s"turn" 1*WSP angle]
 shape      = size / %s"shape" 3*(1*WSP ["~"] point)
@@ -1460,6 +1559,17 @@ extent     = number %s"x" number
 point      = number "," number
 angle      = number %s"deg"
 block      = "{" statements "}"
+
+css        = *(css-char / css-string / css-comment / css-escape
+           / "{" css "}")
+css-char   = WSP / newline / %x21 / %x23-26 / %x28-5B / %x5D-7A / %x7C / %x7E
+           / non-ascii                    ; no "/" directly before "*"
+css-string = DQUOTE *("'" / css-text) DQUOTE / "'" *(DQUOTE / css-text) "'"
+css-text   = WSP / %x21 / %x23-26 / %x28-5B / %x5D-7E / non-ascii
+           / "\" (newline / WSP / %x21-7E / non-ascii)
+css-comment = "/*" *(WSP / newline / %x21-7E / non-ascii) "*/"
+                                          ; ends at the first "*/"
+css-escape = "\" (newline / WSP / %x21-7E / non-ascii)
 
 name       = "[" *(name-char / escape / floor-label) "]"
 name-char  = WSP / %x21-5B / %x5E-7A / %x7C-7E / non-ascii

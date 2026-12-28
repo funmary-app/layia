@@ -101,6 +101,7 @@ const showBuilding = (building: Building) =>
     building: building.name,
     names: entriesOf(building.names),
     unit: building.unit,
+    styles: building.styles.map(({ line: _, ...source }) => source),
     floors: building.floors.map(showFloor),
     routes: building.routes.map(showRoute),
     custom: entriesOf(building.custom),

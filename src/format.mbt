@@ -91,6 +91,13 @@ fn StringBuilder::write_statement(
 ) -> Unit raise LayiaError {
   statement.reject_misplaced_block()
   self.write_string(statement.header())
+  if statement.css is Some(css) {
+    // Only a program that understands CSS could write it in another way.
+    self.write_string(" {")
+    self.write_view(css.replace_all(old="\r\n", new="\n"))
+    self.write_char('}')
+    return
+  }
   if !statement.has_contents() {
     return
   }

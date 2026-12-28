@@ -1,0 +1,6 @@
+format: 0
+floor 1 {
+  style {
+    .a { }
+  }
+}

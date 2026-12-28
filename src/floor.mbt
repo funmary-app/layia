@@ -18,7 +18,9 @@ fn Scope::read_floor_header(
   let line = statement.line
   let elements = statement.elements("floor LABEL [NAME] from \"PATH\"")
   if !elements.take_keyword("floor") {
-    reject(line, "only properties, floors, and routes can be written here")
+    reject(
+      line, "only properties, styles, floors, and routes can be written here",
+    )
   }
   guard elements.take(text => Some(text)) is Some(written) else {
     elements.finish()
@@ -28,21 +30,11 @@ fn Scope::read_floor_header(
   }
   let labels = self.read_labels(written, line)
   let name = elements.take_name()
-  let path = if elements.take_keyword("from") {
-    guard elements.unread is [Quoted(path), .. rest] else {
-      reject(
-        line, "write the path of a file after from, such as from \"1.layia\"",
-      )
-    }
-    elements.unread = rest
-    if statement.block is Some(_) {
-      reject(
-        line, "write the contents of the floor either in a block or in another file",
-      )
-    }
-    Some(path)
-  } else {
-    None
+  let path = elements.take_path()
+  if path is Some(_) && statement.block is Some(_) {
+    reject(
+      line, "write the contents of the floor either in a block or in another file",
+    )
   }
   elements.finish()
   { labels, name, path, }
@@ -61,7 +53,7 @@ fn Scope::read_floors(
   let scopes = labels.map(label => self.on_floor(label))
   let files = scopes.map(scope => {
     match path {
-      Some(path) => Some(scope.resolve_path(path, line))
+      Some(path) => Some(scope.resolve_path(path, ".layia", line))
       None => None
     }
   })

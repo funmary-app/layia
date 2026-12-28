@@ -53,7 +53,7 @@ pub fn check() -> Int32 {
 }
 
 ///|
-/// Lists the paths of the files that `parse` and `check` need, and returns the length of the outcome in bytes.
+/// Lists the paths of the files that belong to the text at `source`, and returns the length of the outcome in bytes.
 #export_name("list_files")
 pub fn list_files() -> Int32 {
   keep_outcome(source => @plain.list_files(source))

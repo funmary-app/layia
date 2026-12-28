@@ -60,6 +60,7 @@ describe('error messages', () => {
   it.each([
     ['route', 'route [Tour] 1#a 1#b'],
     ['floor', 'floor 2 { [B] at 0,0 }'],
+    ['style', 'style { .a { fill: red } }'],
   ])('say where a %s belongs', (keyword, statement) => {
     const message = `write ${keyword} in the file of the building`
     expect(errorOf(onFloor(statement)).message).toContain(message)

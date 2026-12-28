@@ -62,6 +62,7 @@ The first version of the format covers everything listed above. The core syntax,
 - The height of ramps and sloped floors
 - Names in more than one language
 - A file of its own for each floor, so that large buildings do not need one long file
+- CSS for programs that draw the map, in the file or in one of its own
 
 The first version is not final until all of them are part of it. Until then, files use format version 0, which may change in incompatible ways. RFC 0003 will define how a file states its version.
 
@@ -69,7 +70,7 @@ The first version is not final until all of them are part of it. Until then, fil
 
 - **Design or construction drawings.** Wall thickness, structure, materials, and the exact dimensions needed to build something are out of scope.
 - **Geographic data.** LAYIA uses the building's own coordinates, not latitude and longitude.
-- **Appearance.** The format says that a room is a classroom, not that it is blue. Colors, fonts, line widths, and the placement of labels belong to the program that draws the map.
+- **Appearance.** The format says that a room is a classroom, not that it is blue. It has no keys for colors, fonts, or line widths. An author can add [CSS](0016-styles.md) for them, but the rest of the file does not depend on it, and a program can use its own. The placement of labels belongs to the program that draws the map.
 - **Places without a building.** A park with no building is out of scope. Courtyards and yards that belong to a building are covered.
 - **Programming.** There are no conditions, no functions, and no variables that authors name themselves, and later versions will not add them. The format may have shorthand for repetition, such as a run of numbered rooms or one plan shared by several floors. In a shared plan, `{floor}` stands for the label of each floor. It is the only placeholder, and a later RFC defines how it is written. Reading a file never means running a program.
 

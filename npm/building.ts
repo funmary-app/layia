@@ -153,6 +153,18 @@ export type Route = {
   line: number
 }
 
+/** CSS for programs that draw the building, either as text or as the path of a file. The parser does not check it. */
+export type Style = {
+  /** The line of the `style` statement. */
+  line: number
+} & (
+  | { css: string }
+  | {
+      /** Relative to the file of the building. The parser does not open it, so it may not exist. */
+      file: string
+    }
+)
+
 export type Building = {
   /** The language tag of all names and texts without one of their own. */
   language?: string
@@ -161,6 +173,8 @@ export type Building = {
   names: Map<string, string>
   /** The length of 1 in meters. Without it, the file only gives proportions. */
   unit?: number
+  /** Where two of them disagree, the later one counts, as in CSS. */
+  styles: Style[]
   floors: Floor[]
   routes: Route[]
   custom: Map<string, string | number>
