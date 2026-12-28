@@ -16,7 +16,7 @@ const version = read('moon.mod').match(/^version = "(.+)"$/m)?.[1]
 if (!version) throw new Error(`${core} does not state its version`)
 
 const line = '='.repeat(80)
-const text = `The JavaScript and WebAssembly files of LAYIA contain compiled code of the MoonBit standard library, which has its own license:
+const text = `The JavaScript and WebAssembly files of Layia contain compiled code of the MoonBit standard library, which has its own license:
 
 moonbitlang/core ${version}
 https://github.com/moonbitlang/core

@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0011: Links to other buildings
+# Layia RFC 0011: Links to other buildings
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0011: 別の建物とのつながり
+# Layia RFC 0011: 別の建物とのつながり
 :::
 
 ::kiritan{switcher}
@@ -38,14 +38,14 @@ This RFC adds the key `link` to rooms. It names the file of another building, an
 :::kiritan{locale=en}
 ## Motivation
 
-Buildings on a campus, a hospital site, or in a shopping district are often connected by bridges and tunnels. On the campus map that LAYIA started from, a corridor leads from floor 2 of one building to floor 3 of another. The same level has a different number in each building.
+Buildings on a campus, a hospital site, or in a shopping district are often connected by bridges and tunnels. On the campus map that Layia started from, a corridor leads from floor 2 of one building to floor 3 of another. The same level has a different number in each building.
 
 Today such a place can only be a point with a name, such as `[To the main building]`. A program cannot open the right floor of the other map when someone selects it, and a way ends there.
 :::
 :::kiritan{locale=ja}
 ## 動機
 
-大学のキャンパス、病院、商店街などでは、建物どうしが渡り廊下や地下通路でつながっていることがよくあります。LAYIA のもとになった学内マップでは、ある建物の 2 階から別の建物の 3 階へ廊下が続いています。同じ高さの階でも、建物によって番号が違います。
+大学のキャンパス、病院、商店街などでは、建物どうしが渡り廊下や地下通路でつながっていることがよくあります。Layia のもとになった学内マップでは、ある建物の 2 階から別の建物の 3 階へ廊下が続いています。同じ高さの階でも、建物によって番号が違います。
 
 今は、`[本部棟へ]` のような名前の点を置くしかありません。選んだときにプログラムが別の地図の正しい階を開くことはできず、通り道もそこで終わります。
 :::
@@ -200,13 +200,13 @@ All files keep their meaning. `link` was an error before.
 :::kiritan{locale=en}
 ## Prior art
 
-- HTML links to a place in another page with a relative address and an ID, as in `main.html#bridge`. LAYIA uses the same idea, with the floor in between.
+- HTML links to a place in another page with a relative address and an ID, as in `main.html#bridge`. Layia uses the same idea, with the floor in between.
 - In [IMDF](https://docs.ogc.org/cs/20-094/), one archive describes a venue that can contain several buildings, so no links between files are needed.
 :::
 :::kiritan{locale=ja}
 ## 前例
 
-- HTML では、`main.html#bridge` のように、相対的なアドレスと ID で別のページの中の場所を指します。LAYIA の `link` も同じ考え方で、間に階が入ります。
+- HTML では、`main.html#bridge` のように、相対的なアドレスと ID で別のページの中の場所を指します。Layia の `link` も同じ考え方で、間に階が入ります。
 - [IMDF](https://docs.ogc.org/cs/20-094/) では、1 つのアーカイブで施設全体を表し、その中に複数の建物を含められます。そのため、ファイルの間をつなぐ必要がありません。
 :::
 

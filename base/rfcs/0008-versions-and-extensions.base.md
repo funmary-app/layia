@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0008: Versions and extensions
+# Layia RFC 0008: Versions and extensions
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0008: バージョンと拡張
+# Layia RFC 0008: バージョンと拡張
 :::
 
 ::kiritan{switcher}
@@ -40,14 +40,14 @@ This RFC says when the number after `format` goes up, which versions a parser re
 
 RFC 0003 requires `format` in every file, but does not say what a new number means. Without a rule, an author cannot know whether a file will still be readable in a few years, and a program cannot know which number to write.
 
-JSON shows what happens when a format cannot grow: JSON5, JSONC, and others added comments in different ways, and each needs its own parser. LAYIA needs one way to change, and one place for information that belongs to a single program.
+JSON shows what happens when a format cannot grow: JSON5, JSONC, and others added comments in different ways, and each needs its own parser. Layia needs one way to change, and one place for information that belongs to a single program.
 :::
 :::kiritan{locale=ja}
 ## 動機
 
 RFC 0003 では、すべてのファイルに `format` を書くと決めました。しかし、新しい番号が何を意味するのかは決めていません。決まりがないと、書いたファイルを数年後にも読めるのかが、書き手には分かりません。プログラムも、どの番号を書けばよいか分かりません。
 
-形式を広げる方法がないとどうなるかは、JSON を見ると分かります。JSON5 や JSONC などが、それぞれ違うやり方でコメントを書けるようにして、別々のパーサーが必要になりました。LAYIA には、形式を変える 1 つの方法と、1 つのプログラムだけが使う情報を書く場所が必要です。
+形式を広げる方法がないとどうなるかは、JSON を見ると分かります。JSON5 や JSONC などが、それぞれ違うやり方でコメントを書けるようにして、別々のパーサーが必要になりました。Layia には、形式を変える 1 つの方法と、1 つのプログラムだけが使う情報を書く場所が必要です。
 :::
 
 :::kiritan{locale=en}
@@ -174,13 +174,13 @@ No file in version 0 changes its meaning. When version 1 is released, files with
 :::kiritan{locale=en}
 ## Prior art
 
-- HTTP headers, email headers, and media types used an `X-` prefix for private names. RFC 6648 advises against it for new protocols, because names with the prefix became so common that they could not be renamed when they became standard. LAYIA accepts this problem: a standard key gets a new name without `x-`, and a file needs a new `format` to use it anyway.
+- HTTP headers, email headers, and media types used an `X-` prefix for private names. RFC 6648 advises against it for new protocols, because names with the prefix became so common that they could not be renamed when they became standard. Layia accepts this problem: a standard key gets a new name without `x-`, and a file needs a new `format` to use it anyway.
 - Compose files and OpenAPI documents also allow keys that start with `x-` for information of other programs.
 :::
 :::kiritan{locale=ja}
 ## 前例
 
-- HTTP ヘッダー、メールのヘッダー、メディアタイプでは、独自の名前の先頭に `X-` を付けていました。RFC 6648 は、新しいプロトコルではこれを勧めていません。`X-` の付いた名前が広まると、標準になっても名前を変えられなくなったためです。LAYIA では、標準のキーに `x-` のない新しい名前を付けます。そのキーを使うには、どのみち新しい `format` が必要なので、この問題は受け入れます。
+- HTTP ヘッダー、メールのヘッダー、メディアタイプでは、独自の名前の先頭に `X-` を付けていました。RFC 6648 は、新しいプロトコルではこれを勧めていません。`X-` の付いた名前が広まると、標準になっても名前を変えられなくなったためです。Layia では、標準のキーに `x-` のない新しい名前を付けます。そのキーを使うには、どのみち新しい `format` が必要なので、この問題は受け入れます。
 - Compose のファイルと OpenAPI の文書でも、`x-` で始まるキーに、ほかのプログラムの情報を書けます。
 :::
 

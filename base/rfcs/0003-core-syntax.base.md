@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0003: Core syntax
+# Layia RFC 0003: Core syntax
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0003: 基本の文法
+# Layia RFC 0003: 基本の文法
 :::
 
 ::kiritan{switcher}
@@ -27,23 +27,23 @@
 :::kiritan{locale=en}
 ## Summary
 
-This RFC defines how a LAYIA file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for new versions each get an RFC of their own.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-LAYIA のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、新しいバージョンの決まりは、それぞれ別の RFC で定めます。
+Layia のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、新しいバージョンの決まりは、それぞれ別の RFC で定めます。
 :::
 
 :::kiritan{locale=en}
 ## Motivation
 
-RFC 0002 says what LAYIA is for, but nothing can be written yet. Someone who wants to describe a small library needs to name its floors and rooms, say where they are, and add a description for people who cannot see the map. Every later RFC adds to this base, so it has to settle the questions that affect all of them: how a statement ends, how contents are grouped, and what happens to a mistake.
+RFC 0002 says what Layia is for, but nothing can be written yet. Someone who wants to describe a small library needs to name its floors and rooms, say where they are, and add a description for people who cannot see the map. Every later RFC adds to this base, so it has to settle the questions that affect all of them: how a statement ends, how contents are grouped, and what happens to a mistake.
 :::
 :::kiritan{locale=ja}
 ## 動機
 
-RFC 0002 は LAYIA の目的を定めましたが、まだ何も書けません。小さな図書館の地図を書くには、階と部屋に名前を付け、位置を示し、地図を見られない人への説明を添えられる必要があります。あとの RFC は、どれもこの文法に書き足します。そのため、文の終わり方、中身のまとめ方、間違いの扱いのように、すべてに関わることを先に決めます。
+RFC 0002 は Layia の目的を定めましたが、まだ何も書けません。小さな図書館の地図を書くには、階と部屋に名前を付け、位置を示し、地図を見られない人への説明を添えられる必要があります。あとの RFC は、どれもこの文法に書き足します。そのため、文の終わり方、中身のまとめ方、間違いの扱いのように、すべてに関わることを先に決めます。
 :::
 
 :::kiritan{locale=en}
@@ -169,12 +169,12 @@ The braces favor clear structure over the second goal, little effort to write. T
 :::kiritan{locale=en}
 ## Compatibility
 
-There are no earlier LAYIA files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
+There are no earlier Layia files. Files in format version 0 may stop working when later RFCs change the format, as RFC 0002 says.
 :::
 :::kiritan{locale=ja}
 ## 互換性
 
-これより前の LAYIA のファイルはありません。RFC 0002 にあるとおり、バージョン 0 のファイルは、あとの RFC で形式が変わると読めなくなる場合があります。
+これより前の Layia のファイルはありません。RFC 0002 にあるとおり、バージョン 0 のファイルは、あとの RFC で形式が変わると読めなくなる場合があります。
 :::
 
 :::kiritan{locale=en}
@@ -224,18 +224,18 @@ There are no earlier LAYIA files. Files in format version 0 may stop working whe
 :::kiritan{locale=en}
 ## Prior art
 
-- [KDL](https://kdl.dev/) also uses statements that end at a line break or `;`, children in braces, and `//` comments. LAYIA has a fixed set of statements instead of general nodes.
-- CSS writes IDs as `#id` and classes as `.class`. LAYIA uses both in the same way, so a program that draws the map can use kinds as CSS classes.
-- SVG and CSS count X to the right and Y downward. LAYIA does the same.
-- JSON has no comments, and variants such as JSONC and JSON5 add them. LAYIA includes comments from the start.
+- [KDL](https://kdl.dev/) also uses statements that end at a line break or `;`, children in braces, and `//` comments. Layia has a fixed set of statements instead of general nodes.
+- CSS writes IDs as `#id` and classes as `.class`. Layia uses both in the same way, so a program that draws the map can use kinds as CSS classes.
+- SVG and CSS count X to the right and Y downward. Layia does the same.
+- JSON has no comments, and variants such as JSONC and JSON5 add them. Layia includes comments from the start.
 :::
 :::kiritan{locale=ja}
 ## 前例
 
-- [KDL](https://kdl.dev/) も、改行か `;` で終わる文、波括弧で囲む子、`//` のコメントを使います。KDL のノードは何にでも使えますが、LAYIA では文の種類を決めています。
-- CSS は、ID を `#id`、クラスを `.class` と書きます。LAYIA も同じ書き方なので、地図を描くプログラムは、種類を CSS のクラスとして使えます。
-- SVG と CSS は、X を右向き、Y を下向きに数えます。LAYIA も同じです。
-- JSON にはコメントがなく、JSONC や JSON5 のような変種がコメントを足しています。LAYIA は最初からコメントを書けます。
+- [KDL](https://kdl.dev/) も、改行か `;` で終わる文、波括弧で囲む子、`//` のコメントを使います。KDL のノードは何にでも使えますが、Layia では文の種類を決めています。
+- CSS は、ID を `#id`、クラスを `.class` と書きます。Layia も同じ書き方なので、地図を描くプログラムは、種類を CSS のクラスとして使えます。
+- SVG と CSS は、X を右向き、Y を下向きに数えます。Layia も同じです。
+- JSON にはコメントがなく、JSONC や JSON5 のような変種がコメントを足しています。Layia は最初からコメントを書けます。
 :::
 
 :::kiritan{locale=en}

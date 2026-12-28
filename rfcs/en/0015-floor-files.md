@@ -1,4 +1,4 @@
-# LAYIA RFC 0015: One file for each floor
+# Layia RFC 0015: One file for each floor
 
 **English** | [日本語](../ja/0015-floor-files.md)
 

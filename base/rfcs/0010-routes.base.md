@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0010: Routes
+# Layia RFC 0010: Routes
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0010: 経路
+# Layia RFC 0010: 経路
 :::
 
 ::kiritan{switcher}
@@ -234,15 +234,15 @@ All files keep their meaning, and `pass` and `route` were errors before. In a fi
 :::kiritan{locale=en}
 ## Prior art
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. LAYIA derives most of this from positions, and `pass` covers the floors and the direction.
-- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) gives stairs and elevators a list of the levels that they serve. In LAYIA, they appear on each floor with the same ID.
+- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. Layia derives most of this from positions, and `pass` covers the floors and the direction.
+- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) gives stairs and elevators a list of the levels that they serve. In Layia, they appear on each floor with the same ID.
 - [ArchLang](https://github.com/ChanMeng666/archlang) has a statement `route` with coordinates, for example for fire engines. The routes in this RFC go from room to room instead.
 :::
 :::kiritan{locale=ja}
 ## 前例
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) には `relationship` があります。2 つの場所を、向きのあるつながりか、向きのないつながりで結びます。階の間のエレベーターもこれで表します。LAYIA では、ほとんどが位置から決まり、階のつながりと向きは `pass` で表します。
-- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) では、階段やエレベーターに、行ける階の一覧を付けます。LAYIA では、それぞれの階に同じ ID で書きます。
+- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) には `relationship` があります。2 つの場所を、向きのあるつながりか、向きのないつながりで結びます。階の間のエレベーターもこれで表します。Layia では、ほとんどが位置から決まり、階のつながりと向きは `pass` で表します。
+- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) では、階段やエレベーターに、行ける階の一覧を付けます。Layia では、それぞれの階に同じ ID で書きます。
 - [ArchLang](https://github.com/ChanMeng666/archlang) には、消防車などの経路を座標で書く `route` という文があります。この RFC の経路は、部屋から部屋へ進みます。
 :::
 

@@ -1,4 +1,4 @@
-# LAYIA RFC 0014: Names in several languages
+# Layia RFC 0014: Names in several languages
 
 **English** | [日本語](../ja/0014-languages.md)
 
@@ -74,12 +74,12 @@ All files keep their meaning. The new keys were errors before.
 ## Alternatives
 
 - **Use the tag alone as the key, as in `en: "Library"`.** This is shorter, but does not say whether it translates the name or `alt`. Every new key of the format could also collide with a language.
-- **Write `name:en`, as OpenStreetMap does.** In LAYIA, the `:` ends the key.
+- **Write `name:en`, as OpenStreetMap does.** In Layia, the `:` ends the key.
 - **Put all languages into the brackets, as in `[ja: 図書館, en: Library]`.** Names would need more characters with a special meaning, and lines would get long.
 - **Collect the translations at the end of the file or in a file of their own.** This suits translators, and the plan stays short. Every room with a translation would need an ID, though, and a renamed room would keep its old translation, because nobody sees the two together.
 - **Require `language` in files with translations.** Programs would always know the language. But a file with an English name for each room is already useful without it.
 - **Check that a language exists.** The registry changes, so an old parser would refuse new languages.
-- **Accept uppercase letters, as in `zh-Hant`.** This is the usual style, but keys are written in lowercase in LAYIA, and one tag would have several spellings.
+- **Accept uppercase letters, as in `zh-Hant`.** This is the usual style, but keys are written in lowercase in Layia, and one tag would have several spellings.
 - **Translate `alias` too.** Search works better if it looks at the words of all languages at once.
 - **Do nothing.** Programs could agree on keys such as `x-name-en`, but each would choose its own.
 

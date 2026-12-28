@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0006: Floors
+# Layia RFC 0006: Floors
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0006: 階
+# Layia RFC 0006: 階
 :::
 
 ::kiritan{switcher}

@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0015: One file for each floor
+# Layia RFC 0015: One file for each floor
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0015: 階ごとのファイル
+# Layia RFC 0015: 階ごとのファイル
 :::
 
 ::kiritan{switcher}

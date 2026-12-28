@@ -1,4 +1,4 @@
-# LAYIA RFC 0007: Warnings and conformance
+# Layia RFC 0007: Warnings and conformance
 
 **English** | [日本語](../ja/0007-warnings-and-conformance.md)
 
@@ -19,7 +19,7 @@ A wrong number in a position is still a number. The file is valid, and the mista
 
 One mistake is especially easy to make: the position in an inner room, an `add`, or a `cut` counts from the room around it, but the author counts from the floor. Then the `cut` removes nothing, and no error says so.
 
-If each tool chose its own warnings, a file could pass in one editor and fail in another. The same is true for errors: the specification says what an error is, but so far it does not say what a program has to do to support LAYIA.
+If each tool chose its own warnings, a file could pass in one editor and fail in another. The same is true for errors: the specification says what an error is, but so far it does not say what a program has to do to support Layia.
 
 Some buildings do have rooms in two separate places or rooms that overlap. An author should not have to see the same warning at every check, and the file itself should show that this is intended.
 

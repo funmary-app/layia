@@ -2,7 +2,7 @@
 
 # @layia/wasm
 
-The parser of [LAYIA](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. In JavaScript and TypeScript, use the [`layia`](https://www.npmjs.com/package/layia) package instead. Both are released together with the same version.
+The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. In JavaScript and TypeScript, use the [`layia`](https://www.npmjs.com/package/layia) package instead. Both are released together with the same version.
 
 The package has one file to load, `layia.wasm`. If you do not use npm, download it from a [release on GitHub](https://github.com/funmary-app/layia/releases). It imports nothing, so any language with a WebAssembly runtime can use it. This is Python with [wasmtime](https://pypi.org/project/wasmtime/):
 

@@ -1,7 +1,7 @@
 /** The parts of a {@link LayiaError}. */
 export type Mistake = { file?: string; line: number; message: string }
 
-/** A mistake in a LAYIA file. */
+/** A mistake in a Layia file. */
 export class LayiaError extends Error {
   override readonly name = 'LayiaError'
   /** The path of the file of a floor, as {@link listFiles} returns it. `undefined` for the file of the building. */

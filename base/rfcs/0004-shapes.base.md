@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0004: Shapes
+# Layia RFC 0004: Shapes
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0004: 形
+# Layia RFC 0004: 形
 :::
 
 ::kiritan{switcher}

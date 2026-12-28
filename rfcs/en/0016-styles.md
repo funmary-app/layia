@@ -1,4 +1,4 @@
-# LAYIA RFC 0016: Styles
+# Layia RFC 0016: Styles
 
 **English** | [日本語](../ja/0016-styles.md)
 
@@ -86,7 +86,7 @@ The files are in [`tests/styles/`](../../tests/styles).
 - **Small diffs.** A new color changes one line of CSS, and not every room.
 - **Little effort to write.** There is one new word. `from` works as it does after a floor.
 - **Readable as text.** The rooms stay free of colors. The CSS is in one place, which a reader can skip.
-- **One format.** Colors are written in CSS and nowhere else, so no second language for them can grow inside LAYIA.
+- **One format.** Colors are written in CSS and nowhere else, so no second language for them can grow inside Layia.
 
 ## Compatibility
 

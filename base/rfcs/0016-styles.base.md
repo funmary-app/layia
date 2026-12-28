@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0016: Styles
+# Layia RFC 0016: Styles
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0016: スタイル
+# Layia RFC 0016: スタイル
 :::
 
 ::kiritan{switcher}
@@ -189,7 +189,7 @@ The files are in [`tests/styles/`](../../tests/styles).
 - **Small diffs.** A new color changes one line of CSS, and not every room.
 - **Little effort to write.** There is one new word. `from` works as it does after a floor.
 - **Readable as text.** The rooms stay free of colors. The CSS is in one place, which a reader can skip.
-- **One format.** Colors are written in CSS and nowhere else, so no second language for them can grow inside LAYIA.
+- **One format.** Colors are written in CSS and nowhere else, so no second language for them can grow inside Layia.
 :::
 :::kiritan{locale=ja}
 ## 目標との関係
@@ -197,7 +197,7 @@ The files are in [`tests/styles/`](../../tests/styles).
 - **差分が小さい:** 色を変えても、変わるのは CSS の 1 行だけです。部屋の行は変わりません。
 - **書く手間が少ない:** 新しい単語は `style` の 1 つだけです。`from` は、階の後ろと同じように使えます。
 - **テキストのまま読める:** 部屋の行に色は入りません。CSS は 1 か所にまとまっているので、読み飛ばせます。
-- **形式は 1 つ:** 色は CSS だけで書きます。色を書くための別の言葉が、LAYIA の中に増えることはありません。
+- **形式は 1 つ:** 色は CSS だけで書きます。色を書くための別の言葉が、Layia の中に増えることはありません。
 :::
 
 :::kiritan{locale=en}

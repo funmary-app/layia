@@ -1,4 +1,4 @@
-# LAYIA RFC 0012: Curved walls
+# Layia RFC 0012: Curved walls
 
 **English** | [日本語](../ja/0012-curves.md)
 
@@ -76,7 +76,7 @@ Results do not get a new kind of side. A curve consists of arcs, so programs tha
 
 ## Prior art
 
-- In AutoCAD, the Fit option of the [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) command turns a line with corners into a smooth curve through all of its points, made of pairs of arcs. LAYIA also joins each pair of points with two arcs.
+- In AutoCAD, the Fit option of the [`PEDIT`](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-MAC-Core/files/GUID-648BDC21-E835-478F-A318-9D201479998D.htm) command turns a line with corners into a smooth curve through all of its points, made of pairs of arcs. Layia also joins each pair of points with two arcs.
 - SVG describes curves with Bézier control points, in the commands `C` and `Q` of a path.
 
 ## Unresolved questions

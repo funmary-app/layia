@@ -1,8 +1,8 @@
 :::kiritan{locale=en}
-# LAYIA RFC 0001: The RFC process
+# Layia RFC 0001: The RFC process
 :::
 :::kiritan{locale=ja}
-# LAYIA RFC 0001: RFC の進め方
+# Layia RFC 0001: RFC の進め方
 :::
 
 ::kiritan{switcher}
@@ -27,25 +27,25 @@
 :::kiritan{locale=en}
 ## Summary
 
-Changes to the LAYIA format are proposed, decided, and recorded as RFCs in this repository. This document defines which changes need an RFC, how one moves from proposal to decision, and how RFCs relate to the specification and the conformance tests.
+Changes to the Layia format are proposed, decided, and recorded as RFCs in this repository. This document defines which changes need an RFC, how one moves from proposal to decision, and how RFCs relate to the specification and the conformance tests.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-LAYIA の形式への変更は、このリポジトリの RFC で提案し、決定し、記録します。この文書では、どの変更に RFC が要るか、提案から決定までどう進めるか、RFC と仕様と適合テストがどう関係するかを定めます。
+Layia の形式への変更は、このリポジトリの RFC で提案し、決定し、記録します。この文書では、どの変更に RFC が要るか、提案から決定までどう進めるか、RFC と仕様と適合テストがどう関係するかを定めます。
 :::
 
 :::kiritan{locale=en}
 ## Motivation
 
-LAYIA is meant to stay one format. JSON split into variants such as JSONC and JSON5, and a file written for one of them may not open in a tool made for another. To avoid the same outcome, every parser author needs a single specification to follow, and everyone who wants a change needs one place to propose it.
+Layia is meant to stay one format. JSON split into variants such as JSONC and JSON5, and a file written for one of them may not open in a tool made for another. To avoid the same outcome, every parser author needs a single specification to follow, and everyone who wants a change needs one place to propose it.
 
 The reasons behind a decision matter as much as the decision. Without a record, the same proposal comes back and the same discussion starts over.
 :::
 :::kiritan{locale=ja}
 ## 動機
 
-LAYIA は、1 つの形式であり続けることを目指しています。JSON からは JSONC や JSON5 のような変種が生まれ、ある変種で書いたファイルが、別の変種向けのツールでは開けないことがあります。同じことを避けるには、パーサーの作者が従う仕様が 1 つであることと、変更を提案する場所が 1 つであることが必要です。
+Layia は、1 つの形式であり続けることを目指しています。JSON からは JSONC や JSON5 のような変種が生まれ、ある変種で書いたファイルが、別の変種向けのツールでは開けないことがあります。同じことを避けるには、パーサーの作者が従う仕様が 1 つであることと、変更を提案する場所が 1 つであることが必要です。
 
 決定の理由は、決定そのものと同じくらい大切です。記録がなければ、同じ提案が繰り返され、同じ議論が一から始まります。
 :::
@@ -55,26 +55,26 @@ LAYIA は、1 つの形式であり続けることを目指しています。JSO
 
 | Location | Role |
 | --- | --- |
-| `spec/` | The current specification. Reading it is enough to write LAYIA or implement a parser. |
+| `spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
 | `rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
 | `tests/` | Conformance tests: inputs paired with their expected results. |
 
 These directories are created when the first RFC needs them. If an accepted RFC and the specification disagree, the specification is correct.
 
-These documents are not IETF RFCs. Refer to them as "LAYIA RFC 0002", not "RFC 0002", wherever the two could be confused.
+These documents are not IETF RFCs. Refer to them as "Layia RFC 0002", not "RFC 0002", wherever the two could be confused.
 :::
 :::kiritan{locale=ja}
 ## 仕様、RFC、テスト
 
 | 場所 | 役割 |
 | --- | --- |
-| `spec/` | 現在の仕様。これだけを読めば、LAYIA を書くことも、パーサーを作ることもできる。 |
+| `spec/` | 現在の仕様。これだけを読めば、Layia を書くことも、パーサーを作ることもできる。 |
 | `rfcs/` | 変更の提案、その理由、決定の記録。 |
 | `tests/` | 適合テスト。入力と期待する結果の組。 |
 
 これらのディレクトリは、最初に必要とする RFC と一緒に作ります。採用した RFC と仕様の内容が食い違うときは、仕様が正しいものとします。
 
-これらの文書は IETF の RFC ではありません。混同されるおそれがあるところでは、「RFC 0002」ではなく「LAYIA RFC 0002」と書きます。
+これらの文書は IETF の RFC ではありません。混同されるおそれがあるところでは、「RFC 0002」ではなく「Layia RFC 0002」と書きます。
 :::
 
 :::kiritan{locale=en}
@@ -117,7 +117,7 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 :::kiritan{locale=en}
 ## Process
 
-1. Optionally, open an issue to find out whether the idea fits LAYIA before writing a full proposal.
+1. Optionally, open an issue to find out whether the idea fits Layia before writing a full proposal.
 2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
 3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
 4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
@@ -132,7 +132,7 @@ RFCs are published in English and Japanese. If the two disagree, the English ver
 :::kiritan{locale=ja}
 ## 進め方
 
-1. 提案を書き上げる前に、LAYIA に合う考えかどうかを Issue で確かめてもかまいません。
+1. 提案を書き上げる前に、Layia に合う考えかどうかを Issue で確かめてもかまいません。
 2. [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
 3. `pnpm run docs:build` で `rfcs/en/` と `rfcs/ja/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
 4. RFC を採用する前に、「未解決の問題」のすべてに答えを出します。形式を変える RFC なら、`spec/` と `tests/` の変更も同じ PR に入れます。

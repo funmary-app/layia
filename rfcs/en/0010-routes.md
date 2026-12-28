@@ -1,4 +1,4 @@
-# LAYIA RFC 0010: Routes
+# Layia RFC 0010: Routes
 
 **English** | [日本語](../ja/0010-routes.md)
 
@@ -101,8 +101,8 @@ All files keep their meaning, and `pass` and `route` were errors before. In a fi
 
 ## Prior art
 
-- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. LAYIA derives most of this from positions, and `pass` covers the floors and the direction.
-- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) gives stairs and elevators a list of the levels that they serve. In LAYIA, they appear on each floor with the same ID.
+- [IMDF](https://docs.ogc.org/cs/20-094/Relationship/index.html) has a feature called `relationship`. It connects two places, directed or undirected, and also describes elevators between floors. Layia derives most of this from positions, and `pass` covers the floors and the direction.
+- [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging) gives stairs and elevators a list of the levels that they serve. In Layia, they appear on each floor with the same ID.
 - [ArchLang](https://github.com/ChanMeng666/archlang) has a statement `route` with coordinates, for example for fire engines. The routes in this RFC go from room to room instead.
 
 ## Unresolved questions
