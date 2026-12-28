@@ -1,0 +1,5 @@
+format: 0
+
+floor 1 {
+  [A] 3x4 at 0,0
+}

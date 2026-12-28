@@ -1,0 +1,6 @@
+format: 0
+x-source: "survey"
+floor 1 {
+  x-color: 3
+  [A] at 0,0 { x-1: -0.5; x-constructor: 'c' }
+}

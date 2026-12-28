@@ -4,7 +4,7 @@
 
 - Status: Draft
 - Created: YYYY-MM-DD
-- Format version: 1
+- Format version: 0
 - Discussion: link to the pull request
 - Supersedes: none
 - Superseded by: none

@@ -1,0 +1,10 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "rooms": [{ "name": "A", "at": [0, 0], "alt": "x" }, { "name": "B", "at": [1, 0] }]
+      }
+    ]
+  }
+}

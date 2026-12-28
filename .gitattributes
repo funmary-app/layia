@@ -2,3 +2,7 @@
 # contributor's core.autocrlf setting, so Biome's formatter (which writes LF)
 # never disagrees with what's checked out on Windows.
 * text=auto eol=lf
+
+# These conformance tests depend on their exact line breaks.
+tests/core/crlf.layia -text
+tests/core/error-carriage-return.layia -text

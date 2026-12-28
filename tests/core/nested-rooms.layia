@@ -1,0 +1,10 @@
+format: 0
+
+floor 1 {
+  [Wing] at 10,20 20x10 {
+    [Hall] at 2,1 8x6 {
+      [Booth] at 1,1 2x2
+      [Door] at -2,3
+    }
+  }
+}

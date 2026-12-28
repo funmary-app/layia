@@ -1,0 +1,8 @@
+{
+  "result": {
+    "floors": [
+      { "label": "1", "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] },
+      { "label": "2", "rooms": [{ "name": "", "at": [0, 0], "id": "stairs-a" }] }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+format: 0
+
+floor 1 {
+  //no space
+  [A // B] at 0,0 { // after the brace }
+    alt: "http://example.com" // after a value
+  } // after the block
+  [C] at 1,0//right after
+  ////
+}

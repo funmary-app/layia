@@ -12,5 +12,10 @@ export default {
       // English also gets its own folder: rfcs/en/ and rfcs/ja/.
       naming: { template: 'rfcs/{locale}/{base}.{ext}', omitDefaultLocaleSuffix: false },
     },
+    {
+      glob: 'base/spec/*.base.md',
+      strategy: 'inline',
+      naming: { template: 'spec/{locale}/{base}.{ext}', omitDefaultLocaleSuffix: false },
+    },
   ],
 }
