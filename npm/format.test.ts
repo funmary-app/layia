@@ -119,6 +119,20 @@ floor 1 {
 `,
     ],
     [
+      'writes both ends of a range in the same way',
+      String.raw`format: 0
+floor 1 { row at 0,0 each 1x1 { [\.1..\.3]; [A\-1..A\-3]; [.4...6] } }`,
+      String.raw`format: 0
+floor 1 {
+  row at 0,0 each 1x1 {
+    [\.1..\.3]
+    [A-1..A-3]
+    [.4...6]
+  }
+}
+`,
+    ],
+    [
       'puts a space after the comma between strings',
       floor('[A] at 0,0 { allow:"add-apart","cut-misses" ,  "x-a" }'),
       'format: 0\nfloor 1 {\n  [A] at 0,0 { allow: "add-apart", "cut-misses", "x-a" }\n}\n',
@@ -137,12 +151,30 @@ floor 1 {
     ['a missing space', 'format: 0\nfloor 1 {\n  [A]at 0,0\n}', 3],
     ['a block that is never closed', 'format: 0\nfloor 1 {', 2],
     ['a block after skip', 'format: 0\nfloor 1 {\n  row at 0,0 {\n    skip to 1 {}\n  }\n}', 4],
+    [
+      'a block after add',
+      'format: 0\nfloor 1 {\n  [A] at 0,0 2x2 {\n    add at 1,1 2x2 {}\n  }\n}',
+      4,
+    ],
+    [
+      'a block after elevation',
+      'format: 0\nfloor 1 {\n  [A] at 0,0 2x2 {\n    elevation 1 {}\n  }\n}',
+      4,
+    ],
     ['a block after the path of a floor', 'format: 0\nfloor 1 from "1.layia" {}', 2],
     [
       'a { without \\',
       String.raw`format: 0
 floor 1 {
   [{floor\}] at 0,0
+}`,
+      3,
+    ],
+    [
+      'a range with ends that only differ in a \\',
+      String.raw`format: 0
+floor 1 {
+  row at 0,0 { [A\-1..A-3] 1x1 }
 }`,
       3,
     ],

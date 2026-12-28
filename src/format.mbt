@@ -185,8 +185,28 @@ fn canonical_name(
   written : StringView,
   line : Int32,
 ) -> String raise LayiaError {
+  if find_dots(written) is Some(index) {
+    let range = read_range_at(index, written, line)
+    // Both ends need the same prefix, so it is written as it has to be after the dots.
+    let prefix = canonical_text(range.prefix, line, follows_dot=true)
+    let first = range.written_number(range.first)
+    let last = range.written_number(range.last)
+    return "\{prefix}\{first}..\{prefix}\{last}"
+  }
+  canonical_text(written, line, follows_dot=false)
+}
+
+///|
+fn canonical_text(
+  written : StringView,
+  line : Int32,
+  follows_dot~ : Bool,
+) -> String raise LayiaError {
   let characters = unescape(written, line)
-  let is_dot = index => characters.get(index) is Some({ value: '.', .. })
+  let is_dot = index => {
+    (index < 0 && follows_dot) ||
+    characters.get(index) is Some({ value: '.', .. })
+  }
   let text = StringBuilder()
   for index, character in characters {
     // Two dots without `\` would be a range.
