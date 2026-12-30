@@ -53,6 +53,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/vite-plugin/` | The plugin for Vite |
@@ -76,6 +77,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/vite-plugin/` | Vite のプラグイン |

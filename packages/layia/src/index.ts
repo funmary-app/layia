@@ -19,6 +19,7 @@ export type {
 export { check } from './check'
 export { type Drawing, draw } from './draw'
 export { LayiaError } from './error'
+export { wrapFloorFile, wrappedFloor } from './floor-file'
 export { format } from './format'
 export { listFiles } from './list-files'
 export { parse } from './parse'
