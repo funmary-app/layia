@@ -90,5 +90,6 @@ jobs:
       - env:
           VSCE_PAT: ${{ secrets.VSIX_KEY }}
           OVSX_PAT: ${{ secrets.OVSX_KEY }}
+          TAG: ${{ steps.version.outputs.tag }}
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: bash scripts/release/publish-vscode.sh

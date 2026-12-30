@@ -7,13 +7,14 @@ if [[ $PRERELEASE == true ]]; then
   exit 0
 fi
 
+vsix=layia-${TAG#v}.vsix
 # Without a token, both registries are asked to trust this workflow instead.
-vsce=(npx --yes @vscode/vsce@4.1.1 publish --packagePath layia.vsix --skip-duplicate)
+vsce=(npx --yes @vscode/vsce@4.1.1 publish --packagePath "$vsix" --skip-duplicate)
 if [[ -z ${VSCE_PAT:-} ]]; then
   unset VSCE_PAT
   vsce+=(--oidc)
 fi
-ovsx=(npx --yes ovsx@1.5.0 publish layia.vsix --skip-duplicate)
+ovsx=(npx --yes ovsx@1.5.0 publish "$vsix" --skip-duplicate)
 if [[ -z ${OVSX_PAT:-} ]]; then
   unset OVSX_PAT
   ovsx+=(--trusted-publishing)
