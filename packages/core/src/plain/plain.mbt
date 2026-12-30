@@ -42,7 +42,7 @@ pub fn list_files(source : StringView) -> Plain {
 ///|
 /// Returns `{ building }` with the text of a building around the file of a floor, or `{}` for the file of a building.
 pub fn wrap_floor_file(source : StringView) -> Plain {
-  Record(optional("building", @layia.wrap_floor_file(source)))
+  Record(optional("building", @layia.wrap_floor_file(source), text))
 }
 
 ///|
@@ -70,7 +70,7 @@ fn drawing(drawing : @layia.Drawing) -> Plain {
   Record(
     [
       ("label", Text(drawing.label)),
-      ..optional("name", drawing.name),
+      ..optional("name", drawing.name, text),
       ("svg", Text(drawing.svg)),
     ],
   )
@@ -84,7 +84,7 @@ pub fn error(file : String?, line : Int32, message : String) -> Plain {
       "error",
       Record(
         [
-          ..optional("file", file),
+          ..optional("file", file, text),
           ("line", int(line)),
           ("message", Text(message)),
         ],
@@ -97,7 +97,7 @@ pub fn error(file : String?, line : Int32, message : String) -> Plain {
 fn warning(warning : @layia.Warning) -> Plain {
   Record(
     [
-      ..optional("file", warning.file),
+      ..optional("file", warning.file, text),
       ("line", int(warning.line)),
       ("code", Text(warning.code.name())),
       ("message", Text(warning.message)),
@@ -126,13 +126,10 @@ fn wraps(
 fn building(building : @layia.Building) -> Plain {
   Record(
     [
-      ..optional("language", building.language),
-      ..optional("name", building.name),
+      ..optional("language", building.language, text),
+      ..optional("name", building.name, text),
       ("names", translations(building.names)),
-      ..match building.unit {
-        Some(unit) => [("unit", Number(unit))]
-        None => []
-      },
+      ..optional("unit", building.unit, unit => Number(unit)),
       ("styles", List(building.styles.map(style))),
       ("floors", List(building.floors.map(floor))),
       ("routes", List(building.routes.map(route))),
@@ -156,7 +153,7 @@ fn floor(floor : @layia.Floor) -> Plain {
     [
       ("label", Text(floor.label)),
       ("level", Number(floor.level)),
-      ..optional("name", floor.name),
+      ..optional("name", floor.name, text),
       ("names", translations(floor.names)),
       ..wraps(floor.wrap, floor.wraps),
       (
@@ -177,7 +174,7 @@ fn floor(floor : @layia.Floor) -> Plain {
       ("windows", List(floor.windows.map(opening))),
       ("styles", List(floor.styles.map(style))),
       ("custom", custom(floor.custom)),
-      ..optional("file", floor.file),
+      ..optional("file", floor.file, text),
       ("line", int(floor.line)),
     ],
   )
@@ -202,7 +199,7 @@ fn route(route : @layia.Route) -> Plain {
         ),
       ),
       ("kinds", texts(route.kinds)),
-      ..optional("alt", route.alt),
+      ..optional("alt", route.alt, text),
       ("alts", translations(route.alts)),
       ("allow", texts(route.allow)),
       ("custom", custom(route.custom)),
@@ -218,29 +215,14 @@ fn room(self : @layia.Room) -> Plain {
       ("name", Text(self.name)),
       ("names", translations(self.names)),
       ..wraps(self.wrap, self.wraps),
-      ..optional("id", self.id),
+      ..optional("id", self.id, text),
       ("kinds", texts(self.kinds)),
-      ..optional("alt", self.alt),
+      ..optional("alt", self.alt, text),
       ("alts", translations(self.alts)),
       ("alias", texts(self.alias_)),
       ("allow", texts(self.allow)),
       ("pass", texts(self.pass.map(pass => pass.name()))),
-      ..match self.link {
-        Some({ file, floor, id, }) =>
-          [
-            (
-              "link",
-              Record(
-                [
-                  ("file", Text(file)),
-                  ..optional("floor", floor),
-                  ..optional("id", id),
-                ],
-              ),
-            ),
-          ]
-        None => []
-      },
+      ..optional("link", self.link, link),
       (
         "elevations",
         List(
@@ -252,10 +234,7 @@ fn room(self : @layia.Room) -> Plain {
           }),
         ),
       ),
-      ..match self.name_place {
-        Some(place) => [("namePlace", path(place))]
-        None => []
-      },
+      ..optional("namePlace", self.name_place, path),
       ("at", point(self.at)),
       ("between", List(self.between.map(place))),
       ("parts", paths(self.parts)),
@@ -275,15 +254,12 @@ fn opening(opening : @layia.Opening) -> Plain {
   Record(
     [
       ("at", point(opening.at)),
-      ..match opening.to {
-        Some(to) => [("to", point(to))]
-        None => []
-      },
+      ..optional("to", opening.to, point),
       ("kinds", texts(opening.kinds)),
-      ..optional("alt", opening.alt),
+      ..optional("alt", opening.alt, text),
       ("alts", translations(opening.alts)),
       ("allow", texts(opening.allow)),
-      ..optional("pass", opening.pass.map(pass => pass.name())),
+      ..optional("pass", opening.pass, pass => Text(pass.name())),
       ("between", List(opening.between.map(place))),
       ("custom", custom(opening.custom)),
       ("line", int(opening.line)),
@@ -316,23 +292,25 @@ fn path(path : @layia.Path) -> Plain {
 
 ///|
 fn side(side : @layia.Side) -> Plain {
+  Record([("to", point(side.to)), ..optional("arc", side.arc, arc)])
+}
+
+///|
+fn arc(arc : @layia.Arc) -> Plain {
+  Record([
+    ("radii", point(arc.radii)),
+    ("turn", Number(arc.turn)),
+    ("clockwise", Flag(arc.clockwise)),
+  ])
+}
+
+///|
+fn link(link : @layia.Link) -> Plain {
   Record(
     [
-      ("to", point(side.to)),
-      ..match side.arc {
-        Some(arc) =>
-          [
-            (
-              "arc",
-              Record([
-                ("radii", point(arc.radii)),
-                ("turn", Number(arc.turn)),
-                ("clockwise", Flag(arc.clockwise)),
-              ]),
-            ),
-          ]
-        None => []
-      },
+      ("file", Text(link.file)),
+      ..optional("floor", link.floor, text),
+      ..optional("id", link.id, text),
     ],
   )
 }
@@ -366,11 +344,21 @@ fn int(value : Int32) -> Plain {
 }
 
 ///|
-fn optional(key : String, value : String?) -> Array[(String, Plain)] {
+/// Returns the entry of a record for a value that can be missing.
+fn[T] optional(
+  key : String,
+  value : T?,
+  convert : (T) -> Plain,
+) -> Array[(String, Plain)] {
   match value {
-    Some(text) => [(key, Text(text))]
+    Some(value) => [(key, convert(value))]
     None => []
   }
+}
+
+///|
+fn text(text : String) -> Plain {
+  Text(text)
 }
 
 ///|
