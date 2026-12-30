@@ -20,11 +20,15 @@ const withoutWrapper = ({
   ...(file !== undefined && file !== wrappedFloor && { file }),
 })
 
+/** The parser asks the program for the text of a file, but the program has already tried to read it. */
+const explain = (reason: string) =>
+  reason.replace(/^the text of (".*") is missing;.*$/, '$1 cannot be read')
+
 /** Throws the error again if it is not a mistake in a map. */
 export const toProblem = (error: unknown) => {
   if (!(error instanceof LayiaError)) throw error
   const { file, line, reason } = error
-  return withoutWrapper({ file, line, message: reason })
+  return withoutWrapper({ file, line, message: explain(reason) })
 }
 
 /** Finds the missing CSS files and the warnings. Throws a `LayiaError` for a mistake. */

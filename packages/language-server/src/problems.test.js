@@ -31,7 +31,7 @@ describe('findProblems', () => {
     ])
     expect(await findProblems(source, reader({ 'map.css': '' }))).toEqual([])
     expect(await findProblems('floor 1 from "1.layia"', reader({}))).toEqual([
-      { line: 1, message: expect.stringContaining('1.layia') },
+      { line: 1, message: '"1.layia" cannot be read' },
     ])
   })
 
