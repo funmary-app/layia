@@ -1,6 +1,6 @@
-[English](README.md) | **日本語**
-
 # @layia/eslint-plugin
+
+[English](README.md) | **日本語**
 
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図の間違いを、[ESLint](https://eslint.org) と [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) で見つけます。
 

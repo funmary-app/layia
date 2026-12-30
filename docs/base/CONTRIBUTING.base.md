@@ -104,7 +104,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build all npm packages in their folders, and the extension for Visual Studio Code in `packages/vscode/build/` |
-| `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that no link in their README files is broken, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
@@ -131,7 +131,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に作る |
-| `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、README にリンク切れがないか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |

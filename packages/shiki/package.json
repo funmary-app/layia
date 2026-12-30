@@ -7,9 +7,10 @@
     "floor-plan",
     "indoor-map",
     "shiki",
-    "shiki-language",
+    "textmate",
+    "textmate-grammar",
     "syntax-highlighting",
-    "textmate-grammar"
+    "highlight"
   ],
   "homepage": "https://github.com/funmary-app/layia/tree/main/packages/shiki#readme",
   "bugs": {

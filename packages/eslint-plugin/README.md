@@ -1,6 +1,6 @@
-**English** | [日本語](README.ja.md)
-
 # @layia/eslint-plugin
+
+**English** | [日本語](README.ja.md)
 
 Find mistakes in maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [ESLint](https://eslint.org) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 

@@ -1,5 +1,7 @@
 # @layia/wasm
 
+**English** | [日本語](README.ja.md)
+
 The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. It finds mistakes, draws maps, and formats files in Go, Python, Rust, and any other language with a WebAssembly runtime.
 
 The module is one file, `layia.wasm`, and imports nothing. Download it from a [release on GitHub](https://github.com/funmary-app/layia/releases), or install it with npm:
@@ -181,8 +183,6 @@ const parse = (text: string) => {
 ```
 
 ## Python
-
-**English** | [日本語](README.ja.md)
 
 With [wasmtime](https://pypi.org/project/wasmtime/), after `pip install wasmtime`:
 

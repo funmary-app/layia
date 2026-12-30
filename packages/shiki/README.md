@@ -1,6 +1,6 @@
-**English** | [日本語](README.ja.md)
-
 # @layia/shiki
+
+**English** | [日本語](README.ja.md)
 
 Highlight maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [Shiki](https://shiki.style). Astro, VitePress, and many other tools use Shiki for the code on a website.
 

@@ -1,6 +1,6 @@
-:::kiritan{locale=en}
 # @layia/shiki
 
+:::kiritan{locale=en}
 Highlight maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [Shiki](https://shiki.style). Astro, VitePress, and many other tools use Shiki for the code on a website.
 
 ```sh
@@ -10,8 +10,6 @@ npm install @layia/shiki
 The package contains the language. Load `css` with it, because a map can contain CSS:
 :::
 :::kiritan{locale=ja}
-# @layia/shiki
-
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[Shiki](https://shiki.style) で色分けします。Astro や VitePress など、多くのツールが Web サイトのコードの色分けに Shiki を使っています。
 
 ```sh

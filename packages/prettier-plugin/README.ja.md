@@ -1,6 +1,6 @@
-[English](README.md) | **日本語**
-
 # @layia/prettier-plugin
+
+[English](README.md) | **日本語**
 
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[Prettier](https://prettier.io) で整形します。Markdown の `layia` のコードブロックも整形します。
 

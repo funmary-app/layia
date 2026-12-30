@@ -49,7 +49,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | Command | What it does |
 | --- | --- |
 | `pnpm run build` | Build all npm packages in their folders, and the extension for Visual Studio Code in `packages/vscode/build/` |
-| `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that no link in their README files is broken, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |

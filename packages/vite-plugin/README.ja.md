@@ -1,6 +1,6 @@
-[English](README.md) | **日本語**
-
 # @layia/vite-plugin
+
+[English](README.md) | **日本語**
 
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を import できるようにします。ファイルはビルドのときに読むので、サイトにはパーサーが入りません。Rollup と Rolldown でも使えます。
 

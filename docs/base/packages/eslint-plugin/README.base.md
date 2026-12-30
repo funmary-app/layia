@@ -1,6 +1,6 @@
-:::kiritan{locale=en}
 # @layia/eslint-plugin
 
+:::kiritan{locale=en}
 Find mistakes in maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [ESLint](https://eslint.org) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 
 ```sh
@@ -12,8 +12,6 @@ npm install --save-dev @layia/eslint-plugin
 It needs ESLint 9 or later. The recommended configuration checks every `.layia` file:
 :::
 :::kiritan{locale=ja}
-# @layia/eslint-plugin
-
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図の間違いを、[ESLint](https://eslint.org) と [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) で見つけます。
 
 ```sh

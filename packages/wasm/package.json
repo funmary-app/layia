@@ -7,8 +7,10 @@
     "floor-plan",
     "indoor-map",
     "building",
-    "parser",
+    "map",
+    "svg",
     "plain-text",
+    "parser",
     "wasm",
     "webassembly"
   ],

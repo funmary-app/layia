@@ -6,8 +6,13 @@
     "layia",
     "floor-plan",
     "indoor-map",
+    "vite",
     "vite-plugin",
+    "viteplugin",
+    "rollup",
     "rollup-plugin",
+    "rolldown",
+    "rolldown-plugin",
     "svg"
   ],
   "homepage": "https://github.com/funmary-app/layia/tree/main/packages/vite-plugin#readme",

@@ -1,6 +1,6 @@
-:::kiritan{locale=en}
 # @layia/wasm
 
+:::kiritan{locale=en}
 The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. It finds mistakes, draws maps, and formats files in Go, Python, Rust, and any other language with a WebAssembly runtime.
 
 The module is one file, `layia.wasm`, and imports nothing. Download it from a [release on GitHub](https://github.com/funmary-app/layia/releases), or install it with npm:
@@ -12,8 +12,6 @@ npm install @layia/wasm
 In JavaScript and TypeScript, the [`layia`](https://www.npmjs.com/package/layia) package is easier to use. Both packages are released together with the same version, and give the same results.
 :::
 :::kiritan{locale=ja}
-# @layia/wasm
-
 建物の案内図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。Go、Python、Rust など、WebAssembly を実行できる言語から、間違いを探す、地図を描く、書き方を整える、といった処理を呼び出せます。
 
 ファイルは `layia.wasm` の 1 つだけで、外から渡す関数は要りません。[GitHub のリリース](https://github.com/funmary-app/layia/releases)からダウンロードするか、npm でインストールします。
