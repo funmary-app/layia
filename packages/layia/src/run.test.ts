@@ -120,8 +120,7 @@ describe('layia check', () => {
     writeFileSync('b.layia', overlap)
     const { output, hasProblem } = runWith([
       'check',
-      '--reporter',
-      'json',
+      '--json',
       'a.layia',
       'b.layia',
       'missing.layia',
@@ -142,7 +141,7 @@ describe('layia check', () => {
 
   it('prints an empty JSON array for files without problems', () => {
     writeFileSync('main.layia', tidy)
-    expect(runWith(['check', '--reporter=json', 'main.layia'])).toEqual({
+    expect(runWith(['check', '--json', 'main.layia'])).toEqual({
       output: '[]\n',
       errors: '',
       hasProblem: false,
@@ -151,28 +150,8 @@ describe('layia check', () => {
 
   it('gives the line that is not valid UTF-8 as a number', () => {
     writeFileSync('main.layia', Buffer.from([0x2f, 0x2f, 0x0a, 0x90]))
-    const { output } = runWith(['check', '--reporter=json', 'main.layia'])
+    const { output } = runWith(['check', '--json', 'main.layia'])
     expect(JSON.parse(output)).toMatchObject([{ file: 'main.layia', line: 2 }])
-  })
-
-  it('prints annotations for GitHub Actions, with the characters that end a value escaped', () => {
-    writeFileSync('100%, a.layia', overlap)
-    writeFileSync('b.layia', broken)
-    const { output } = runWith([
-      'check',
-      '--reporter=github',
-      '100%, a.layia',
-      'b.layia',
-      'missing.layia',
-    ])
-    const [warning, error, missing] = output.split('\n')
-    expect(warning).toMatch(/^::warning file=100%25%2C a\.layia,line=3,title=rooms-overlap::\S/)
-    expect(error).toMatch(/^::error file=b\.layia,line=2::\S/)
-    expect(missing).toMatch(/^::error file=missing\.layia::ENOENT/)
-  })
-
-  it('refuses a reporter that does not exist', () => {
-    expect(() => runWith(['check', '--reporter=xml', 'main.layia'])).toThrow(UsageError)
   })
 })
 

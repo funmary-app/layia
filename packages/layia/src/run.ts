@@ -11,7 +11,7 @@ import { listFiles } from './list-files'
 import { parse } from './parse'
 import type { WarningCode } from './warning'
 
-const help = `Usage: layia check [--deny-warnings] [--reporter NAME] FILE...
+const help = `Usage: layia check [--deny-warnings] [--json] FILE...
        layia format [--check] FILE...
        layia migrate FILE...
        layia draw [--output FOLDER] FILE...
@@ -30,8 +30,7 @@ A command also takes the file of a single floor. It then only looks at this floo
 
 Options:
   --deny-warnings  Exit with 1 if there is a warning, not only for errors
-  --reporter NAME  How to print errors and warnings: text for people, json for
-                   programs, or github for annotations in GitHub Actions
+  --json           Print errors and warnings as JSON for other programs
   --check          Only list the files that are not formatted, and exit with 1
                    if there are any
   --output FOLDER  Where to write the SVG files, instead of the current folder
@@ -70,29 +69,7 @@ class FileError extends Error {
 const toText = ({ file, line, severity, code, message }: Problem) =>
   `${file}:${line === undefined ? '' : `${line}:`} ${severity}: ${message}${code ? ` (${code})` : ''}\n`
 
-const escapeData = (text: string) =>
-  text.replace(/[%\r\n]/g, (character) => encodeURIComponent(character))
-
-/** A value ends at a comma, and the values end at a colon. */
-const escapeValue = (text: string) =>
-  text.replace(/[%\r\n:,]/g, (character) => encodeURIComponent(character))
-
-const toAnnotation = ({ file, line, severity, code, message }: Problem) => {
-  const values = Object.entries({ file, line, title: code }).flatMap(([name, value]) =>
-    value === undefined ? [] : [`${name}=${escapeValue(`${value}`)}`],
-  )
-  return `::${severity} ${values.join(',')}::${escapeData(message)}\n`
-}
-
-const reporters = {
-  text: (problems: Problem[]) => problems.map(toText).join(''),
-  json: (problems: Problem[]) => `${JSON.stringify(problems, null, 2)}\n`,
-  github: (problems: Problem[]) => problems.map(toAnnotation).join(''),
-}
-
-type Reporter = keyof typeof reporters
-
-const isReporter = (name: string): name is Reporter => Object.hasOwn(reporters, name)
+const toJson = (problems: Problem[]) => `${JSON.stringify(problems, null, 2)}\n`
 
 type Outcome = { output: string; errors: string; hasProblem: boolean }
 
@@ -217,7 +194,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
   return {
     check: (
       paths: string[],
-      { deniesWarnings, reporter }: { deniesWarnings: boolean; reporter: Reporter },
+      { deniesWarnings, asJson }: { deniesWarnings: boolean; asJson: boolean },
     ): Outcome => {
       refuseWrongFiles(paths)
       const problems = paths.flatMap((path): Problem[] => {
@@ -236,7 +213,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
       })
       return {
         ...success,
-        output: reporters[reporter](problems),
+        output: asJson ? toJson(problems) : problems.map(toText).join(''),
         hasProblem: problems.some(({ severity }) => deniesWarnings || severity === 'error'),
       }
     },
@@ -298,16 +275,12 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
     case 'check': {
       const { values, positionals } = parseOptions(args, {
         'deny-warnings': { type: 'boolean' },
-        reporter: { type: 'string' },
+        json: { type: 'boolean' },
       })
       if (values.help) return showHelp
-      const { reporter = 'text' } = values
-      if (!isReporter(reporter)) {
-        throw new UsageError(`there is no reporter ${reporter}: use text, json, or github`)
-      }
       return commands.check(positionals, {
         deniesWarnings: values['deny-warnings'] === true,
-        reporter,
+        asJson: values.json === true,
       })
     }
     case 'format': {
