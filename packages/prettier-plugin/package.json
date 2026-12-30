@@ -8,6 +8,7 @@
     "indoor-map",
     "prettier",
     "prettier-plugin",
+    "format",
     "formatter"
   ],
   "homepage": "https://github.com/funmary-app/layia/tree/main/packages/prettier-plugin#readme",

@@ -7,5 +7,8 @@ export const npmPackages = () =>
     .filter((name) => name !== 'vscode')
     .map((name) => {
       const folder = `packages/${name}`
-      return { folder, manifest: JSON.parse(readFileSync(`${folder}/package.json`, 'utf8')) }
+      // The README of the main package is the one of the repository.
+      const readmeFolder = name === 'layia' ? '.' : folder
+      const manifest = JSON.parse(readFileSync(`${folder}/package.json`, 'utf8'))
+      return { folder, readmeFolder, manifest }
     })

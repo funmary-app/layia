@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { npmPackages } from './npm-packages.js'
+import { absoluteLinks, brokenLinks } from './readme-links.js'
 
 const licenses = ['LICENSE-APACHE', 'LICENSE-BSD-3-CLAUSE', 'THIRD-PARTY-LICENSES.txt']
 
@@ -8,10 +9,24 @@ const licenses = ['LICENSE-APACHE', 'LICENSE-BSD-3-CLAUSE', 'THIRD-PARTY-LICENSE
 const pathsIn = (value) =>
   typeof value === 'string' ? [value] : Object.values(value ?? {}).flatMap(pathsIn)
 
+const read = (path) => {
+  if (!existsSync(path)) return undefined
+  return statSync(path).isDirectory() ? '' : readFileSync(path, 'utf8')
+}
+
+/** Checks a README with the links that it has on the website of a registry. */
+const checkLinks = (path, folder) => {
+  const text = absoluteLinks(readFileSync(path, 'utf8'), { folder, ref: 'main' })
+  const broken = brokenLinks(text, { ref: 'main', read })
+  if (broken.length > 0) throw new Error(`${path} has links to nowhere: ${broken.join(', ')}`)
+}
+
 const packages = npmPackages()
 const { version } = packages.find(({ manifest }) => manifest.name === 'layia').manifest
 
-for (const { folder, manifest } of packages) {
+for (const { folder, readmeFolder, manifest } of packages) {
+  for (const file of ['README.md', 'README.ja.md']) checkLinks(`${folder}/${file}`, readmeFolder)
+
   // npm returns a list or an object, depending on its version.
   const output = JSON.parse(
     execSync(`npm pack ./${folder} --dry-run --json --ignore-scripts`, { encoding: 'utf8' }),
@@ -50,6 +65,8 @@ for (const path of extensionFiles) {
   if (!existsSync(`packages/vscode/build/${path}`))
     throw new Error(`the extension does not contain ${path}`)
 }
+
+checkLinks('packages/vscode/build/README.md', 'packages/vscode')
 
 const printed = execSync('node packages/layia/dist/cli.mjs --version', { encoding: 'utf8' }).trim()
 if (extension.version !== version) throw new Error('the extension has another version')

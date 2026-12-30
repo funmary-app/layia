@@ -17,10 +17,18 @@ Layia is pronounced /ˈleɪ.i.ə/.
 Layia は /ˈleɪ.i.ə/ と読みます。
 :::
 
+:::kiritan{locale=en}
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
 [![Node](https://img.shields.io/node/v/layia)](https://www.npmjs.com/package/layia)
+:::
+:::kiritan{locale=ja}
+[![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
+[![Node](https://img.shields.io/node/v/layia)](https://www.npmjs.com/package/layia)
+:::
 
 :::kiritan{locale=en}
 ## Install

@@ -10,6 +10,8 @@
     "eslintplugin",
     "eslint-plugin",
     "oxlint",
+    "oxlint-plugin",
+    "lint",
     "linter"
   ],
   "homepage": "https://github.com/funmary-app/layia/tree/main/packages/eslint-plugin#readme",

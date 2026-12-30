@@ -1,6 +1,6 @@
-:::kiritan{locale=en}
 # @layia/prettier-plugin
 
+:::kiritan{locale=en}
 Format maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [Prettier](https://prettier.io), also in `layia` code blocks in Markdown.
 
 ```sh
@@ -10,8 +10,6 @@ npm install --save-dev prettier @layia/prettier-plugin
 Name the plugin in the configuration of Prettier:
 :::
 :::kiritan{locale=ja}
-# @layia/prettier-plugin
-
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[Prettier](https://prettier.io) で整形します。Markdown の `layia` のコードブロックも整形します。
 
 ```sh

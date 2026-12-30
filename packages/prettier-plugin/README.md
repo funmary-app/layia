@@ -1,6 +1,6 @@
-**English** | [日本語](README.ja.md)
-
 # @layia/prettier-plugin
+
+**English** | [日本語](README.ja.md)
 
 Format maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [Prettier](https://prettier.io), also in `layia` code blocks in Markdown.
 

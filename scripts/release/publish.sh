@@ -8,6 +8,9 @@ for folder in packages/*/; do
   case "$folder" in packages/layia | packages/vscode) ;; *) folders+=("$folder") ;; esac
 done
 
+# npm shows a README without the files around it, so its links have to name the repository.
+node scripts/release/absolute-links.js
+
 # A retry publishes only the packages that an earlier run did not reach.
 for folder in "${folders[@]}"; do
   path=$(FOLDER=$folder node -p 'const p = require(`./${process.env.FOLDER}/package.json`); encodeURIComponent(p.name) + "/" + p.version')

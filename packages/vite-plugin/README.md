@@ -1,6 +1,6 @@
-**English** | [日本語](README.ja.md)
-
 # @layia/vite-plugin
+
+**English** | [日本語](README.ja.md)
 
 Import maps of buildings in the [Layia](https://github.com/funmary-app/layia) format. The files are read during the build, so the parser is not part of your website. Rollup and Rolldown can use the plugin as well.
 

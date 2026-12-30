@@ -7,8 +7,14 @@
     "floor-plan",
     "indoor-map",
     "building",
+    "map",
+    "svg",
+    "plain-text",
+    "dsl",
     "parser",
-    "plain-text"
+    "formatter",
+    "linter",
+    "cli"
   ],
   "homepage": "https://github.com/funmary-app/layia#readme",
   "bugs": {

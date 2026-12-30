@@ -1,5 +1,7 @@
 # @layia/wasm
 
+[English](README.md) | **日本語**
+
 建物の案内図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。Go、Python、Rust など、WebAssembly を実行できる言語から、間違いを探す、地図を描く、書き方を整える、といった処理を呼び出せます。
 
 ファイルは `layia.wasm` の 1 つだけで、外から渡す関数は要りません。[GitHub のリリース](https://github.com/funmary-app/layia/releases)からダウンロードするか、npm でインストールします。
@@ -181,8 +183,6 @@ const parse = (text: string) => {
 ```
 
 ## Python
-
-[English](README.md) | **日本語**
 
 [wasmtime](https://pypi.org/project/wasmtime/) を使います。`pip install wasmtime` でインストールしてください。
 
