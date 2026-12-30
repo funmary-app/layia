@@ -5,52 +5,71 @@ const TIME_LIMIT = 10_000
 
 export class TimeLimitError extends Error {}
 
-type Waiting = {
+/** A newer text came before it was the turn of this one. */
+export class SupersededError extends Error {}
+
+type Job = Request & {
   resolve: (result: never) => void
   reject: (error: Error) => void
-  timer: ReturnType<typeof setTimeout>
 }
 
-/** Reads maps in a worker. A map can be made to take very long, so the worker is replaced when it does not answer in time. */
-export const createParser = () => {
-  const waiting = new Map<number, Waiting>()
+// Vite only finds the file of the worker if both constructors are in one expression.
+const startLayia = () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+
+/**
+ * Reads maps in a worker, one after another.
+ *
+ * A map can be made to take very long, so the worker is replaced when it does not answer in time.
+ */
+export const createParser = (startWorker = startLayia) => {
+  let queue: Job[] = []
+  let running: Job | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
   let count = 0
 
+  const runNext = () => {
+    clearTimeout(timer)
+    running = queue.shift()
+    if (!running) return
+    const { id, task, source } = running
+    timer = setTimeout(() => fail(new TimeLimitError()), TIME_LIMIT)
+    worker.postMessage({ id, task, source } satisfies Request)
+  }
+
   const start = () => {
-    const next = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+    const next = startWorker()
     next.addEventListener('message', ({ data }) => {
-      const request = waiting.get(data.id)
-      if (!request) return
-      clearTimeout(request.timer)
-      waiting.delete(data.id)
-      request.resolve(data.result as never)
+      if (data.id !== running?.id) return
+      running?.resolve(data.result as never)
+      runNext()
     })
-    next.addEventListener('error', ({ message }) => restart(new Error(message)))
+    next.addEventListener('error', ({ message }) => fail(new Error(message)))
     return next
   }
 
-  const restart = (error: Error) => {
+  /** Gives up on the running job and goes on with a new worker. */
+  const fail = (error: Error) => {
     worker.terminate()
     worker = start()
-    for (const { reject, timer } of waiting.values()) {
-      clearTimeout(timer)
-      reject(error)
-    }
-    waiting.clear()
+    running?.reject(error)
+    runNext()
   }
 
   let worker = start()
 
   const ask = <Result>(task: Request['task'], source: string) =>
     new Promise<Result>((resolve, reject) => {
-      const id = count++
-      const timer = setTimeout(() => restart(new TimeLimitError()), TIME_LIMIT)
-      waiting.set(id, { resolve, reject, timer })
-      worker.postMessage({ id, task, source } satisfies Request)
+      queue.push({ id: count++, task, source, resolve, reject })
+      if (!running) runNext()
     })
 
   return {
-    read: (source: string) => ask<Reading>('read', source),
+    /** Only the newest text matters, so it replaces those that still wait. */
+    read: (source: string) => {
+      for (const { task, reject } of queue) if (task === 'read') reject(new SupersededError())
+      queue = queue.filter(({ task }) => task !== 'read')
+      return ask<Reading>('read', source)
+    },
     format: (source: string) => ask<string | undefined>('format', source),
   }
 }
