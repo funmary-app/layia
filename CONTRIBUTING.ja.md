@@ -43,7 +43,7 @@ pnpm install
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
 | `autoload/`、`doc/`、`ftplugin/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
 | `tests/` | 形式の適合テスト |
-| `docs/examples/` | README の例と、その絵 |
+| `examples/` | 地図の例。README、サイト、プレイグラウンドに使う |
 | `docs/assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`packages/layia/src/building.ts` か `packages/layia/src/warning.ts` の両方を直してください。

@@ -138,8 +138,8 @@ export const writePages = ({
   rmSync(pages, { recursive: true, force: true })
   rmSync(assets, { recursive: true, force: true })
   mkdirSync(assets, { recursive: true })
-  cpSync(join(root, 'docs/examples'), assets, { recursive: true })
-  const mapOf = (name: string) => read(`packages/website/examples/${name}.layia`)
+  cpSync(join(root, 'examples'), assets, { recursive: true })
+  const mapOf = (name: string) => read(`examples/${name}.layia`)
   for (const name of ['library', ...gallery]) {
     const [drawing] = draw(mapOf(name))
     if (!drawing) throw new Error(`the map ${name} has no floor`)
@@ -191,7 +191,7 @@ export const writePages = ({
         return anchors.get(decodeURIComponent(hash)) ?? `${github}#${hash}`
       }
       if (file === '') return undefined
-      if (path.startsWith('docs/examples/') && path.endsWith('.svg')) {
+      if (path.startsWith('examples/') && path.endsWith('.svg')) {
         return `/${basename(assets)}/${posix.basename(path)}`
       }
       const place = places.get(path)

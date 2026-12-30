@@ -108,8 +108,8 @@ style {
 `npx layia draw aquarium.layia` turns it into one SVG file for each floor:
 
 <p>
-  <img src="./docs/examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
-  <img src="./docs/examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
+  <img src="./examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
+  <img src="./examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
 </p>
 
 The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
