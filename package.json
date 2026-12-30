@@ -1,58 +1,18 @@
 {
-  "name": "layia",
-  "version": "1.0.0-rc.0",
-  "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps",
-  "keywords": [
-    "layia",
-    "floor-plan",
-    "indoor-map",
-    "building",
-    "parser",
-    "plain-text"
-  ],
-  "homepage": "https://github.com/funmary-app/layia#readme",
-  "bugs": {
-    "url": "https://github.com/funmary-app/layia/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/funmary-app/layia.git"
-  },
+  "private": true,
   "license": "(BSD-3-Clause OR Apache-2.0)",
-  "author": "funmary (https://github.com/funmary-app)",
   "packageManager": "pnpm@12.28.0",
   "type": "module",
-  "main": "dist/index.cjs",
-  "types": "dist/index.d.mts",
-  "exports": {
-    ".": {
-      "types": {
-        "import": "./dist/index.d.mts",
-        "require": "./dist/index.d.cts"
-      },
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
-    }
-  },
-  "bin": {
-    "layia": "dist/cli.mjs"
-  },
-  "files": [
-    "dist",
-    "LICENSE-APACHE",
-    "LICENSE-BSD-3-CLAUSE",
-    "THIRD-PARTY-LICENSES.txt"
-  ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
-    "build": "npm run build:moonbit && tsdown && node scripts/build-wasm-package.js && node scripts/build-vscode-extension.js",
+    "build": "npm run build:moonbit && tsdown --config packages/layia/tsdown.config.ts && tsdown --config packages/vscode/tsdown.config.mts && node scripts/build-npm-packages.js && node scripts/build-vscode-extension.js",
     "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
     "test:coverage": "npm run build:moonbit && vitest run --coverage",
-    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit && tsc --noEmit -p extensions/vscode/webview",
+    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit && tsc --noEmit -p packages/vscode/webview",
     "format": "moon fmt && biome format --write",
     "format:check": "moon fmt --check && biome format",
     "lint": "biome lint",
@@ -63,7 +23,6 @@
     "docs:check": "kiritan verify && kiritan check",
     "licenses:build": "node scripts/third-party-licenses.js",
     "package:check": "node scripts/third-party-licenses.js --check && node scripts/check-package.js",
-    "prepublishOnly": "npm run build",
     "test:template": "node --test scripts/release/next-version.test.js",
     "release:version": "node scripts/release/next-version.js"
   },

@@ -1,0 +1,52 @@
+import * as vscode from 'vscode'
+import { LayiaError, listFiles } from '../../layia/src'
+import type { ReadFile } from './problems'
+
+export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'
+
+export const resolvePath = (uri: vscode.Uri, path: string) => vscode.Uri.joinPath(uri, '..', path)
+
+/** Reads a file with the changes that are not saved yet. */
+export const readText = async (uri: vscode.Uri) => {
+  const open = vscode.workspace.textDocuments.find((other) => other.uri.toString() === `${uri}`)
+  if (open) return open.getText()
+  try {
+    return new TextDecoder().decode(await vscode.workspace.fs.readFile(uri))
+  } catch {
+    return undefined
+  }
+}
+
+export const readerFor =
+  (uri: vscode.Uri): ReadFile =>
+  (path) =>
+    readText(resolvePath(uri, path))
+
+export const listFilesOf = (uri: vscode.Uri, text: string) => {
+  try {
+    return listFiles(text).map((path) => ({ path, uri: resolvePath(uri, path) }))
+  } catch (error) {
+    if (error instanceof LayiaError) return []
+    throw error
+  }
+}
+
+/** Finds the buildings in the workspace that a file belongs to. */
+export const findBuildingsOf = async (file: vscode.Uri) => {
+  const candidates = await vscode.workspace.findFiles('**/*.layia', '**/node_modules/**', 500)
+  const buildings = await Promise.all(
+    candidates.map(async (uri) => {
+      const text = (await readText(uri)) ?? ''
+      const names = listFilesOf(uri, text).some((other) => other.uri.toString() === `${file}`)
+      return names ? [{ uri, text }] : []
+    }),
+  )
+  return buildings.flat()
+}
+
+export const lineRange = (document: vscode.TextDocument, line: number) => {
+  const { range, firstNonWhitespaceCharacterIndex } = document.lineAt(
+    Math.min(Math.max(line - 1, 0), document.lineCount - 1),
+  )
+  return range.with(range.start.with({ character: firstNonWhitespaceCharacterIndex }))
+}

@@ -114,9 +114,9 @@ for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
-わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./spec/ja/layia.md#警告を止める)」にあります。
+わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
 
-`format` は、ファイルを[標準の書き方](./spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
 
 ```ts
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -135,7 +135,7 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
-ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
+ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
 
 ```text
 style {
@@ -167,10 +167,10 @@ parse(source, files)
 
 わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
 
-ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
+ファイルに書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
 
 > [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 
 ### コマンドラインで使う
 
@@ -186,7 +186,7 @@ npx layia draw --output drawings museum.layia
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
 
-`migrate` は、[非推奨になった](./spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 
 ### エディターで使う
 
@@ -216,7 +216,7 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 
 ### ほかの言語から使う
 
-[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
+[`@layia/wasm`](./packages/wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
 
 ## 動作環境
 

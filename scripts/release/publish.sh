@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # A retry publishes only the packages that an earlier run did not reach.
-for folder in . ./dist-wasm; do
+for folder in ./packages/layia ./packages/wasm; do
   path=$(FOLDER=$folder node -p 'const p = require(`${process.env.FOLDER}/package.json`); encodeURIComponent(p.name) + "/" + p.version')
   status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 30 "https://registry.npmjs.org/$path")
   case "$status" in

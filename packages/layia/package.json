@@ -1,0 +1,48 @@
+{
+  "name": "layia",
+  "version": "1.0.0-rc.0",
+  "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps",
+  "keywords": [
+    "layia",
+    "floor-plan",
+    "indoor-map",
+    "building",
+    "parser",
+    "plain-text"
+  ],
+  "homepage": "https://github.com/funmary-app/layia#readme",
+  "bugs": {
+    "url": "https://github.com/funmary-app/layia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funmary-app/layia.git"
+  },
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "author": "funmary (https://github.com/funmary-app)",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "types": "dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/index.d.mts",
+        "require": "./dist/index.d.cts"
+      },
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "layia": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE-APACHE",
+    "LICENSE-BSD-3-CLAUSE",
+    "THIRD-PARTY-LICENSES.txt"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

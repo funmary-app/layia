@@ -114,9 +114,9 @@ for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
-If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./spec/en/layia.md#intended-warnings) in the specification.
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
 
-`format` writes a file again in the [canonical style](./spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
 
 ```ts
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -135,7 +135,7 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
-A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
+A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
 
 ```text
 style {
@@ -167,10 +167,10 @@ A path can lead out of the folder, as in `style from "../map.css"`. If you do no
 
 A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
 
-The [specification](./spec/en/layia.md) describes everything that a file can contain.
+The [specification](./docs/spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 
 ### Command line
 
@@ -186,7 +186,7 @@ npx layia draw --output drawings museum.layia
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
 
-`migrate` replaces [deprecated](./spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 
 ### Editors
 
@@ -216,7 +216,7 @@ It runs the command line, so install the `layia` package in your project or glob
 
 ### Other languages
 
-[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
+[`@layia/wasm`](./packages/wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
 
 ## Requirements
 

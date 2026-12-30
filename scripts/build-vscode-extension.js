@@ -1,14 +1,14 @@
 import { copyFileSync, cpSync, readFileSync, writeFileSync } from 'node:fs'
 
 // tsdown has already written the code of the extension to this folder.
-const folder = 'dist-vscode'
-const source = 'extensions/vscode'
+const source = 'packages/vscode'
+const folder = `${source}/build`
 const repositoryUrl = 'https://github.com/funmary-app/layia'
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 
-// The version and the links come from the root package.json, so that they are the same as those of the npm packages.
-const { version, bugs, repository, license, author } = readJson('package.json')
+// The version and the links come from the main package, so that they are the same as those of the npm packages.
+const { version, bugs, repository, license, author } = readJson('packages/layia/package.json')
 const manifest = {
   ...readJson(`${source}/package.json`),
   version,

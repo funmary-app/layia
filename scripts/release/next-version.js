@@ -64,8 +64,7 @@ export function selectVersion({ current, tags, version, preid = '', distTag = ''
 }
 
 function main() {
-  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
-  if (pkg.private) throw new Error('Remove "private": true from package.json before publishing.')
+  const pkg = JSON.parse(readFileSync('packages/layia/package.json', 'utf8'))
   const tags = execFileSync('git', ['tag', '--list', 'v*'], { encoding: 'utf8' }).trim().split('\n')
   const selected = selectVersion({
     current: pkg.version,

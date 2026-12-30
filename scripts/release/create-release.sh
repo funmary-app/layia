@@ -5,7 +5,7 @@ if gh release view "$TAG" >/dev/null 2>&1; then
   exit 0
 fi
 
-files=(dist-wasm/layia.wasm layia.vsix THIRD-PARTY-LICENSES.txt)
+files=(packages/wasm/layia.wasm layia.vsix THIRD-PARTY-LICENSES.txt)
 flags=(--verify-tag --generate-notes)
 if [[ $PRERELEASE == true ]]; then
   flags+=(--prerelease)

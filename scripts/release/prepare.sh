@@ -8,10 +8,10 @@ if [[ $RETRY == true ]]; then
     git switch --detach "$tagged"
     echo 'changed_ref=true' >> "$GITHUB_OUTPUT"
   fi
-  if [[ $(node -p 'require("./package.json").version') != "$expected" ]]; then
-    echo "package.json at $TAG does not match the tag." >&2
+  if [[ $(node -p 'require("./packages/layia/package.json").version') != "$expected" ]]; then
+    echo "packages/layia/package.json at $TAG does not match the tag." >&2
     exit 1
   fi
 else
-  npm version "$TAG" --no-git-tag-version --allow-same-version --ignore-scripts
+  node scripts/release/set-version.js "${TAG#v}"
 fi

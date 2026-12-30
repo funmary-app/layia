@@ -18,5 +18,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["npm", "extensions/vscode/src", "tsdown.config.ts", "vitest.config.ts"]
+  "include": ["packages/*/src", "packages/*/tsdown.config.*", "vitest.config.ts"]
 }

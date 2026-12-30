@@ -6,10 +6,7 @@ bot="$APP_SLUG[bot]"
 git config user.name "$bot"
 git config user.email "$(gh api "/users/$bot" --jq .id)+$bot@users.noreply.github.com"
 gh auth setup-git
-git add -- package.json
-if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
-  git add -- package-lock.json
-fi
+git add -- packages/*/package.json
 if ! git diff --cached --quiet; then
   git commit -m "release: $TAG"
 fi
