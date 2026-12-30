@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Area, Building, Floor, Opening, Path, Room, Route } from './building'
+import type { Area, Building, Floor, Opening, Path, Room, Route, Style } from './building'
 import { check } from './check'
 import { floorFiles, readFilesOf, readResult, readTest, tests } from './conformance-tests'
 import { LayiaError } from './error'
@@ -42,6 +42,8 @@ const showOpening = (opening: Opening) => ({
   }),
 })
 
+const showStyle = ({ line: _, ...source }: Style) => source
+
 const showRoom = (room: Room): unknown => ({
   name: room.name,
   at: room.at,
@@ -64,6 +66,7 @@ const showRoom = (room: Room): unknown => ({
     rooms: room.rooms.map(showRoom),
     doors: room.doors.map(showOpening),
     windows: room.windows.map(showOpening),
+    styles: room.styles.map(showStyle),
     custom: entriesOf(room.custom),
   }),
 })
@@ -82,6 +85,7 @@ const showFloor = (floor: Floor) => ({
     rooms: floor.rooms.map(showRoom),
     doors: floor.doors.map(showOpening),
     windows: floor.windows.map(showOpening),
+    styles: floor.styles.map(showStyle),
     custom: entriesOf(floor.custom),
     file: floor.file,
   }),
@@ -108,7 +112,7 @@ const showBuilding = (building: Building) =>
     building: building.name,
     names: entriesOf(building.names),
     unit: building.unit,
-    styles: building.styles.map(({ line: _, ...source }) => source),
+    styles: building.styles.map(showStyle),
     floors: building.floors.map(showFloor),
     routes: building.routes.map(showRoute),
     custom: entriesOf(building.custom),

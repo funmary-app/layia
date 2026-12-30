@@ -1,0 +1,6 @@
+floor 1 {
+  [Lobby] at 0,0 4x3
+  door at 2,3 {
+    style { .a { } }
+  }
+}

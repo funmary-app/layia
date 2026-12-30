@@ -25,28 +25,11 @@ pub fn draw(
   building : Building,
   files~ : Map[String, String] = Map([]),
 ) -> Array[Drawing] raise LayiaError {
-  let sheets = [DEFAULT_CSS]
-  for style in building.styles {
-    sheets.push(
-      match style.source {
-        Css(css) => css
-        File(path) =>
-          match files.get(path) {
-            Some(css) => {
-              in_file(Some(path), () => reject_lone_surrogates(css))
-              css
-            }
-            None => reject(style.line, missing_text(path))
-          }
-      },
-    )
-  }
+  let sheets = { files, scoped: Map([]), scoped_size: 0, }
   let effort : Effort = { spent: 0, limit: MAX_DRAWING_EFFORT, line: 1, }
   let styles = StringBuilder()
-  // Each sheet has its own element, so that a mistake in one of them does not reach the next.
-  for sheet in sheets {
-    write_element(styles, "style", sheet)
-  }
+  write_element(styles, "style", DEFAULT_CSS)
+  sheets.write(styles, building.styles)
   let styles = styles.to_string()
   let mut size = 0
   let mut previous : (Int32, String?, Plan)? = None
@@ -58,13 +41,84 @@ pub fn draw(
       _ => in_file(floor.file, () => effort.plan(floor))
     }
     previous = Some((floor.line, floor.file, plan))
-    let svg = draw_floor(floor, plan, styles, building.language)
+    let svg = in_file(floor.file, () => {
+      draw_floor(floor, plan, styles, sheets, building.language)
+    })
     size += svg.length()
     if size > MAX_DRAWINGS_SIZE {
       reject(floor.line, "the drawings of this file are too large")
     }
     { label: floor.label, name: floor.name, svg, }
   })
+}
+
+///|
+/// The CSS of a building.
+priv struct Sheets {
+  /// The texts of the CSS files, by their paths.
+  files : Map[String, String]
+  /// The elements with the CSS files that rooms use, by their paths. Many rooms can share a long file.
+  scoped : Map[String, String]
+  /// How much CSS the rooms have added to the drawings so far.
+  mut scoped_size : Int32
+}
+
+///|
+/// Writes each style sheet into an element of its own, so that a mistake in one of them does not reach the next.
+fn Sheets::write(
+  self : Sheets,
+  svg : StringBuilder,
+  styles : Array[Style],
+) -> Unit raise LayiaError {
+  for style in styles {
+    write_element(svg, "style", self.css_of(style))
+  }
+}
+
+///|
+/// Writes style sheets that only apply inside the element around them.
+fn Sheets::write_scoped(
+  self : Sheets,
+  svg : StringBuilder,
+  styles : Array[Style],
+) -> Unit raise LayiaError {
+  for style in styles {
+    let element = match style.source {
+      File(path) =>
+        self.scoped.get_or_init(path, () => self.scoped_element(style))
+      Css(_) => self.scoped_element(style)
+    }
+    self.scoped_size += element.length()
+    if self.scoped_size > MAX_DRAWINGS_SIZE {
+      reject(style.line, "the drawings of this file are too large")
+    }
+    svg.write_string(element)
+  }
+}
+
+///|
+fn Sheets::scoped_element(
+  self : Sheets,
+  style : Style,
+) -> String raise LayiaError {
+  let element = StringBuilder()
+  write_element(element, "style", "@scope {\n\{self.css_of(style)}\n}")
+  element.to_string()
+}
+
+///|
+fn Sheets::css_of(self : Sheets, style : Style) -> String raise LayiaError {
+  match style.source {
+    Css(css) => css
+    File(path) =>
+      match self.files.get(path) {
+        Some(css) => {
+          in_file(Some(path), () => reject_lone_surrogates(css))
+          css
+        }
+        None => reject(style.line, missing_text(path))
+      }
+  }
 }
 
 ///|
@@ -143,7 +197,8 @@ fn Effort::plan(self : Effort, floor : Floor) -> Plan raise LayiaError {
     self.measure_region(outline.parts, outline.cuts)
   })
   let shapes = self.measure_shapes(floor.rooms)
-  let (points, marks) = collect_marks(floor)
+  let points = collect_points(floor.rooms)
+  let marks = collect_marks(floor)
   let name_places = self.measure_name_places(floor.rooms)
   let around = [
     ..outlines.map(outline => outline.bounds),
@@ -318,35 +373,39 @@ priv struct Mark {
 }
 
 ///|
-/// Returns the points of a floor, and its doors and windows.
-fn collect_marks(floor : Floor) -> (Array[Room], Array[Mark]) {
+fn collect_points(rooms : Array[Room]) -> Array[Room] {
   let points = []
+  for room in rooms {
+    if room.parts.is_empty() {
+      points.push(room)
+    }
+    points.append(collect_points(room.rooms))
+  }
+  points
+}
+
+///|
+/// Returns the doors and windows of a floor in the order in which they are drawn.
+fn collect_marks(floor : Floor) -> Array[Mark] {
   let marks = []
   letrec collect = (rooms : Array[Room]) => {
     for room in rooms {
-      if room.parts.is_empty() {
-        points.push(room)
-      }
-      add_marks("layia-door", room.doors, marks)
-      add_marks("layia-window", room.windows, marks)
+      marks.append(marks_of(room.doors, room.windows))
       collect(room.rooms)
     }
   }
   collect(floor.rooms)
-  add_marks("layia-door", floor.doors, marks)
-  add_marks("layia-window", floor.windows, marks)
-  (points, marks)
+  marks.append(marks_of(floor.doors, floor.windows))
+  marks
 }
 
 ///|
-fn add_marks(
-  class : String,
-  openings : Array[Opening],
-  marks : Array[Mark],
-) -> Unit {
-  for opening in openings {
-    marks.push({ class, opening, })
-  }
+/// Returns the doors and windows of one block.
+fn marks_of(doors : Array[Opening], windows : Array[Opening]) -> Array[Mark] {
+  [
+    ..doors.map(opening => { class: "layia-door", opening, }),
+    ..windows.map(opening => { class: "layia-window", opening, }),
+  ]
 }
 
 ///|
@@ -354,10 +413,11 @@ fn draw_floor(
   floor : Floor,
   plan : Plan,
   styles : String,
+  sheets : Sheets,
   language : String?,
-) -> String {
+) -> String raise LayiaError {
   let { outline, shapes, lines, bounds, extent, precision, } = plan
-  let drawer = { svg: StringBuilder(), extent, precision, }
+  let drawer = { svg: StringBuilder(), extent, precision, sheets, }
   if outline is Some(data) {
     drawer.svg.write_string("<path class=\"layia-outline\"")
     if floor.outlines is [{ line, .. }] {
@@ -367,14 +427,10 @@ fn draw_floor(
     drawer.svg.write_string("/>\n")
   }
   drawer.draw_rooms(floor.rooms, shapes)
-  let (points, marks) = collect_marks(floor)
-  for index, mark in marks {
-    drawer.draw_mark(mark, lines[index])
-  }
-  let mut frame = bounds
-  for point in points {
-    frame = Bounds::around([frame, drawer.draw_point(point)])
-  }
+  let unread = lines.iter()
+  drawer.draw_marks_of_rooms(floor.rooms, unread)
+  drawer.draw_marks(marks_of(floor.doors, floor.windows), unread)
+  let frame = Bounds::around([bounds, ..drawer.draw_points(floor.rooms)])
 
   let margin = extent * 0.02
   let head = StringBuilder()
@@ -398,7 +454,9 @@ fn draw_floor(
   // A shape whose sides cross would otherwise look different from what the format says.
   head.write_string(" fill-rule=\"evenodd\" role=\"img\">")
   write_element(head, "title", floor.name.unwrap_or(floor.label))
-  "\{head}\{styles}\n\{drawer.svg}</svg>\n"
+  head.write_string(styles)
+  sheets.write(head, floor.styles)
+  "\{head}\n\{drawer.svg}</svg>\n"
 }
 
 ///|
@@ -406,6 +464,80 @@ priv struct Drawer {
   svg : StringBuilder
   extent : Double
   precision : Double
+  sheets : Sheets
+}
+
+///|
+/// Draws something that belongs to a room with the CSS of this room around it. The group is there even around a room alone, because the selectors in `@scope` do not match the element that contains the style sheet.
+fn Drawer::draw_in_scope(
+  self : Drawer,
+  room : Room,
+  draw : () -> Unit raise LayiaError,
+) -> Unit raise LayiaError {
+  if room.styles.is_empty() {
+    return draw()
+  }
+  self.svg.write_string("<g>")
+  self.sheets.write_scoped(self.svg, room.styles)
+  self.svg.write_string("\n")
+  draw()
+  self.svg.write_string("</g>\n")
+}
+
+///|
+/// Returns whether this is true for a room or for any room inside it.
+fn Room::any(self : Room, is_match : (Room) -> Bool) -> Bool {
+  is_match(self) || self.rooms.any(room => room.any(is_match))
+}
+
+///|
+/// Draws the doors and windows after all rooms, because the rooms next to them would cover them.
+fn Drawer::draw_marks_of_rooms(
+  self : Drawer,
+  rooms : Array[Room],
+  lines : Iter[(Point, Point)],
+) -> Unit raise LayiaError {
+  for room in rooms {
+    guard room.any(room => !room.doors.is_empty() || !room.windows.is_empty()) else {
+      continue
+    }
+    self.draw_in_scope(room, () => {
+      self.draw_marks(marks_of(room.doors, room.windows), lines)
+      self.draw_marks_of_rooms(room.rooms, lines)
+    })
+  }
+}
+
+///|
+/// Draws each mark on the next of the lines.
+fn Drawer::draw_marks(
+  self : Drawer,
+  marks : Array[Mark],
+  lines : Iter[(Point, Point)],
+) -> Unit {
+  for mark in marks {
+    guard lines.next() is Some(line) else { return }
+    self.draw_mark(mark, line)
+  }
+}
+
+///|
+/// Draws the points in these rooms, and returns where they and their names are.
+fn Drawer::draw_points(
+  self : Drawer,
+  rooms : Array[Room],
+) -> Array[Bounds] raise LayiaError {
+  let places = []
+  for room in rooms {
+    guard room.any(room => room.parts.is_empty()) else { continue }
+    self.draw_in_scope(room, () => {
+      if room.parts.is_empty() {
+        places.push(self.draw_point(room))
+      }
+      places.append(self.draw_points(room.rooms))
+    })
+  }
+  places
 }
 
 ///|
@@ -418,31 +550,40 @@ fn Drawer::draw_rooms(
   self : Drawer,
   rooms : Array[Room],
   shapes : Array[Shape],
-) -> Unit {
+) -> Unit raise LayiaError {
   for index, room in rooms_with_shapes(rooms) {
-    let { region, data, places, inner, } = shapes[index]
-    self.open_group("layia-room", room)
-    self.svg.write_string("<path")
-    write_attribute(self.svg, "d", data)
-    self.svg.write_string("/>")
-    if !inner.is_empty() {
-      self.svg.write_string("\n")
-      self.draw_rooms(room.rooms, inner)
-    }
-    if room.name != "" {
-      let label = place_label(
-        room.name,
-        room.wrap,
-        places,
-        region.bounds.center(),
-        self.extent * NAME_SIZE,
-      )
-      if label is Some(label) {
-        self.write_name(label)
-      }
-    }
-    self.svg.write_string("</g>\n")
+    self.draw_in_scope(room, () => self.draw_room(room, shapes[index]))
   }
+}
+
+///|
+fn Drawer::draw_room(
+  self : Drawer,
+  room : Room,
+  shape : Shape,
+) -> Unit raise LayiaError {
+  let { region, data, places, inner, } = shape
+  self.open_group("layia-room", room)
+  self.svg.write_string("<path")
+  write_attribute(self.svg, "d", data)
+  self.svg.write_string("/>")
+  if !inner.is_empty() {
+    self.svg.write_string("\n")
+    self.draw_rooms(room.rooms, inner)
+  }
+  if room.name != "" {
+    let label = place_label(
+      room.name,
+      room.wrap,
+      places,
+      region.bounds.center(),
+      self.extent * NAME_SIZE,
+    )
+    if label is Some(label) {
+      self.write_name(label)
+    }
+  }
+  self.svg.write_string("</g>\n")
 }
 
 ///|

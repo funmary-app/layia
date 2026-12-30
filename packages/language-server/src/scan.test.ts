@@ -1,10 +1,21 @@
-import { LayiaError, parse } from 'layia'
+import { type Building, LayiaError, parse, type Room, type Style } from 'layia'
 import { describe, expect, it } from 'vitest'
 import { readTest, tests } from '../../layia/src/conformance-tests'
 import { scan } from './scan'
 
 const cssOf = (text: string) =>
   scan(text).styles.map(({ start, end }) => text.slice(start, end).replaceAll('\r\n', '\n'))
+
+const stylesIn = (rooms: Room[]): Style[] =>
+  rooms.flatMap((room) => [...room.styles, ...stylesIn(room.rooms)])
+
+/** Returns the CSS in the braces of a file in its order. Rooms in a row and floors with the same plan share it. */
+const parsedCssOf = ({ styles, floors }: Building) => {
+  const all = [...styles, ...floors.flatMap((floor) => [...floor.styles, ...stylesIn(floor.rooms)])]
+  const found = all.flatMap((style) => ('css' in style ? [style] : []))
+  const unique = new Map(found.map((style) => [`${style.line} ${style.css}`, style]))
+  return [...unique.values()].sort((a, b) => a.line - b.line).map(({ css }) => css)
+}
 
 describe('scan', () => {
   it('finds the same CSS as the parser', () => {
@@ -13,7 +24,7 @@ describe('scan', () => {
       .filter((text) => /style/.test(text))
     const compared = texts.filter((text) => {
       try {
-        const css = parse(text).styles.flatMap((style) => ('css' in style ? [style.css] : []))
+        const css = parsedCssOf(parse(text))
         expect(cssOf(text)).toEqual(css)
         return css.length > 0
       } catch (error) {

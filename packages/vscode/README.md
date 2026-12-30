@@ -23,13 +23,13 @@ A building whose floors are in files of their own works too. The preview of such
 Save this as `library.layia`, and open the preview:
 
 ```text
-style {
-  .hall { fill: #dcebf5 }
-}
-
 floor 1 [Ground floor] {
   [Reading room] at 0,0 12x8 .hall { door at 6,8 }
   [Main entrance] at 6,8 .entrance
+}
+
+style {
+  .hall { fill: #dcebf5 }
 }
 ```
 

@@ -1,0 +1,5 @@
+floor 1 {
+  outline at 0,0 4x3 {
+    style { .a { } }
+  }
+}

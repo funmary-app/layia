@@ -22,25 +22,25 @@
   .animals { fill: #e3f1dc }
   .food { fill: #fbe6cd }
 </style>
-<path class="layia-outline" data-line="11" d="M0,0L32,0A10,10 0 0 1 32,20L0,20Z"/>
-<g class="layia-room shop" data-line="14"><path d="M0,0L8,0L8,6L0,6Z"/><text class="layia-name" x="4" y="3" font-size="1.008"><tspan x="4" dy="0.36em">Shop</tspan></text></g>
-<g class="layia-room" id="lobby" data-line="15"><path d="M0,6L8,6L8,14L0,14Z"/><text class="layia-name" x="4" y="10" font-size="1.008"><tspan x="4" dy="0.36em">Lobby</tspan></text></g>
-<g class="layia-room stairs" id="stairs" data-line="20"><path d="M0,14L8,14L8,20L0,20Z"/><text class="layia-name" x="4" y="17" font-size="1.008"><tspan x="4" dy="0.36em">Stairs</tspan></text></g>
-<g class="layia-room" id="hall" data-line="26"><path d="M8,0L32,0L32,20L8,20Z"/>
-<g class="layia-room tank" data-line="28"><path d="M20,1A9,9 0 0 1 27.7942,5.5L25.1962,7A6,6 0 0 0 20,4Z"/><text class="layia-name" x="22.49" y="3.0625" font-size="0.7896"><tspan x="22.49" dy="0.36em">Coral reef</tspan></text></g>
-<g class="layia-room tank" data-line="30"><path d="M27.7942,14.5A9,9 0 0 1 20,19L20,16A6,6 0 0 0 25.1962,13Z"/><text class="layia-name" x="22.49" y="16.9375" font-size="0.7365"><tspan x="22.49" dy="0.36em">Kelp forest</tspan></text></g>
-<g class="layia-room tank" data-line="30"><path d="M20,19A9,9 0 0 1 12.2058,14.5L14.8038,13A6,6 0 0 0 20,16Z"/><text class="layia-name" x="17.8181" y="16.9375" font-size="0.8085"><tspan x="17.8181" dy="0.36em">Deep sea</tspan></text></g>
-<g class="layia-room tank" data-line="32"><title>Glowing jellyfish in a dark room</title><path d="M12.2058,5.5A9,9 0 0 1 20,1L20,4A6,6 0 0 0 14.8038,7Z"/><text class="layia-name" x="17.8181" y="3.0625" font-size="0.8085"><tspan x="17.8181" dy="0.36em">Jellyfish</tspan></text></g>
-<g class="layia-room tank" data-line="34"><path d="M20,6A4,4 0 0 1 20,14A4,4 0 0 1 20,6Z"/><text class="layia-name" x="20" y="10" font-size="1.008"><tspan x="20" dy="0.36em">Ocean tank</tspan></text></g>
+<path class="layia-outline" data-line="5" d="M0,0L32,0A10,10 0 0 1 32,20L0,20Z"/>
+<g class="layia-room shop" data-line="8"><path d="M0,0L8,0L8,6L0,6Z"/><text class="layia-name" x="4" y="3" font-size="1.008"><tspan x="4" dy="0.36em">Shop</tspan></text></g>
+<g class="layia-room" id="lobby" data-line="9"><path d="M0,6L8,6L8,14L0,14Z"/><text class="layia-name" x="4" y="10" font-size="1.008"><tspan x="4" dy="0.36em">Lobby</tspan></text></g>
+<g class="layia-room stairs" id="stairs" data-line="14"><path d="M0,14L8,14L8,20L0,20Z"/><text class="layia-name" x="4" y="17" font-size="1.008"><tspan x="4" dy="0.36em">Stairs</tspan></text></g>
+<g class="layia-room" id="hall" data-line="20"><path d="M8,0L32,0L32,20L8,20Z"/>
+<g class="layia-room tank" data-line="22"><path d="M20,1A9,9 0 0 1 27.7942,5.5L25.1962,7A6,6 0 0 0 20,4Z"/><text class="layia-name" x="22.49" y="3.0625" font-size="0.7896"><tspan x="22.49" dy="0.36em">Coral reef</tspan></text></g>
+<g class="layia-room tank" data-line="24"><path d="M27.7942,14.5A9,9 0 0 1 20,19L20,16A6,6 0 0 0 25.1962,13Z"/><text class="layia-name" x="22.49" y="16.9375" font-size="0.7365"><tspan x="22.49" dy="0.36em">Kelp forest</tspan></text></g>
+<g class="layia-room tank" data-line="24"><path d="M20,19A9,9 0 0 1 12.2058,14.5L14.8038,13A6,6 0 0 0 20,16Z"/><text class="layia-name" x="17.8181" y="16.9375" font-size="0.8085"><tspan x="17.8181" dy="0.36em">Deep sea</tspan></text></g>
+<g class="layia-room tank" data-line="26"><title>Glowing jellyfish in a dark room</title><path d="M12.2058,5.5A9,9 0 0 1 20,1L20,4A6,6 0 0 0 14.8038,7Z"/><text class="layia-name" x="17.8181" y="3.0625" font-size="0.8085"><tspan x="17.8181" dy="0.36em">Jellyfish</tspan></text></g>
+<g class="layia-room tank" data-line="28"><path d="M20,6A4,4 0 0 1 20,14A4,4 0 0 1 20,6Z"/><text class="layia-name" x="20" y="10" font-size="1.008"><tspan x="20" dy="0.36em">Ocean tank</tspan></text></g>
 <text class="layia-name" x="10.2552" y="10" font-size="1.008"><tspan x="10.2552" dy="-0.24em">Great</tspan><tspan x="10.2552" dy="1.2em">hall</tspan></text></g>
-<g class="layia-room animals" id="penguins" data-line="38"><path d="M32,0A10,10 0 0 1 32,20Z"/>
-<g class="layia-room tank" data-line="39"><path d="M33,7A1.6724,1.6724 0 0 1 34.2388,6.029A5.5843,5.5843 0 0 1 36,6A3.0787,3.0787 0 0 1 38.1612,7.3936A5.4094,5.4094 0 0 1 39,10A6.5141,6.5141 0 0 1 38.6549,12.4827A2.3543,2.3543 0 0 1 37,14A3.6348,3.6348 0 0 1 35.2667,14.0073A1.9189,1.9189 0 0 1 34,13A1.171,1.171 0 0 1 34.333,11.5485A1.7335,1.7335 0 0 0 35,10A1.7943,1.7943 0 0 0 33.6893,8.4507A1.06,1.06 0 0 1 33,7Z"/><text class="layia-name" x="36.4194" y="10.2813" font-size="1.008"><tspan x="36.4194" dy="0.36em">Pool</tspan></text></g>
+<g class="layia-room animals" id="penguins" data-line="32"><path d="M32,0A10,10 0 0 1 32,20Z"/>
+<g class="layia-room tank" data-line="33"><path d="M33,7A1.6724,1.6724 0 0 1 34.2388,6.029A5.5843,5.5843 0 0 1 36,6A3.0787,3.0787 0 0 1 38.1612,7.3936A5.4094,5.4094 0 0 1 39,10A6.5141,6.5141 0 0 1 38.6549,12.4827A2.3543,2.3543 0 0 1 37,14A3.6348,3.6348 0 0 1 35.2667,14.0073A1.9189,1.9189 0 0 1 34,13A1.171,1.171 0 0 1 34.333,11.5485A1.7335,1.7335 0 0 0 35,10A1.7943,1.7943 0 0 0 33.6893,8.4507A1.06,1.06 0 0 1 33,7Z"/><text class="layia-name" x="36.4194" y="10.2813" font-size="1.008"><tspan x="36.4194" dy="0.36em">Pool</tspan></text></g>
 <text class="layia-name" x="34.4317" y="3.5969" font-size="1.008"><tspan x="34.4317" dy="-0.24em">Penguin</tspan><tspan x="34.4317" dy="1.2em">beach</tspan></text></g>
-<line class="layia-door" data-line="14" x1="8" y1="2.706" x2="8" y2="3.294"></line>
-<line class="layia-door entrance" data-line="17" x1="0" y1="9" x2="0" y2="11"></line>
-<line class="layia-door" data-line="18" x1="8" y1="9.706" x2="8" y2="10.294"></line>
-<line class="layia-door" data-line="22" x1="8" y1="16.706" x2="8" y2="17.294"></line>
-<line class="layia-window" data-line="35" x1="8" y1="0" x2="32" y2="0"></line>
-<line class="layia-door" data-line="40" x1="32" y1="9.706" x2="32" y2="10.294"></line>
-<g class="layia-point desk" data-line="16"><circle cx="5" cy="12" r="0.336"/><text class="layia-name" x="5" y="12.9878" font-size="0.8064"><tspan x="5" dy="0.36em">Tickets</tspan></text></g>
+<line class="layia-door" data-line="8" x1="8" y1="2.706" x2="8" y2="3.294"></line>
+<line class="layia-door entrance" data-line="11" x1="0" y1="9" x2="0" y2="11"></line>
+<line class="layia-door" data-line="12" x1="8" y1="9.706" x2="8" y2="10.294"></line>
+<line class="layia-door" data-line="16" x1="8" y1="16.706" x2="8" y2="17.294"></line>
+<line class="layia-window" data-line="29" x1="8" y1="0" x2="32" y2="0"></line>
+<line class="layia-door" data-line="34" x1="32" y1="9.706" x2="32" y2="10.294"></line>
+<g class="layia-point desk" data-line="10"><circle cx="5" cy="12" r="0.336"/><text class="layia-name" x="5" y="12.9878" font-size="0.8064"><tspan x="5" dy="0.36em">Tickets</tspan></text></g>
 </svg>

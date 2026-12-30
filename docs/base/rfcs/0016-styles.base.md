@@ -56,15 +56,15 @@ Write CSS between the braces of a `style`:
 ```text
 building: "Library"
 
+floor 1 {
+  [Lobby] #lobby at 0,0 12x8 .hall
+  [Stock room] at 12,0 4x8 .storage
+}
+
 style {
   .hall { fill: #cfe3f5 }
   .storage { fill: #ddd }
   #lobby { stroke: crimson }
-}
-
-floor 1 {
-  [Lobby] #lobby at 0,0 12x8 .hall
-  [Stock room] at 12,0 4x8 .storage
 }
 ```
 
@@ -108,15 +108,15 @@ style {
 ```text
 building: "図書館"
 
+floor 1 {
+  [ロビー] #lobby at 0,0 12x8 .hall
+  [倉庫] at 12,0 4x8 .storage
+}
+
 style {
   .hall { fill: #cfe3f5 }
   .storage { fill: #ddd }
   #lobby { stroke: crimson }
-}
-
-floor 1 {
-  [ロビー] #lobby at 0,0 12x8 .hall
-  [倉庫] at 12,0 4x8 .storage
 }
 ```
 
@@ -278,12 +278,12 @@ None.
 :::kiritan{locale=en}
 ## Future possibilities
 
-- A `style` in the block of a floor that only applies to this floor.
+- A `style` in the block of a floor that only applies to this floor. [RFC 0019](0019-styles-in-blocks.md) adds it.
 - Formatting the CSS together with the rest of the file.
 :::
 :::kiritan{locale=ja}
 ## 今後の可能性
 
-- 階のブロックに書き、その階だけに使う `style`。
+- 階のブロックに書き、その階だけに使う `style`。[RFC 0019](0019-styles-in-blocks.md) で加えました。
 - ファイルのほかの部分と一緒に、CSS も整形すること。
 :::

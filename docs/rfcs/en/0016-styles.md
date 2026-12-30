@@ -25,15 +25,15 @@ Write CSS between the braces of a `style`:
 ```text
 building: "Library"
 
+floor 1 {
+  [Lobby] #lobby at 0,0 12x8 .hall
+  [Stock room] at 12,0 4x8 .storage
+}
+
 style {
   .hall { fill: #cfe3f5 }
   .storage { fill: #ddd }
   #lobby { stroke: crimson }
-}
-
-floor 1 {
-  [Lobby] #lobby at 0,0 12x8 .hall
-  [Stock room] at 12,0 4x8 .storage
 }
 ```
 
@@ -120,5 +120,5 @@ None.
 
 ## Future possibilities
 
-- A `style` in the block of a floor that only applies to this floor.
+- A `style` in the block of a floor that only applies to this floor. [RFC 0019](0019-styles-in-blocks.md) adds it.
 - Formatting the CSS together with the rest of the file.

@@ -1,0 +1,10 @@
+floor 1 {
+  [Hall] at 0,0 4x3 {
+    style { .a { fill: red } }
+    [Desk] at 1,1 { style { .layia-point { fill: blue } } }
+    style from "map.css"
+  }
+  row at 0,3 each 2x2 {
+    [A] [B] { style { .layia-room { fill: green } } }
+  }
+}

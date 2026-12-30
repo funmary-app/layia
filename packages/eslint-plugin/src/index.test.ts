@@ -72,11 +72,12 @@ describe('the language', () => {
 
   it('reports a file that is missing', async () => {
     write({
-      'css.layia': '\nstyle from "no.css"',
+      'css.layia': '\nstyle from "no.css"\nfloor 1 { [A] at 0,0 2x2 { style from "no-room.css" } }',
       'floor.layia': '\nfloor 1 from "no.layia"',
     })
     expect(await lint('css.layia')).toMatchObject([
       { line: 2, message: expect.stringContaining('no.css') },
+      { line: 3, message: expect.stringContaining('no-room.css') },
     ])
     expect(await lint('floor.layia')).toMatchObject([
       { line: 2, message: expect.stringContaining('no.layia') },

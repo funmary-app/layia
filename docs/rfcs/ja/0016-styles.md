@@ -25,15 +25,15 @@
 ```text
 building: "図書館"
 
+floor 1 {
+  [ロビー] #lobby at 0,0 12x8 .hall
+  [倉庫] at 12,0 4x8 .storage
+}
+
 style {
   .hall { fill: #cfe3f5 }
   .storage { fill: #ddd }
   #lobby { stroke: crimson }
-}
-
-floor 1 {
-  [ロビー] #lobby at 0,0 12x8 .hall
-  [倉庫] at 12,0 4x8 .storage
 }
 ```
 
@@ -120,5 +120,5 @@ style {
 
 ## 今後の可能性
 
-- 階のブロックに書き、その階だけに使う `style`。
+- 階のブロックに書き、その階だけに使う `style`。[RFC 0019](0019-styles-in-blocks.md) で加えました。
 - ファイルのほかの部分と一緒に、CSS も整形すること。

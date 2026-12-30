@@ -76,8 +76,9 @@ fn Scope::read_floors(
       Some(path) => self.files.contents(path, line)
       None => statement.block.unwrap_or([])
     }
+    let scope = { ..scopes[index], is_floor_file: files[index] is Some(_), }
     floors.push(
-      scopes[index].read_floor(
+      scope.read_floor(
         { label, written_name: name, file: files[index], line, },
         contents,
         is_shared~,
@@ -144,11 +145,13 @@ fn Scope::read_floor(
     let rooms = []
     let doors = []
     let windows = []
+    let styles = []
     for inner in others {
       match inner.keyword() {
         "outline" => outlines.push(self.read_outline(inner))
         "door" => doors.push(self.read_opening(inner, floor_frame))
         "window" => windows.push(self.read_opening(inner, floor_frame))
+        "style" => styles.push(self.read_style(inner))
         "elevation" | "name" as keyword =>
           reject(inner.line, "write \{keyword} in the block of a room")
         _ => self.read_rooms(inner, floor_frame, rooms)
@@ -165,6 +168,7 @@ fn Scope::read_floor(
       rooms,
       doors,
       windows,
+      styles,
       custom,
       file,
       line,

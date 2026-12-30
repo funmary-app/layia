@@ -10,6 +10,8 @@ const MAX_CHARACTERS = 10_000_000.0
 priv struct Scope {
   /// The label of the floor, which `{floor}` stands for. `None` outside floors.
   floor : String?
+  /// Whether the statements are in the file of a floor.
+  is_floor_file : Bool
   /// The language of the file, if its header says it.
   language : String?
   ids : Map[String, Unit]
@@ -22,6 +24,7 @@ priv struct Scope {
 fn Scope::new(files : Map[String, String]) -> Scope {
   {
     floor: None,
+    is_floor_file: false,
     language: None,
     ids: Map([]),
     files: { texts: files, read: Map([]), },

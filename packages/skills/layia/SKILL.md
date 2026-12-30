@@ -12,10 +12,6 @@ Layia describes a building as text: floors, rooms with positions and sizes, door
 building: "Town Library"
 unit: "1m"
 
-style {
-  .hall { fill: #cfe3f5 }
-}
-
 floor 1 [Ground floor] {
   outline at 0,0 20x12
   [Lobby] #lobby at 0,0 8x12 .hall {
@@ -43,6 +39,10 @@ floor 2 {
 }
 
 route [Way to the books] 1#lobby #stairs 2#reading
+
+style {
+  .hall { fill: #cfe3f5 }
+}
 ```
 
 ## Workflow
@@ -82,7 +82,7 @@ A map is done when `check` prints nothing. An error has to be fixed. A warning i
 - Use `row`, `column`, and ranges such as `[101..112]` instead of many positions. Moving one number then moves all of them.
 - Use one `floor 3..10` for floors that share a plan, with `[{floor}01..{floor}08]` for the room numbers.
 - Give an ID only to rooms that a route, a link, a style, or another floor refers to.
-- Reuse a few kinds (`.office`, `.stairs`, `.toilet`) and color them in one `style`. Kinds are free words, so look for existing ones in the project first.
+- Reuse a few kinds (`.office`, `.stairs`, `.toilet`) and color them in one `style` at the end of the file. For something that exists only once, a `style` in the block of the room is enough. Kinds are free words, so look for existing ones in the project first.
 - Write `alt` for things that the name does not say. `alias` is for other names that people search for.
 - Draw corridors by leaving them out: with an `outline`, everything that is in no room is the floor itself.
 - When you edit a file, keep its comments, IDs, and kinds. Other files and programs can refer to them.

@@ -144,7 +144,7 @@ fn Scope::read_room(
   let elements = statement.elements("[NAME] #ID at X,Y turn ANGLE SHAPE .KIND")
   guard elements.take_name() is Some(written) else {
     match statement.keyword() {
-      "route" | "floor" | "style" as keyword =>
+      "route" | "floor" as keyword =>
         reject(
           line,
           "write \{keyword} in the file of the building and outside of all floors",
@@ -215,14 +215,22 @@ fn Scope::read_contents_of_room(
       true
     },
   )
-  if path is None && others is [inner, ..] {
-    reject(inner.line, "a point cannot contain anything; give it a shape")
+  if path is None {
+    for inner in others {
+      if inner.keyword() != "style" {
+        reject(
+          inner.line,
+          "a point can only contain properties and style; give it a shape",
+        )
+      }
+    }
   }
   let parts = if path is Some(path) { [path] } else { [] }
   let cuts = []
   let rooms = []
   let doors = []
   let windows = []
+  let styles = []
   let mut elevations = []
   let mut name_place = None
   for inner in others {
@@ -231,6 +239,7 @@ fn Scope::read_contents_of_room(
       "cut" => cuts.push(read_inner_piece(inner, frame))
       "door" => doors.push(self.read_opening(inner, frame))
       "window" => windows.push(self.read_opening(inner, frame))
+      "style" => styles.push(self.read_style(inner))
       "elevation" => {
         if !elevations.is_empty() {
           reject(
@@ -275,6 +284,7 @@ fn Scope::read_contents_of_room(
     rooms,
     doors,
     windows,
+    styles,
     custom,
     line,
   }

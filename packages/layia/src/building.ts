@@ -116,6 +116,8 @@ export type Room = Area & {
   rooms: Room[]
   doors: Opening[]
   windows: Opening[]
+  /** CSS for this room and everything in it. */
+  styles: Style[]
   /** The keys that start with `x-`. */
   custom: Map<string, string | number>
   line: number
@@ -139,6 +141,8 @@ export type Floor = {
   rooms: Room[]
   doors: Opening[]
   windows: Opening[]
+  /** CSS for this floor only. */
+  styles: Style[]
   custom: Map<string, string | number>
   /** The path of the file with the contents of the floor, if it has one of its own. The lines of the rooms, doors, and shapes on the floor are lines of this file. */
   file?: string
@@ -193,7 +197,7 @@ export type Building = {
   names: Map<string, string>
   /** The length of 1 in meters. Without it, the file only gives proportions. */
   unit?: number
-  /** Where two of them disagree, the later one counts, as in CSS. */
+  /** CSS for all floors. Where two of them disagree, the later one counts, as in CSS. */
   styles: Style[]
   floors: Floor[]
   routes: Route[]

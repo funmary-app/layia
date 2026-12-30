@@ -35,6 +35,15 @@ describe('findProblems', () => {
     ])
   })
 
+  it('reports a missing CSS file in the block of a floor or a room once', async () => {
+    const source =
+      'floor 1..2 {\n  style from "a.css"\n  row at 0,0 each 2x2 { [A] [B] { style from "b.css" } }\n}'
+    expect(await findProblems(source, reader({}))).toEqual([
+      { line: 2, message: '"a.css" cannot be read' },
+      { line: 3, message: '"b.css" cannot be read' },
+    ])
+  })
+
   it('checks the file of a floor on its own', async () => {
     expect(await findProblems(overlap, reader({}))).toEqual([
       { line: 2, code: 'rooms-overlap', message: expect.any(String) },

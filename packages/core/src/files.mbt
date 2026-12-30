@@ -32,7 +32,23 @@ pub fn list_files(source : StringView) -> Array[String] raise LayiaError {
       continue
     }
     let { labels, path, .. } = scope.read_floor_header(statement)
-    guard path is Some(path) else { continue }
+    guard path is Some(path) else {
+      let named = []
+      collect_css_files(statement, named)
+      if !named.is_empty() {
+        for label in labels {
+          let scope = scope.on_floor(label)
+          for style in named {
+            scope.enter(style)
+            if scope.read_style(style).source is File(path) &&
+              is_new(seen, path) {
+              paths.push(path)
+            }
+          }
+        }
+      }
+      continue
+    }
     for label in labels {
       let path = scope
         .on_floor(label)
@@ -43,6 +59,20 @@ pub fn list_files(source : StringView) -> Array[String] raise LayiaError {
     }
   }
   paths
+}
+
+///|
+/// Collects the `style` statements with a path that are anywhere in the block of a statement.
+fn collect_css_files(statement : Statement, found : Array[Statement]) -> Unit {
+  for inner in statement.block.unwrap_or([]) {
+    if inner.keyword() == "style" {
+      if inner.css is None {
+        found.push(inner)
+      }
+    } else {
+      collect_css_files(inner, found)
+    }
+  }
 }
 
 ///|

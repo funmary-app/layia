@@ -1,0 +1,52 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "styles": [
+          {
+            "css": " .a { fill: red } "
+          },
+          {
+            "file": "map.css"
+          }
+        ],
+        "rooms": [
+          {
+            "name": "Lobby",
+            "at": [0, 0],
+            "kinds": ["a"],
+            "parts": [
+              [
+                [0, 0],
+                [4, 0],
+                [4, 3],
+                [0, 3]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "level": 2,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "kinds": ["a"],
+            "parts": [
+              [
+                [0, 0],
+                [4, 0],
+                [4, 3],
+                [0, 3]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

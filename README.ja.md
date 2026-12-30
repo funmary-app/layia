@@ -34,12 +34,6 @@ npm install layia
 building: "Example Aquarium"
 unit: "1m"
 
-style {
-  .tank { fill: #cfe6f5 }
-  .animals { fill: #e3f1dc }
-  .food { fill: #fbe6cd }
-}
-
 floor 1 [Ground floor] {
   outline at 0,0 shape 0,0 32,0 ~42,10 32,20 0,20  // the east wall is round
 
@@ -89,6 +83,12 @@ floor 2 [Upper floor] {
 }
 
 route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an hour" }
+
+style {
+  .tank { fill: #cfe6f5 }
+  .animals { fill: #e3f1dc }
+  .food { fill: #fbe6cd }
+}
 ```
 
 `draw` で、階ごとの SVG になります。
@@ -158,6 +158,14 @@ for (const room of building.floors[0].rooms) {
 style {
   .layia { --layia-floor: white }
   .tank { fill: #dcebf5 }
+}
+```
+
+`style` はいくつでも書けます。階のブロックに書くとその階だけに、部屋のブロックに書くとその部屋と中にあるものだけに適用されます。
+
+```text
+[大水槽] at 8,6 8x8 round {
+  style { .layia-room { fill: #a9d3ec } }
 }
 ```
 

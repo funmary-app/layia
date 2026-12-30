@@ -1,0 +1,6 @@
+floor 1 {
+  style { .a { fill: red } }
+  [Lobby] at 0,0 4x3 .a
+  style from "map.css"
+}
+floor 2 { [Hall] at 0,0 4x3 .a }

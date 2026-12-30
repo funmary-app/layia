@@ -94,6 +94,12 @@ describe('the syntax highlighting', () => {
     expect(find(text, 'floor')[0]).toMatch(/^keyword/)
   })
 
+  it('continues after a style in the block of a room', () => {
+    const text = 'floor 1 {\n  [A] at 0,0 { style { .a { fill: red } } }\n  door at 1,2\n}'
+    expect(find(text, 'fill: red')).toEqual(['rule.css'])
+    expect(find(text, 'door')[0]).toMatch(/^keyword/)
+  })
+
   it('continues after the name of a CSS file', () => {
     const text = 'style from "map.css"\nfloor 1'
     expect(find(text, 'from')[0]).toMatch(/^keyword/)

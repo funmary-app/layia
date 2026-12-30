@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import {
+  type Building,
   check,
   LayiaError,
   listFiles,
   parse,
+  type Room,
+  type Style,
   type Warning,
   type WarningCode,
   wrapFloorFile,
@@ -33,6 +36,25 @@ export const tryToRead = (path: string) => {
 }
 
 const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
+
+const stylesInRooms = (rooms: Room[]): Style[] =>
+  rooms.flatMap((room) => [...room.styles, ...stylesInRooms(room.rooms)])
+
+/** Returns the lines that name a CSS file that is missing, each of them once. */
+const findMissingStyles = ({ styles, floors }: Building, files: Map<string, string>) => {
+  const all = [
+    ...styles,
+    ...floors.flatMap((floor) => [...floor.styles, ...stylesInRooms(floor.rooms)]),
+  ]
+  // Floors with the same plan and rooms in a row share their styles.
+  const problems = new Map<string, Problem>()
+  for (const style of all) {
+    if (!('file' in style) || files.has(style.file)) continue
+    const { file, line } = style
+    problems.set(`${line} ${file}`, { line, message: `"${file}" cannot be read` })
+  }
+  return [...problems.values()]
+}
 
 /** Finds the errors and warnings of a building or of a single floor, and of the files that belong to it. */
 export const findProblems = (path: string, text: string): Problem[] => {
@@ -63,11 +85,7 @@ export const findProblems = (path: string, text: string): Problem[] => {
   try {
     const { source, files } = wrapFloorFile(text) ?? readBuilding()
     // The parser reports the file of a floor that is missing, but it never needs the CSS.
-    const missing = parse(source, files).styles.flatMap((style) =>
-      'file' in style && !files.has(style.file)
-        ? [{ line: style.line, message: `"${style.file}" cannot be read` }]
-        : [],
-    )
+    const missing = findMissingStyles(parse(source, files), files)
     return [...missing, ...check(source, files).map(toProblem)]
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error

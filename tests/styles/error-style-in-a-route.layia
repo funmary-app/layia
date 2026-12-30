@@ -1,0 +1,7 @@
+floor 1 {
+  [A] #a at 0,0 2x2
+  [B] #b at 2,0 2x2 { door at 0,1 }
+}
+route [Tour] 1#a 1#b {
+  style { .a { } }
+}

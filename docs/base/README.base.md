@@ -72,12 +72,6 @@ Write the map as text:
 building: "Example Aquarium"
 unit: "1m"
 
-style {
-  .tank { fill: #cfe6f5 }
-  .animals { fill: #e3f1dc }
-  .food { fill: #fbe6cd }
-}
-
 floor 1 [Ground floor] {
   outline at 0,0 shape 0,0 32,0 ~42,10 32,20 0,20  // the east wall is round
 
@@ -127,6 +121,12 @@ floor 2 [Upper floor] {
 }
 
 route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an hour" }
+
+style {
+  .tank { fill: #cfe6f5 }
+  .animals { fill: #e3f1dc }
+  .food { fill: #fbe6cd }
+}
 ```
 
 :::kiritan{locale=en}
@@ -240,6 +240,14 @@ style {
 }
 ```
 
+A file can have as many `style` statements as you like. In the block of a floor, a `style` only applies to this floor, and in the block of a room only to this room and what is in it:
+
+```text
+[Ocean tank] at 8,6 8x8 round {
+  style { .layia-room { fill: #a9d3ec } }
+}
+```
+
 If the CSS is in a file of its own, name it in the map with `style from "map.css"`.
 
 > [!WARNING]
@@ -256,6 +264,14 @@ The floors of a large building can have files of their own too, as in `floor 1 f
 style {
   .layia { --layia-floor: white }
   .tank { fill: #dcebf5 }
+}
+```
+
+`style` はいくつでも書けます。階のブロックに書くとその階だけに、部屋のブロックに書くとその部屋と中にあるものだけに適用されます。
+
+```text
+[大水槽] at 8,6 8x8 round {
+  style { .layia-room { fill: #a9d3ec } }
 }
 ```
 

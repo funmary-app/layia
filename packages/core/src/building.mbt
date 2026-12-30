@@ -157,6 +157,8 @@ pub(all) struct Room {
   rooms : Array[Room]
   doors : Array[Opening]
   windows : Array[Opening]
+  /// CSS for this room and everything in it.
+  styles : Array[Style]
   custom : Array[(String, Custom)]
   line : Int32
 }
@@ -179,6 +181,8 @@ pub(all) struct Floor {
   rooms : Array[Room]
   doors : Array[Opening]
   windows : Array[Opening]
+  /// CSS for this floor only.
+  styles : Array[Style]
   custom : Array[(String, Custom)]
   /// The path of the file with the contents of the floor, if it has one of its own. The lines of the rooms, doors, and shapes on the floor are lines of this file.
   file : String?
@@ -243,7 +247,7 @@ pub(all) struct Building {
   names : Array[(String, String)]
   /// The length of 1 in meters. Without it, the file only gives proportions.
   unit : Double?
-  /// Where two of them disagree, the later one counts, as in CSS.
+  /// CSS for all floors. Where two of them disagree, the later one counts, as in CSS.
   styles : Array[Style]
   floors : Array[Floor]
   routes : Array[Route]

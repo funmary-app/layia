@@ -26,7 +26,7 @@ syntax region layiaString start=/"/ skip=/\\./ end=/"/ oneline contains=layiaEsc
 syntax match layiaComment /\/\/.*$/ contains=@Spell,layiaTodo
 syntax keyword layiaTodo TODO FIXME NOTE contained
 syntax region layiaBlock matchgroup=Delimiter start=/{/ end=/}/ transparent fold contains=@layiaStatement
-syntax region layiaStyle matchgroup=layiaKeyword start=/\%(\%(^\|;\)\s*\)\@<=style\s*{/ matchgroup=Delimiter end=/}/ fold contains=@layiaCss
+syntax region layiaStyle matchgroup=layiaKeyword start=/\%(\%(^\|[{;]\)\s*\)\@<=style\s*{/ matchgroup=Delimiter end=/}/ fold contains=@layiaCss
 
 highlight default link layiaKeyword Keyword
 highlight default link layiaProperty Identifier

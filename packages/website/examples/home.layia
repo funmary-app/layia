@@ -1,13 +1,6 @@
 building: "Small home"
 unit: "1m"
 
-style {
-  .wet { fill: #d9ecf5 }
-  .sleep { fill: #eae4f4 }
-  .outside { fill: #dfeed8 }
-  .furniture { fill: #efe3d3 }
-}
-
 floor 1 {
   outline at 0,0 13x9
   [Living room] #living at 0,0 7x6 {
@@ -41,4 +34,11 @@ floor 1 {
     allow: "room-outside"
     door at 1.2,0
   }
+}
+
+style {
+  .wet { fill: #d9ecf5 }
+  .sleep { fill: #eae4f4 }
+  .outside { fill: #dfeed8 }
+  .furniture { fill: #efe3d3 }
 }

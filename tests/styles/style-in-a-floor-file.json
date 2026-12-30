@@ -1,0 +1,28 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "file": "floor-with-styles.layia",
+        "styles": [
+          {
+            "css": " .a { fill: red } "
+          }
+        ],
+        "rooms": [
+          {
+            "name": "",
+            "at": [0, 0],
+            "styles": [
+              {
+                "css": " .b { fill: blue } "
+              }
+            ],
+            "between": ["floor"]
+          }
+        ]
+      }
+    ]
+  }
+}

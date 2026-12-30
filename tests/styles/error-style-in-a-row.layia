@@ -1,0 +1,6 @@
+floor 1 {
+  row at 0,0 each 2x2 {
+    style { .a { } }
+    [A]
+  }
+}
