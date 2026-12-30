@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f2ee, #191817);
+  --paper: light-dark(#ffffff, #232120);
+  --text: light-dark(#2b2724, #ece8e3);
+  --quiet: light-dark(#6b635b, #a89f96);
+  --line: light-dark(#d9d3ca, #403c39);
+  --edge: light-dark(#8a8178, #857c74);
+  --active: light-dark(#f7f4ef, #2b2927);
+  --selection: light-dark(#f1dcc9, #5a432f);
+  --accent: light-dark(#8f4f24, #e5a678);
+  --on-accent: light-dark(#ffffff, #221a14);
+  --error: light-dark(#b3261e, #ff9b90);
+  --warning: light-dark(#7a5300, #f0c060);
+  --code-keyword: light-dark(#8a3d7c, #dd9fd0);
+  --code-property: light-dark(#1f5f8b, #8ec5ea);
+  --code-string: light-dark(#3a6b2b, #a5d08f);
+  --code-number: light-dark(#8f4f24, #e5a678);
+  --code-id: light-dark(#1b6a68, #7fd0cc);
+  --code-kind: light-dark(#5a4bab, #b9aef2);
+  --code-font: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+}
+
+header,
+.controls,
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+header > *,
+label {
+  min-width: 0;
+}
+
+header {
+  padding: 12px 16px;
+  column-gap: 24px;
+}
+
+.quiet {
+  margin-inline-start: auto;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.125rem;
+}
+
+h1 img {
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+label {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 40px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--active);
+}
+
+select:disabled {
+  opacity: 0.6;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover {
+  background: color-mix(in oklab, var(--accent), var(--text) 15%);
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 16px;
+}
+
+section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.text h2,
+.bar {
+  min-height: 40px;
+}
+
+.text h2 {
+  display: flex;
+  align-items: center;
+}
+
+.bar h2 {
+  margin-inline-end: auto;
+}
+
+#editor {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* The outline of the editor itself would be cut off. */
+#editor:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+#editor .cm-editor {
+  outline: none;
+  position: absolute;
+  inset: 0;
+}
+
+.problems {
+  height: 160px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+#problems {
+  padding: 0;
+  list-style: none;
+}
+
+#problems button {
+  width: 100%;
+  border: 0;
+  padding: 8px 0;
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+#problems button:hover span {
+  text-decoration: underline;
+}
+
+#problems button:focus-visible {
+  outline-offset: -2px;
+}
+
+.error {
+  color: var(--error);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.paper {
+  flex: 1 1 0;
+  min-height: 320px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  /* Drawings have dark lines, whatever the colors of the page are. */
+  background: #ffffff;
+}
+
+.paper img {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+}
+
+#outdated {
+  color: var(--error);
+}
+
+footer {
+  padding: 12px 16px;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+#notice {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline: 16px;
+  margin-inline: auto;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--page);
+}
+
+#notice:empty {
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiet {
+    margin-inline-start: 0;
+  }
+
+  #editor,
+  .paper {
+    flex: none;
+    height: 60dvh;
+  }
+}

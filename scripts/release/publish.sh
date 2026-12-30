@@ -7,6 +7,8 @@ for folder in packages/*/; do
   folder=${folder%/}
   # The core is written in MoonBit and is part of the other packages.
   [[ -f $folder/package.json ]] || continue
+  # The playground is a website.
+  [[ $folder != packages/playground ]] || continue
   case "$folder" in packages/layia | packages/vscode) ;; *) folders+=("$folder") ;; esac
 done
 

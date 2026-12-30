@@ -12,3 +12,4 @@ export const npmPackages = () =>
       const manifest = JSON.parse(readFileSync(`${folder}/package.json`, 'utf8'))
       return { folder, readmeFolder, manifest }
     })
+    .filter(({ manifest }) => !manifest.private)

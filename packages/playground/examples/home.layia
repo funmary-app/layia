@@ -1,0 +1,13 @@
+building: "Small home"
+unit: "1m"
+
+floor 1 {
+  outline at 0,0 10x7
+  [Living room] at 0,0 6x7 {
+    door at 6,3.5
+    window at 1,7 to 5,7
+  }
+  [Hall] at 6,3 4x1 { door at 4,0.5 .entrance }
+  [Bedroom] at 6,4 4x3 { door at 2,0 }
+  [Bath{wrap}room] at 6,0 4x3 { door at 2,3 }
+}

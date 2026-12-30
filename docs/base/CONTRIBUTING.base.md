@@ -57,6 +57,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/markdown-it-plugin/` | The plugin for markdown-it |
+| `packages/playground/` | The website for trying the format. It is not published to npm |
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
@@ -87,6 +88,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/markdown-it-plugin/` | markdown-it のプラグイン |
+| `packages/playground/` | 形式を試すための Web サイト。npm には公開しない |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
@@ -109,7 +111,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build all npm packages in their folders, and the extension for Visual Studio Code in `packages/vscode/build/` |
+| `pnpm run build` | Build all npm packages in their folders, the extension for Visual Studio Code in `packages/vscode/build/`, and the playground in `packages/playground/dist/` |
 | `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that no link in their README files is broken, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
@@ -137,7 +139,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に作る |
+| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に、プレイグラウンドを `packages/playground/dist/` に作る |
 | `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、README にリンク切れがないか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |

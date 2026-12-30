@@ -12,7 +12,7 @@
     "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
     "test:coverage": "npm run build:moonbit && vitest run --coverage",
-    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit && tsc --noEmit -p packages/vscode/webview",
+    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit && tsc --noEmit -p packages/vscode/webview && tsc --noEmit -p packages/playground",
     "format": "moon fmt && biome format --write",
     "format:check": "moon fmt --check && biome format",
     "lint": "biome lint",
