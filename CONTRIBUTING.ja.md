@@ -55,6 +55,7 @@ pnpm install
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
+| `pnpm run test:tree-sitter` | Tree-sitter のパーサーを `grammar.js` から作り直し、変わっていたら失敗する。続けて文法のテストを実行する。C のコンパイラーが要る |
 | `pnpm run typecheck` | `moon check` と `tsc --noEmit` で型を検査する |
 | `pnpm run format` | コードを整形して書き込む (`moon fmt` と Biome) |
 | `pnpm run format:check` | 書き込まずに整形を検査する (`moon fmt` と Biome) |

@@ -57,6 +57,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
+| `pnpm run test:tree-sitter` | Generate the Tree-sitter parser from `grammar.js`, fail if it changed, and test the grammar. Needs a C compiler |
 | `pnpm run typecheck` | Type-check with `moon check` and `tsc --noEmit` |
 | `pnpm run format` | Format the code, writing the fixes (`moon fmt` and Biome) |
 | `pnpm run format:check` | Check formatting without writing (`moon fmt` and Biome) |

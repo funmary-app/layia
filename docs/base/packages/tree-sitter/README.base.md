@@ -47,7 +47,7 @@ The [plugin for Neovim](https://github.com/funmary-app/layia#editors) recognizes
 Add this to `languages.toml`, with the commit or the tag that you want to use:
 :::
 :::kiritan{locale=ja}
-`.layia` ファイルの判別、エラーの表示、プレビューは、[Neovim のプラグイン](https://github.com/funmary-app/layia/blob/main/README.ja.md#エディター)の機能です。プラグインだけでも色は付くので、この文法はなくてもかまいません。
+`.layia` ファイルの判別、エラーの表示、プレビューは、[Neovim のプラグイン](https://github.com/funmary-app/layia/blob/main/README.ja.md#エディターで使う)の機能です。プラグインだけでも色は付くので、この文法はなくてもかまいません。
 
 ## Helix
 

@@ -29,7 +29,7 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
-`.layia` ファイルの判別、エラーの表示、プレビューは、[Neovim のプラグイン](https://github.com/funmary-app/layia/blob/main/README.ja.md#エディター)の機能です。プラグインだけでも色は付くので、この文法はなくてもかまいません。
+`.layia` ファイルの判別、エラーの表示、プレビューは、[Neovim のプラグイン](https://github.com/funmary-app/layia/blob/main/README.ja.md#エディターで使う)の機能です。プラグインだけでも色は付くので、この文法はなくてもかまいません。
 
 ## Helix
 
