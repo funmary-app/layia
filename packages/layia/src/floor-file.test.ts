@@ -11,6 +11,7 @@ describe('wrapFloorFile', () => {
     ['a mistake in its outline', 'outline at 0'],
     ['a mistake in a row', 'row at 0,0 each 4 {\n[1..2]\n}'],
     ['only an outline', 'outline at 0,0 4x4'],
+    ['half of a character in a row', 'row at 0,0 \ude00'],
     ['a translation of its name', 'name-ja: "入口"\n[A] at 0,0 4x4'],
   ])('recognizes the file of a floor with %s', (_, contents) => {
     const source = contents
@@ -24,6 +25,8 @@ describe('wrapFloorFile', () => {
     ['a floor with a mistake in the first line', 'floor 1 { [A] at 0 }'],
     ['a route with a mistake', 'route [A] 1'],
     ['a mistake in both kinds of files', '\n]'],
+    ['half of a character at the start of a line', 'floor 1\n\ude00'],
+    ['half of a character after a longer word', 'rows\ude00'],
   ])('leaves a file alone that has %s', (_, contents) => {
     expect(wrapFloorFile(contents)).toBeUndefined()
   })

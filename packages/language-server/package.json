@@ -30,7 +30,8 @@
   "files": [
     "dist",
     "LICENSE-APACHE",
-    "LICENSE-BSD-3-CLAUSE"
+    "LICENSE-BSD-3-CLAUSE",
+    "THIRD-PARTY-LICENSES.txt"
   ],
   "engines": {
     "node": ">=22"

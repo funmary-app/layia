@@ -20,7 +20,6 @@ import { findDefinition } from './definition'
 import { findLinks, lineOfFiles } from './links'
 import { type Entry, findOutline } from './outline'
 import { findProblems, type Problem, readSources } from './problems'
-import { scan } from './scan'
 
 /** How long the server waits after a change, so that it does not check a file for every letter. */
 const delay = 200
@@ -195,11 +194,10 @@ export const serve = (connection: Connection) => {
     const document = documents.get(textDocument.uri)
     if (!document) return null
     const text = document.getText()
-    const found = scan(text)
     const before = document.getText({ start: { ...position, character: 0 }, end: position })
-    const { length, items } = isInCss(found, document.offsetAt(position))
+    const { length, items } = isInCss(text, document.offsetAt(position))
       ? completeSelectors([text], readCss(text), before)
-      : completeMap(found, before)
+      : completeMap(text, before)
     const start = { ...position, character: position.character - length }
     return items.map(
       ({ name, type, detail }): CompletionItem => ({

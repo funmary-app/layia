@@ -40,6 +40,12 @@ pub fn list_files(source : StringView) -> Plain {
 }
 
 ///|
+/// Returns `{ building }` with the text of a building around the file of a floor, or `{}` for the file of a building.
+pub fn wrap_floor_file(source : StringView) -> Plain {
+  Record(optional("building", @layia.wrap_floor_file(source)))
+}
+
+///|
 /// Returns `{ formatted }` or `{ error }`.
 pub fn format(source : StringView) -> Plain {
   outcome("formatted", () => Text(@layia.format(source)))

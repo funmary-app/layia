@@ -4,7 +4,6 @@ import { findDefinition } from '../../language-server/src/definition'
 import { findLinks } from '../../language-server/src/links'
 import { type Entry, findOutline } from '../../language-server/src/outline'
 import { readSources } from '../../language-server/src/problems'
-import { scan } from '../../language-server/src/scan'
 import { format, LayiaError, parse } from '../../layia/src'
 import { lineRange, readerFor, resolvePath, toItems } from './documents'
 
@@ -42,10 +41,10 @@ const formatter: vscode.DocumentFormattingEditProvider = {
 
 const completion: vscode.CompletionItemProvider = {
   provideCompletionItems: (document, position) => {
-    const found = scan(document.getText())
-    if (isInCss(found, document.offsetAt(position))) return []
+    const text = document.getText()
+    if (isInCss(text, document.offsetAt(position))) return []
     const before = document.lineAt(position).text.slice(0, position.character)
-    return toItems(completeMap(found, before), position)
+    return toItems(completeMap(text, before), position)
   },
 }
 

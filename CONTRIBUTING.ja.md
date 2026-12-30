@@ -25,6 +25,7 @@ pnpm install
 | `packages/core/src/` | MoonBit で書いたパーサー |
 | `packages/core/src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `packages/core/src/js/`、`packages/core/src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/core/src/editor/` | 補完など、入力の途中でエディターが使う処理 (MoonBit)。言語サーバーと拡張が、JavaScript にコンパイルしたものを使う |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |

@@ -18,7 +18,7 @@ const openCss = async (document: vscode.TextDocument) => {
 }
 
 const isPositionInCss = (document: vscode.TextDocument, position: vscode.Position) =>
-  isInCss(scan(document.getText()), document.offsetAt(position))
+  isInCss(document.getText(), document.offsetAt(position))
 
 const embedded: vscode.CompletionItemProvider = {
   provideCompletionItems: async (document, position, _, { triggerCharacter }) => {

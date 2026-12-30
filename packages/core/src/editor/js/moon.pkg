@@ -1,0 +1,15 @@
+import {
+  "funmary/layia/editor",
+  "funmary/layia/js_value",
+  "funmary/layia/plain",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+warnings = "+missing_doc+unnecessary_view_op"

@@ -1,5 +1,6 @@
 import {
   "funmary/layia",
+  "funmary/layia/js_value",
   "funmary/layia/plain",
 }
 

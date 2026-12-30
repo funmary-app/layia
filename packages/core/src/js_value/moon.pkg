@@ -1,0 +1,7 @@
+import {
+  "funmary/layia/plain",
+}
+
+supported_targets = "js"
+
+warnings = "+missing_doc+unnecessary_view_op"

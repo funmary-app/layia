@@ -53,6 +53,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/core/src/` | The parser, in MoonBit |
 | `packages/core/src/plain/` | The form of the result that both builds share |
 | `packages/core/src/js/`, `packages/core/src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/core/src/editor/` | What editors need while someone is typing, such as completion, in MoonBit. The language server and the extension use its JavaScript build |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
@@ -85,6 +86,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/core/src/` | MoonBit で書いたパーサー |
 | `packages/core/src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `packages/core/src/js/`、`packages/core/src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/core/src/editor/` | 補完など、入力の途中でエディターが使う処理 (MoonBit)。言語サーバーと拡張が、JavaScript にコンパイルしたものを使う |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |

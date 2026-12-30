@@ -27,6 +27,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/core/src/` | The parser, in MoonBit |
 | `packages/core/src/plain/` | The form of the result that both builds share |
 | `packages/core/src/js/`, `packages/core/src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/core/src/editor/` | What editors need while someone is typing, such as completion, in MoonBit. The language server and the extension use its JavaScript build |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
