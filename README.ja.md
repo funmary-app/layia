@@ -135,6 +135,16 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
+地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG のパスの `d` で返します。`add` と `cut` は計算済みです。
+
+```ts
+import { toPathData } from 'layia'
+
+for (const room of building.floors[0].rooms) {
+  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
+}
+```
+
 ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
 
 ```text

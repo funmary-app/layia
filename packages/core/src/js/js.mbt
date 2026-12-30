@@ -101,3 +101,67 @@ pub fn list_files(source : String) -> JsValue {
 pub fn format(source : String) -> JsValue {
   convert(@plain.format(source))
 }
+
+///|
+/// Takes one number after the other from a list.
+priv struct Numbers {
+  all : FixedArray[Double]
+  mut index : Int32
+}
+
+///|
+fn Numbers::next(self : Numbers) -> Double {
+  let number = self.all[self.index]
+  self.index += 1
+  number
+}
+
+///|
+fn Numbers::point(self : Numbers) -> @layia.Point {
+  let x = self.next()
+  let y = self.next()
+  { x, y, }
+}
+
+///|
+/// Reads a list that starts with its length.
+fn[T] Numbers::list(self : Numbers, read : () -> T) -> Array[T] {
+  let count = self.next().to_int()
+  let list = []
+  for _ in 0..<count {
+    list.push(read())
+  }
+  list
+}
+
+///|
+fn Numbers::path(self : Numbers) -> @layia.Path {
+  let line = self.next().to_int()
+  let start = self.point()
+  let sides = self.list(() => {
+    let to = self.point()
+    let arc : @layia.Arc? = if self.next() == 0 {
+      None
+    } else {
+      let radii = self.point()
+      let turn = self.next()
+      Some({ radii, turn, clockwise: self.next() == 1, })
+    }
+    ({ to, arc, } : @layia.Side)
+  })
+  { line, start, sides, }
+}
+
+///|
+/// Returns the `d` of an SVG path around some areas. An object of JavaScript cannot cross the boundary, so they come as one list of numbers.
+#export_name("pathData")
+pub fn path_data(numbers : FixedArray[Double]) -> JsValue {
+  let numbers = { all: numbers, index: 0, }
+  let areas = numbers.list(() => {
+    let parts = numbers.list(() => numbers.path())
+    let cuts = numbers.list(() => numbers.path())
+    let line = if parts is [part, ..] { part.line } else { 1 }
+    ({ parts, cuts, allow: [], line, } : @layia.Outline)
+  })
+  convert(@plain.path_data(areas))
+}

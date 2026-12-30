@@ -161,10 +161,7 @@ fn Effort::plan(self : Effort, floor : Floor) -> Plan raise LayiaError {
   }
   let longer = (bounds.right - bounds.left).max(bounds.bottom - bounds.top)
   let extent = if longer == 0 { 1.0 } else { longer }
-  let mut precision = 1.0
-  while extent * precision < 100_000 && precision < 1.0e15 {
-    precision *= 10
-  }
+  let precision = precision_for(extent)
   let lines = marks.map(mark => self.line_of(mark.opening, floor, extent))
   let outline = if outlines.is_empty() {
     None
@@ -245,6 +242,16 @@ fn Effort::path_data(
     }
   }
   data.to_string()
+}
+
+///|
+/// Returns the denominator that keeps about 6 digits of a coordinate, for something of this size.
+fn precision_for(extent : Double) -> Double {
+  let mut precision = 1.0
+  while extent * precision < 100_000 && precision < 1.0e15 {
+    precision *= 10
+  }
+  precision
 }
 
 ///|
