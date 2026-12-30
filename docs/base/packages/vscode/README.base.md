@@ -59,8 +59,6 @@ style {
 :::kiritan{locale=en}
 The [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
 
-Until version 1.0.0, the format can still change, and a later release may not be able to read files without changes.
-
 ## Questions and problems
 
 Open an [issue on GitHub](https://github.com/funmary-app/layia/issues).
@@ -71,8 +69,6 @@ Open an [issue on GitHub](https://github.com/funmary-app/layia/issues).
 :::
 :::kiritan{locale=ja}
 ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
-
-バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
 
 ## 質問と不具合
 

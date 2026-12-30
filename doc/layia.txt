@@ -17,7 +17,7 @@ CONTENTS                                                      *layia-contents*
 
     npm install --save-dev layia
 <
-  |:LayiaPreview| needs version 1.0.0-rc.1 or newer of it.
+  |:LayiaPreview| needs version 1.0.0 or newer of it.
 
   The plugin uses the command from the `node_modules` folder of the project,
   or else the one in the PATH (`npm install --global layia`). It never

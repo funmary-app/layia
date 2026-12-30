@@ -8,14 +8,14 @@
 ::kiritan{switcher}
 
 :::kiritan{locale=en}
-This is the specification of Layia. Until version 1.0.0 of the `layia` package, it may change in incompatible ways. [Changes to the format](#changes-to-the-format) says how it changes after that.
+This is the specification of Layia. [Changes to the format](#changes-to-the-format) says how it can change.
 
 If this document and its Japanese version disagree, this document is correct.
 
 The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.
 :::
 :::kiritan{locale=ja}
-Layia の仕様です。`layia` パッケージのバージョンが 1.0.0 になるまでは、互換性のない変更をする場合があります。そのあとの変え方は「[形式の変更](#形式の変更)」で定めます。
+Layia の仕様です。内容の変え方は「[形式の変更](#形式の変更)」で定めます。
 
 この文書と英語版の内容が食い違うときは、英語版が正しいものとします。
 

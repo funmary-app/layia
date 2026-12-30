@@ -35,8 +35,6 @@ style {
 
 The [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
 
-Until version 1.0.0, the format can still change, and a later release may not be able to read files without changes.
-
 ## Questions and problems
 
 Open an [issue on GitHub](https://github.com/funmary-app/layia/issues).

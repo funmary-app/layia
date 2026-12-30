@@ -35,8 +35,6 @@ style {
 
 ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
 
-バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
-
 ## 質問と不具合
 
 [GitHub の Issue](https://github.com/funmary-app/layia/issues) に書いてください。

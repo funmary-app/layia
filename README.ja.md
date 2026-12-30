@@ -40,9 +40,6 @@ Node.js 22 以上が必要です。
 npm install layia
 ```
 
-> [!NOTE]
-> 1.0.0 はまだ公開していないので、`npm install layia` では空のパッケージが入ります。それまでは `npm install layia@rc` で、公開前の確認用のバージョンを入れてください。[ほかのパッケージ](#ほかのツールで使う)の名前にも `@rc` を付けます。`npx layia` は、このバージョンをプロジェクトに入れると使えます。
-
 ## 地図を書く
 
 地図をテキストで書き、`aquarium.layia` のような名前で保存します。書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
@@ -117,8 +114,7 @@ style {
 
 [プレイグラウンド](https://layia.funmary.app/ja/playground/)と[エディター](#エディターで使う)では、書きながら図を確かめられます。
 
-> [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+書いたファイルは、あとのバージョンでも使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 
 ### 名前と色
 
@@ -234,13 +230,13 @@ repos:
       - id: layia-format
         name: layia format
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia format
         files: \.layia$
       - id: layia-check
         name: layia check
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia check --deny-warnings
         files: \.layia$
 ```
