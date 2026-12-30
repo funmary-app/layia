@@ -35,10 +35,47 @@ Layia は /ˈleɪ.i.ə/ と読みます。
 :::
 
 :::kiritan{locale=en}
+## Features
+
+- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
+- **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
+- **Routes.** Doors, and `pass: "up", "down"` on stairs, say where people can go. A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
+- **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
+- **Names in several languages.** `name-en: "Library"` gives a room an English name in addition to its own.
+- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
+- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
+- **One file or many.** A building can be in one file, or each floor can have its own.
+- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
+- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
+- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
+- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
+:::
+:::kiritan{locale=ja}
+## 特徴
+
+- **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
+- **部屋の指定が要らない扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
+- **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
+- **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
+- **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
+- **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
+- **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
+- **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
+- **行番号の付いたエラーと警告:** 部屋の重なりなどの警告にも行番号が付きます。
+- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
+- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
+- **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
+:::
+
+:::kiritan{locale=en}
 ## Install
+
+Layia needs Node.js 22 or newer.
 :::
 :::kiritan{locale=ja}
 ## インストール
+
+Node.js 22 以上が必要です。
 :::
 
 ```sh
@@ -55,17 +92,14 @@ npm install layia
 :::
 
 :::kiritan{locale=en}
-## Usage
-:::
-:::kiritan{locale=ja}
-## 使い方
-:::
+## Write a map
 
-:::kiritan{locale=en}
-Write the map as text:
+Save the map as text, for example as `aquarium.layia`. The [specification](./docs/spec/en/layia.md) describes everything that the file can contain.
 :::
 :::kiritan{locale=ja}
-地図をテキストで書きます。
+## 地図を書く
+
+地図をテキストで書き、`aquarium.layia` のような名前で保存します。書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
 :::
 
 ```text
@@ -130,105 +164,35 @@ style {
 ```
 
 :::kiritan{locale=en}
-`draw` turns it into one SVG file for each floor:
+`npx layia draw aquarium.layia` turns it into one SVG file for each floor:
 
 <p>
   <img src="./docs/examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
   <img src="./docs/examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
 </p>
+
+The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
+
+> [!WARNING]
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 :::
 :::kiritan{locale=ja}
-`draw` で、階ごとの SVG になります。
+`npx layia draw aquarium.layia` を実行すると、階ごとの SVG ファイルができます。
 
 <p>
   <img src="./docs/examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
   <img src="./docs/examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
 </p>
+
+[プレイグラウンド](https://layia.funmary.app/ja/playground/)と[エディター](#エディターで使う)では、書きながら図を確かめられます。
+
+> [!WARNING]
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 :::
 
 :::kiritan{locale=en}
-To use the map in a program, `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
-:::
-:::kiritan{locale=ja}
-書いたテキストを `parse` に渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
-:::
+### Names and colors
 
-```ts
-import { readFileSync } from 'node:fs'
-import { parse } from 'layia'
-
-const building = parse(readFileSync('aquarium.layia', 'utf8'))
-
-building.floors[0].rooms[0].name // 'Shop'
-```
-
-:::kiritan{locale=en}
-A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
-:::
-:::kiritan{locale=ja}
-2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
-:::
-
-```ts
-import { check } from 'layia'
-
-for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
-  console.warn(`line ${line}: ${message}`)
-}
-```
-
-:::kiritan{locale=en}
-If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
-:::
-:::kiritan{locale=ja}
-わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
-:::
-
-:::kiritan{locale=en}
-`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
-:::
-:::kiritan{locale=ja}
-`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
-:::
-
-```ts
-import { readFileSync, writeFileSync } from 'node:fs'
-import { format } from 'layia'
-
-writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
-```
-
-:::kiritan{locale=en}
-`draw` turns the map into SVG, with one drawing for each floor:
-:::
-:::kiritan{locale=ja}
-`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
-:::
-
-```ts
-import { draw } from 'layia'
-
-for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
-  writeFileSync(`aquarium-${label}.svg`, svg)
-}
-```
-
-:::kiritan{locale=en}
-To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
-:::
-:::kiritan{locale=ja}
-地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG の `path` 要素の `d` 属性に書く文字列で返します。`add` と `cut` は計算済みです。
-:::
-
-```ts
-import { toPathData } from 'layia'
-
-for (const room of building.floors[0].rooms) {
-  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
-}
-```
-
-:::kiritan{locale=en}
 A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap). If the name is in a bad place, `name at 1,6 3x4` in the block of the room [gives it another one](./docs/spec/en/layia.md#places-for-names).
 
 A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
@@ -249,13 +213,10 @@ A file can have as many `style` statements as you like. In the block of a floor,
 ```
 
 If the CSS is in a file of its own, name it in the map with `style from "map.css"`.
-
-> [!WARNING]
-> The SVG contains this CSS as it is, and CSS can load files from the network and change the page around the map. Show maps from people you do not trust in an `<img>` element, where a browser prevents both.
-
-The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
 :::
 :::kiritan{locale=ja}
+### 名前と色
+
 小さい部屋では、長い名前が何行かに分かれます。`[心理学{wrap}実験室]` のように書くと、折り返してよい場所を決められます。詳しくは、仕様の「[名前を折り返す場所](./docs/spec/ja/layia.md#名前を折り返す場所)」にあります。名前の位置がよくないときは、部屋のブロックに `name at 1,6 3x4` のように書くと、[名前を置く場所](./docs/spec/ja/layia.md#名前を置く場所)を決められます。
 
 ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類は要素のクラスに、`#lobby` のような ID は要素の ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)の一覧は、仕様にあります。
@@ -276,159 +237,39 @@ style {
 ```
 
 CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指定します。
-
-> [!WARNING]
-> SVG には、この CSS がそのまま入ります。CSS からは、ネットワーク上のファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
-
-大きい建物では、`floor 1 from "1.layia"` のように、階も別のファイルに分けられます。`listFiles` がこれらのファイルのパスをすべて返すので、読み込んだテキストを `parse`、`check`、`draw` に渡します。
 :::
 
-```ts
-import { listFiles } from 'layia'
+:::kiritan{locale=en}
+### Several files
 
-const folder = new URL('./maps/', import.meta.url)
-const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+In a large building, each floor can have a file of its own. The file of the building names them:
+:::
+:::kiritan{locale=ja}
+### ファイルを分ける
 
-const source = read('museum.layia')
-const files = new Map(listFiles(source).map((path) => [path, read(path)]))
+大きい建物では、階ごとにファイルを分けられます。建物のファイルには、階のファイルの名前を書きます。
+:::
 
-parse(source, files)
+```text
+building: "Example Museum"
+
+floor 1 from "1.layia"
+floor 2 from "2.layia"
+
+style from "map.css"
 ```
 
 :::kiritan{locale=en}
-A path can lead out of the folder, as in `style from "../map.css"`. If you do not trust the author of the map, refuse a path that starts with `..`.
-
-A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
-
-The [specification](./docs/spec/en/layia.md) describes everything that a file can contain.
-
-> [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
+The file of a floor contains what would be in its block, without `floor` and the braces. See [One file for each floor](./docs/spec/en/layia.md#one-file-for-each-floor) in the specification.
 :::
 :::kiritan{locale=ja}
-`style from "../map.css"` のように、パスがフォルダーの外を指すこともあります。信頼できない人の地図では、`..` で始まるパスを読み込まないでください。
-
-わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
-
-ファイルに書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
-
-> [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+階のファイルには、階のブロックに入る内容を、`floor` と波括弧なしで書きます。詳しくは、仕様の「[階ごとのファイル](./docs/spec/ja/layia.md#階ごとのファイル)」にあります。
 :::
 
 :::kiritan{locale=en}
-### Command line
+## Editors
 
-`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
-:::
-:::kiritan{locale=ja}
-### コマンドラインで使う
-
-`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
-:::
-
-```sh
-npx layia check museum.layia
-npx layia format museum.layia 1.layia
-npx layia draw --output drawings museum.layia
-```
-
-:::kiritan{locale=en}
-`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
-
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
-
-An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
-
-`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
-:::
-:::kiritan{locale=ja}
-`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
-
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
-
-まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
-
-`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
-:::
-
-:::kiritan{locale=en}
-### Git hooks
-
-[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
-:::
-:::kiritan{locale=ja}
-### Git のフックで使う
-
-[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
-:::
-
-```yaml
-repos:
-  - repo: local
-    hooks:
-      - id: layia-format
-        name: layia format
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia format
-        files: \.layia$
-      - id: layia-check
-        name: layia check
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia check --deny-warnings
-        files: \.layia$
-```
-
-:::kiritan{locale=en}
-With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
-
-Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
-:::
-:::kiritan{locale=ja}
-[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
-
-どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
-:::
-
-:::kiritan{locale=en}
-### Other tools
-
-| Package | Use |
-| --- | --- |
-| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
-| [`@layia/language-server`](./packages/language-server/README.md) | Errors, formatting, completion, and more in every editor with the Language Server Protocol |
-| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
-| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
-| [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
-| [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
-| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
-| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
-
-All packages have the same version as `layia`.
-:::
-:::kiritan{locale=ja}
-### ほかのツールで使う
-
-| パッケージ | 用途 |
-| --- | --- |
-| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
-| [`@layia/language-server`](./packages/language-server/README.ja.md) | エラーの表示、整形、補完などを、Language Server Protocol に対応したエディターで使う |
-| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
-| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
-| [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
-| [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
-| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
-| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
-
-どのパッケージも、`layia` と同じバージョンで公開します。
-:::
-
-:::kiritan{locale=en}
-### Editors
-
-The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The other two do a part of this, which their pages describe.
+The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The language server and the grammar for Tree-sitter do a part of this, which their pages describe.
 
 | Editor | Install |
 | --- | --- |
@@ -457,7 +298,7 @@ The plugin for Vim and Neovim is at the root of this repository, so no plugin ma
 It runs the command line, so install the `layia` package in your project or globally as well. Its commands are `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview`, which opens the map in the browser and changes it while you type. [`:help layia`](./doc/layia.txt) explains the settings.
 :::
 :::kiritan{locale=ja}
-### エディターで使う
+## エディターで使う
 
 Visual Studio Code の拡張機能と、Vim と Neovim のプラグインでは、エラーと警告の表示、整形、色分け、地図のプレビューができます。言語サーバーと Tree-sitter の文法でできるのはその一部で、それぞれのページに書いてあります。
 
@@ -522,6 +363,206 @@ npx skills add funmary-app/layia
 :::
 
 :::kiritan{locale=en}
+## Command line
+
+`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
+:::
+:::kiritan{locale=ja}
+## コマンドラインで使う
+
+`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
+:::
+
+```sh
+npx layia check museum.layia
+npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
+```
+
+:::kiritan{locale=en}
+`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
+
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
+
+An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
+
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
+
+`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+:::
+:::kiritan{locale=ja}
+`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
+
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
+
+まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
+
+わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
+
+`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+:::
+
+:::kiritan{locale=en}
+### Git hooks
+
+[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
+:::
+:::kiritan{locale=ja}
+### Git のフックで使う
+
+[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
+:::
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+:::kiritan{locale=en}
+With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
+
+Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
+:::
+:::kiritan{locale=ja}
+[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
+
+どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
+:::
+
+:::kiritan{locale=en}
+## Use maps in a program
+:::
+:::kiritan{locale=ja}
+## プログラムで使う
+:::
+
+:::kiritan{locale=en}
+`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+:::
+:::kiritan{locale=ja}
+`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+:::
+
+```ts
+import { readFileSync } from 'node:fs'
+import { parse } from 'layia'
+
+const building = parse(readFileSync('aquarium.layia', 'utf8'))
+
+building.floors[0].rooms[0].name // 'Shop'
+```
+
+:::kiritan{locale=en}
+A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
+:::
+:::kiritan{locale=ja}
+2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
+:::
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
+:::kiritan{locale=en}
+`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+:::
+:::kiritan{locale=ja}
+`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+:::
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
+```
+
+:::kiritan{locale=en}
+`draw` turns the map into SVG, with one drawing for each floor:
+:::
+:::kiritan{locale=ja}
+`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
+:::
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
+  writeFileSync(`aquarium-${label}.svg`, svg)
+}
+```
+
+:::kiritan{locale=en}
+To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
+:::
+:::kiritan{locale=ja}
+地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG の `path` 要素の `d` 属性に書く文字列で返します。`add` と `cut` は計算済みです。
+:::
+
+```ts
+import { toPathData } from 'layia'
+
+for (const room of building.floors[0].rooms) {
+  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
+}
+```
+
+:::kiritan{locale=en}
+If the floors or the CSS have files of their own, `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
+:::
+:::kiritan{locale=ja}
+階や CSS を別のファイルに分けたときは、`listFiles` がこれらのファイルのパスをすべて返します。読み込んだテキストを `parse`、`check`、`draw` に渡してください。
+:::
+
+```ts
+import { listFiles } from 'layia'
+
+const folder = new URL('./maps/', import.meta.url)
+const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+
+const source = read('museum.layia')
+const files = new Map(listFiles(source).map((path) => [path, read(path)]))
+
+parse(source, files)
+```
+
+:::kiritan{locale=en}
+### Maps from other people
+
+If you do not trust the author of a map, take care of three things:
+
+- **Show the drawing in an `<img>` element.** The SVG contains the CSS of the map as it is, and CSS can load files from the network and change the page around the map. A browser prevents both in an image.
+- **Refuse a path that starts with `..`**, as in `style from "../map.css"`. It leads out of the folder of the map.
+- **Read the map in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API) if you do it in a browser.** A file can be made to take a few seconds before it gives an error, and the page keeps responding this way.
+:::
+:::kiritan{locale=ja}
+### ほかの人が書いた地図
+
+信頼できない人の地図を扱うときは、次の 3 つに気を付けてください。
+
+- 図は `<img>` 要素で表示する。SVG には地図の CSS がそのまま入ります。CSS からは、ネットワーク上のファイルを読み込んだり、地図のまわりのページの見た目を変えたりできますが、`<img>` 要素の中ではブラウザーがどちらも防ぎます。
+- `style from "../map.css"` のように `..` で始まるパスは読み込まない。地図のあるフォルダーの外を指しています。
+- ブラウザーで読むときは、[Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読む。わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。Web Worker の中なら、その間もページは固まりません。
+:::
+
+:::kiritan{locale=en}
 ### Other languages
 
 [`@layia/wasm`](./packages/wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
@@ -533,47 +574,36 @@ npx skills add funmary-app/layia
 :::
 
 :::kiritan{locale=en}
-## Requirements
+## Other tools
 
-- Node.js >= 22
+| Package | Use |
+| --- | --- |
+| [`@layia/language-server`](./packages/language-server/README.md) | Errors, formatting, completion, and more in every editor with the Language Server Protocol |
+| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
+| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
+| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
+| [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
+
+All packages have the same version as `layia`.
 :::
 :::kiritan{locale=ja}
-## 動作環境
+## ほかのツールで使う
 
-- Node.js 22 以上
-:::
+| パッケージ | 用途 |
+| --- | --- |
+| [`@layia/language-server`](./packages/language-server/README.ja.md) | エラーの表示、整形、補完などを、Language Server Protocol に対応したエディターで使う |
+| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
+| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
+| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
+| [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
 
-:::kiritan{locale=en}
-## Features
-
-- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
-- **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
-- **Routes.** Doors, and `pass: "up", "down"` on stairs, say where people can go. A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
-- **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
-- **Names in several languages.** `name-en: "Library"` gives a room an English name in addition to its own.
-- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
-- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
-- **One file or many.** A building can be in one file, or each floor can have its own.
-- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
-- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
-- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
-- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
-:::
-:::kiritan{locale=ja}
-## 特徴
-
-- **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
-- **部屋の指定が要らない扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
-- **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
-- **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
-- **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
-- **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
-- **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
-- **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
-- **行番号の付いたエラーと警告:** 部屋の重なりなどの警告にも行番号が付きます。
-- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
-- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
-- **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
+どのパッケージも、`layia` と同じバージョンで公開します。
 :::
 
 :::kiritan{locale=en}
