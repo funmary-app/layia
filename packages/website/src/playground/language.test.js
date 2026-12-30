@@ -3,9 +3,9 @@ import { EditorState } from '@codemirror/state'
 import { describe, expect, it } from 'vitest'
 import { layia } from './language'
 
-const wordsOf = (text: string) => {
+const wordsOf = (text) => {
   const state = EditorState.create({ doc: text, extensions: layia })
-  const found: [string, string][] = []
+  const found = []
   ensureSyntaxTree(state, text.length, 5000)?.iterate({
     enter: ({ name, from, to }) => {
       if (name !== 'Document') found.push([text.slice(from, to), name])

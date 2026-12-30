@@ -3,23 +3,23 @@ import { describe, expect, it } from 'vitest'
 import { draw } from './draw'
 import { LayiaError } from './error'
 
-const drawFloor = (statements: string, before = '') => {
+const drawFloor = (statements, before = '') => {
   const [drawing] = draw(`${before}\nfloor 1 {\n${statements}\n}`)
   if (!drawing) throw new Error('there is no drawing')
   return drawing.svg
 }
 
 /** The `d` of every path, in the order of the drawing. */
-const pathsOf = (svg: string) => [...svg.matchAll(/ d="([^"]*)"/g)].map(([, data]) => data)
+const pathsOf = (svg) => [...svg.matchAll(/ d="([^"]*)"/g)].map(([, data]) => data)
 
 /** Every line of a name, with its font size. */
-const namesOf = (svg: string) =>
+const namesOf = (svg) =>
   [...svg.matchAll(/<text [^>]*font-size="([^"]*)"[^>]*>(.*?)<\/text>/g)].map(([, size, text]) => ({
     size: Number(size),
     lines: [...(text ?? '').matchAll(/<tspan[^>]*>([^<]*)/g)].map(([, line]) => line),
   }))
 
-const placeOf = (svg: string, name: string) => {
+const placeOf = (svg, name) => {
   const [, x, y] = svg.match(new RegExp(` x="([^"]*)" y="([^"]*)"[^>]*><tspan[^>]*>${name}`)) ?? []
   return [Number(x), Number(y)]
 }
@@ -201,7 +201,7 @@ describe('the names in a drawing', () => {
 })
 
 describe('the doors in a drawing', () => {
-  const endsOf = (svg: string) =>
+  const endsOf = (svg) =>
     ['x1', 'y1', 'x2', 'y2'].map((name) => Number(svg.match(new RegExp(` ${name}="([^"]*)"`))?.[1]))
 
   it('go from one end to the other', () => {
@@ -209,8 +209,8 @@ describe('the doors in a drawing', () => {
   })
 
   it.each([
-    ['an upright', 'door at 10,5', ([x1, , x2]: number[]) => x1 === 10 && x2 === 10],
-    ['a level', 'door at 5,10', ([, y1, , y2]: number[]) => y1 === 10 && y2 === 10],
+    ['an upright', 'door at 10,5', ([x1, , x2]) => x1 === 10 && x2 === 10],
+    ['a level', 'door at 5,10', ([, y1, , y2]) => y1 === 10 && y2 === 10],
   ])('lie along %s wall if they have only one position', (_, door, isAlong) => {
     const ends = endsOf(drawFloor(`[] at 0,0 10x10 { ${door} }`))
     expect(isAlong(ends)).toBe(true)
@@ -257,8 +257,8 @@ describe('the styles of a drawing', () => {
       }
       [Yard] #yard at 0,9 9x9 { window at 1,9 to 2,9 .high }
     `)
-    const scopesOf = (mark: string) => {
-      const open: string[] = []
+    const scopesOf = (mark) => {
+      const open = []
       const before = svg.slice(0, svg.indexOf(mark))
       for (const [tag, css] of before.matchAll(
         /<g>\s*<style>@scope \{\s*(\.\w)[^<]*<\/style>|<g|<\/g>/g,
@@ -307,7 +307,7 @@ describe('the styles of a drawing', () => {
 })
 
 it('matches the example in the README', () => {
-  const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8')
+  const read = (path) => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8')
   const source = read('docs/examples/aquarium.layia')
   expect(read('README.md')).toContain(source)
   expect(draw(source).map(({ svg }) => svg)).toEqual(

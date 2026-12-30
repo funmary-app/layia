@@ -3,12 +3,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { ESLint, type Linter } from 'eslint'
+import { ESLint } from 'eslint'
 import { build } from 'tsdown'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import plugin from './index'
 
-let folder: string
+let folder
 
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'layia-eslint-'))
@@ -18,14 +18,14 @@ afterEach(() => {
   rmSync(folder, { recursive: true, maxRetries: 5 })
 })
 
-const write = (files: Record<string, string>) => {
+const write = (files) => {
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(dirname(join(folder, path)), { recursive: true })
     writeFileSync(join(folder, path), text)
   }
 }
 
-const lint = async (path: string, ...configs: Linter.Config[]) => {
+const lint = async (path, ...configs) => {
   const eslint = new ESLint({
     cwd: folder,
     overrideConfigFile: true,
@@ -55,7 +55,7 @@ describe('the language', () => {
       'a.layia': overlap,
       'b.layia': overlap.replace('[B] at 3,0 4x4', '[B] at 3,0 4x4 { allow: "rooms-overlap" }'),
     })
-    const off: Linter.Config = {
+    const off = {
       files: ['**/*.layia'],
       rules: { 'layia/rooms-overlap': 'off' },
     }
@@ -113,7 +113,7 @@ describe('the language', () => {
 })
 
 describe('valid-import', () => {
-  const javaScript: Linter.Config = {
+  const javaScript = {
     files: ['**/*.js'],
     plugins: { layia: plugin },
     rules: { 'layia/valid-import': 'error' },

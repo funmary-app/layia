@@ -32,7 +32,7 @@ describe('wrapFloorFile', () => {
   })
 
   it('leaves the files of buildings alone, and recognizes the files of floors', () => {
-    const isFloorFile = (path: string) => wrapFloorFile(readTest(path).toString()) !== undefined
+    const isFloorFile = (path) => wrapFloorFile(readTest(path).toString()) !== undefined
     const buildings = tests.filter((path) => !/\/(?:error-|as-many)/.test(path))
     expect(buildings.filter(isFloorFile)).toEqual([])
     const floors = floorFiles.filter(

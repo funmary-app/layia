@@ -1,17 +1,16 @@
-import { type Building, LayiaError, parse, type Room, type Style } from 'layia'
+import { LayiaError, parse } from 'layia'
 import { describe, expect, it } from 'vitest'
 import { readTest, tests } from '../../layia/src/conformance-tests'
 import { findLinks, lineOfFiles } from './links'
 import { scan } from './scan'
 
-const cssOf = (text: string) =>
+const cssOf = (text) =>
   scan(text).styles.map(({ start, end }) => text.slice(start, end).replaceAll('\r\n', '\n'))
 
-const stylesIn = (rooms: Room[]): Style[] =>
-  rooms.flatMap((room) => [...room.styles, ...stylesIn(room.rooms)])
+const stylesIn = (rooms) => rooms.flatMap((room) => [...room.styles, ...stylesIn(room.rooms)])
 
 /** Returns the CSS in the braces of a file in its order. Rooms in a row and floors with the same plan share it. */
-const parsedCssOf = ({ styles, floors }: Building) => {
+const parsedCssOf = ({ styles, floors }) => {
   const all = [...styles, ...floors.flatMap((floor) => [...floor.styles, ...stylesIn(floor.rooms)])]
   const found = all.flatMap((style) => ('css' in style ? [style] : []))
   const unique = new Map(found.map((style) => [`${style.line} ${style.css}`, style]))

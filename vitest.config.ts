@@ -7,6 +7,6 @@ export default defineConfig({
     alias: { layia: fileURLToPath(new URL('packages/layia/src/index.ts', import.meta.url)) },
   },
   test: {
-    include: ['packages/*/src/**/*.test.ts'],
+    include: ['packages/*/src/**/*.test.{js,ts}'],
   },
 })

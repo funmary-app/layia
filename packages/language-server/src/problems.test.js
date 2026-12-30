@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { findProblems } from './problems'
 
-const reader = (files: Record<string, string>) => async (path: string) => files[path]
+const reader = (files) => async (path) => files[path]
 const overlap = '[A] at 0,0 4x4\n[B] at 3,0 4x4'
 
 describe('findProblems', () => {

@@ -8,36 +8,14 @@ import { format } from './format'
 import { listFiles } from './list-files'
 import { parse } from './parse'
 
-type Exports = {
-  memory: { buffer: ArrayBuffer }
-  source: (length: number) => number
-  add_file: (pathLength: number, textLength: number) => number
-  parse: () => number
-  check: () => number
-  draw: () => number
-  list_files: () => number
-  format: () => number
-  outcome: () => number
-}
-
-// These types are part of the DOM library, which the rest of the package must not use.
-declare const WebAssembly: {
-  instantiate: (file: Uint8Array) => Promise<{ instance: { exports: unknown } }>
-}
-
 const file = new URL('../../../_build/wasm/release/build/wasm/wasm.wasm', import.meta.url)
 const { instance } = await WebAssembly.instantiate(readFileSync(file))
-const wasm = instance.exports as Exports
+const wasm = instance.exports
 
-type Name = 'parse' | 'check' | 'draw' | 'list_files' | 'format'
-
-/** The path and the text of the file of a floor. */
-type FloorFile = [path: string, text: Uint8Array]
-
-const write = (address: number, bytes: Uint8Array) =>
+const write = (address, bytes) =>
   new Uint8Array(wasm.memory.buffer, address, bytes.length).set(bytes)
 
-const runWithWasm = (name: Name, text: Uint8Array, files: FloorFile[] = []): unknown => {
+const runWithWasm = (name, text, files = []) => {
   write(wasm.source(text.length), text)
   for (const [file, content] of files) {
     const path = Buffer.from(file)
@@ -49,7 +27,7 @@ const runWithWasm = (name: Name, text: Uint8Array, files: FloorFile[] = []): unk
   return JSON.parse(new TextDecoder().decode(outcome))
 }
 
-const runWithJavaScript = (name: Name, source: string, files: Map<string, string>) => {
+const runWithJavaScript = (name, source, files) => {
   try {
     if (name === 'list_files') return { files: listFiles(source) }
     if (name === 'format') return { formatted: format(source) }
@@ -64,7 +42,7 @@ const runWithJavaScript = (name: Name, source: string, files: Map<string, string
   }
 }
 
-const toJson = (value: unknown): unknown =>
+const toJson = (value) =>
   JSON.parse(
     JSON.stringify(value, (_, member) =>
       member instanceof Map ? Object.fromEntries(member) : member,
@@ -81,7 +59,7 @@ describe('the WebAssembly build', () => {
       const text = readTest(path)
       const files = readFilesOf(path)
       const decoded = new Map(files.map(({ file, text }) => [file, text.toString('utf8')]))
-      for (const name of ['parse', 'check', 'draw', 'list_files', 'format'] as const) {
+      for (const name of ['parse', 'check', 'draw', 'list_files', 'format']) {
         expect(
           runWithWasm(
             name,

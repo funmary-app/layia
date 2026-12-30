@@ -27,7 +27,7 @@ afterEach(() => {
   rmSync(folder, { recursive: true })
 })
 
-const runWith = (args: string[], input = '') => run(args, () => Buffer.from(input))
+const runWith = (args, input = '') => run(args, () => Buffer.from(input))
 
 const overlap = 'floor 1 {\n  [A] at 0,0 4x4\n  [B] at 3,0 4x4\n}\n'
 const overlapInFloor = '[A] at 0,0 4x4\n[B] at 3,0 4x4\n'

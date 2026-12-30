@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { LayiaError } from './error'
 import { parse } from './parse'
 
-const errorOf = (source: string, files?: Map<string, string>) => {
+const errorOf = (source, files) => {
   try {
     parse(source, files)
   } catch (error) {
@@ -12,7 +12,7 @@ const errorOf = (source: string, files?: Map<string, string>) => {
   throw new Error('the file is valid')
 }
 
-const onFloor = (statement: string) => `floor 1 {\n  ${statement}\n}`
+const onFloor = (statement) => `floor 1 {\n  ${statement}\n}`
 
 describe('error messages', () => {
   it.each([
@@ -23,7 +23,7 @@ describe('error messages', () => {
   })
 
   it.each([undefined, null, 5, new Uint8Array()])('says that %s is not a text', (source) => {
-    expect(() => parse(source as never)).toThrow(new TypeError('the source must be a string'))
+    expect(() => parse(source)).toThrow(new TypeError('the source must be a string'))
   })
 
   const room = '[NAME] #ID at X,Y turn ANGLE SHAPE .KIND'

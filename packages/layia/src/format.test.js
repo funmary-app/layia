@@ -4,7 +4,7 @@ import { LayiaError } from './error'
 import { format } from './format'
 import { parse } from './parse'
 
-const floor = (...lines: string[]) => ['floor 1 {', ...lines, '}', ''].join('\n')
+const floor = (...lines) => ['floor 1 {', ...lines, '}', ''].join('\n')
 
 describe('format', () => {
   it.each([
@@ -171,14 +171,14 @@ describe('format', () => {
 })
 
 /** Lines can change, so they are left out. */
-const withoutLines = (value: unknown): unknown =>
+const withoutLines = (value) =>
   JSON.parse(
     JSON.stringify(value, (key, member) =>
       key === 'line' ? undefined : member instanceof Map ? [...member] : member,
     ),
   )
 
-const unlessMistake = <T>(read: () => T) => {
+const unlessMistake = (read) => {
   try {
     return read()
   } catch (error) {
@@ -187,7 +187,7 @@ const unlessMistake = <T>(read: () => T) => {
   }
 }
 
-const formatIfPossible = (text: Buffer) => unlessMistake(() => format(text.toString('utf8')))
+const formatIfPossible = (text) => unlessMistake(() => format(text.toString('utf8')))
 
 // The largest file has 100,000 statements.
 const timeout = 30_000
@@ -211,9 +211,10 @@ describe('the file of a conformance test', () => {
         parse(source.toString('utf8'), new Map(files.map(({ file, text }) => [file, `${text}`]))),
       )
       const formatted = formatIfPossible(source)
-      const formattedFiles = files.map(
-        ({ file, text }) => [file, formatIfPossible(text) ?? `${text}`] as const,
-      )
+      const formattedFiles = files.map(({ file, text }) => [
+        file,
+        formatIfPossible(text) ?? `${text}`,
+      ])
       const after =
         formatted !== undefined && unlessMistake(() => parse(formatted, new Map(formattedFiles)))
       expect(withoutLines({ building: after || undefined })).toEqual(
