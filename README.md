@@ -340,7 +340,7 @@ If you do not trust the author of a map, take care of three things:
 | [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
 | [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
 
-All packages have the same version as `layia`.
+All packages have the same version as `layia`. The plugins for ESLint, Prettier, Vite, remark, and markdown-it need exactly the same version of it, so that they find the same mistakes and draw the same maps as the command line. Update them together with `layia`. If a bot such as Renovate or Dependabot does it, put `layia` and `@layia/*` into one group.
 
 ## Contributing
 

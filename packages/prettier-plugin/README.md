@@ -5,7 +5,7 @@
 Format maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [Prettier](https://prettier.io), also in `layia` code blocks in Markdown.
 
 ```sh
-npm install --save-dev prettier @layia/prettier-plugin
+npm install --save-dev prettier layia @layia/prettier-plugin
 ```
 
 Name the plugin in the configuration of Prettier:

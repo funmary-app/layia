@@ -43,11 +43,9 @@
   "scripts": {
     "build": "tsdown"
   },
-  "dependencies": {
-    "layia": "workspace:^"
-  },
   "peerDependencies": {
-    "eslint": "^9.0.0 || ^10.0.0"
+    "eslint": "^9.0.0 || ^10.0.0",
+    "layia": "workspace:*"
   },
   "peerDependenciesMeta": {
     "eslint": {
@@ -56,6 +54,7 @@
   },
   "devDependencies": {
     "eslint": "^10.17.0",
+    "layia": "workspace:*",
     "oxlint": "^1.100.0"
   }
 }

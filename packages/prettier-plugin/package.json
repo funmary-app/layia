@@ -40,13 +40,12 @@
   "scripts": {
     "build": "tsdown"
   },
-  "dependencies": {
-    "layia": "workspace:^"
-  },
   "peerDependencies": {
+    "layia": "workspace:*",
     "prettier": "^3.0.0"
   },
   "devDependencies": {
+    "layia": "workspace:*",
     "prettier": "^3.10.3"
   }
 }

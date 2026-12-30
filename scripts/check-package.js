@@ -42,6 +42,11 @@ for (const { folder, readmeFolder, manifest } of packages) {
   const missing = required.filter((path) => !paths.includes(path))
   if (missing.length > 0) throw new Error(`${name} does not contain ${missing.join(', ')}`)
   if (manifest.version !== version) throw new Error(`${name} has another version`)
+  // With a range, a tool could find other mistakes than the command line next to it.
+  const parser = manifest.peerDependencies?.layia ?? manifest.dependencies?.layia
+  if (parser !== undefined && parser !== 'workspace:*') {
+    throw new Error(`${name} does not need exactly the same version of layia`)
+  }
 }
 
 const extension = JSON.parse(readFileSync('packages/vscode/build/package.json', 'utf8'))

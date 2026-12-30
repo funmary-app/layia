@@ -223,14 +223,13 @@ importers:
         version: 9.4.1
 
   packages/eslint-plugin:
-    dependencies:
-      layia:
-        specifier: workspace:^
-        version: link:../layia
     devDependencies:
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      layia:
+        specifier: workspace:*
+        version: link:../layia
       oxlint:
         specifier: ^1.100.0
         version: 1.100.0
@@ -238,7 +237,7 @@ importers:
   packages/language-server:
     dependencies:
       layia:
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../layia
       vscode-languageserver:
         specifier: ^11.0.2
@@ -250,21 +249,19 @@ importers:
   packages/layia: {}
 
   packages/markdown-it-plugin:
-    dependencies:
-      layia:
-        specifier: workspace:^
-        version: link:../layia
     devDependencies:
+      layia:
+        specifier: workspace:*
+        version: link:../layia
       markdown-it:
         specifier: ^15.3.0
         version: 15.3.0
 
   packages/prettier-plugin:
-    dependencies:
-      layia:
-        specifier: workspace:^
-        version: link:../layia
     devDependencies:
+      layia:
+        specifier: workspace:*
+        version: link:../layia
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -274,13 +271,13 @@ importers:
       '@types/mdast':
         specifier: ^4.0.4
         version: 4.0.4
-      layia:
-        specifier: workspace:^
-        version: link:../layia
       vfile:
         specifier: ^6.0.3
         version: 6.0.3
     devDependencies:
+      layia:
+        specifier: workspace:*
+        version: link:../layia
       markdown-it:
         specifier: ^15.3.0
         version: 15.3.0
@@ -307,11 +304,10 @@ importers:
         version: 4.8.3
 
   packages/vite-plugin:
-    dependencies:
-      layia:
-        specifier: workspace:^
-        version: link:../layia
     devDependencies:
+      layia:
+        specifier: workspace:*
+        version: link:../layia
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)

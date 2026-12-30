@@ -39,7 +39,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "layia": "workspace:^",
+    "layia": "workspace:*",
     "vscode-languageserver": "^11.0.2",
     "vscode-languageserver-textdocument": "^1.0.12"
   }

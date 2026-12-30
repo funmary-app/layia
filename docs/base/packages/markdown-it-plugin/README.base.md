@@ -4,7 +4,7 @@
 Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown with [markdown-it](https://github.com/markdown-it/markdown-it), which VitePress uses.
 
 ```sh
-npm install @layia/markdown-it-plugin
+npm install layia @layia/markdown-it-plugin
 ```
 
 A code block with the language `layia` becomes the map itself:
@@ -13,7 +13,7 @@ A code block with the language `layia` becomes the map itself:
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[markdown-it](https://github.com/markdown-it/markdown-it) で Markdown の中に描きます。VitePress でも使えます。
 
 ```sh
-npm install @layia/markdown-it-plugin
+npm install layia @layia/markdown-it-plugin
 ```
 
 言語が `layia` のコードブロックが、図に変わります。

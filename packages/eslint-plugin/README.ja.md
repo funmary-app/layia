@@ -5,7 +5,7 @@
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図の間違いを、[ESLint](https://eslint.org) と [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) で見つけます。
 
 ```sh
-npm install --save-dev @layia/eslint-plugin
+npm install --save-dev layia @layia/eslint-plugin
 ```
 
 ## ESLint

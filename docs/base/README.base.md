@@ -587,7 +587,7 @@ If you do not trust the author of a map, take care of three things:
 | [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
 | [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
 
-All packages have the same version as `layia`.
+All packages have the same version as `layia`. The plugins for ESLint, Prettier, Vite, remark, and markdown-it need exactly the same version of it, so that they find the same mistakes and draw the same maps as the command line. Update them together with `layia`. If a bot such as Renovate or Dependabot does it, put `layia` and `@layia/*` into one group.
 :::
 :::kiritan{locale=ja}
 ## ほかのツールで使う
@@ -603,7 +603,7 @@ All packages have the same version as `layia`.
 | [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
 | [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
 
-どのパッケージも、`layia` と同じバージョンで公開します。
+どのパッケージも、`layia` と同じバージョンで公開します。ESLint、Prettier、Vite、remark、markdown-it のプラグインには、同じバージョンの `layia` が必要です。見つかる間違いや図が、コマンドラインの結果と食い違わないようにするためです。更新するときは、`layia` と一緒に上げてください。Renovate や Dependabot で更新しているなら、`layia` と `@layia/*` を 1 つのグループにまとめます。
 :::
 
 :::kiritan{locale=en}

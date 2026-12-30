@@ -19,7 +19,7 @@ description: Use maps of buildings in the Layia format (`.layia` files) in progr
 | Editors with the Language Server Protocol              | `@layia/language-server`                                                                   |
 | Go, Python, Rust, and other languages                  | `@layia/wasm`                                                                              |
 
-All packages have the same version, so update them together. Until 1.0.0 is published, install them with `@rc`, as in `npm install layia@rc`: the plain name installs an empty package. If a package is not on npm yet, tell the user instead of replacing it with your own parser. Node.js 22 or newer is required.
+All packages have the same version. The plugins for ESLint, Prettier, Vite, remark, and markdown-it have exactly this version of `layia` as a peer dependency, so install `layia` next to them and update all of them together. Until 1.0.0 is published, install them with `@rc`, as in `npm install layia@rc`: the plain name installs an empty package. If a package is not on npm yet, tell the user instead of replacing it with your own parser. Node.js 22 or newer is required.
 
 Read the README of a package before you configure it. It is in `node_modules/@layia/NAME/README.md`, or at `https://github.com/funmary-app/layia/tree/main/packages/NAME`.
 

@@ -5,7 +5,7 @@
 Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown with [markdown-it](https://github.com/markdown-it/markdown-it), which VitePress uses.
 
 ```sh
-npm install @layia/markdown-it-plugin
+npm install layia @layia/markdown-it-plugin
 ```
 
 A code block with the language `layia` becomes the map itself:

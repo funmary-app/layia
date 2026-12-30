@@ -5,7 +5,7 @@
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を import できるようにします。ファイルはビルドのときに読むので、サイトにはパーサーが入りません。Rollup と Rolldown でも使えます。
 
 ```sh
-npm install --save-dev @layia/vite-plugin
+npm install --save-dev layia @layia/vite-plugin
 ```
 
 ```js

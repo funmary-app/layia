@@ -48,10 +48,8 @@
   "scripts": {
     "build": "tsdown"
   },
-  "dependencies": {
-    "layia": "workspace:^"
-  },
   "peerDependencies": {
+    "layia": "workspace:*",
     "vite": "^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
@@ -60,6 +58,7 @@
     }
   },
   "devDependencies": {
+    "layia": "workspace:*",
     "vite": "^8.4.6"
   }
 }
