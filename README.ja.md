@@ -184,9 +184,35 @@ npx layia draw --output drawings museum.layia
 
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。GitHub Actions で `layia check --reporter github` を使うと、エラーと警告が PR の該当する行に出ます。`--reporter json` は、ほかのプログラムが読めるように、`Warning` と同じ名前の値で出力します。ほかの使い方は `layia --help` で表示できます。
 
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+
+### Git のフックで使う
+
+[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドラインを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
+
+どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
 
 ### エディターで使う
 
