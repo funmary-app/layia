@@ -1,0 +1,46 @@
+{
+  "name": "@layia/shiki",
+  "version": "1.0.0-rc.0",
+  "description": "Highlight maps of buildings in the Layia format with Shiki",
+  "keywords": [
+    "layia",
+    "floor-plan",
+    "indoor-map",
+    "shiki",
+    "shiki-language",
+    "syntax-highlighting",
+    "textmate-grammar"
+  ],
+  "homepage": "https://github.com/funmary-app/layia/tree/main/packages/shiki#readme",
+  "bugs": {
+    "url": "https://github.com/funmary-app/layia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funmary-app/layia.git",
+    "directory": "packages/shiki"
+  },
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "author": "funmary (https://github.com/funmary-app)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE-APACHE",
+    "LICENSE-BSD-3-CLAUSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "devDependencies": {
+    "shiki": "^4.8.3"
+  }
+}

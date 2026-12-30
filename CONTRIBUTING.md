@@ -30,6 +30,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/prettier-plugin/` | The plugin for Prettier |
+| `packages/shiki/` | The language for Shiki, from the grammar of the extension |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
