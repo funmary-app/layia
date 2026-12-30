@@ -1,6 +1,6 @@
 {
   "name": "@layia/shiki",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Highlight maps of buildings in the Layia format with Shiki",
   "keywords": [
     "layia",

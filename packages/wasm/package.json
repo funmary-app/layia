@@ -1,6 +1,6 @@
 {
   "name": "@layia/wasm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps (parser as a WebAssembly module)",
   "keywords": [
     "layia",

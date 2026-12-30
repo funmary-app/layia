@@ -1,6 +1,6 @@
 {
   "name": "@layia/markdown-it-plugin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draw maps of buildings in the Layia format in Markdown with markdown-it",
   "keywords": [
     "layia",
