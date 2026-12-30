@@ -74,26 +74,79 @@ export default defineConfig({
       head: [{ tag: 'meta', attrs: { property: 'og:image', content: `${site}/social.png` } }],
       customCss: ['./src/styles/docs.css'],
       expressiveCode: { shiki: { langs: [layia] } },
+      // The links to the previous and the next page follow this order.
       sidebar: [
-        'start',
         {
-          label: 'Playground',
-          translations: { ja: 'プレイグラウンド' },
-          link: '/playground/',
-        },
-        'command-line',
-        'editors',
-        'coding-agents',
-        {
-          label: 'Packages',
-          translations: { ja: 'パッケージ' },
+          label: 'Start here',
+          translations: { ja: 'はじめに' },
           items: [
-            { label: 'Overview', translations: { ja: '一覧' }, slug: 'packages' },
-            { autogenerate: { directory: 'packages' } },
+            'start',
+            {
+              label: 'Playground',
+              translations: { ja: 'プレイグラウンド' },
+              link: '/playground/',
+            },
+            'names-and-colors',
+            'several-files',
           ],
         },
-        'specification',
-        { label: 'RFCs', collapsed: true, items: [{ autogenerate: { directory: 'rfcs' } }] },
+        {
+          label: 'Editors and agents',
+          translations: { ja: 'エディターとエージェント' },
+          items: [
+            { slug: 'editors', label: 'Overview', translations: { ja: '対応エディター' } },
+            { slug: 'packages/vscode', label: 'Visual Studio Code' },
+            {
+              slug: 'packages/language-server',
+              label: 'Language server',
+              translations: { ja: '言語サーバー' },
+            },
+            { slug: 'packages/tree-sitter', label: 'Tree-sitter' },
+            {
+              slug: 'coding-agents',
+              label: 'Coding agents',
+              translations: { ja: 'コーディングエージェント' },
+            },
+          ],
+        },
+        {
+          label: 'Check, format, and draw',
+          translations: { ja: '確認、整形、描画' },
+          items: [
+            {
+              slug: 'command-line',
+              label: 'Command line',
+              translations: { ja: 'コマンドライン' },
+            },
+            { slug: 'packages/eslint-plugin', label: 'ESLint, Oxlint' },
+            { slug: 'packages/prettier-plugin', label: 'Prettier' },
+          ],
+        },
+        {
+          label: 'Programs and websites',
+          translations: { ja: 'プログラムと Web サイト' },
+          items: [
+            { slug: 'programs', label: 'JavaScript, TypeScript' },
+            {
+              slug: 'packages/wasm',
+              label: 'Go, Python, Rust, and others',
+              translations: { ja: 'Go、Python、Rust など' },
+            },
+            { slug: 'packages/vite-plugin', label: 'Vite, Rollup, Rolldown' },
+            { slug: 'packages/remark-plugin', label: 'remark (Docusaurus, Astro)' },
+            { slug: 'packages/markdown-it-plugin', label: 'markdown-it (VitePress)' },
+            { slug: 'packages/shiki', label: 'Shiki' },
+          ],
+        },
+        {
+          label: 'Reference',
+          translations: { ja: 'リファレンス' },
+          items: [
+            'specification',
+            { slug: 'packages', label: 'All packages', translations: { ja: 'パッケージの一覧' } },
+            { label: 'RFCs', collapsed: true, items: [{ autogenerate: { directory: 'rfcs' } }] },
+          ],
+        },
       ],
     }),
     licensesOfLayia,

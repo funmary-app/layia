@@ -15,24 +15,27 @@ import { splitSections, toPage } from './to-page'
 const github = 'https://github.com/funmary-app/layia'
 
 const locales = ['en', 'ja'] as const
+type Locale = (typeof locales)[number]
 
-/** The pages made of sections of the README, with the English headings of these sections. */
-const readmePages = [
+/**
+ * The pages made of sections of the README, with the English headings of these sections.
+ *
+ * The first heading becomes the title of the page. With `titles`, it only does so if it is the only one.
+ */
+const readmePages: { path: string; headings: string[]; titles?: Record<Locale, string> }[] = [
   {
     path: 'start',
-    headings: ['Install', 'Usage'],
+    headings: ['Install', 'Write a map'],
     titles: { en: 'Get started', ja: '使ってみる' },
   },
+  { path: 'names-and-colors', headings: ['Names and colors'] },
+  { path: 'several-files', headings: ['Several files'] },
+  { path: 'editors', headings: ['Editors'] },
+  { path: 'coding-agents', headings: ['Coding agents'] },
+  { path: 'command-line', headings: ['Command line', 'Git hooks'] },
   {
-    path: 'command-line',
-    headings: ['Command line', 'Git hooks'],
-    titles: { en: 'Command line', ja: 'コマンドライン' },
-  },
-  { path: 'editors', headings: ['Editors'], titles: { en: 'Editors', ja: 'エディター' } },
-  {
-    path: 'coding-agents',
-    headings: ['Coding agents'],
-    titles: { en: 'Coding agents', ja: 'コーディングエージェント' },
+    path: 'programs',
+    headings: ['Use maps in a program', 'Maps from other people', 'Other languages'],
   },
   { path: 'packages', headings: ['Other tools'], titles: { en: 'Packages', ja: 'パッケージ' } },
 ]
@@ -146,14 +149,11 @@ export const writePages = ({
     ])
     /** Where each section of the README is. */
     const anchors = new Map(
-      readmePages.flatMap(({ path, headings }) =>
+      readmePages.flatMap(({ path, headings, titles }) =>
         headings.map((heading, index) => {
           const anchor = slug(sectionOf(heading).heading)
-          // The only heading of a page is its title.
-          return [
-            anchor,
-            `${base}${path}/${index === 0 && headings.length === 1 ? '' : `#${anchor}`}`,
-          ]
+          const isTitle = index === 0 && (!titles || headings.length === 1)
+          return [anchor, `${base}${path}/${isTitle ? '' : `#${anchor}`}`]
         }),
       ),
     )
@@ -183,12 +183,12 @@ export const writePages = ({
 
     for (const { path, headings, titles } of readmePages) {
       const texts = headings.map((heading) => sectionOf(heading).text)
-      const text =
-        headings.length === 1 ? texts.join('') : `# ${titles[locale]}\n\n${texts.join('')}`
+      const isSplit = titles && headings.length > 1
+      const text = `${isSplit ? `# ${titles[locale]}\n\n` : ''}${texts.join('')}`
       write({
         ...toPage(text.replace(/^###(?=#* )/gm, '##'), { resolve: resolverFor(readme) }),
+        ...(titles && { title: titles[locale] }),
         path,
-        title: titles[locale],
         source: 'README.base.md',
       })
     }
@@ -207,8 +207,9 @@ export const writePages = ({
     ] as [string, string, string][]) {
       const page = toPage(read(document), { resolve: resolverFor(document) })
       const [, number] = page.title.match(/RFC (\d+: .+)/) ?? []
-      const short = path === 'packages/vscode' ? 'Visual Studio Code' : number
-      write({ ...page, path, source, ...(short && { label: short }) })
+      // The extension is called Layia too, which says nothing here.
+      const title = path === 'packages/vscode' ? 'Visual Studio Code' : page.title
+      write({ ...page, title, path, source, ...(number && { label: number }) })
     }
 
     const text = home[locale]

@@ -17,7 +17,24 @@ Layia は /ˈleɪ.i.ə/ と読みます。
 [![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
 [![Node](https://img.shields.io/node/v/layia)](https://www.npmjs.com/package/layia)
 
+## 特徴
+
+- **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
+- **部屋の指定が要らない扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
+- **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
+- **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
+- **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
+- **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
+- **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
+- **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
+- **行番号の付いたエラーと警告:** 部屋の重なりなどの警告にも行番号が付きます。
+- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
+- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
+- **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
+
 ## インストール
+
+Node.js 22 以上が必要です。
 
 ```sh
 npm install layia
@@ -26,9 +43,9 @@ npm install layia
 > [!NOTE]
 > 1.0.0 はまだ公開していないので、`npm install layia` では空のパッケージが入ります。それまでは `npm install layia@rc` で、公開前の確認用のバージョンを入れてください。[ほかのパッケージ](#ほかのツールで使う)の名前にも `@rc` を付けます。`npx layia` は、このバージョンをプロジェクトに入れると使えます。
 
-## 使い方
+## 地図を書く
 
-地図をテキストで書きます。
+地図をテキストで書き、`aquarium.layia` のような名前で保存します。書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
 
 ```text
 building: "Example Aquarium"
@@ -91,64 +108,19 @@ style {
 }
 ```
 
-`draw` で、階ごとの SVG になります。
+`npx layia draw aquarium.layia` を実行すると、階ごとの SVG ファイルができます。
 
 <p>
   <img src="./docs/examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
   <img src="./docs/examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
 </p>
 
-書いたテキストを `parse` に渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+[プレイグラウンド](https://layia.funmary.app/ja/playground/)と[エディター](#エディターで使う)では、書きながら図を確かめられます。
 
-```ts
-import { readFileSync } from 'node:fs'
-import { parse } from 'layia'
+> [!WARNING]
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 
-const building = parse(readFileSync('aquarium.layia', 'utf8'))
-
-building.floors[0].rooms[0].name // 'Shop'
-```
-
-2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
-
-```ts
-import { check } from 'layia'
-
-for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
-  console.warn(`line ${line}: ${message}`)
-}
-```
-
-わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
-
-`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
-
-```ts
-import { readFileSync, writeFileSync } from 'node:fs'
-import { format } from 'layia'
-
-writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
-```
-
-`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
-
-```ts
-import { draw } from 'layia'
-
-for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
-  writeFileSync(`aquarium-${label}.svg`, svg)
-}
-```
-
-地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG の `path` 要素の `d` 属性に書く文字列で返します。`add` と `cut` は計算済みです。
-
-```ts
-import { toPathData } from 'layia'
-
-for (const room of building.floors[0].rooms) {
-  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
-}
-```
+### 名前と色
 
 小さい部屋では、長い名前が何行かに分かれます。`[心理学{wrap}実験室]` のように書くと、折り返してよい場所を決められます。詳しくは、仕様の「[名前を折り返す場所](./docs/spec/ja/layia.md#名前を折り返す場所)」にあります。名前の位置がよくないときは、部屋のブロックに `name at 1,6 3x4` のように書くと、[名前を置く場所](./docs/spec/ja/layia.md#名前を置く場所)を決められます。
 
@@ -171,92 +143,22 @@ style {
 
 CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指定します。
 
-> [!WARNING]
-> SVG には、この CSS がそのまま入ります。CSS からは、ネットワーク上のファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
+### ファイルを分ける
 
-大きい建物では、`floor 1 from "1.layia"` のように、階も別のファイルに分けられます。`listFiles` がこれらのファイルのパスをすべて返すので、読み込んだテキストを `parse`、`check`、`draw` に渡します。
+大きい建物では、階ごとにファイルを分けられます。建物のファイルには、階のファイルの名前を書きます。
 
-```ts
-import { listFiles } from 'layia'
+```text
+building: "Example Museum"
 
-const folder = new URL('./maps/', import.meta.url)
-const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+floor 1 from "1.layia"
+floor 2 from "2.layia"
 
-const source = read('museum.layia')
-const files = new Map(listFiles(source).map((path) => [path, read(path)]))
-
-parse(source, files)
+style from "map.css"
 ```
 
-`style from "../map.css"` のように、パスがフォルダーの外を指すこともあります。信頼できない人の地図では、`..` で始まるパスを読み込まないでください。
+階のファイルには、階のブロックに入る内容を、`floor` と波括弧なしで書きます。詳しくは、仕様の「[階ごとのファイル](./docs/spec/ja/layia.md#階ごとのファイル)」にあります。
 
-わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
-
-ファイルに書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
-
-> [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
-
-### コマンドラインで使う
-
-`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
-
-```sh
-npx layia check museum.layia
-npx layia format museum.layia 1.layia
-npx layia draw --output drawings museum.layia
-```
-
-`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
-
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
-
-まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
-
-`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
-
-### Git のフックで使う
-
-[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
-
-```yaml
-repos:
-  - repo: local
-    hooks:
-      - id: layia-format
-        name: layia format
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia format
-        files: \.layia$
-      - id: layia-check
-        name: layia check
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia check --deny-warnings
-        files: \.layia$
-```
-
-[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
-
-どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
-
-### ほかのツールで使う
-
-| パッケージ | 用途 |
-| --- | --- |
-| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
-| [`@layia/language-server`](./packages/language-server/README.ja.md) | エラーの表示、整形、補完などを、Language Server Protocol に対応したエディターで使う |
-| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
-| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
-| [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
-| [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
-| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
-| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
-
-どのパッケージも、`layia` と同じバージョンで公開します。
-
-### エディターで使う
+## エディターで使う
 
 Visual Studio Code の拡張機能と、Vim と Neovim のプラグインでは、エラーと警告の表示、整形、色分け、地図のプレビューができます。言語サーバーと Tree-sitter の文法でできるのはその一部で、それぞれのページに書いてあります。
 
@@ -301,28 +203,144 @@ npx skills add funmary-app/layia
 
 どちらを、どのエージェントに入れるかは、[skills CLI](https://github.com/vercel-labs/skills) の質問に答えて選びます。skill の本文は英語です。
 
+## コマンドラインで使う
+
+`check` は建物のエラーと警告を表示します。`format` はファイルを標準の書き方に整えて上書きします。`draw` は階ごとに SVG ファイルを作ります。
+
+```sh
+npx layia check museum.layia
+npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
+```
+
+`check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
+
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
+
+まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
+
+わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
+
+`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+
+### Git のフックで使う
+
+[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
+
+どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
+
+## プログラムで使う
+
+`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+
+```ts
+import { readFileSync } from 'node:fs'
+import { parse } from 'layia'
+
+const building = parse(readFileSync('aquarium.layia', 'utf8'))
+
+building.floors[0].rooms[0].name // 'Shop'
+```
+
+2 つの部屋が重なっているような書き間違いは、エラーにはなりません。同じテキストを `check` に渡すと、警告の一覧が返ります。それぞれに `line`、`code`、`message` があります。
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
+`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
+```
+
+`draw` は地図を SVG で描きます。階ごとに 1 枚ずつ返ります。
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
+  writeFileSync(`aquarium-${label}.svg`, svg)
+}
+```
+
+地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG の `path` 要素の `d` 属性に書く文字列で返します。`add` と `cut` は計算済みです。
+
+```ts
+import { toPathData } from 'layia'
+
+for (const room of building.floors[0].rooms) {
+  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
+}
+```
+
+階や CSS を別のファイルに分けたときは、`listFiles` がこれらのファイルのパスをすべて返します。読み込んだテキストを `parse`、`check`、`draw` に渡してください。
+
+```ts
+import { listFiles } from 'layia'
+
+const folder = new URL('./maps/', import.meta.url)
+const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+
+const source = read('museum.layia')
+const files = new Map(listFiles(source).map((path) => [path, read(path)]))
+
+parse(source, files)
+```
+
+### ほかの人が書いた地図
+
+信頼できない人の地図を扱うときは、次の 3 つに気を付けてください。
+
+- 図は `<img>` 要素で表示する。SVG には地図の CSS がそのまま入ります。CSS からは、ネットワーク上のファイルを読み込んだり、地図のまわりのページの見た目を変えたりできますが、`<img>` 要素の中ではブラウザーがどちらも防ぎます。
+- `style from "../map.css"` のように `..` で始まるパスは読み込まない。地図のあるフォルダーの外を指しています。
+- ブラウザーで読むときは、[Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読む。わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。Web Worker の中なら、その間もページは固まりません。
+
 ### ほかの言語から使う
 
 [`@layia/wasm`](./packages/wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
 
-## 動作環境
+## ほかのツールで使う
 
-- Node.js 22 以上
+| パッケージ | 用途 |
+| --- | --- |
+| [`@layia/language-server`](./packages/language-server/README.ja.md) | エラーの表示、整形、補完などを、Language Server Protocol に対応したエディターで使う |
+| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
+| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
+| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
+| [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
 
-## 特徴
-
-- **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
-- **部屋の指定が要らない扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
-- **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
-- **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
-- **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
-- **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
-- **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
-- **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
-- **行番号の付いたエラーと警告:** 部屋の重なりなどの警告にも行番号が付きます。
-- **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
-- **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
-- **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。
+どのパッケージも、`layia` と同じバージョンで公開します。
 
 ## 開発に参加する
 

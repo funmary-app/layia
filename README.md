@@ -17,7 +17,24 @@ Layia is pronounced /ˈleɪ.i.ə/.
 [![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
 [![Node](https://img.shields.io/node/v/layia)](https://www.npmjs.com/package/layia)
 
+## Features
+
+- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
+- **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
+- **Routes.** Doors, and `pass: "up", "down"` on stairs, say where people can go. A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
+- **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
+- **Names in several languages.** `name-en: "Library"` gives a room an English name in addition to its own.
+- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
+- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
+- **One file or many.** A building can be in one file, or each floor can have its own.
+- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
+- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
+- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
+- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
+
 ## Install
+
+Layia needs Node.js 22 or newer.
 
 ```sh
 npm install layia
@@ -26,9 +43,9 @@ npm install layia
 > [!NOTE]
 > Version 1.0.0 is not published yet, and `npm install layia` installs an empty package until then. Install the release candidate with `npm install layia@rc`, and also add `@rc` to the names of [the other packages](#other-tools). `npx layia` works once this version is in your project.
 
-## Usage
+## Write a map
 
-Write the map as text:
+Save the map as text, for example as `aquarium.layia`. The [specification](./docs/spec/en/layia.md) describes everything that the file can contain.
 
 ```text
 building: "Example Aquarium"
@@ -91,64 +108,19 @@ style {
 }
 ```
 
-`draw` turns it into one SVG file for each floor:
+`npx layia draw aquarium.layia` turns it into one SVG file for each floor:
 
 <p>
   <img src="./docs/examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
   <img src="./docs/examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
 </p>
 
-To use the map in a program, `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
 
-```ts
-import { readFileSync } from 'node:fs'
-import { parse } from 'layia'
+> [!WARNING]
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 
-const building = parse(readFileSync('aquarium.layia', 'utf8'))
-
-building.floors[0].rooms[0].name // 'Shop'
-```
-
-A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
-
-```ts
-import { check } from 'layia'
-
-for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
-  console.warn(`line ${line}: ${message}`)
-}
-```
-
-If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
-
-`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
-
-```ts
-import { readFileSync, writeFileSync } from 'node:fs'
-import { format } from 'layia'
-
-writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
-```
-
-`draw` turns the map into SVG, with one drawing for each floor:
-
-```ts
-import { draw } from 'layia'
-
-for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
-  writeFileSync(`aquarium-${label}.svg`, svg)
-}
-```
-
-To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
-
-```ts
-import { toPathData } from 'layia'
-
-for (const room of building.floors[0].rooms) {
-  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
-}
-```
+### Names and colors
 
 A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap). If the name is in a bad place, `name at 1,6 3x4` in the block of the room [gives it another one](./docs/spec/en/layia.md#places-for-names).
 
@@ -171,94 +143,24 @@ A file can have as many `style` statements as you like. In the block of a floor,
 
 If the CSS is in a file of its own, name it in the map with `style from "map.css"`.
 
-> [!WARNING]
-> The SVG contains this CSS as it is, and CSS can load files from the network and change the page around the map. Show maps from people you do not trust in an `<img>` element, where a browser prevents both.
+### Several files
 
-The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
+In a large building, each floor can have a file of its own. The file of the building names them:
 
-```ts
-import { listFiles } from 'layia'
+```text
+building: "Example Museum"
 
-const folder = new URL('./maps/', import.meta.url)
-const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+floor 1 from "1.layia"
+floor 2 from "2.layia"
 
-const source = read('museum.layia')
-const files = new Map(listFiles(source).map((path) => [path, read(path)]))
-
-parse(source, files)
+style from "map.css"
 ```
 
-A path can lead out of the folder, as in `style from "../map.css"`. If you do not trust the author of the map, refuse a path that starts with `..`.
+The file of a floor contains what would be in its block, without `floor` and the braces. See [One file for each floor](./docs/spec/en/layia.md#one-file-for-each-floor) in the specification.
 
-A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
+## Editors
 
-The [specification](./docs/spec/en/layia.md) describes everything that a file can contain.
-
-> [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
-
-### Command line
-
-`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
-
-```sh
-npx layia check museum.layia
-npx layia format museum.layia 1.layia
-npx layia draw --output drawings museum.layia
-```
-
-`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
-
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
-
-An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
-
-`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
-
-### Git hooks
-
-[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
-
-```yaml
-repos:
-  - repo: local
-    hooks:
-      - id: layia-format
-        name: layia format
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia format
-        files: \.layia$
-      - id: layia-check
-        name: layia check
-        language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
-        entry: layia check --deny-warnings
-        files: \.layia$
-```
-
-With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
-
-Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
-
-### Other tools
-
-| Package | Use |
-| --- | --- |
-| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
-| [`@layia/language-server`](./packages/language-server/README.md) | Errors, formatting, completion, and more in every editor with the Language Server Protocol |
-| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
-| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
-| [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
-| [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
-| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
-| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
-
-All packages have the same version as `layia`.
-
-### Editors
-
-The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The other two do a part of this, which their pages describe.
+The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The language server and the grammar for Tree-sitter do a part of this, which their pages describe.
 
 | Editor | Install |
 | --- | --- |
@@ -301,28 +203,144 @@ npx skills add funmary-app/layia
 
 The [skills CLI](https://github.com/vercel-labs/skills) asks which of them to install, and for which agents.
 
+## Command line
+
+`check` prints the errors and warnings of a building, `format` writes files in the canonical style, and `draw` writes an SVG file for each floor:
+
+```sh
+npx layia check museum.layia
+npx layia format museum.layia 1.layia
+npx layia draw --output drawings museum.layia
+```
+
+`check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
+
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
+
+An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
+
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
+
+`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+
+### Git hooks
+
+[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
+
+Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
+
+## Use maps in a program
+
+`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+
+```ts
+import { readFileSync } from 'node:fs'
+import { parse } from 'layia'
+
+const building = parse(readFileSync('aquarium.layia', 'utf8'))
+
+building.floors[0].rooms[0].name // 'Shop'
+```
+
+A file can be valid and still contain a slip, such as two rooms that overlap. `check` takes the same text and returns a list of warnings, each with a `line`, a `code`, and a `message`:
+
+```ts
+import { check } from 'layia'
+
+for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
+  console.warn(`line ${line}: ${message}`)
+}
+```
+
+`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+
+```ts
+import { readFileSync, writeFileSync } from 'node:fs'
+import { format } from 'layia'
+
+writeFileSync('aquarium.layia', format(readFileSync('aquarium.layia', 'utf8')))
+```
+
+`draw` turns the map into SVG, with one drawing for each floor:
+
+```ts
+import { draw } from 'layia'
+
+for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
+  writeFileSync(`aquarium-${label}.svg`, svg)
+}
+```
+
+To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
+
+```ts
+import { toPathData } from 'layia'
+
+for (const room of building.floors[0].rooms) {
+  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
+}
+```
+
+If the floors or the CSS have files of their own, `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
+
+```ts
+import { listFiles } from 'layia'
+
+const folder = new URL('./maps/', import.meta.url)
+const read = (path: string) => readFileSync(new URL(path, folder), 'utf8')
+
+const source = read('museum.layia')
+const files = new Map(listFiles(source).map((path) => [path, read(path)]))
+
+parse(source, files)
+```
+
+### Maps from other people
+
+If you do not trust the author of a map, take care of three things:
+
+- **Show the drawing in an `<img>` element.** The SVG contains the CSS of the map as it is, and CSS can load files from the network and change the page around the map. A browser prevents both in an image.
+- **Refuse a path that starts with `..`**, as in `style from "../map.css"`. It leads out of the folder of the map.
+- **Read the map in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API) if you do it in a browser.** A file can be made to take a few seconds before it gives an error, and the page keeps responding this way.
+
 ### Other languages
 
 [`@layia/wasm`](./packages/wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
 
-## Requirements
+## Other tools
 
-- Node.js >= 22
+| Package | Use |
+| --- | --- |
+| [`@layia/language-server`](./packages/language-server/README.md) | Errors, formatting, completion, and more in every editor with the Language Server Protocol |
+| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
+| [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
+| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
+| [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
 
-## Features
-
-- **Rooms of any shape.** Rectangles, circles, arcs, smooth curves, and polygons can be turned, added together, and cut out.
-- **Doors that know their rooms.** `door at 4,2` is enough, because the parser finds out which rooms it connects.
-- **Routes.** Doors, and `pass: "up", "down"` on stairs, say where people can go. A `route` names the rooms to visit in order, and `check` reports if there is no way from one to the next.
-- **Links between buildings.** `link: "main.layia" 3#bridge` says that a bridge continues in the file of another building.
-- **Names in several languages.** `name-en: "Library"` gives a room an English name in addition to its own.
-- **Runs of rooms.** A `row`, a `column`, or a `ring` places its rooms one after another, and `[101..112]` stands for twelve of them.
-- **Floors that share a plan.** `floor 3..10` describes eight floors at once.
-- **One file or many.** A building can be in one file, or each floor can have its own.
-- **Mistakes with a line number.** This applies to errors and to warnings, such as the one about rooms that overlap.
-- **Drawings in SVG.** Names are placed where there is room for them, and the colors come from CSS in the file.
-- **A command line.** `npx layia` finds mistakes, formats files, and draws maps.
-- **JavaScript and WebAssembly.** Both run the same parser and give the same results.
+All packages have the same version as `layia`.
 
 ## Contributing
 
