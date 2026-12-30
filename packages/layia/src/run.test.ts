@@ -114,6 +114,66 @@ describe('layia check', () => {
   it('reads the standard input', () => {
     expect(runWith(['check', '-'], broken).output).toMatch(/^-:2: error: /)
   })
+
+  it('prints the problems of all files as one JSON array', () => {
+    writeFileSync('a.layia', broken)
+    writeFileSync('b.layia', overlap)
+    const { output, hasProblem } = runWith([
+      'check',
+      '--reporter',
+      'json',
+      'a.layia',
+      'b.layia',
+      'missing.layia',
+    ])
+    expect(JSON.parse(output)).toEqual([
+      { file: 'a.layia', line: 2, severity: 'error', message: expect.not.stringMatching(/^line/) },
+      {
+        file: 'b.layia',
+        line: 3,
+        severity: 'warning',
+        code: 'rooms-overlap',
+        message: expect.any(String),
+      },
+      { file: 'missing.layia', severity: 'error', message: expect.stringContaining('ENOENT') },
+    ])
+    expect(hasProblem).toBe(true)
+  })
+
+  it('prints an empty JSON array for files without problems', () => {
+    writeFileSync('main.layia', tidy)
+    expect(runWith(['check', '--reporter=json', 'main.layia'])).toEqual({
+      output: '[]\n',
+      errors: '',
+      hasProblem: false,
+    })
+  })
+
+  it('gives the line that is not valid UTF-8 as a number', () => {
+    writeFileSync('main.layia', Buffer.from([0x2f, 0x2f, 0x0a, 0x90]))
+    const { output } = runWith(['check', '--reporter=json', 'main.layia'])
+    expect(JSON.parse(output)).toMatchObject([{ file: 'main.layia', line: 2 }])
+  })
+
+  it('prints annotations for GitHub Actions, with the characters that end a value escaped', () => {
+    writeFileSync('100%, a.layia', overlap)
+    writeFileSync('b.layia', broken)
+    const { output } = runWith([
+      'check',
+      '--reporter=github',
+      '100%, a.layia',
+      'b.layia',
+      'missing.layia',
+    ])
+    const [warning, error, missing] = output.split('\n')
+    expect(warning).toMatch(/^::warning file=100%25%2C a\.layia,line=3,title=rooms-overlap::\S/)
+    expect(error).toMatch(/^::error file=b\.layia,line=2::\S/)
+    expect(missing).toMatch(/^::error file=missing\.layia::ENOENT/)
+  })
+
+  it('refuses a reporter that does not exist', () => {
+    expect(() => runWith(['check', '--reporter=xml', 'main.layia'])).toThrow(UsageError)
+  })
 })
 
 describe('layia format', () => {

@@ -280,16 +280,56 @@ npx layia draw --output drawings museum.layia
 :::kiritan{locale=en}
 `check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. In GitHub Actions, `layia check --reporter github` shows each error and warning at its line in a pull request. `--reporter json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 :::
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。GitHub Actions で `layia check --reporter github` を使うと、エラーと警告が PR の該当する行に出ます。`--reporter json` は、ほかのプログラムが読めるように、`Warning` と同じ名前の値で出力します。ほかの使い方は `layia --help` で表示できます。
 
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+:::
+
+:::kiritan{locale=en}
+### Git hooks
+
+[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
+:::
+:::kiritan{locale=ja}
+### Git のフックで使う
+
+[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドラインを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
+:::
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+:::kiritan{locale=en}
+With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
+
+Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
+:::
+:::kiritan{locale=ja}
+[lint-staged](https://github.com/lint-staged/lint-staged) では `"*.layia": ["layia format", "layia check --deny-warnings"]` と書きます。
+
+どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
 :::
 
 :::kiritan{locale=en}

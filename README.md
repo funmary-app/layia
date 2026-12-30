@@ -184,9 +184,35 @@ npx layia draw --output drawings museum.layia
 
 `check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. In GitHub Actions, `layia check --reporter github` shows each error and warning at its line in a pull request. `--reporter json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+
+### Git hooks
+
+[pre-commit](https://pre-commit.com) can run the command line before each commit, also in projects without `package.json`. Add this to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: layia-format
+        name: layia format
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia format
+        files: \.layia$
+      - id: layia-check
+        name: layia check
+        language: node
+        additional_dependencies: ["layia@1.0.0-rc.1"]
+        entry: layia check --deny-warnings
+        files: \.layia$
+```
+
+With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": ["layia format", "layia check --deny-warnings"]`.
+
+Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
 
 ### Editors
 
