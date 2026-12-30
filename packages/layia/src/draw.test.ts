@@ -231,6 +231,69 @@ describe('the styles of a drawing', () => {
     ])
   })
 
+  it('are only in the drawing of their floor if they are in its block', () => {
+    const svgs = draw(
+      'floor 1 { style { .a { } } }\nfloor 2\nfloor 3..4 { style from "{floor}.css" }',
+      new Map([
+        ['3.css', '.third { }'],
+        ['4.css', '.fourth { }'],
+      ]),
+    ).map(({ svg }) => svg)
+    expect(svgs.map((svg) => /<style>\s*(\.\S+) \{ \}\s*<\/style>\n/.exec(svg)?.[1])).toEqual([
+      '.a',
+      undefined,
+      '.third',
+      '.fourth',
+    ])
+  })
+
+  it('are around everything in a room if they are in its block', () => {
+    const svg = drawFloor(`
+      [Hall] #hall at 0,0 9x9 {
+        style { .a { } }
+        [Desk] #desk at 1,1 2x2 { style { .b { } } }
+        [Exit] #exit at 9,5
+        door at 9,2 .wide
+      }
+      [Yard] #yard at 0,9 9x9 { window at 1,9 to 2,9 .high }
+    `)
+    const scopesOf = (mark: string) => {
+      const open: string[] = []
+      const before = svg.slice(0, svg.indexOf(mark))
+      for (const [tag, css] of before.matchAll(
+        /<g>\s*<style>@scope \{\s*(\.\w)[^<]*<\/style>|<g|<\/g>/g,
+      )) {
+        if (tag === '</g>') open.pop()
+        else open.push(css ?? '')
+      }
+      return open.filter(Boolean)
+    }
+    expect(['hall', 'desk', 'exit', 'yard'].map((id) => scopesOf(`id="${id}"`))).toEqual([
+      ['.a'],
+      ['.a', '.b'],
+      ['.a'],
+      [],
+    ])
+    expect(['wide', 'high'].map((kind) => scopesOf(`${kind}"`))).toEqual([['.a'], []])
+  })
+
+  it('leave no empty group behind if a room with a style has no doors and points', () => {
+    const svg = drawFloor('[A] at 0,0 2x2 { style { .a { } } }')
+    expect(svg.match(/<g>/g)).toHaveLength(1)
+  })
+
+  it('need the texts of the CSS files in blocks too', () => {
+    const inRoom = 'floor 1 {\n  [A] at 0,0 2x2 { style from "a.css" }\n}'
+    expect(() => draw(inRoom)).toThrow(/^line 2: the text of "a\.css" is missing/)
+    expect(() => draw('floor 1 {\n  style from "a.css"\n}')).toThrow(/^line 2: /)
+  })
+
+  it('cannot make a drawing too large by being in many rooms', () => {
+    const source = 'floor 1 {\n  row at 0,0 each 1x1 { [1..1000] { style from "a.css" } }\n}'
+    const files = new Map([['a.css', ' '.repeat(1_000_000)]])
+    expect(() => draw(source, files)).toThrow(/^line 2: .*too large/)
+  })
+
   it('need the texts of the CSS files', () => {
     expect(() => draw(source)).toThrow(LayiaError)
     expect(() => draw(source)).toThrow(/^line 1: the text of "map\.css" is missing/)

@@ -1,0 +1,24 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "styles": [
+          {
+            "file": "1.css"
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "level": 2,
+        "styles": [
+          {
+            "file": "2.css"
+          }
+        ]
+      }
+    ]
+  }
+}

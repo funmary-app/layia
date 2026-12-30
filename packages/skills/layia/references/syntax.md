@@ -44,7 +44,7 @@ floor 1 {
 - The points of a `shape` count from the position of the room. The last point is joined to the first, which is not repeated.
 - One `~` point between two corners makes an arc, several in a row make a curve. If the shape has a corner, start with it.
 - `add` and `cut` count from the position of the room, and take `turn` but no name.
-- Rooms can contain rooms. The block of a point can only contain properties.
+- Rooms can contain rooms. The block of a point can only contain properties and `style`.
 - `elevation 0.6` raises the floor of a room, and `elevation 0 at 1,0 to 0.5 at 1,10` makes a ramp.
 
 ## Rows, columns, and rings
@@ -155,19 +155,22 @@ floor 1 [1階] {
 ## Styles
 
 ```layia
+floor 1 { [Lobby] #lobby at 0,0 8x6 .shop }
+
 style {
   .layia { --layia-room: white }
   .shop { fill: #fbe6cd }
   #lobby { stroke: crimson }
 }
-
-floor 1 { [Lobby] #lobby at 0,0 8x6 .shop }
 ```
 
 - The text between the braces is CSS for the SVG, so it uses `fill` and `stroke`, not `background` and `border`. Comments in it are `/* */`.
 - Classes that always exist: `.layia` (the drawing), `.layia-outline`, `.layia-room`, `.layia-point`, `.layia-door`, `.layia-window`, `.layia-name`.
 - Variables on `.layia`: `--layia-background`, `--layia-floor`, `--layia-room`, `--layia-wall`, `--layia-door`, `--layia-window`, `--layia-point`, `--layia-text`.
 - `style from "map.css"` uses a file.
+- There can be several `style` statements. Put one for the whole map at the end of the file.
+- In the block of a floor, a `style` only applies to that floor. In the block of a room, it only applies to that room, its doors and windows, and the rooms inside: `[Garden] at 12,4 8x8 { style { .layia-room { fill: #dfeed8 } } }`. It wins over the styles around it.
+- Rows, routes, outlines, and doors cannot contain `style`, and a floor file cannot contain `style from`.
 
 ## Properties
 

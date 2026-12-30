@@ -69,12 +69,18 @@ describe('error messages', () => {
   it.each([
     ['route', 'route [Tour] 1#a 1#b'],
     ['floor', 'floor 2 { [B] at 0,0 }'],
-    ['style', 'style { .a { fill: red } }'],
   ])('say where a %s belongs', (keyword, statement) => {
     const message = `write ${keyword} in the file of the building`
     expect(errorOf(onFloor(statement)).message).toContain(message)
     const files = new Map([['1.layia', statement]])
     expect(errorOf('floor 1 from "1.layia"', files).message).toContain(message)
+  })
+
+  it('say what to do with a CSS file that only one floor uses', () => {
+    const files = new Map([['1.layia', 'style from "a.css"']])
+    expect(errorOf('floor 1 from "1.layia"', files).message).toContain(
+      'write style from in the file of the building',
+    )
   })
 
   it('show how to write a floor without a level', () => {

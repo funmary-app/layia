@@ -34,12 +34,6 @@ Write the map as text:
 building: "Example Aquarium"
 unit: "1m"
 
-style {
-  .tank { fill: #cfe6f5 }
-  .animals { fill: #e3f1dc }
-  .food { fill: #fbe6cd }
-}
-
 floor 1 [Ground floor] {
   outline at 0,0 shape 0,0 32,0 ~42,10 32,20 0,20  // the east wall is round
 
@@ -89,6 +83,12 @@ floor 2 [Upper floor] {
 }
 
 route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an hour" }
+
+style {
+  .tank { fill: #cfe6f5 }
+  .animals { fill: #e3f1dc }
+  .food { fill: #fbe6cd }
+}
 ```
 
 `draw` turns it into one SVG file for each floor:
@@ -158,6 +158,14 @@ A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are it
 style {
   .layia { --layia-floor: white }
   .tank { fill: #dcebf5 }
+}
+```
+
+A file can have as many `style` statements as you like. In the block of a floor, a `style` only applies to this floor, and in the block of a room only to this room and what is in it:
+
+```text
+[Ocean tank] at 8,6 8x8 round {
+  style { .layia-room { fill: #a9d3ec } }
 }
 ```
 

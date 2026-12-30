@@ -1,0 +1,82 @@
+{
+  "result": {
+    "floors": [
+      {
+        "label": "1",
+        "level": 1,
+        "rooms": [
+          {
+            "name": "Hall",
+            "at": [0, 0],
+            "styles": [
+              {
+                "css": " .a { fill: red } "
+              },
+              {
+                "file": "map.css"
+              }
+            ],
+            "parts": [
+              [
+                [0, 0],
+                [4, 0],
+                [4, 3],
+                [0, 3]
+              ]
+            ],
+            "rooms": [
+              {
+                "name": "Desk",
+                "at": [1, 1],
+                "styles": [
+                  {
+                    "css": " .layia-point { fill: blue } "
+                  }
+                ],
+                "between": [
+                  {
+                    "room": [0]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "A",
+            "at": [0, 3],
+            "styles": [
+              {
+                "css": " .layia-room { fill: green } "
+              }
+            ],
+            "parts": [
+              [
+                [0, 3],
+                [2, 3],
+                [2, 5],
+                [0, 5]
+              ]
+            ]
+          },
+          {
+            "name": "B",
+            "at": [2, 3],
+            "styles": [
+              {
+                "css": " .layia-room { fill: green } "
+              }
+            ],
+            "parts": [
+              [
+                [2, 3],
+                [4, 3],
+                [4, 5],
+                [2, 5]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,14 +1,6 @@
 building: "Central Station"
 unit: "1m"
 
-style {
-  .track { fill: #d9dde1 }
-  .platform { fill: #fdf3d6 }
-  .shop { fill: #fbe0d2 }
-  .service { fill: #dcebf5 }
-  .stairs { fill: #e3efd9 }
-}
-
 floor 1 [Concourse] {
   outline at 0,0 60x24
   row at 0,0 each 7x8 .shop {
@@ -79,3 +71,11 @@ floor 2 [Platforms] {
 
 route [To track 1] 1#tickets #stairs-1 2#platform-1
 route [To track 4, without steps] 1#tickets #lift 2#platform-3
+
+style {
+  .track { fill: #d9dde1 }
+  .platform { fill: #fdf3d6 }
+  .shop { fill: #fbe0d2 }
+  .service { fill: #dcebf5 }
+  .stairs { fill: #e3efd9 }
+}

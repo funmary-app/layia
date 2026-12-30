@@ -189,7 +189,7 @@ door at 8,4
 ```
 
 - After `from` comes a [path](#paths) as a string. A floor with `from` has no block.
-- The floor file means the same as the block of a `floor` statement with these contents. It can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or `style`. An empty file is an empty block.
+- The floor file means the same as the block of a `floor` statement with these contents. It can start with `level` or `name-en`, but contains no `building`, `floor`, `route`, or [`style from`](#styles). An empty file is an empty block.
 - The label and the name of the floor are in the file of the building.
 - If one statement lists several floors, they share the plan in the file. With [`{floor}`](#several-floors-with-the-same-plan) in the path, each of them has a file of its own: `floor 1..5 from "{floor}.layia"`.
 - Some floors of a building can have a file while others have a block. Several `floor` statements can use the same file.
@@ -565,24 +565,24 @@ A path is relative to the file that it is written in. It consists of the names o
 ```text
 building: "Example Library"
 
+floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
+
 style from "library.css"
 style {
   .hall { fill: #cfe3f5 }
   #lobby { stroke: crimson }
 }
-
-floor 1 { [Lobby] #lobby at 0,0 12x8 .hall }
 ```
 
 A `style` contains CSS for programs that draw the map, or names a file with it. It only changes how the map looks. Without it, everything else in the file means the same.
 
-- A `style` is written in the file, not inside a floor. It can come before or after the floors.
+- A `style` is written in the file, in the block of a floor, or in the block of a room. This decides [what it applies to](#styles-in-blocks). It can come before or after the other statements there, but not before a property.
 - After `from` comes the [path](#paths) of a CSS file as a string. A program MUST NOT use a CSS file that no `style` names, even if it is in the same folder.
 - The text between `{` and `}` is CSS, not Layia. A comment is written as `/* ... */`, and `;` and `//` mean what they mean in CSS. A `style` has either `from` or braces.
 - The `{` is closed by the first `}` that is not escaped with a `\` and is not in a string, a comment, or another pair of braces of the CSS.
 - A string or a comment in the CSS that is not closed is an error, and a string can only continue on the next line after a `\`. A parser does not look for other mistakes in the CSS.
 - An address in `url()` that contains a quotation mark, a brace, or `/*` is written in quotation marks. Without them, these characters mean the same as everywhere else in the CSS.
-- A file can have several `style` statements. Each of them is a style sheet of its own, like several `<style>` elements of a web page. They apply in the order of the file, so a later one can replace what an earlier one says.
+- A file or a block can have several `style` statements. Each of them is a style sheet of its own, like several `<style>` elements of a web page. They apply in the order of the file, so a later one can replace what an earlier one says.
 - A parser does not need the CSS files. A `style` with a file that does not exist is not an error, but a program that draws the map SHOULD report it.
 
 ### What the CSS applies to
@@ -613,6 +613,28 @@ The program's own style sheet SHOULD take its colors from these variables on `.l
 | `--layia-text` | The names |
 
 The CSS comes after the program's own style sheet, so that it wins with the same specificity. A program can let its user replace the CSS or turn it off.
+
+### Styles in blocks
+
+```text
+floor 1 {
+  [Hall] at 0,0 10x9 .hall {
+    door at 10,4
+    style { .layia-room { fill: #fbe6cd } }  // only this room
+  }
+  [Garden] at 10,0 6x9 .garden
+  style { .garden { fill: #dfeed8 } }  // only this floor
+}
+```
+
+- A `style` in the block of a floor only applies to the drawing of this floor. If several floors share the block, it applies to each of them.
+- A `style` in the block of a room only applies to this room and everything in its block: its shape and name, its doors and windows, and the rooms inside, with everything in theirs. If several rooms share the block, it applies to each of them. A point can have a `style` too.
+- With the same specificity, a `style` of a floor wins over one of the file, and a `style` of a room wins over both. Among rooms, the one of the inner room wins. In the same block, the later one wins.
+- The selectors in the block of a room mean the same as in a rule `@scope` of CSS whose root contains the room. So `.layia-room` stands for the room itself and for the rooms inside, and rules that CSS does not allow in `@scope`, such as `@import`, have no effect.
+- In the block of a floor, `style from "{floor}.css"` names a file for [each of the floors](#several-floors-with-the-same-plan) that share it.
+- A floor file can contain CSS in braces, but no `style from`. This way, the file of the building is enough to know all other files.
+
+### CSS from other people
 
 CSS can load images and other files from the network, and CSS inside a web page also changes the rest of the page. A program that draws maps from people it does not trust SHOULD prevent both.
 
@@ -747,7 +769,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `building` | File | The name of the building |
 | `names`, `alts` | File, floor, room, door, window, route | The translations of the name and of `alt`, with the language tags as keys: `{ "en": "Library" }`. Doors and windows only have `alts`, and files and floors only `names` |
 | `unit` | File | The length of 1, in meters |
-| `styles` | File | The `style` statements, in the order of the file: `{ "css": "..." }` with the text between the braces, in which every line ends with a line feed, or `{ "file": "library.css" }` |
+| `styles` | File, floor, room | The `style` statements written there, in the order of the file: `{ "css": "..." }` with the text between the braces, in which every line ends with a line feed, or `{ "file": "library.css" }` |
 | `floors` | File | The floors, in the order of the file. Floors that share a plan are in the order of their labels in the list |
 | `label`, `level`, `name` | Floor | The label, the level, and the name if there is one. The level is always present, even if it comes from the label |
 | `file` | Floor | The path of its floor file, if it has one, with `{floor}` replaced |

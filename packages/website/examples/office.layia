@@ -1,14 +1,6 @@
 building: "Office"
 unit: "1m"
 
-style {
-  .meeting { fill: #dcebf5 }
-  .quiet { fill: #e3efd9 }
-  .social { fill: #fbe6cd }
-  .service { fill: #e9e5df }
-  .desk { fill: #f1e6d8 }
-}
-
 floor 1..3 [{floor}F] {
   outline at 0,0 40x20 { cut at 14,8 12x4 }  // the courtyard
 
@@ -46,4 +38,12 @@ floor 1..3 [{floor}F] {
       door at 5.5,0
     }
   }
+}
+
+style {
+  .meeting { fill: #dcebf5 }
+  .quiet { fill: #e3efd9 }
+  .social { fill: #fbe6cd }
+  .service { fill: #e9e5df }
+  .desk { fill: #f1e6d8 }
 }

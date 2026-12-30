@@ -272,3 +272,30 @@ floor 1
   (floor
     (labels
       (label))))
+
+====================
+CSS in a floor and in a room
+====================
+
+floor 1 {
+  [Lobby] at 0,0 { style { .a { fill: red } } }
+  style from "map.css"
+}
+
+---
+
+(source_file
+  (floor
+    (labels
+      (label))
+    (block
+      (room
+        (name)
+        (point
+          (number)
+          (number))
+        (block
+          (style
+            (css))))
+      (style
+        (string)))))

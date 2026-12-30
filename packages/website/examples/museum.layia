@@ -1,15 +1,6 @@
 building: "Harbor Museum"
 unit: "1m"
 
-style {
-  .sea { fill: #cfe6f5 }
-  .land { fill: #e3efd9 }
-  .sky { fill: #e6e0f3 }
-  .public { fill: #fbe6cd }
-  .staff { fill: #e9e5df }
-  .water { fill: #a9d3ec }
-}
-
 floor 1 [Ground floor] {
   outline at 0,0 shape 0,0 44,0 ~54,14 44,28 0,28 {
     cut at 0,22 10x6  // the terrace in front of the café
@@ -92,3 +83,12 @@ floor 2 [Upper floor] {
 }
 
 route [Highlights] 1#entrance #whale #coast #lift 2#planetarium { alt: "Takes about 90 minutes" }
+
+style {
+  .sea { fill: #cfe6f5 }
+  .land { fill: #e3efd9 }
+  .sky { fill: #e6e0f3 }
+  .public { fill: #fbe6cd }
+  .staff { fill: #e9e5df }
+  .water { fill: #a9d3ec }
+}
