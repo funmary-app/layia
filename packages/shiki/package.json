@@ -39,7 +39,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown --config ../../tsdown.config.ts"
   },
   "devDependencies": {
     "shiki": "^4.8.3"

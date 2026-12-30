@@ -78,6 +78,40 @@ fn Translations::pieces(self : Translations) -> Array[(String, Array[String])] {
 }
 
 ///|
+/// Collects a text that is a property itself, such as `alt`, together with its translations.
+priv struct TranslatedText {
+  mut original : String?
+  translations : Translations
+}
+
+///|
+fn TranslatedText::new(key : String) -> TranslatedText {
+  { original: None, translations: Translations::new(key), }
+}
+
+///|
+/// Returns whether the key belongs to this text.
+fn TranslatedText::read(
+  self : TranslatedText,
+  property : Property,
+) -> Bool raise LayiaError {
+  guard property.key == self.translations.text else {
+    return self.translations.read(property)
+  }
+  self.original = Some(property.filled_text())
+  true
+}
+
+///|
+/// Returns the text and its translations. Call it when the header of the file is known.
+fn TranslatedText::finish(
+  self : TranslatedText,
+  file_language : String?,
+) -> (String?, Array[(String, String)]) raise LayiaError {
+  (self.original, self.translations.finish(self.original, file_language))
+}
+
+///|
 fn Property::language(self : Property) -> String raise LayiaError {
   let language = self.text()
   if !is_language(language) {

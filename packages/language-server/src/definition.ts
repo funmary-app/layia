@@ -1,9 +1,8 @@
-import type { Building, Room } from 'layia'
+import type { Building } from 'layia'
+import { allRooms } from './rooms'
 import { scan } from './scan'
 
 export type Place = { file?: string; line: number }
-
-const allRooms = (rooms: Room[]): Room[] => rooms.flatMap((room) => [room, ...allRooms(room.rooms)])
 
 /** Finds the rooms that the ID at a position stands for, such as `2#cafe` in a route. */
 export const findDefinition = (text: string, offset: number, { floors }: Building): Place[] => {

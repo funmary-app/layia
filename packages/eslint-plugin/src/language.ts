@@ -1,4 +1,4 @@
-import type { Problem } from './problems'
+import type { Problem } from '../../language-server/src/problems'
 import { findProblemsToShow } from './problems'
 
 type Position = { line: number; column: number }

@@ -1,8 +1,8 @@
-import { dirname, relative, resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import type { Rule } from 'eslint'
 import type { WarningCode } from 'layia'
 import type { LayiaSourceCode } from './language'
-import { findProblems, tryToRead } from './problems'
+import { findProblems, nameFrom, tryToRead } from './problems'
 
 const homepage = 'https://github.com/funmary-app/layia/tree/main/packages/eslint-plugin#readme'
 
@@ -65,7 +65,7 @@ export const validImport: Rule.RuleModule = {
       const text = tryToRead(path)
       if (text === undefined) return report(`${file} cannot be read`)
       for (const problem of findProblems(path, text)) {
-        const name = relative(folder, problem.file ?? path).replaceAll('\\', '/')
+        const name = nameFrom(folder, problem.file ?? path)
         report(`${name}:${problem.line}: ${problem.message}`)
       }
     }

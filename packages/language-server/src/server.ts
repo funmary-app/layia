@@ -20,6 +20,8 @@ import { tryToFormat, tryToListFiles, tryToRead } from './incomplete'
 import { findLinks, lineOfFiles } from './links'
 import { type Entry, findOutline } from './outline'
 import { findProblems, type Problem } from './problems'
+import { createScheduler } from './scheduler'
+import { decodeUtf8 } from './sources'
 
 /** How long the server waits after a change, so that it does not check a file for every letter. */
 const delay = 200
@@ -42,9 +44,6 @@ const itemKinds: Record<Suggestion['type'], CompletionItemKind> = {
   warning: CompletionItemKind.EnumMember,
 }
 
-// The specification makes other encodings an error.
-const decoder = new TextDecoder('utf-8', { fatal: true })
-
 /** Answers the requests of an editor, until it closes the connection. */
 export const serve = (connection: Connection) => {
   const documents = new TextDocuments(TextDocument)
@@ -55,7 +54,7 @@ export const serve = (connection: Connection) => {
     const open = documents.all().find((other) => isSameFile(other.uri, uri))
     if (open) return open.getText()
     try {
-      return decoder.decode(await readFile(fileURLToPath(uri)))
+      return decodeUtf8(await readFile(fileURLToPath(uri)))
     } catch {
       return undefined
     }
@@ -110,17 +109,13 @@ export const serve = (connection: Connection) => {
     await connection.sendDiagnostics({ uri, version, diagnostics })
   }
 
-  const timers = new Map<string, ReturnType<typeof setTimeout>>()
-  const schedule = ({ uri }: TextDocument) => {
-    clearTimeout(timers.get(uri))
-    const check = () => {
-      timers.delete(uri)
+  const scheduler = createScheduler(delay)
+  const schedule = ({ uri }: TextDocument) =>
+    scheduler.schedule(uri, () => {
       const document = documents.get(uri)
       if (!document) return
       report(document).catch((error) => connection.console.error(String(error)))
-    }
-    timers.set(uri, setTimeout(check, delay))
-  }
+    })
 
   /** Checks the open buildings that a changed file belongs to. */
   const updateBuildingsOf = (changed: string) => {
@@ -158,8 +153,7 @@ export const serve = (connection: Connection) => {
     updateBuildingsOf(document.uri)
   })
   documents.onDidClose(({ document: { uri } }) => {
-    clearTimeout(timers.get(uri))
-    timers.delete(uri)
+    scheduler.cancel(uri)
     connection.sendDiagnostics({ uri, diagnostics: [] })
     // Changes that were not saved are gone.
     updateBuildingsOf(uri)

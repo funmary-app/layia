@@ -17,20 +17,18 @@ pub fn parse(
 ) -> Building raise LayiaError {
   let (statements, _) = read_statements(source)
   let scope = Scope::new(files)
-  let mut name = None
-  let names = Translations::new("building")
+  let name = TranslatedText::new("building")
   let mut language = None
   let mut unit = None
   let { custom, others, } = scope.read_contents(statements, "file", property => {
     match property.key {
-      "building" => name = Some(property.filled_text())
       "language" => language = Some(property.language())
       "unit" => unit = Some(property.length())
-      _ => return names.read(property)
+      _ => return name.read(property)
     }
     true
   })
-  let names = names.finish(name, language)
+  let (name, names) = name.finish(language)
   let scope = { ..scope, language, }
   let numbers = Map([])
   let floors = []
@@ -189,8 +187,7 @@ fn Scope::read_contents_of_room(
     reject(line, "#\{id} is already used on this floor")
   }
   let names = Translations::new("name")
-  let mut alt = None
-  let alts = Translations::new("alt")
+  let alt = TranslatedText::new("alt")
   let mut alias_ = []
   let mut allow = []
   let mut pass = []
@@ -200,7 +197,6 @@ fn Scope::read_contents_of_room(
     "room",
     property => {
       match property.key {
-        "alt" => alt = Some(property.filled_text())
         "alias" => alias_ = property.texts()
         "allow" => allow = property.warning_codes()
         "pass" => pass = property.pass_of_room()
@@ -210,7 +206,7 @@ fn Scope::read_contents_of_room(
             property.line,
             "write elevation without a colon, such as elevation 0.6",
           )
-        _ => return names.read(property) || alts.read(property)
+        _ => return names.read(property) || alt.read(property)
       }
       true
     },
@@ -262,15 +258,18 @@ fn Scope::read_contents_of_room(
     }
   }
   let at = frame.origin
+  let wraps = names.pieces()
+  let names = names.finish(Some(name), self.language)
+  let (alt, alts) = alt.finish(self.language)
   {
     name,
-    names: names.finish(Some(name), self.language),
+    names,
     wrap,
-    wraps: names.pieces(),
+    wraps,
     id,
     kinds,
     alt,
-    alts: alts.finish(alt, self.language),
+    alts,
     alias_,
     allow,
     pass,

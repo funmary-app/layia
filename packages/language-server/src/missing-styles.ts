@@ -1,7 +1,5 @@
-import type { Building, Room, Style } from 'layia'
-
-const stylesInRooms = (rooms: Room[]): Style[] =>
-  rooms.flatMap((room) => [...room.styles, ...stylesInRooms(room.rooms)])
+import type { Building } from 'layia'
+import { allRooms } from './rooms'
 
 /** Returns the lines that name a CSS file that is missing, each of them once. */
 export const findMissingStyles = (
@@ -10,7 +8,7 @@ export const findMissingStyles = (
 ) => {
   const all = [
     ...styles,
-    ...floors.flatMap((floor) => [...floor.styles, ...stylesInRooms(floor.rooms)]),
+    ...floors.flatMap((floor) => [floor, ...allRooms(floor.rooms)]).flatMap(({ styles }) => styles),
   ]
   // Floors with the same plan and rooms in a row share their styles.
   const problems = new Map<string, { line: number; message: string }>()

@@ -19,6 +19,6 @@
     "noEmit": true,
     "paths": { "layia": ["./packages/layia/src/index.ts"] }
   },
-  "include": ["packages/*/src", "packages/*/tsdown.config.*", "vitest.config.ts"],
+  "include": ["packages/*/src", "packages/*/tsdown.config.*", "*.config.ts"],
   "exclude": ["packages/website"]
 }

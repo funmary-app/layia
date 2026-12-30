@@ -1,7 +1,16 @@
 import * as vscode from 'vscode'
 import { lineOfFiles } from '../../language-server/src/links'
 import { findProblems, type Problem } from '../../language-server/src/problems'
-import { isLayia, lineRange, listFilesOf, readerFor, resolvePath, watchFiles } from './documents'
+import { createScheduler } from '../../language-server/src/scheduler'
+import {
+  isLayia,
+  isSameFile,
+  lineRange,
+  listFilesOf,
+  readerFor,
+  resolvePath,
+  watchFiles,
+} from './documents'
 
 const delay = 250
 
@@ -39,19 +48,10 @@ const report = async (document: vscode.TextDocument, collection: vscode.Diagnost
 
 export const registerDiagnostics = (): vscode.Disposable => {
   const collection = vscode.languages.createDiagnosticCollection('layia')
-  const timers = new Map<string, ReturnType<typeof setTimeout>>()
+  const scheduler = createScheduler(delay)
 
-  const schedule = (document: vscode.TextDocument) => {
-    const key = document.uri.toString()
-    clearTimeout(timers.get(key))
-    timers.set(
-      key,
-      setTimeout(() => {
-        timers.delete(key)
-        void report(document, collection)
-      }, delay),
-    )
-  }
+  const schedule = (document: vscode.TextDocument) =>
+    scheduler.schedule(document.uri.toString(), () => void report(document, collection))
 
   const update = (changed: vscode.TextDocument) => {
     if (isLayia(changed)) schedule(changed)
@@ -63,7 +63,7 @@ export const registerDiagnostics = (): vscode.Disposable => {
     for (const document of vscode.workspace.textDocuments) {
       if (!isLayia(document)) continue
       const files = listFilesOf(document.uri, document.getText())
-      if (files.some(({ uri }) => uri.toString() === changed.toString())) schedule(document)
+      if (files.some(({ uri }) => isSameFile(uri, changed))) schedule(document)
     }
   }
 
@@ -75,10 +75,9 @@ export const registerDiagnostics = (): vscode.Disposable => {
     vscode.workspace.onDidChangeTextDocument(({ document }) => update(document)),
     watchFiles(updateBuildingsOf),
     vscode.workspace.onDidCloseTextDocument(({ uri }) => {
-      clearTimeout(timers.get(uri.toString()))
-      timers.delete(uri.toString())
+      scheduler.cancel(uri.toString())
       collection.delete(uri)
     }),
-    { dispose: () => timers.forEach(clearTimeout) },
+    { dispose: scheduler.cancelAll },
   )
 }

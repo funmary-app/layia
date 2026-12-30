@@ -1,15 +1,18 @@
 import * as vscode from 'vscode'
 import type { Suggestion, Suggestions } from '../../language-server/src/completion'
 import { tryToListFiles } from '../../language-server/src/incomplete'
-import type { ReadFile } from '../../language-server/src/problems'
+import type { ReadFile } from '../../language-server/src/sources'
 
 export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'
 
 export const resolvePath = (uri: vscode.Uri, path: string) => vscode.Uri.joinPath(uri, '..', path)
 
+export const isSameFile = (one: vscode.Uri, other: vscode.Uri) =>
+  one.toString() === other.toString()
+
 /** Reads a file with the changes that are not saved yet. */
 export const readText = async (uri: vscode.Uri) => {
-  const open = vscode.workspace.textDocuments.find((other) => other.uri.toString() === `${uri}`)
+  const open = vscode.workspace.textDocuments.find((other) => isSameFile(other.uri, uri))
   if (open) return open.getText()
   try {
     return new TextDecoder().decode(await vscode.workspace.fs.readFile(uri))
@@ -43,7 +46,7 @@ export const findBuildingsOf = async (file: vscode.Uri) => {
   const buildings = await Promise.all(
     candidates.map(async (uri) => {
       const text = (await readText(uri)) ?? ''
-      const names = listFilesOf(uri, text).some((other) => other.uri.toString() === `${file}`)
+      const names = listFilesOf(uri, text).some((other) => isSameFile(other.uri, file))
       return names ? [{ uri, text }] : []
     }),
   )

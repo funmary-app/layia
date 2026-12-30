@@ -41,7 +41,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown --config ../../tsdown.config.ts"
   },
   "dependencies": {
     "@types/mdast": "^4.0.4",

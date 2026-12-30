@@ -37,7 +37,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown --config ../../tsdown.config.ts --no-dts"
   },
   "dependencies": {
     "layia": "workspace:*",
