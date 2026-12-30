@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
 import type { Suggestion, Suggestions } from '../../language-server/src/completion'
 import { tryToListFiles } from '../../language-server/src/incomplete'
-import type { ReadFile } from '../../language-server/src/sources'
+import { decodeUtf8, type ReadFile } from '../../language-server/src/sources'
 
 export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'
 
@@ -15,7 +15,7 @@ export const readText = async (uri: vscode.Uri) => {
   const open = vscode.workspace.textDocuments.find((other) => isSameFile(other.uri, uri))
   if (open) return open.getText()
   try {
-    return new TextDecoder().decode(await vscode.workspace.fs.readFile(uri))
+    return decodeUtf8(await vscode.workspace.fs.readFile(uri))
   } catch {
     return undefined
   }
