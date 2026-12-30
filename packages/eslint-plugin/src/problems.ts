@@ -33,8 +33,6 @@ export const tryToRead = (path: string) => {
   }
 }
 
-const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
-
 /** Finds the errors and warnings of a building or of a single floor, and of the files that belong to it. */
 export const findProblems = (path: string, text: string): Problem[] => {
   const pathOf = (file: string) => resolve(dirname(path), file)
@@ -50,7 +48,7 @@ export const findProblems = (path: string, text: string): Problem[] => {
     ...(file !== undefined && file !== wrappedFloor && { file: pathOf(file) }),
     line,
     ...(code && { code }),
-    message: withoutLine(message),
+    message,
   })
 
   const readBuilding = () => {
@@ -68,7 +66,8 @@ export const findProblems = (path: string, text: string): Problem[] => {
     return [...missing, ...check(source, files).map(toProblem)]
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    return [toProblem(error)]
+    const { file, line, reason } = error
+    return [toProblem({ file, line, message: reason })]
   }
 }
 

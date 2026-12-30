@@ -247,7 +247,7 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 
 ## Use maps in a program
 
-`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake. Its `reason` is the message without the line number.
 
 ```ts
 import { readFileSync } from 'node:fs'

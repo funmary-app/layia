@@ -37,8 +37,8 @@ const runWithJavaScript = (name, source, files) => {
       : { warnings: check(source, files) }
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    const { file, line, message } = error
-    return { error: { file, line, message: message.replace(/^line .*?: /, '') } }
+    const { file, line, reason } = error
+    return { error: { file, line, message: reason } }
   }
 }
 

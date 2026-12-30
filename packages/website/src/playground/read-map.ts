@@ -7,15 +7,13 @@ export type Floor = { label: string; name?: string; svg: string }
 /** Without `floors`, the map has an error and cannot be drawn. */
 export type Reading = { problems: Problem[]; floors?: Floor[] }
 
-const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
-
 const orProblem = <Result>(read: () => Result): Result | { problems: Problem[] } => {
   try {
     return read()
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    const { line, message } = error
-    return { problems: [{ severity: 'error', line, message: withoutLine(message) }] }
+    const { line, reason } = error
+    return { problems: [{ severity: 'error', line, message: reason }] }
   }
 }
 
@@ -25,7 +23,7 @@ export const readMap = (source: string): Reading =>
     problems: check(source).map(({ line, message }) => ({
       severity: 'warning',
       line,
-      message: withoutLine(message),
+      message,
     })),
   }))
 

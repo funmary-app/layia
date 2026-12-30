@@ -15,8 +15,8 @@ export type ReadFile = (path: string) => Promise<string | undefined>
 
 export const toProblem = (error: unknown): Problem => {
   if (!(error instanceof LayiaError)) throw error
-  const { file, line, message } = error
-  return { ...(file && { file }), line, message: message.replace(/^line .*?: /, '') }
+  const { file, line, reason } = error
+  return { ...(file && { file }), line, message: reason }
 }
 
 export type Sources = { source: string; files: Map<string, string>; isFloorFile: boolean }

@@ -439,10 +439,10 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 :::
 
 :::kiritan{locale=en}
-`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
+`parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake. Its `reason` is the message without the line number.
 :::
 :::kiritan{locale=ja}
-`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。行番号を除いた文は `reason` に入っています。
 :::
 
 ```ts
