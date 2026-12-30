@@ -18,6 +18,17 @@ export const readText = async (uri: vscode.Uri) => {
   }
 }
 
+/** Calls `onChange` when a file of a map is created, changed, or deleted, also by another program. */
+export const watchFiles = (onChange: (uri: vscode.Uri) => void): vscode.Disposable => {
+  const watcher = vscode.workspace.createFileSystemWatcher('**/*.{layia,css}')
+  return vscode.Disposable.from(
+    watcher,
+    watcher.onDidCreate(onChange),
+    watcher.onDidChange(onChange),
+    watcher.onDidDelete(onChange),
+  )
+}
+
 export const readerFor =
   (uri: vscode.Uri): ReadFile =>
   (path) =>

@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
 import { lineOfFiles } from '../../language-server/src/links'
 import { findProblems, type Problem } from '../../language-server/src/problems'
-import { isLayia, lineRange, listFilesOf, readerFor, resolvePath } from './documents'
+import { isLayia, lineRange, listFilesOf, readerFor, resolvePath, watchFiles } from './documents'
 
 const delay = 250
 
@@ -55,11 +55,15 @@ export const registerDiagnostics = (): vscode.Disposable => {
 
   const update = (changed: vscode.TextDocument) => {
     if (isLayia(changed)) schedule(changed)
-    if (!isLayia(changed) && changed.languageId !== 'css') return
+    if (isLayia(changed) || changed.languageId === 'css') updateBuildingsOf(changed.uri)
+  }
+
+  /** Checks the open buildings that a changed file belongs to. */
+  const updateBuildingsOf = (changed: vscode.Uri) => {
     for (const document of vscode.workspace.textDocuments) {
-      if (document === changed || !isLayia(document)) continue
+      if (!isLayia(document)) continue
       const files = listFilesOf(document.uri, document.getText())
-      if (files.some(({ uri }) => uri.toString() === `${changed.uri}`)) schedule(document)
+      if (files.some(({ uri }) => uri.toString() === changed.toString())) schedule(document)
     }
   }
 
@@ -69,6 +73,7 @@ export const registerDiagnostics = (): vscode.Disposable => {
     vscode.workspace.onDidOpenTextDocument(update),
     vscode.workspace.onDidSaveTextDocument(update),
     vscode.workspace.onDidChangeTextDocument(({ document }) => update(document)),
+    watchFiles(updateBuildingsOf),
     vscode.workspace.onDidCloseTextDocument(({ uri }) => {
       clearTimeout(timers.get(uri.toString()))
       timers.delete(uri.toString())

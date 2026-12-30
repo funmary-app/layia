@@ -72,17 +72,29 @@ describe('layia check', () => {
     expect(runWith(['check', 'maps/main.layia']).output).toContain(`${floor}:2: warning: `)
   })
 
-  it('names the file of a floor that is missing', () => {
-    writeFileSync('main.layia', 'floor 1 from "floors/1.layia"\n')
+  it('reports the floor whose file is missing', () => {
+    writeFileSync(
+      'main.layia',
+      'style from "map.css"\nfloor 1 from "floors/1.layia"\nfloor 2..3 from "floors/{floor}.layia"\n',
+    )
+    writeFileSync('map.css', '')
+    writeFileSync('floors/1.layia', '')
+    writeFileSync('floors/2.layia', '')
     const { output, hasProblem } = runWith(['check', 'main.layia'])
-    expect(output).toContain(`${join('floors', '1.layia')}: error: ENOENT`)
+    expect(output).toMatch(/^main\.layia:3: error: ENOENT.+3\.layia/)
     expect(hasProblem).toBe(true)
   })
 
-  it('names a CSS file that is missing', () => {
-    writeFileSync('main.layia', 'style from "map.css"\n')
+  it('reports a missing file even if the building has a mistake', () => {
+    writeFileSync('main.layia', 'floor 1 from "1.layia"\nfloor 2 { [A] at 0 }\n')
+    const { output } = runWith(['check', 'main.layia'])
+    expect(output).toMatch(/ENOENT.+1\.layia/)
+  })
+
+  it('reports the style whose CSS file is missing', () => {
+    writeFileSync('main.layia', 'floor 1\nstyle from "map.css"\n')
     expect(runWith(['check', 'main.layia'])).toMatchObject({
-      output: expect.stringContaining('map.css: error: ENOENT'),
+      output: expect.stringMatching(/^main\.layia:2: error: ENOENT.+map\.css/),
       hasProblem: true,
     })
     writeFileSync('map.css', '')
@@ -93,7 +105,7 @@ describe('layia check', () => {
     writeFileSync('main.layia', 'floor 1 from "../1.layia"\n')
     writeFileSync('../1.layia', '')
     expect(runWith(['check', 'main.layia'])).toMatchObject({
-      output: expect.stringContaining('main.layia: error: ../1.layia is outside'),
+      output: expect.stringContaining('main.layia:1: error: ../1.layia is outside'),
       hasProblem: true,
     })
     process.chdir(folder)

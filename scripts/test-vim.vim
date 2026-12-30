@@ -46,6 +46,7 @@ function! s:test_syntax() abort
         \ '  door at 1.5,-2 turn 30deg',
         \ '}',
         \ 'route 1#hall to 2',
+        \ "floor 3 { alt: 'a // \"b' }",
         \ ])
   call assert_equal('layia', &filetype)
   call assert_equal('layiaProperty', s:group_of(1, 'level'))
@@ -65,6 +66,8 @@ function! s:test_syntax() abort
   call assert_equal('layiaNumber', s:group_of(7, '-2'))
   call assert_equal('layiaNumber', s:group_of(7, '30deg'))
   call assert_equal('layiaKeyword', s:group_of(9, 'route'))
+  call assert_equal('layiaString', s:group_of(10, '//'))
+  call assert_equal('Delimiter', s:group_of(10, '}'))
 endfunction
 
 function! s:test_indent() abort
@@ -98,6 +101,84 @@ function! s:test_check() abort
   call setline(2, '  [A] at 9,0 8x4')
   write
   call assert_equal([], getloclist(0))
+endfunction
+
+function! s:test_check_of_a_missing_floor() abort
+  call s:open('missing.layia', ['// A map', 'floor 1 from "no-such-floor.layia"'])
+  write
+  call assert_equal([[2, 'e']], map(getloclist(0), '[v:val.lnum, tolower(v:val.type)]'))
+endfunction
+
+function! s:lines_of_diagnostics(buffer) abort
+  return map(luaeval('vim.diagnostic.get(_A)', a:buffer), 'v:val.lnum + 1')
+endfunction
+
+function! s:test_diagnostics_of_several_files() abort
+  if !has('nvim')
+    return
+  endif
+  call s:open('wrong.layia', ['floor 1 {', '  [A] at 0,0 0x4', '}'])
+  write
+  let l:wrong = bufnr('%')
+  call s:open('correct.layia', ['floor 1'])
+  write
+  call assert_equal([2], s:lines_of_diagnostics(l:wrong))
+
+  " The building and the file of the floor both know about the same mistake.
+  call s:open('floors/9.layia', ['// A floor', '[A] at 0,0 0x4'])
+  let l:floor = bufnr('%')
+  call s:open('building.layia', ['floor 9 from "floors/9.layia"'])
+  write
+  call assert_equal([2], s:lines_of_diagnostics(l:floor))
+  execute 'buffer' l:floor
+  write
+  call assert_equal([2], s:lines_of_diagnostics(l:floor))
+  buffer building.layia
+  write
+  call assert_equal([2], s:lines_of_diagnostics(l:floor))
+  execute 'buffer' l:floor
+  call setline(2, '[A] at 0,0 4x4')
+  write
+  call assert_equal([], s:lines_of_diagnostics(l:floor))
+endfunction
+
+" Installs the command line in a project like a package manager does.
+function! s:test_command_of_a_project() abort
+  " Git Bash does not translate such a path for Node.js.
+  if has('win32unix')
+    return
+  endif
+  let l:project = s:folder . "/it's [my] {map}, #1 & 50% (new) a! $5"
+  call mkdir(l:project . '/node_modules/.bin', 'p')
+  call mkdir(l:project . '/node_modules/layia/dist', 'p')
+  call mkdir(l:project . '/maps', 'p')
+  let l:cli = 'file://' . (has('win32') ? '/' : '') . substitute(g:layia_command[1], '\\', '/', 'g')
+  call writefile(['import ' . json_encode(l:cli)], l:project . '/node_modules/layia/dist/cli.mjs')
+  if has('win32')
+    call writefile(['@node "%~dp0\..\layia\dist\cli.mjs" %*'], l:project . '/node_modules/.bin/layia.cmd')
+  else
+    let l:script = l:project . '/node_modules/.bin/layia'
+    call writefile(['#!/bin/sh', 'exec node "$(dirname "$0")/../layia/dist/cli.mjs" "$@"'], l:script)
+    call setfperm(l:script, 'rwxr-xr-x')
+  endif
+  let l:command = g:layia_command
+  unlet g:layia_command
+  try
+    call writefile(['floor  1 {', '  [A] at 0,0 8x4', '  [B] at 0,0 8x4', '}'], l:project . '/maps/map.layia')
+    execute 'edit!' fnameescape(l:project . '/maps/map.layia')
+    call assert_notequal(['layia'], layia#command())
+    write
+    call assert_equal([3], map(getloclist(0), 'v:val.lnum'))
+    silent make!
+    call assert_equal([3], map(filter(getqflist(), 'v:val.valid'), 'v:val.lnum'))
+    LayiaFormat
+    call assert_equal('floor 1 {', getline(1))
+    let g:layia_browser = 'no-such-browser'
+    LayiaPreview
+    call s:wait_for_preview(b:layia_preview.folder, '<svg')
+  finally
+    let g:layia_command = l:command
+  endtry
 endfunction
 
 " Waits until the page of the preview gets a text.
@@ -150,6 +231,19 @@ function! s:test_preview_without_a_name() abort
   call s:wait_for_preview(b:layia_preview.folder, '"label": "7"')
 endfunction
 
+function! s:test_preview_of_a_command_that_fails() abort
+  let l:command = g:layia_command
+  let g:layia_command = ['node', '-e', 'process.stderr.write(Buffer.from([0x78, 0x82, 0x79])); process.exit(1)', '--']
+  try
+    call s:open('fails.layia', ['floor 1'])
+    LayiaPreview
+    " A shell answers in the encoding of the system.
+    call s:wait_for_preview(b:layia_preview.folder, '"problem": *"x.\{-}y"')
+  finally
+    let g:layia_command = l:command
+  endtry
+endfunction
+
 function! s:test_completion() abort
   call s:open('complete.layia', [
         \ '// A map',
@@ -171,7 +265,19 @@ function! s:test_completion() abort
   call assert_true(index(s:complete(3, '  .hall { fill-op'), 'fill-opacity: ') >= 0 || !empty(s:complete(3, '  .hall { col')))
 endfunction
 
-for s:test in ['syntax', 'indent', 'format', 'check', 'preview', 'preview_without_a_name', 'completion']
+for s:test in [
+      \ 'syntax',
+      \ 'indent',
+      \ 'format',
+      \ 'check',
+      \ 'check_of_a_missing_floor',
+      \ 'diagnostics_of_several_files',
+      \ 'command_of_a_project',
+      \ 'preview',
+      \ 'preview_without_a_name',
+      \ 'preview_of_a_command_that_fails',
+      \ 'completion',
+      \ ]
   try
     call call('s:test_' . s:test, [])
   catch

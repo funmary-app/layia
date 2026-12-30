@@ -23,6 +23,7 @@ syntax match layiaEscape /\\./ contained
 syntax match layiaPlaceholder /{\%(floor\|wrap\)}/ contained
 syntax region layiaName matchgroup=Delimiter start=/\[/ skip=/\\./ end=/\]/ oneline contains=layiaEscape,layiaPlaceholder
 syntax region layiaString start=/"/ skip=/\\./ end=/"/ oneline contains=layiaEscape,layiaPlaceholder
+syntax region layiaString start=/'/ skip=/\\./ end=/'/ oneline contains=layiaEscape,layiaPlaceholder
 syntax match layiaComment /\/\/.*$/ contains=@Spell,layiaTodo
 syntax keyword layiaTodo TODO FIXME NOTE contained
 syntax region layiaBlock matchgroup=Delimiter start=/{/ end=/}/ transparent fold contains=@layiaStatement

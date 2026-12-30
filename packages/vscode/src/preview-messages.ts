@@ -5,7 +5,7 @@ export type PreviewFloor = { label: string; name?: string; file?: string; svg: s
 export type Selection = { file?: string; line: number }
 
 export type ToPreview =
-  | { type: 'map'; title: string; floors: PreviewFloor[]; selection?: Selection }
+  | { type: 'map'; building: string; floors: PreviewFloor[]; selection?: Selection }
   | { type: 'problem'; message: string }
   | { type: 'select'; selection: Selection }
 

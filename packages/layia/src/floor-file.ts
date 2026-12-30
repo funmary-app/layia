@@ -16,6 +16,10 @@ const lineOfMistake = ({ source, files }: Sources, isFloor: boolean) => {
   }
 }
 
+/** A statement that only the block of a floor or a room can contain. */
+const statementInFloor =
+  /^[ \t]*(?:\[|(?:outline|door|window|row|column|ring|add|cut|skip|elevation)(?![\w-]|:))/
+
 /**
  * Returns a building with one floor that takes its contents from `source`, or nothing if `source` is the file of a building itself.
  *
@@ -32,5 +36,8 @@ export const wrapFloorFile = (source: string): Sources | undefined => {
     files: new Map([[wrappedFloor, source]]),
   }
   const asFloor = lineOfMistake(building, true)
-  return asFloor > lineOfMistake({ source, files: new Map() }, false) ? building : undefined
+  const asBuilding = lineOfMistake({ source, files: new Map() }, false)
+  if (asFloor !== asBuilding) return asFloor > asBuilding ? building : undefined
+  // Both stop at the same mistake, so the statement with it has to tell the kind.
+  return statementInFloor.test(source.split('\n')[asFloor - 1] ?? '') ? building : undefined
 }
