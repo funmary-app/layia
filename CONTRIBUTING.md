@@ -31,7 +31,6 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/markdown-it-plugin/` | The plugin for markdown-it |
-| `packages/playground/` | The website for trying the format. It is not published to npm |
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
@@ -40,6 +39,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/website/` | The website with the documentation and the playground. Its pages are made from the documents in this repository. It is not published to npm |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftplugin/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
@@ -53,7 +53,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build all npm packages in their folders, the extension for Visual Studio Code in `packages/vscode/build/`, and the playground in `packages/playground/dist/` |
+| `pnpm run build` | Build all npm packages in their folders, the extension for Visual Studio Code in `packages/vscode/build/`, and the website in `packages/website/dist/` |
 | `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that no link in their README files is broken, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |

@@ -1,4 +1,3 @@
-import './style.css'
 import { createEditor } from './editor'
 import { examples } from './examples'
 import { createParser, TimeLimitError } from './parser'
@@ -38,6 +37,7 @@ const optional = <Result>(use: () => Result) => {
 }
 
 const firstLanguage = (): Language => {
+  if (document.documentElement.lang === 'ja') return 'ja'
   const saved = optional(() => localStorage.getItem('language'))
   if (isLanguage(saved)) return saved
   return navigator.languages.some((tag) => /^ja\b/.test(tag)) ? 'ja' : 'en'
@@ -142,6 +142,7 @@ const editor = createEditor(find('editor'), 'text-heading', () => {
 const showTexts = () => {
   document.documentElement.lang = language
   document.title = texts[language].title
+  find<HTMLAnchorElement>('about').href = language === 'en' ? '/' : `/${language}/`
   for (const element of document.querySelectorAll<HTMLElement>('[data-text]')) {
     element.textContent = texts[language][element.dataset.text as TextName]
   }
@@ -187,6 +188,9 @@ languageChooser.addEventListener('change', () => {
   if (!isLanguage(languageChooser.value)) return
   language = languageChooser.value
   optional(() => localStorage.setItem('language', language))
+  // A reload then shows the same language, and the map stays as it is.
+  const folder = language === 'en' ? '' : `/${language}`
+  history.replaceState(null, '', `${folder}/playground/${location.search}${location.hash}`)
   showTexts()
   showProblems()
   showPicture()

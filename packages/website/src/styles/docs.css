@@ -1,0 +1,30 @@
+:root {
+  --sl-color-accent-low: #f6e3d3;
+  --sl-color-accent: #8f4f24;
+  --sl-color-accent-high: #4a2e1f;
+}
+
+:root:not([data-theme="light"]) {
+  --sl-color-accent-low: #4a2e1f;
+  --sl-color-accent: #a65f2f;
+  --sl-color-accent-high: #f1c9a8;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.example > * {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Drawings have dark lines, whatever the colors of the page are. */
+.sl-markdown-content img[src^="/maps/"] {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}

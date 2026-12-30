@@ -1,17 +1,24 @@
+---
+import './style.css'
+import type { Language } from './texts'
+
+type Props = { lang: Language }
+const { lang } = Astro.props
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Write a map of a building as text, and see the drawing at once." />
     <title>Layia playground</title>
-    <link rel="icon" href="./icon.svg" />
-    <script type="module" src="./src/main.ts"></script>
+    <link rel="icon" href="/favicon.svg" />
   </head>
   <body>
     <header>
-      <h1><img src="./icon.svg" alt="" width="28" height="28" /> <span data-text="title">Layia playground</span></h1>
+      <h1><img src="/favicon.svg" alt="" width="28" height="28" /> <span data-text="title">Layia playground</span></h1>
       <div class="controls">
         <label><span data-text="example">Example</span> <select id="example"></select></label>
         <button type="button" id="format" data-text="format">Format</button>
@@ -25,7 +32,7 @@
             <option value="ja" lang="ja">日本語</option>
           </select>
         </label>
-        <a href="https://github.com/funmary-app/layia" data-text="about">About Layia</a>
+        <a id="about" href="/" data-text="about">About Layia</a>
       </div>
     </header>
     <main>
@@ -48,9 +55,12 @@
       </section>
     </main>
     <footer>
-      <p><span data-text="privacy">Your map stays in this browser. A link contains the whole text of its map.</span> <a href="./licenses.md" data-text="licenses">Licenses</a></p>
+      <p><span data-text="privacy">Your map stays in this browser. A link contains the whole text of its map.</span> <a href="/licenses.md" data-text="licenses">Licenses</a></p>
     </footer>
     <p id="notice" role="status"></p>
+    <script>
+      import './main'
+    </script>
     <noscript>This page needs JavaScript.</noscript>
   </body>
 </html>
