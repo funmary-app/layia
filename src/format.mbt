@@ -11,6 +11,9 @@
 /// ```
 pub fn format(source : StringView) -> String raise LayiaError {
   let (statements, comments) = read_statements(source)
+  if statements.is_empty() && comments.is_empty() {
+    return ""
+  }
   let text = StringBuilder()
   text.write_contents(statements, comments, depth=0, opened_at=0)
   text.write_char('\n')

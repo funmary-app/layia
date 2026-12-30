@@ -26,9 +26,10 @@ pnpm install
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
-| `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
+| `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
+| `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
 | `autoload/`、`doc/`、`ftdetect/`、`ftplugin/`、`indent/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
