@@ -4,7 +4,8 @@
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "types": ["astro/client", "node"],
     "paths": {
-      "layia": ["../layia/src/index.ts"]
+      "layia": ["../layia/src/index.ts"],
+      "@layia/shiki": ["../shiki/src/index.ts"]
     }
   },
   "include": ["src", "*.config.ts", ".astro/types.d.ts"],
