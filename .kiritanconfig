@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+
 export default {
   locales: { default: 'en', list: ['en', 'ja'] },
   // Without {dir}, the documents are written to the repository root instead of docs/base/.
@@ -6,16 +8,11 @@ export default {
   markdown: { alertBlankLineSpaces: 3 },
   sources: [
     { glob: 'docs/base/*.base.md', strategy: 'inline' },
-    {
-      glob: 'docs/base/packages/wasm/*.base.md',
+    ...readdirSync('docs/base/packages').map((name) => ({
+      glob: `docs/base/packages/${name}/*.base.md`,
       strategy: 'inline',
-      naming: { template: 'packages/wasm/{base}.{locale}.{ext}' },
-    },
-    {
-      glob: 'docs/base/packages/vscode/*.base.md',
-      strategy: 'inline',
-      naming: { template: 'packages/vscode/{base}.{locale}.{ext}' },
-    },
+      naming: { template: `packages/${name}/{base}.{locale}.{ext}` },
+    })),
     {
       glob: 'docs/base/rfcs/*.base.md',
       strategy: 'inline',

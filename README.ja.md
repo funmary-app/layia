@@ -214,6 +214,15 @@ repos:
 
 どちらも、変更したファイルだけを渡します。階のファイルだけを渡された `check` は、その階だけを調べるので、ほかの階に関わる間違いは見つかりません。CI では建物のファイルも調べてください。
 
+### ほかのツールで使う
+
+| パッケージ | 用途 |
+| --- | --- |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
+| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
+
+どのパッケージも、`layia` と同じバージョンで公開します。
+
 ### エディターで使う
 
 どのエディターでも、エラーと警告の表示、整形、色付け、地図のプレビューができます。

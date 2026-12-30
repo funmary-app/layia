@@ -1,30 +1,32 @@
 import { execSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { npmPackages } from './npm-packages.js'
 
 const licenses = ['LICENSE-APACHE', 'LICENSE-BSD-3-CLAUSE', 'THIRD-PARTY-LICENSES.txt']
-const packages = {
-  'packages/layia': [
-    'README.md',
-    'dist/cli.mjs',
-    'dist/index.cjs',
-    'dist/index.d.cts',
-    'dist/index.d.mts',
-    'dist/index.mjs',
-    ...licenses,
-  ],
-  'packages/wasm': ['README.md', 'layia.wasm', ...licenses],
-}
 
-for (const [folder, required] of Object.entries(packages)) {
+/** Returns every path in a value from `package.json`, such as `exports`. */
+const pathsIn = (value) =>
+  typeof value === 'string' ? [value] : Object.values(value ?? {}).flatMap(pathsIn)
+
+const packages = npmPackages()
+const { version } = packages.find(({ manifest }) => manifest.name === 'layia').manifest
+
+for (const { folder, manifest } of packages) {
   // npm returns a list or an object, depending on its version.
   const output = JSON.parse(
     execSync(`npm pack ./${folder} --dry-run --json --ignore-scripts`, { encoding: 'utf8' }),
   )
-  for (const { name, files } of Object.values(output)) {
-    const paths = files.map(({ path }) => path)
-    const missing = required.filter((path) => !paths.includes(path))
-    if (missing.length > 0) throw new Error(`${name} does not contain ${missing.join(', ')}`)
-  }
+  const [{ name, files }] = Object.values(output)
+  const paths = files.map(({ path }) => path)
+  const { exports, main, types, bin } = manifest
+  const required = [
+    'README.md',
+    ...manifest.files.filter((file) => licenses.includes(file)),
+    ...pathsIn([exports, main ?? [], types ?? [], bin]).map((path) => path.replace(/^\.\//, '')),
+  ]
+  const missing = required.filter((path) => !paths.includes(path))
+  if (missing.length > 0) throw new Error(`${name} does not contain ${missing.join(', ')}`)
+  if (manifest.version !== version) throw new Error(`${name} has another version`)
 }
 
 const extension = JSON.parse(readFileSync('packages/vscode/build/package.json', 'utf8'))
@@ -49,7 +51,6 @@ for (const path of extensionFiles) {
     throw new Error(`the extension does not contain ${path}`)
 }
 
-const { version } = JSON.parse(readFileSync('packages/layia/package.json', 'utf8'))
 const printed = execSync('node packages/layia/dist/cli.mjs --version', { encoding: 'utf8' }).trim()
 if (extension.version !== version) throw new Error('the extension has another version')
 if (printed !== version) throw new Error(`layia --version prints ${printed}, not ${version}`)

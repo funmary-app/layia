@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
-    "build": "npm run build:moonbit && tsdown --config packages/layia/tsdown.config.ts && tsdown --config packages/vscode/tsdown.config.mts && node scripts/build-npm-packages.js && node scripts/build-vscode-extension.js",
+    "build": "npm run build:moonbit && pnpm --recursive run build && tsdown --config packages/vscode/tsdown.config.mts && node scripts/build-npm-packages.js && node scripts/build-vscode-extension.js",
     "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
     "test:coverage": "npm run build:moonbit && vitest run --coverage",

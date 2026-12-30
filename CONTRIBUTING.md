@@ -29,6 +29,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
@@ -42,8 +43,8 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build both npm packages and the extension: `layia` in `packages/layia/`, `@layia/wasm` in `packages/wasm/`, and the extension for Visual Studio Code in `packages/vscode/build/` |
-| `pnpm run package:check` | Check that both npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
+| `pnpm run build` | Build all npm packages in their folders, and the extension for Visual Studio Code in `packages/vscode/build/` |
+| `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
@@ -93,7 +94,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `packages/layia/package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes all packages in `packages/` except the extension to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `packages/layia/package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
 
 The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Neither registry accepts a version such as `1.0.0-rc.0`, so the extension of a prerelease is only attached to the GitHub Release.
 
