@@ -21,6 +21,18 @@ const layiaModule = /^[^?\0]+\.layia(?:\?svg)?$/
 const drawingsImport = /\.layia\?svg$/
 const drawingsQuery = /\?svg$/
 
+// The specification makes other encodings an error.
+const decoder = new TextDecoder('utf-8', { fatal: true })
+
+const readText = async (path: string) => {
+  const bytes = await readFile(path)
+  try {
+    return decoder.decode(bytes)
+  } catch (cause) {
+    throw new Error(`${path} is not valid UTF-8`, { cause })
+  }
+}
+
 const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
 
 /**
@@ -69,10 +81,10 @@ export default function layia({ denyWarnings = false, transform }: Options = {})
         const read = async (file: string) => {
           const absolute = pathOf(file)
           this.addWatchFile(absolute)
-          return [file, await readFile(absolute, 'utf8')] as const
+          return [file, await readText(absolute)] as const
         }
 
-        const source = await readFile(path, 'utf8')
+        const source = await readText(path)
         try {
           const files = new Map(await Promise.all(listFiles(source).map(read)))
           for (const warning of check(source, files)) {

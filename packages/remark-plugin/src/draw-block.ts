@@ -30,12 +30,14 @@ export class BlockError extends Error {
   }
 }
 
+const quotedText = /"[^"]*"/g
+
 /** Returns whether a code block becomes a drawing. With `code` after the language, it stays as it is. */
 export const isDrawn = (language: string, meta: string) =>
-  language === 'layia' && !/(?:^|\s)code(?:\s|$)/.test(meta)
+  language === 'layia' && !/(?:^|\s)code(?:\s|$)/.test(meta.replace(quotedText, ''))
 
 const readOptions = (meta: string) => ({
-  floor: /(?:^|\s)floor=(\S+)/.exec(meta)?.[1],
+  floor: /(?:^|\s)floor=(\S+)/.exec(meta.replace(quotedText, ''))?.[1],
   alt: /(?:^|\s)alt="([^"]*)"/.exec(meta)?.[1],
 })
 
@@ -52,13 +54,16 @@ const placeOf = ({
     ? { line, message: withoutLine(message) }
     : { line: 0, message: `${file}:${line}: ${withoutLine(message)}` }
 
+// The specification makes other encodings an error.
+const decoder = new TextDecoder('utf-8', { fatal: true })
+
 const readSources = (code: string, folder: string) => {
   const wrapped = wrapFloorFile(code)
   if (wrapped) return { ...wrapped, isFloor: true }
   const files = new Map(
     listFiles(code).map((file) => {
       try {
-        return [file, readFileSync(resolve(folder, file), 'utf8')] as const
+        return [file, decoder.decode(readFileSync(resolve(folder, file)))] as const
       } catch {
         throw new BlockError(0, `${file} cannot be read`)
       }

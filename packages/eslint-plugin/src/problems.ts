@@ -20,9 +20,13 @@ export type Problem = {
   message: string
 }
 
-const tryToRead = (path: string) => {
+// The specification makes other encodings an error.
+const decoder = new TextDecoder('utf-8', { fatal: true })
+
+/** Returns nothing for a file that is missing or not UTF-8. */
+export const tryToRead = (path: string) => {
   try {
-    return readFileSync(path, 'utf8')
+    return decoder.decode(readFileSync(path))
   } catch {
     return undefined
   }

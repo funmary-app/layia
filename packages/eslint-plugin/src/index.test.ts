@@ -130,12 +130,15 @@ describe('valid-import', () => {
         "import other from 'package/map.layia'",
         "export { default } from '../maps/b.layia?svg'",
         "import('./missing.layia')",
+        "import('./latin1.layia')",
       ].join('\n'),
     })
+    writeFileSync(join(folder, 'src/latin1.layia'), Buffer.from('floor 1 [é]', 'latin1'))
     expect(await lint('src/main.js', javaScript)).toMatchObject([
       { line: 1, message: expect.stringMatching(/^\.\.\/maps\/a\.layia:3: .*overlaps/) },
       { line: 4, message: expect.stringMatching(/^\.\.\/maps\/1\.layia:1: /) },
       { line: 5, message: './missing.layia cannot be read' },
+      { line: 6, message: './latin1.layia cannot be read' },
     ])
   })
 

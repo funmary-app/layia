@@ -48,6 +48,9 @@ const itemKinds: Record<Suggestion['type'], CompletionItemKind> = {
   warning: CompletionItemKind.EnumMember,
 }
 
+// The specification makes other encodings an error.
+const decoder = new TextDecoder('utf-8', { fatal: true })
+
 /** Answers the requests of an editor, until it closes the connection. */
 export const serve = (connection: Connection) => {
   const documents = new TextDocuments(TextDocument)
@@ -58,7 +61,7 @@ export const serve = (connection: Connection) => {
     const open = documents.all().find((other) => isSameFile(other.uri, uri))
     if (open) return open.getText()
     try {
-      return await readFile(fileURLToPath(uri), 'utf8')
+      return decoder.decode(await readFile(fileURLToPath(uri)))
     } catch {
       return undefined
     }

@@ -1,9 +1,8 @@
-import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import type { Rule } from 'eslint'
 import type { WarningCode } from 'layia'
 import type { LayiaSourceCode } from './language'
-import { findProblems } from './problems'
+import { findProblems, tryToRead } from './problems'
 
 const homepage = 'https://github.com/funmary-app/layia/tree/main/packages/eslint-plugin#readme'
 
@@ -63,14 +62,7 @@ export const validImport: Rule.RuleModule = {
       const folder = dirname(context.physicalFilename)
       const path = resolve(folder, file)
       const report = (message: string) => context.report({ node: source as Rule.Node, message })
-      const read = () => {
-        try {
-          return readFileSync(path, 'utf8')
-        } catch {
-          return undefined
-        }
-      }
-      const text = read()
+      const text = tryToRead(path)
       if (text === undefined) return report(`${file} cannot be read`)
       for (const problem of findProblems(path, text)) {
         const name = relative(folder, problem.file ?? path).replaceAll('\\', '/')
