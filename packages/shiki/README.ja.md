@@ -26,7 +26,7 @@ const html = highlighter.codeToHtml('floor 1 { [Lobby] at 0,0 8x4 }', {
 
 Shiki を内蔵したツールには、言語を足す設定があります。Astro では `markdown.shikiConfig.langs`、VitePress では `markdown.languages` です。設定すると、言語が `layia` のコードブロックに色が付きます。
 
-色分けの定義は、Visual Studio Code の拡張機能と同じ TextMate の文法です。テキストではなく地図の絵を表示するときは、[`draw`](https://github.com/funmary-app/layia/blob/main/README.ja.md) を使います。
+色分けの定義は、Visual Studio Code の拡張機能と同じ TextMate の文法です。テキストではなく図を表示するときは、[`draw`](https://github.com/funmary-app/layia/blob/main/README.ja.md) を使います。
 
 ## ライセンス
 

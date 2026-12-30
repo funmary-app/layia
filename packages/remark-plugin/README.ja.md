@@ -8,7 +8,7 @@
 npm install @layia/remark-plugin
 ```
 
-言語が `layia` のコードブロックが、地図の絵に変わります。
+言語が `layia` のコードブロックが、図に変わります。
 
 ````markdown
 ```layia
@@ -58,7 +58,7 @@ VitePress では [`@layia/markdown-it-plugin`](https://github.com/funmary-app/la
 - `floor` を書かずに、部屋だけを書くこともできます。
 - 地図が見えない人のためのテキストは、建物と階の名前から作ります。`floor` がないときは、部屋の名前から作ります。`alt="図書館への行き方"` と書くと、そのテキストを使います。
 - 言語の後ろに `code` と書くと、コードのまま残します。
-- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーから数えます。
+- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーを基準にします。
 
 地図に間違いがあると、Markdown のファイルでの行番号を表示してビルドを止めます。警告では止まりません。
 

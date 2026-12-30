@@ -16,7 +16,7 @@ A code block with the language `layia` becomes the map itself:
 npm install @layia/markdown-it-plugin
 ```
 
-言語が `layia` のコードブロックが、地図の絵に変わります。
+言語が `layia` のコードブロックが、図に変わります。
 :::
 
 ````markdown
@@ -88,7 +88,7 @@ A mistake in a map stops the build and names its line in the Markdown file. Warn
 - `floor` を書かずに、部屋だけを書くこともできます。
 - 地図が見えない人のためのテキストは、建物と階の名前から作ります。`floor` がないときは、部屋の名前から作ります。`alt="図書館への行き方"` と書くと、そのテキストを使います。
 - 言語の後ろに `code` と書くと、コードのまま残します。
-- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーから数えます。VitePress 以外では、`render` に `{ path }` でページのパスを渡します。渡さないと、現在のフォルダーから数えます。
+- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーを基準にします。VitePress 以外では、`render` に `{ path }` でページのパスを渡します。渡さないと、現在のフォルダーを基準にします。
 
 地図に間違いがあると、Markdown のファイルでの行番号を表示してビルドを止めます。警告では止まりません。
 :::

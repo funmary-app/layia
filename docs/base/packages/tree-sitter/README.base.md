@@ -6,10 +6,15 @@ The grammar of [Layia](https://github.com/funmary-app/layia), a plain-text forma
 :::kiritan{locale=ja}
 # Layia の Tree-sitter の文法
 
-建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) を、[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) で読むための文法です。エディターが地図の構造を理解して、色分け、折りたたみ、選択に使えます。`style` の中の CSS も、CSS として色分けします。生成済みのパーサーもこのフォルダーにあるので、エディターに組み込むときに要るのは C のコンパイラーだけです。
+建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) を、[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) で読むための文法です。この文法を入れたエディターは、地図の構造に合わせて色分け、折りたたみ、選択ができます。`style` の中の CSS も、CSS として色分けします。生成済みのパーサーもこのフォルダーにあるので、エディターに組み込むときに要るのは C のコンパイラーだけです。
 :::
 
+:::kiritan{locale=en}
 ## Neovim
+:::
+:::kiritan{locale=ja}
+## Neovim
+:::
 
 :::kiritan{locale=en}
 With the `main` branch of [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter), add this to your configuration, and run `:TSInstall layia`:
@@ -90,7 +95,7 @@ pnpm run test:tree-sitter
 The command also reads all conformance tests, and fails if the grammar finds an error in a file that is valid. It needs a C compiler. A file that this grammar reads can still contain mistakes, because it only knows the syntax.
 :::
 :::kiritan{locale=ja}
-このコマンドは適合テストもすべて読み、正しいファイルにエラーを見つけると失敗します。実行には C のコンパイラーが要ります。この文法で分かるのは構文だけなので、エラーなく読めたファイルにも、ほかの間違いが残っていることがあります。
+このコマンドは適合テストの地図もすべて読み込み、正しい地図でエラーが出ると失敗します。実行には C のコンパイラーが要ります。この文法で分かるのは構文だけなので、エラーなく読めたファイルにも、ほかの間違いが残っていることがあります。
 :::
 
 

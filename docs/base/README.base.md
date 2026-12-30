@@ -217,7 +217,7 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
 :::
 :::kiritan{locale=ja}
-地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG のパスの `d` で返します。`add` と `cut` は計算済みです。
+地図を自分で描くときは、`toPathData` を使えます。部屋や、階の `outlines` の形を、SVG の `path` 要素の `d` 属性に書く文字列で返します。`add` と `cut` は計算済みです。
 :::
 
 ```ts
@@ -250,7 +250,7 @@ The floors of a large building can have files of their own too, as in `floor 1 f
 :::kiritan{locale=ja}
 小さい部屋では、長い名前が何行かに分かれます。`[心理学{wrap}実験室]` のように書くと、折り返してよい場所を決められます。詳しくは、仕様の「[名前を折り返す場所](./docs/spec/ja/layia.md#名前を折り返す場所)」にあります。名前の位置がよくないときは、部屋のブロックに `name at 1,6 3x4` のように書くと、[名前を置く場所](./docs/spec/ja/layia.md#名前を置く場所)を決められます。
 
-ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
+ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類は要素のクラスに、`#lobby` のような ID は要素の ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)の一覧は、仕様にあります。
 
 ```text
 style {
@@ -259,10 +259,10 @@ style {
 }
 ```
 
-CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指します。
+CSS を別のファイルに書いたときは、地図に `style from "map.css"` と書いて指定します。
 
 > [!WARNING]
-> SVG には、この CSS がそのまま入ります。CSS からは、ネットワークのファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
+> SVG には、この CSS がそのまま入ります。CSS からは、ネットワーク上のファイルを読み込んだり、地図のまわりのページの見た目を変えたりできます。信頼できない人の地図は、`<img>` 要素で表示してください。ブラウザーがどちらも防ぎます。
 
 大きい建物では、`floor 1 from "1.layia"` のように、階も別のファイルに分けられます。`listFiles` がこれらのファイルのパスをすべて返すので、読み込んだテキストを `parse`、`check`、`draw` に渡します。
 :::
@@ -297,7 +297,7 @@ The [specification](./docs/spec/en/layia.md) describes everything that a file ca
 ファイルに書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
 
 > [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 :::
 
 :::kiritan{locale=en}
@@ -327,7 +327,7 @@ In CI, `layia check --deny-warnings` also fails if there is a warning, and `layi
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前の値で出力します。ほかの使い方は `layia --help` で表示できます。
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
 
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 :::
@@ -340,7 +340,7 @@ CI では、`layia check --deny-warnings` を使うと警告があるときに�
 :::kiritan{locale=ja}
 ### Git のフックで使う
 
-[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドラインを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
+[pre-commit](https://pre-commit.com) を使うと、コミットの前にコマンドを実行できます。`package.json` のないプロジェクトでも使えます。`.pre-commit-config.yaml` に次のように書きます。
 :::
 
 ```yaml
@@ -465,7 +465,7 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 | [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim、Neovim | `Jetpack 'funmary-app/layia'` |
 | なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
 
-このプラグインはコマンドラインを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+このプラグインは `layia` コマンドを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
 :::
 
 :::kiritan{locale=en}
@@ -543,14 +543,14 @@ npx skills add funmary-app/layia
 ## 特徴
 
 - **部屋の形が自由:** 長方形、円、円弧、なめらかな曲線、多角形を書けます。回すことも、足し合わせることも、切り取ることもできます。
-- **部屋が分かる扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
+- **部屋の指定が要らない扉:** `door at 4,2` と書けば足ります。どの部屋をつなぐかは、パーサーが調べます。
 - **経路:** どこを通れるかは、扉と、階段に書く `pass: "up", "down"` で決まります。`route` には、立ち寄る部屋を順に書きます。次の部屋へ行けないところがあれば、`check` が知らせます。
 - **別の建物とのつながり:** `link: "main.layia" 3#bridge` と書くと、渡り廊下の続きが別の建物のファイルにあることを表せます。
 - **複数の言語での名前:** `name-en: "Library"` と書くと、部屋に英語名を付けられます。
 - **部屋の並び:** `row`、`column`、`ring` を使うと、部屋が順に並びます。`[101..112]` と書けば 12 部屋になります。
 - **同じ間取りの階:** `floor 3..10` と書くと、8 つの階をまとめて表せます。
 - **1 つのファイルでも、階ごとでも:** 建物を 1 つのファイルに書くことも、階ごとのファイルに分けることもできます。
-- **行番号の付いた知らせ:** エラーにも、部屋の重なりなどの警告にも行番号が付きます。
+- **行番号の付いたエラーと警告:** 部屋の重なりなどの警告にも行番号が付きます。
 - **SVG での描画:** 名前は、部屋の中の空いている場所に入ります。色は、ファイルに書いた CSS で変えられます。
 - **コマンドライン:** `npx layia` で、間違いを探し、書き方を整え、地図を描けます。
 - **JavaScript と WebAssembly:** どちらも同じパーサーで、同じ結果になります。

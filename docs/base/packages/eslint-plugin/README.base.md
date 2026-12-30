@@ -36,9 +36,9 @@ It finds the same problems as `layia check`. A mistake that keeps the map from b
 The file of a floor is checked as well. A mistake in it that only the whole building shows, such as `name-ja` for a floor without a name, appears in the file of the building, at the `floor` that names the file.
 :::
 :::kiritan{locale=ja}
-見つかる問題は `layia check` と同じです。地図を読み込めない間違いは、構文エラーになります。警告は、[警告のコード](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#警告)を名前にした `layia/rooms-overlap` のようなルールになるので、設定で無効にできます。1 つの部屋だけで許すときは、地図に `allow` を書きます。`eslint-disable` などの ESLint のコメントは、地図の中では使えません。
+見つかる問題は `layia check` と同じです。地図を読み込めなくなるような間違いは、構文エラーになります。警告は、[警告のコード](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#警告)を名前にした `layia/rooms-overlap` のようなルールになるので、設定で無効にできます。1 つの部屋だけ警告を止めるときは、地図に `allow` を書きます。`eslint-disable` などの ESLint のコメントは、地図の中では使えません。
 
-階のファイルも調べます。名前のない階に `name-ja` を書いたときのように、建物全体を読まないと分からない間違いは、建物のファイルで、そのファイルを指定した `floor` の行に表示します。
+階のファイルも調べます。名前のない階に `name-ja` を書いたときのように、建物全体を読まないと分からない間違いは、建物のファイルにある、その階のファイルを指定した `floor` の行に表示します。
 :::
 
 :::kiritan{locale=en}

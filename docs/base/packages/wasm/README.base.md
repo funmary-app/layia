@@ -12,7 +12,7 @@ npm install @layia/wasm
 In JavaScript and TypeScript, the [`layia`](https://www.npmjs.com/package/layia) package is easier to use. Both packages are released together with the same version, and give the same results.
 :::
 :::kiritan{locale=ja}
-建物の案内図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。Go、Python、Rust など、WebAssembly を実行できる言語から、間違いを探す、地図を描く、書き方を整える、といった処理を呼び出せます。
+建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) のパーサーを、WebAssembly にしたものです。Go、Python、Rust など、WebAssembly を実行できる言語から、間違いを探す、地図を描く、書き方を整える、といった処理を呼び出せます。
 
 ファイルは `layia.wasm` の 1 つだけで、外から渡す関数は要りません。[GitHub のリリース](https://github.com/funmary-app/layia/releases)からダウンロードするか、npm でインストールします。
 
@@ -31,7 +31,7 @@ This program draws a map of each floor of `museum.layia`, and reads the files th
 :::kiritan{locale=ja}
 ## Go
 
-`museum.layia` から、階ごとの地図を描くプログラムです。地図から使っているほかのファイルも読み込みます。C コンパイラーの要らない [wazero](https://wazero.io) を使います。`layia.wasm` を同じフォルダーに置き、`go get github.com/tetratelabs/wazero` を実行してください。
+`museum.layia` から、階ごとの地図を描くプログラムです。地図が参照するほかのファイルも読み込みます。C コンパイラーの要らない [wazero](https://wazero.io) を使います。`layia.wasm` を同じフォルダーに置き、`go get github.com/tetratelabs/wazero` を実行してください。
 :::
 
 ```go
@@ -177,7 +177,7 @@ An instance of the module does one thing at a time. If several goroutines read m
 This and the following examples only read a map. The other functions work as in Go.
 :::
 :::kiritan{locale=ja}
-階や CSS のファイルのパスは、`..` で始まることがあります。`os.OpenRoot` を使うと、フォルダーの外のファイルは開けなくなります。この型の `ReadFile` を使うので、Go 1.25 以上が必要です。
+階や CSS のファイルのパスは、`..` で始まることがあります。`os.OpenRoot` を使うと、フォルダーの外のファイルは開けなくなります。`os.Root` 型の `ReadFile` を使うので、Go 1.25 以上が必要です。
 
 モジュールのインスタンスは、同時に 1 つの処理しかできません。複数の goroutine で地図を読むときは、goroutine ごとにインスタンスを作ってください。
 
@@ -321,7 +321,7 @@ The outcome is JSON in UTF-8. After `parse()`, it is `{ "building": ... }` with 
 | `draw()` | 階ごとの地図を描き、結果の長さをバイト数で返す |
 | `format()` | テキストを標準の書き方に整え、結果の長さをバイト数で返す |
 | `outcome()` | 結果のアドレスを返す |
-| `memory` | 2 つのアドレスが指すメモリ |
+| `memory` | `source`、`add_file`、`outcome` が返すアドレスのあるメモリ |
 
 結果は UTF-8 の JSON です。`parse()` では JavaScript と同じ内容の `{ "building": ... }`、`check()` では `{ "warnings": [...] }`、`draw()` では `{ "drawings": [{ "label": "1", "svg": "..." }] }`、`list_files()` では `{ "files": ["1.layia"] }`、`format()` では `{ "formatted": "..." }` になります。間違いがあれば、どれも `{ "error": { "line": 4, "message": "..." } }` になります。`add_file` で渡したファイルの間違いなら、`file` も付きます。
 :::

@@ -51,7 +51,7 @@ building.floors[0].rooms[0].name // 'Lobby'
 drawings[0].svg // '<svg ...'
 ```
 
-1 つ目は `parse` の結果を返します。`?svg` を付けると `draw` の結果を返し、階ごとに 1 枚の SVG が入ります。地図が指す階のファイルと CSS ファイルも読みます。開発中は、どのファイルを変えてもページが更新されます。
+1 つ目は `parse` の結果を返します。`?svg` を付けると `draw` の結果を返し、階ごとに 1 枚の SVG が入ります。地図が参照する階のファイルと CSS ファイルも読み込みます。開発中は、どのファイルを変えてもページが更新されます。
 
 > [!WARNING]
 > SVG には、地図の CSS がそのまま入ります。信頼できない人の地図は、`<img>` 要素で表示してください。
@@ -93,7 +93,7 @@ layia({
 The result can contain plain objects, arrays, maps, strings, numbers, booleans, `null`, and `undefined`. It replaces the first import only, so `?svg` still returns the drawings. Declare the type of `*.layia` yourself instead of using `@layia/vite-plugin/client`.
 :::
 :::kiritan{locale=ja}
-返せるのは、普通のオブジェクト、配列、`Map`、文字列、数、真偽値、`null`、`undefined` です。変わるのは 1 つ目の import だけで、`?svg` は図を返します。型は `@layia/vite-plugin/client` を使わず、`*.layia` の型を自分で宣言してください。
+返せるのは、普通のオブジェクト、配列、`Map`、文字列、数値、真偽値、`null`、`undefined` です。変わるのは 1 つ目の import だけで、`?svg` は図を返します。型は `@layia/vite-plugin/client` を使わず、`*.layia` の型を自分で宣言してください。
 :::
 
 :::kiritan{locale=en}
