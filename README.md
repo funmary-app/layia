@@ -246,7 +246,7 @@ All packages have the same version as `layia`.
 
 ### Editors
 
-All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.
+The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The other two do a part of this, which their pages describe.
 
 | Editor | Install |
 | --- | --- |
@@ -273,6 +273,21 @@ The plugin for Vim and Neovim is at the root of this repository, so no plugin ma
 | None (`:help packages`) | Vim, Neovim | `git clone` into `~/.vim/pack/plugins/start/` |
 
 It runs the command line, so install the `layia` package in your project or globally as well. `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview` are its commands, and [`:help layia`](./doc/layia.txt) explains the settings.
+
+### Coding agents
+
+Claude Code, Codex, and other agents can learn the format from two skills:
+
+```sh
+npx skills add funmary-app/layia
+```
+
+| Skill | What it teaches |
+| --- | --- |
+| [`layia`](./packages/skills/layia/SKILL.md) | Writing, editing, and checking maps |
+| [`layia-tools`](./packages/skills/layia-tools/SKILL.md) | Using maps in programs, websites, and CI |
+
+The [skills CLI](https://github.com/vercel-labs/skills) asks which of them to install, and for which agents.
 
 ### Other languages
 

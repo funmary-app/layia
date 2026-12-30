@@ -33,6 +33,7 @@ pnpm install
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/skills/` | コーディングエージェント用の skill。skills CLI がこのリポジトリから直接入れる。npm には公開しない |
 | `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
@@ -93,7 +94,7 @@ README、このガイド、[仕様](./docs/spec/ja/layia.md)、RFC には、英�
 
 1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
 
-文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./docs/rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./docs/spec/ja/layia.md#形式の変更)は、仕様で定めています。
+文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./docs/rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./docs/spec/ja/layia.md#形式の変更)は、仕様で定めています。形式を変えるときは、`packages/skills/` の skill も直します。その中の地図はテストで検査しています。
 
 初めて PR を出すと、[ライセンスの条件](./.github/license-agreement.md)への同意を求めるコメントが付きます。リンクから GitHub でログインし、同意してください。メンテナーも対象です。文面が変わらない限り、同意は 1 回で済みます。仕組みは [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) にあります。
 

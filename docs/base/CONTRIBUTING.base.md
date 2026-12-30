@@ -61,6 +61,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
+| `packages/skills/` | The skills for coding agents, which the skills CLI installs from this repository. They are not published to npm |
 | `packages/tree-sitter/` | The grammar for Tree-sitter, with queries for editors. It is not published to npm |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
@@ -92,6 +93,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/skills/` | コーディングエージェント用の skill。skills CLI がこのリポジトリから直接入れる。npm には公開しない |
 | `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
@@ -207,7 +209,7 @@ README、このガイド、[仕様](./docs/spec/ja/layia.md)、RFC には、英�
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./docs/rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./docs/spec/en/layia.md#changes-to-the-format).
+Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./docs/rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./docs/spec/en/layia.md#changes-to-the-format). Update the skills in `packages/skills/` with the format. A test checks the maps in them.
 
 On your first pull request, a comment asks you to log in with GitHub and agree to the [license terms](./.github/license-agreement.md). This also applies to maintainers. You only need to do it once, unless the text changes. [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) explains how it works.
 :::
@@ -216,7 +218,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
 
-文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./docs/rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./docs/spec/ja/layia.md#形式の変更)は、仕様で定めています。
+文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./docs/rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./docs/spec/ja/layia.md#形式の変更)は、仕様で定めています。形式を変えるときは、`packages/skills/` の skill も直します。その中の地図はテストで検査しています。
 
 初めて PR を出すと、[ライセンスの条件](./.github/license-agreement.md)への同意を求めるコメントが付きます。リンクから GitHub でログインし、同意してください。メンテナーも対象です。文面が変わらない限り、同意は 1 回で済みます。仕組みは [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) にあります。
 :::
