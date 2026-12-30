@@ -1,8 +1,17 @@
 import * as vscode from 'vscode'
-import { readSources, toProblem } from '../../language-server/src/problems'
+import { toProblem } from '../../language-server/src/problems'
+import { readSources } from '../../language-server/src/sources'
 import { draw, parse } from '../../layia/src'
 import { wrappedFloor } from '../../layia/src/floor-file'
-import { findBuildingsOf, isLayia, readerFor, readText, resolvePath, watchFiles } from './documents'
+import {
+  findBuildingsOf,
+  isLayia,
+  isSameFile,
+  readerFor,
+  readText,
+  resolvePath,
+  watchFiles,
+} from './documents'
 import type { FromPreview, Selection, ToPreview } from './preview-messages'
 
 const delay = 150
@@ -99,8 +108,7 @@ class Preview implements vscode.Disposable {
   }
 
   private belongs(uri: vscode.Uri) {
-    const key = uri.toString()
-    return key === this.building.toString() || this.files.has(key)
+    return isSameFile(uri, this.building) || this.files.has(uri.toString())
   }
 
   private post(message: ToPreview) {
@@ -145,8 +153,7 @@ class Preview implements vscode.Disposable {
       })
     } catch (error) {
       const { file, line, message } = toProblem(error)
-      const place = file === undefined || file === wrappedFloor ? title : file
-      this.post({ type: 'problem', message: `${place}:${line}: ${message}` })
+      this.post({ type: 'problem', message: `${file ?? title}:${line}: ${message}` })
     }
   }
 
@@ -158,8 +165,8 @@ class Preview implements vscode.Disposable {
 
   private async reveal({ file, line }: Selection) {
     const uri = file === undefined ? this.building : resolvePath(this.building, file)
-    const shown = vscode.window.visibleTextEditors.find(
-      ({ document }) => document.uri.toString() === uri.toString(),
+    const shown = vscode.window.visibleTextEditors.find(({ document }) =>
+      isSameFile(document.uri, uri),
     )
     const column = shown?.viewColumn ?? vscode.ViewColumn.One
     const place = new vscode.Range(line - 1, 0, line - 1, 0)

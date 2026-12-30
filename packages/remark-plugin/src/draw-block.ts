@@ -1,15 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import {
-  check,
-  draw,
-  LayiaError,
-  listFiles,
-  parse,
-  type Warning,
-  wrapFloorFile,
-  wrappedFloor,
-} from 'layia'
+import { draw, parse } from 'layia'
+import { checkSources, type Problem, toProblem } from '../../language-server/src/problems'
+import { decodeUtf8, readSourcesSync } from '../../language-server/src/sources'
 
 /** An element of HTML, in the form that both plugins can use. */
 export type Element = {
@@ -41,33 +34,15 @@ const readOptions = (meta: string) => ({
   alt: /(?:^|\s)alt="([^"]*)"/.exec(meta)?.[1],
 })
 
-const placeOf = ({
-  file,
-  line,
-  message,
-}: Pick<Warning, 'line' | 'message'> & {
-  file?: string | undefined
-}) =>
-  file === undefined || file === wrappedFloor
-    ? { line, message }
-    : { line: 0, message: `${file}:${line}: ${message}` }
+const placeOf = ({ file, line, message }: Problem) =>
+  file === undefined ? { line, message } : { line: 0, message: `${file}:${line}: ${message}` }
 
-// The specification makes other encodings an error.
-const decoder = new TextDecoder('utf-8', { fatal: true })
-
-const readSources = (code: string, folder: string) => {
-  const wrapped = wrapFloorFile(code)
-  if (wrapped) return { ...wrapped, isFloor: true }
-  const files = new Map(
-    listFiles(code).map((file) => {
-      try {
-        return [file, decoder.decode(readFileSync(resolve(folder, file)))] as const
-      } catch {
-        throw new BlockError(0, `${file} cannot be read`)
-      }
-    }),
-  )
-  return { source: code, files, isFloor: false }
+const readFrom = (folder: string) => (file: string) => {
+  try {
+    return decodeUtf8(readFileSync(resolve(folder, file)))
+  } catch {
+    throw new BlockError(0, `${file} cannot be read`)
+  }
 }
 
 const element = (
@@ -84,7 +59,8 @@ const element = (
 export const drawBlock = (code: string, meta: string, folder: string) => {
   const { floor, alt } = readOptions(meta)
   try {
-    const { source, files, isFloor } = readSources(code, folder)
+    const sources = readSourcesSync(code, readFrom(folder))
+    const { source, files, isFloorFile } = sources
     const drawings = draw(source, files).filter(
       ({ label }) => floor === undefined || label === floor,
     )
@@ -95,7 +71,7 @@ export const drawBlock = (code: string, meta: string, folder: string) => {
     const building = parse(source, files)
     const roomNames = building.floors[0]?.rooms.flatMap(({ name }) => name || [])
     const describe = (nameOfFloor: string) =>
-      isFloor
+      isFloorFile
         ? (roomNames?.join(', ') ?? '')
         : [building.name, nameOfFloor].filter(Boolean).join(', ')
 
@@ -107,12 +83,10 @@ export const drawBlock = (code: string, meta: string, folder: string) => {
     })
     return {
       element: element('div', { class: 'layia' }, figures),
-      warnings: check(source, files).map(placeOf),
+      warnings: checkSources(sources).map(placeOf),
     }
   } catch (error) {
-    if (!(error instanceof LayiaError)) throw error
-    const { file, reason } = error
-    const { line, message } = placeOf({ file, line: error.line, message: reason })
+    const { line, message } = placeOf(toProblem(error))
     throw new BlockError(line, message)
   }
 }

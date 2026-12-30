@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { type Building, check, draw, LayiaError, listFiles, parse } from 'layia'
 import type { Plugin } from 'vite'
+import { decodeUtf8 } from '../../language-server/src/sources'
 import { toCode } from './to-code'
 
 export type Options = {
@@ -21,13 +22,10 @@ const layiaModule = /^[^?\0]+\.layia(?:\?svg)?$/
 const drawingsImport = /\.layia\?svg$/
 const drawingsQuery = /\?svg$/
 
-// The specification makes other encodings an error.
-const decoder = new TextDecoder('utf-8', { fatal: true })
-
 const readText = async (path: string) => {
   const bytes = await readFile(path)
   try {
-    return decoder.decode(bytes)
+    return decodeUtf8(bytes)
   } catch (cause) {
     throw new Error(`${path} is not valid UTF-8`, { cause })
   }

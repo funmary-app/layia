@@ -1,74 +1,35 @@
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
-import {
-  check,
-  LayiaError,
-  listFiles,
-  parse,
-  type Warning,
-  type WarningCode,
-  wrapFloorFile,
-  wrappedFloor,
-} from 'layia'
-import { findMissingStyles } from '../../language-server/src/missing-styles'
-
-export type Problem = {
-  /** The absolute path of another file. Missing for the checked one. */
-  file?: string
-  line: number
-  /** An error has none. */
-  code?: WarningCode
-  message: string
-}
-
-// The specification makes other encodings an error.
-const decoder = new TextDecoder('utf-8', { fatal: true })
+import { checkSources, type Problem, toProblem } from '../../language-server/src/problems'
+import { decodeUtf8, readSourcesSync } from '../../language-server/src/sources'
 
 /** Returns nothing for a file that is missing or not UTF-8. */
 export const tryToRead = (path: string) => {
   try {
-    return decoder.decode(readFileSync(path))
+    return decodeUtf8(readFileSync(path))
   } catch {
     return undefined
   }
 }
 
-/** Finds the errors and warnings of a building or of a single floor, and of the files that belong to it. */
+/** Returns the path of a file from a folder, with `/` on every platform. */
+export const nameFrom = (folder: string, file: string) =>
+  relative(folder, file).replaceAll('\\', '/')
+
+/** Finds the errors and warnings of a building or of a single floor, and of the files that belong to it. The paths of other files are absolute. */
 export const findProblems = (path: string, text: string): Problem[] => {
   const pathOf = (file: string) => resolve(dirname(path), file)
-  const toProblem = ({
-    file,
-    line,
-    code,
-    message,
-  }: Omit<Warning, 'code' | 'file'> & {
-    file?: string | undefined
-    code?: WarningCode
-  }): Problem => ({
-    ...(file !== undefined && file !== wrappedFloor && { file: pathOf(file) }),
-    line,
-    ...(code && { code }),
-    message,
-  })
-
-  const readBuilding = () => {
-    const contents = listFiles(text).map((file) => [file, tryToRead(pathOf(file))] as const)
-    const files = new Map(
-      contents.flatMap(([file, content]) => (content === undefined ? [] : [[file, content]])),
-    )
-    return { source: text, files }
+  const find = () => {
+    try {
+      return checkSources(readSourcesSync(text, (file) => tryToRead(pathOf(file))))
+    } catch (error) {
+      return [toProblem(error)]
+    }
   }
-
-  try {
-    const { source, files } = wrapFloorFile(text) ?? readBuilding()
-    // The parser reports the file of a floor that is missing, but it never needs the CSS.
-    const missing = findMissingStyles(parse(source, files), files)
-    return [...missing, ...check(source, files).map(toProblem)]
-  } catch (error) {
-    if (!(error instanceof LayiaError)) throw error
-    const { file, line, reason } = error
-    return [toProblem({ file, line, message: reason })]
-  }
+  return find().map(({ file, ...problem }) => ({
+    ...problem,
+    ...(file !== undefined && { file: pathOf(file) }),
+  }))
 }
 
 // The message can differ: a floor file with an error can look like the file of a building.
@@ -85,7 +46,7 @@ export const findProblemsToShow = (path: string, text: string): Problem[] => {
   const lineThatNames = (file: string) => {
     const ends = (line: string, name: string) =>
       line.includes(`${name}"`) || line.includes(`${name}'`)
-    const name = relative(dirname(path), file).replaceAll('\\', '/')
+    const name = nameFrom(dirname(path), file)
     const exact = lines.findIndex((line) => ends(line, name))
     const pattern = lines.findIndex((line) => /\bfrom\s.*\{floor\}/.test(line))
     return Math.max(exact, exact < 0 ? pattern : 0, 0) + 1
@@ -94,7 +55,7 @@ export const findProblemsToShow = (path: string, text: string): Problem[] => {
     const { file } = problem
     if (file === undefined) return [problem]
     if (findProblems(file, tryToRead(file) ?? '').some(isSame(problem))) return []
-    const name = relative(dirname(path), file).replaceAll('\\', '/')
+    const name = nameFrom(dirname(path), file)
     return [
       {
         ...problem,

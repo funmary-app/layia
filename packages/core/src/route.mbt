@@ -50,17 +50,15 @@ fn Scope::read_route(
     reject(line, "a route needs at least 2 stops, such as 1#hall 2#cafe")
   }
   let names = Translations::new("name")
-  let mut alt = None
-  let alts = Translations::new("alt")
+  let alt = TranslatedText::new("alt")
   let mut allow = []
   let { custom, others, } = self.read_contents(
     statement.block.unwrap_or([]),
     "route",
     property => {
       match property.key {
-        "alt" => alt = Some(property.filled_text())
         "allow" => allow = property.warning_codes()
-        _ => return names.read(property) || alts.read(property)
+        _ => return names.read(property) || alt.read(property)
       }
       true
     },
@@ -70,7 +68,7 @@ fn Scope::read_route(
   }
   let wraps = names.pieces()
   let names = names.finish(Some(name), self.language)
-  let alts = alts.finish(alt, self.language)
+  let (alt, alts) = alt.finish(self.language)
   { name, names, wrap, wraps, stops, kinds, alt, alts, allow, custom, line, }
 }
 

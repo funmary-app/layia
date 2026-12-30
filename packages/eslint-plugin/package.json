@@ -41,7 +41,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown --config ../../tsdown.config.ts"
   },
   "peerDependencies": {
     "eslint": "^9.0.0 || ^10.0.0",

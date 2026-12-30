@@ -1,5 +1,5 @@
 import { type Building, format, LayiaError, listFiles, parse } from 'layia'
-import { type ReadFile, readSources } from './problems'
+import { type ReadFile, readSources } from './sources'
 
 /** Returns nothing for a mistake. A file often has one while someone is typing, and the diagnostics already show it. */
 const ignoreMistake = (error: unknown) => {

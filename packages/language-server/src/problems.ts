@@ -1,49 +1,41 @@
-import { check, LayiaError, listFiles, parse, wrapFloorFile, wrappedFloor } from 'layia'
+import { check, LayiaError, parse, type WarningCode, wrappedFloor } from 'layia'
 import { findMissingStyles } from './missing-styles'
+import { type ReadFile, readSources, type Sources } from './sources'
 
 export type Problem = {
   /** The path of another file, relative to the checked one. */
   file?: string
   line: number
   message: string
-  /** The code of a warning. An error has none. */
-  code?: string
+  /** An error has none. */
+  code?: WarningCode
 }
 
-/** Returns the text of a file from its path, or nothing if it cannot be read. */
-export type ReadFile = (path: string) => Promise<string | undefined>
+/** A floor on its own is the checked file itself, not another one. */
+const withoutWrapper = ({
+  file,
+  ...problem
+}: Omit<Problem, 'file'> & { file?: string | undefined }): Problem => ({
+  ...problem,
+  ...(file !== undefined && file !== wrappedFloor && { file }),
+})
 
-export const toProblem = (error: unknown): Problem => {
+/** Throws the error again if it is not a mistake in a map. */
+export const toProblem = (error: unknown) => {
   if (!(error instanceof LayiaError)) throw error
   const { file, line, reason } = error
-  return { ...(file && { file }), line, message: reason }
+  return withoutWrapper({ file, line, message: reason })
 }
 
-export type Sources = { source: string; files: Map<string, string>; isFloorFile: boolean }
-
-/** Reads all files that belong to a file. The file of a floor becomes a building with this floor only. */
-export const readSources = async (text: string, readFile: ReadFile): Promise<Sources> => {
-  const wrapped = wrapFloorFile(text)
-  if (wrapped) return { ...wrapped, isFloorFile: true }
-  const files = new Map<string, string>()
-  for (const path of listFiles(text)) {
-    const content = await readFile(path)
-    if (content !== undefined) files.set(path, content)
-  }
-  return { source: text, files, isFloorFile: false }
-}
+/** Finds the missing CSS files and the warnings. Throws a `LayiaError` for a mistake. */
+export const checkSources = ({ source, files }: Sources) =>
+  [...findMissingStyles(parse(source, files), files), ...check(source, files)].map(withoutWrapper)
 
 /** Finds the errors and warnings of a file and of the files that belong to it. */
-export const findProblems = async (text: string, readFile: ReadFile): Promise<Problem[]> => {
+export const findProblems = async (text: string, readFile: ReadFile) => {
   try {
-    const { source, files, isFloorFile } = await readSources(text, readFile)
-    const warnings = check(source, files)
-    const missing = findMissingStyles(parse(source, files), files)
-    const problems: Problem[] = [...missing, ...warnings]
-    if (!isFloorFile) return problems
-    return problems.map(({ file, ...problem }) => problem)
+    return checkSources(await readSources(text, readFile))
   } catch (error) {
-    const { file, ...problem } = toProblem(error)
-    return [file === undefined || file === wrappedFloor ? problem : { file, ...problem }]
+    return [toProblem(error)]
   }
 }
