@@ -24,9 +24,9 @@ One parser is published in two forms, JavaScript and WebAssembly.
 
 | Folder | Contents |
 | --- | --- |
-| `src/` | The parser, in MoonBit |
-| `src/plain/` | The form of the result that both builds share |
-| `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/core/src/` | The parser, in MoonBit |
+| `packages/core/src/plain/` | The form of the result that both builds share |
+| `packages/core/src/js/`, `packages/core/src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
@@ -35,13 +35,14 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
 | `packages/vite-plugin/` | The plugin for Vite |
-| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
+| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
-| `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
+| `autoload/`, `doc/`, `ftplugin/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
-| `assets/` | The logo and the icons. The PNG files are made from the SVG files |
+| `docs/examples/` | The example in the README, and its drawings |
+| `docs/assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
 A change to the result needs the same change in `src/plain/` and in `packages/layia/src/building.ts` or `packages/layia/src/warning.ts`, because the types are written by hand.
 

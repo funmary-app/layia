@@ -22,9 +22,9 @@ pnpm install
 
 | フォルダー | 内容 |
 | --- | --- |
-| `src/` | MoonBit で書いたパーサー |
-| `src/plain/` | 2 つのビルドに共通する、結果の形 |
-| `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/core/src/` | MoonBit で書いたパーサー |
+| `packages/core/src/plain/` | 2 つのビルドに共通する、結果の形 |
+| `packages/core/src/js/`、`packages/core/src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
@@ -33,13 +33,14 @@ pnpm install
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
-| `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
+| `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
-| `autoload/`、`doc/`、`ftdetect/`、`ftplugin/`、`indent/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
+| `autoload/`、`doc/`、`ftplugin/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
 | `tests/` | 形式の適合テスト |
-| `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
+| `docs/examples/` | README の例と、その絵 |
+| `docs/assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`packages/layia/src/building.ts` か `packages/layia/src/warning.ts` の両方を直してください。
 
