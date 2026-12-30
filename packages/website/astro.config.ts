@@ -1,4 +1,5 @@
-import { appendFileSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import starlight from '@astrojs/starlight'
@@ -38,6 +39,26 @@ const licensesOfLayia: AstroIntegration = {
   },
 }
 
+/** Allows the scripts in the HTML of the playground, and no others, in the headers of the website. */
+const playgroundScripts: AstroIntegration = {
+  name: 'playground-scripts',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const dist = fileURLToPath(dir)
+      const hashes = ['playground', 'ja/playground'].flatMap((page) => {
+        const html = readFileSync(join(dist, page, 'index.html'), 'utf8')
+        return [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(
+          ([, script = '']) => `'sha256-${createHash('sha256').update(script).digest('base64')}'`,
+        )
+      })
+      const file = join(dist, '_headers')
+      const headers = readFileSync(file, 'utf8')
+      if (!headers.includes('{hashes}')) throw new Error('_headers has no {hashes}')
+      writeFileSync(file, headers.replaceAll('{hashes}', [...new Set(hashes)].join(' ')))
+    },
+  },
+}
+
 const site = 'https://layia.funmary.app'
 
 export default defineConfig({
@@ -46,6 +67,7 @@ export default defineConfig({
     documents,
     starlight({
       title: 'Layia',
+      logo: { src: '../../docs/assets/icon/svg/icon-rounded.svg', alt: '' },
       favicon: '/favicon.svg',
       locales: { root: { label: 'English', lang: 'en' }, ja: { label: '日本語', lang: 'ja' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/funmary-app/layia' }],
@@ -75,6 +97,7 @@ export default defineConfig({
       ],
     }),
     licensesOfLayia,
+    playgroundScripts,
   ],
   vite: { build: { license: { fileName: 'licenses.md' } } },
 })

@@ -1,0 +1,94 @@
+building: "Harbor Museum"
+unit: "1m"
+
+style {
+  .sea { fill: #cfe6f5 }
+  .land { fill: #e3efd9 }
+  .sky { fill: #e6e0f3 }
+  .public { fill: #fbe6cd }
+  .staff { fill: #e9e5df }
+  .water { fill: #a9d3ec }
+}
+
+floor 1 [Ground floor] {
+  outline at 0,0 shape 0,0 44,0 ~54,14 44,28 0,28 {
+    cut at 0,22 10x6  // the terrace in front of the café
+  }
+
+  // The west wing
+  column at 0,0 each 10x6 {
+    [Museum shop] .public { door at 10,3 }
+    [Entrance hall] #entrance 10x10 .public {
+      alt: "Tickets are sold at the round desk"
+      [Tickets] at 5,3 4x4 round .staff
+      door at 0,3 to 0,7 .entrance { alt: "Opens by itself" }
+      door at 10,5
+    }
+    [Café] .public {
+      door at 10,3
+      window at 1,6 to 9,6
+    }
+  }
+
+  // Four galleries around a pool
+  ring at 13,2 24x24 inner 14x14 each 60deg .sea {
+    skip to 30deg
+    [Fishing]
+    [Ship{wrap}building]
+    skip to 210deg  // the ways in are at the top and at the bottom
+    [Trade]
+    [Light{wrap}houses]
+  }
+  [Whale hall] #whale at 18,7 14x14 round .sea {
+    alt: "The skeleton of a blue whale hangs from the ceiling"
+    [Pool] at 3,4 shape ~0,2 ~3,0 ~7,1 ~8,4 ~4,6 ~1,5 .water
+  }
+
+  // The east wing
+  [Coast] #coast at 44,0 shape 0,0 ~10,14 0,28 .land {
+    [Dunes] at 1,8 shape ~0,2 ~2,0 ~5,3 ~5,8 ~2,10 ~1,6
+    door at 0,13 to 0,15
+  }
+  row at 34,22 each 3x6 {
+    [Stairs] #stairs .stairs {
+      pass: "up", "down"
+      door at 1.5,0
+    }
+    [Lift] #lift .stairs {
+      pass: "up", "down"
+      door at 1.5,0
+    }
+    [WC] 4x6 .staff { door at 2,0 }
+  }
+}
+
+floor 2 [Upper floor] {
+  outline at 0,0 shape 0,0 44,0 ~54,14 44,28 0,28 {
+    cut at 0,22 10x6
+    cut at 18,7 14x14 round  // the whale hall is two floors high
+  }
+  column at 0,0 each 10x11 {
+    [Workshop] .staff { door at 10,5 }
+    [Library] .public { door at 10,5 }
+  }
+  row at 12,0 each 8x5 .sky {
+    [Clouds] [Storms] [Stars] { door at 4,5 }
+  }
+  [Planetarium] #planetarium at 44,0 shape 0,0 ~10,14 0,28 .sky {
+    [Dome] at 0.5,9.5 9x9 round
+    door at 0,13 to 0,15
+  }
+  row at 34,22 each 3x6 {
+    [Stairs] #stairs .stairs {
+      pass: "up", "down"
+      door at 1.5,0
+    }
+    [Lift] #lift .stairs {
+      pass: "up", "down"
+      door at 1.5,0
+    }
+    [WC] 4x6 .staff { door at 2,0 }
+  }
+}
+
+route [Highlights] 1#entrance #whale #coast #lift 2#planetarium { alt: "Takes about 90 minutes" }

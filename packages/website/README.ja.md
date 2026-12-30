@@ -6,7 +6,7 @@
 
 ## 起動
 
-手元で動かすときは、[MoonBit](https://www.moonbitlang.com/download/) と [pnpm](https://pnpm.io) を入れて、リポジトリの一番上のフォルダーで次のコマンドを実行します。
+手元で動かすときは、[MoonBit](https://www.moonbitlang.com/download/) と [pnpm](https://pnpm.io) を入れて、リポジトリの直下で次のコマンドを実行します。
 
 ```sh
 pnpm install
@@ -22,13 +22,13 @@ pnpm --filter @layia/website run dev
 
 ## 公開
 
-サイトは、自分のコードを持たない Cloudflare の Worker として公開します。設定は `cloudflare.config.ts` にあります。リポジトリに変数 `CLOUDFLARE_ACCOUNT_ID` と secret の `CLOUDFLARE_API_TOKEN` があれば、`main` が変わるたびにワークフロー `website.yml` が公開します。手元から公開するときは、`cf auth login` でログインし、ビルドしてから `pnpm --filter @layia/website run deploy` を実行します。
+サイトは、サーバー側のコードを持たない Cloudflare の Worker として公開します。設定は `cloudflare.config.ts` にあります。`main` が変わるたびに、[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) が `scripts/build-website.sh` でビルドして公開します。手元から公開するときは、`cf auth login` でログインし、ビルドしてから `pnpm --filter @layia/website run deploy` を実行します。
 
 ## プライバシーと安全
 
-- プレイグラウンドは、地図をサーバーに送りません。ページからの通信は、`public/_headers` に書いた Content Security Policy で止めています。
+- プレイグラウンドは、地図をサーバーに送りません。ほかのサーバーとの通信と、サイトのもの以外のスクリプトは、`public/_headers` に書いた Content Security Policy で止めています。
 - リンクの `#` より後ろには、地図のテキスト全体が入ります。この部分をブラウザーがサーバーに送ることはありませんが、リンクを知っている人は誰でも地図を読めます。
-- 知らない人のリンクには、どんな地図が入っているか分かりません。そのため、パーサーは Worker で動かし、10 秒たっても終わらなければ作り直します。図は `<img>` で表示するので、図の中の CSS がページの見た目を変えることはありません。
+- 知らない人から受け取ったリンクには、どんな地図が入っているか分かりません。そのため、パーサーは Web Worker で動かし、10 秒たっても終わらなければ作り直します。図は `<img>` で表示するので、図の中の CSS がページの見た目を変えることはありません。
 
 ## ライセンス
 

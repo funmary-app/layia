@@ -4,9 +4,9 @@ import { createParser, TimeLimitError } from './parser'
 import type { Floor, Problem } from './read-map'
 import { pack, unpack } from './share'
 import {
-  isLanguage,
   type Language,
   lineText,
+  OWN_MAP,
   pictureText,
   summaryText,
   type TextName,
@@ -20,12 +20,9 @@ const find = <T extends HTMLElement>(id: string) => {
 }
 
 const exampleChooser = find<HTMLSelectElement>('example')
-const languageChooser = find<HTMLSelectElement>('language')
 const floorChooser = find<HTMLSelectElement>('floor')
 const picture = find<HTMLImageElement>('picture')
 const download = find<HTMLAnchorElement>('download')
-
-const OWN_MAP = 'own'
 
 /** Reads or writes a value that a visit can do without, because a browser can forbid it. */
 const optional = <Result>(use: () => Result) => {
@@ -36,14 +33,7 @@ const optional = <Result>(use: () => Result) => {
   }
 }
 
-const firstLanguage = (): Language => {
-  if (document.documentElement.lang === 'ja') return 'ja'
-  const saved = optional(() => localStorage.getItem('language'))
-  if (isLanguage(saved)) return saved
-  return navigator.languages.some((tag) => /^ja\b/.test(tag)) ? 'ja' : 'en'
-}
-
-let language = firstLanguage()
+const language: Language = document.documentElement.lang === 'ja' ? 'ja' : 'en'
 let floors: Floor[] = []
 let problems: Problem[] = []
 let label = ''
@@ -109,6 +99,9 @@ const showNotice = (name: TextName) => {
   }, 8000)
 }
 
+/** The part of the address that says which map to open. */
+const linkOf = () => location.search + location.hash
+
 let latest = 0
 const read = async () => {
   latest += 1
@@ -133,26 +126,11 @@ let readTimer: ReturnType<typeof setTimeout> | undefined
 const editor = createEditor(find('editor'), 'text-heading', () => {
   exampleChooser.value = OWN_MAP
   optional(() =>
-    sessionStorage.setItem('map', JSON.stringify({ link: location.hash, text: editor.text() })),
+    sessionStorage.setItem('map', JSON.stringify({ link: linkOf(), text: editor.text() })),
   )
   clearTimeout(readTimer)
   readTimer = setTimeout(read, 200)
 })
-
-const showTexts = () => {
-  document.documentElement.lang = language
-  document.title = texts[language].title
-  find<HTMLAnchorElement>('about').href = language === 'en' ? '/' : `/${language}/`
-  for (const element of document.querySelectorAll<HTMLElement>('[data-text]')) {
-    element.textContent = texts[language][element.dataset.text as TextName]
-  }
-  const { value } = exampleChooser
-  exampleChooser.replaceChildren(
-    ...examples.map(({ id, names }) => new Option(names[language], id)),
-    new Option(texts[language].ownMap, OWN_MAP),
-  )
-  exampleChooser.value = value
-}
 
 const open = (text: string, chosen: string) => {
   clearTimeout(readTimer)
@@ -165,35 +143,25 @@ const open = (text: string, chosen: string) => {
   return read()
 }
 
-/** Opens the map in the link, the one from before a reload, or the first example. */
+/** Opens the map from before a reload, the one in the link, or an example. */
 const openFirst = async () => {
-  const link = location.hash
   const saved = optional(() => JSON.parse(sessionStorage.getItem('map') ?? 'null'))
-  if (saved?.link === link && typeof saved?.text === 'string') return open(saved.text, OWN_MAP)
-  const text = link.length > 1 ? await unpack(link.slice(1)) : undefined
+  if (saved?.link === linkOf() && typeof saved?.text === 'string') return open(saved.text, OWN_MAP)
+  const packed = location.hash.slice(1)
+  const text = packed ? await unpack(packed) : undefined
   if (text !== undefined) return open(text, OWN_MAP)
-  if (link.length > 1) showNotice('badLink')
-  return open(examples[0].text, examples[0].id)
+  if (packed) showNotice('badLink')
+  const id = new URLSearchParams(location.search).get('example')
+  const example = examples.find((example) => example.id === id) ?? examples[0]
+  return open(example.text, example.id)
 }
 
 exampleChooser.addEventListener('change', () => {
   const example = examples.find(({ id }) => id === exampleChooser.value)
   if (!example) return
-  history.replaceState(null, '', location.pathname + location.search)
+  history.replaceState(null, '', `${location.pathname}?example=${example.id}`)
   optional(() => sessionStorage.removeItem('map'))
   open(example.text, example.id)
-})
-
-languageChooser.addEventListener('change', () => {
-  if (!isLanguage(languageChooser.value)) return
-  language = languageChooser.value
-  optional(() => localStorage.setItem('language', language))
-  // A reload then shows the same language, and the map stays as it is.
-  const folder = language === 'en' ? '' : `/${language}`
-  history.replaceState(null, '', `${folder}/playground/${location.search}${location.hash}`)
-  showTexts()
-  showProblems()
-  showPicture()
 })
 
 floorChooser.addEventListener('change', () => {
@@ -211,8 +179,8 @@ find('format').addEventListener('click', async () => {
 
 find('share').addEventListener('click', async () => {
   const text = editor.text()
-  history.replaceState(null, '', `#${await pack(text)}`)
-  optional(() => sessionStorage.setItem('map', JSON.stringify({ link: location.hash, text })))
+  history.replaceState(null, '', `${location.pathname}#${await pack(text)}`)
+  optional(() => sessionStorage.setItem('map', JSON.stringify({ link: linkOf(), text })))
   try {
     await navigator.clipboard.writeText(location.href)
     showNotice('copied')
@@ -223,6 +191,4 @@ find('share').addEventListener('click', async () => {
 
 window.addEventListener('hashchange', openFirst)
 
-languageChooser.value = language
-showTexts()
 openFirst()

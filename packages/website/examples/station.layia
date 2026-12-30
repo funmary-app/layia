@@ -1,0 +1,81 @@
+building: "Central Station"
+unit: "1m"
+
+style {
+  .track { fill: #d9dde1 }
+  .platform { fill: #fdf3d6 }
+  .shop { fill: #fbe0d2 }
+  .service { fill: #dcebf5 }
+  .stairs { fill: #e3efd9 }
+}
+
+floor 1 [Concourse] {
+  outline at 0,0 60x24
+  row at 0,0 each 7x8 .shop {
+    [Bakery] [Books] { door at 3.5,8 }
+    [Stairs {wrap}1–2] #stairs-1 .stairs {
+      pass: "up", "down"
+      door at 3.5,8
+    }
+    [Flowers] { door at 3.5,8 }
+    skip to 32  // the north exit
+    [Ticket office] #tickets 12x8 .service { door at 6,8 }
+    [Lockers] .service { door at 3.5,8 }
+    [Toilets] 9x8 .service { door at 4.5,8 }
+  }
+  door at 28,0 to 32,0 .entrance { alt: "North exit, to the buses" }
+
+  [Gates] #gates at 24,10 12x4 .service {
+    door at 0,2
+    door at 12,2
+  }
+  [Help {wrap}desk] at 11,10.5 4x4 round .service
+
+  row at 0,17 each 6x7 {
+    [Waiting room] 14x7 .service { door at 7,0 }
+    [Noodles] 8x7 .shop { door at 4,0 }
+    skip to 36
+    [Stairs {wrap}3–4] #stairs-3 .stairs {
+      pass: "up", "down"
+      door at 3,0
+    }
+    [Lift] #lift 4x7 .stairs {
+      pass: "up", "down"
+      door at 2,0
+    }
+    [Police] 14x7 .service { door at 7,0 }
+  }
+  door at 28,24 to 32,24 .entrance { alt: "South exit, to the taxis" }
+}
+
+floor 2 [Platforms] {
+  outline at 0,0 60x24
+  column at 0,0 each 60x3 .track {
+    [Track 1]
+    [Platforms 1–2] #platform-1 60x7 .platform {
+      name at 1,1 12x5
+      [Kiosk] at 40,2 5x3 .shop
+      [Stairs] #stairs-1 at 14,2 6x3 .stairs {
+        pass: "up", "down"
+        door at 6,1.5
+      }
+    }
+    [Track 2]
+    [Track 3]
+    [Platforms 3–4] #platform-3 60x5 .platform {
+      name at 2,0.5 14x4
+      [Stairs] #stairs-3 at 36,1 6x3 .stairs {
+        pass: "up", "down"
+        door at 0,1.5
+      }
+      [Lift] #lift at 42,1 4x3 .stairs {
+        pass: "up", "down"
+        door at 4,1.5
+      }
+    }
+    [Track 4]
+  }
+}
+
+route [To track 1] 1#tickets #stairs-1 2#platform-1
+route [To track 4, without steps] 1#tickets #lift 2#platform-3

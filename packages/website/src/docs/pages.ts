@@ -39,35 +39,32 @@ const readmePages = [
 
 const home = {
   en: {
-    description: 'A plain-text format for building guide maps',
-    tagline: 'Write the map of a building as text. Layia draws it, and finds the mistakes in it.',
+    title: 'A plain-text format for building guide maps',
+    headline: 'Maps of buildings, written as text',
+    tagline: 'Layia turns the text into a drawing and finds the mistakes in it.',
     start: 'Get started',
     playground: 'Try it in the browser',
-    alt: 'A map with a hall in the middle, two rooms to the right, and stairs',
+    alt: 'A library with a lobby, a round garden with books around it, and a reading room with a round wall',
+    features: 'Features',
+    gallery: 'More maps',
+    galleryText: 'Each of them opens in the playground, where you can change it.',
+    names: { museum: 'Museum', station: 'Train station', office: 'Office', home: 'Small home' },
   },
   ja: {
-    description: '建物の地図をテキストで書くための形式',
-    tagline: '建物の地図をテキストで書くと、図になり、間違いも見つかります。',
+    title: '建物の地図をテキストで書くための形式',
+    headline: '建物の地図をテキストで書く',
+    tagline: 'Layia は、テキストで書いた地図を図にして、間違いも見つけます。',
     start: '使ってみる',
     playground: 'ブラウザーで試す',
-    alt: '中央にホール、右に 2 つの部屋と階段がある地図',
+    alt: '左にロビー、中央に本棚で囲まれた丸い庭、右に壁が丸い閲覧室がある図書館の図',
+    features: '特徴',
+    gallery: 'ほかの地図',
+    galleryText: '選ぶとプレイグラウンドで開き、その場で書き換えられます。',
+    names: { museum: '博物館', station: '駅', office: 'オフィス', home: '小さい家' },
   },
 }
 
-const homeMap = `floor 1 {
-  outline at 0,0 16x9
-  [Hall] at 0,0 10x9 .hall {
-    door at 0,4 to 0,6
-    door at 10,4
-  }
-  row at 10,0 each 3x3 {
-    [101..102] { door at 1,3 }
-  }
-  [Stairs] at 12,6 4x3 { door at 0,1 }
-}
-
-style { .hall { fill: #fbe6cd } }
-`
+const gallery = ['museum', 'station', 'office', 'home'] as const
 
 type Page = {
   path: string
@@ -115,9 +112,12 @@ export const writePages = ({
   rmSync(assets, { recursive: true, force: true })
   mkdirSync(assets, { recursive: true })
   cpSync(join(root, 'docs/examples'), assets, { recursive: true })
-  const [drawing] = draw(homeMap)
-  if (!drawing) throw new Error('the map of the home page has no floor')
-  writeFileSync(join(assets, 'home.svg'), drawing.svg)
+  const mapOf = (name: string) => read(`packages/website/examples/${name}.layia`)
+  for (const name of ['library', ...gallery]) {
+    const [drawing] = draw(mapOf(name))
+    if (!drawing) throw new Error(`the map ${name} has no floor`)
+    writeFileSync(join(assets, `${name}.svg`), drawing.svg)
+  }
 
   const englishHeadings = splitSections(read('README.md')).map(({ heading }) => heading)
 
@@ -211,24 +211,38 @@ export const writePages = ({
       write({ ...page, path, source, ...(short && { label: short }) })
     }
 
-    const { description, tagline, start, playground, alt } = home[locale]
+    const text = home[locale]
     const { body } = toPage(sectionOf('Features').text, { resolve: resolverFor(readme) })
+    const logo = `${locale === 'en' ? '' : '../'}../../../../../docs/assets/logo/svg/logo`
     const frontmatter = {
-      title: 'Layia',
-      description,
+      title: text.title,
+      description: text.title,
       template: 'splash',
       editUrl: false,
       hero: {
-        title: 'Layia',
-        tagline,
+        title: text.headline,
+        tagline: text.tagline,
+        image: {
+          light: `${logo}-light-transparent.svg`,
+          dark: `${logo}-dark-transparent.svg`,
+          alt: 'Layia',
+        },
         actions: [
-          { text: start, link: `${base}start/`, icon: 'right-arrow' },
-          { text: playground, link: `${base}playground/`, variant: 'minimal' },
+          { text: text.start, link: `${base}start/`, icon: 'right-arrow' },
+          { text: text.playground, link: `${base}playground/`, variant: 'minimal' },
         ],
       },
     }
-    const example = `<div class="example">\n\n\`\`\`layia\n${homeMap}\`\`\`\n\n<img src="/${basename(assets)}/home.svg" alt="${alt}" />\n\n</div>`
+    const example = `<div class="example">\n\n\`\`\`layia\n${mapOf('library')}\`\`\`\n\n<img src="/${basename(assets)}/library.svg" alt="${text.alt}" />\n\n</div>`
+    const cards = gallery.map(
+      (name) =>
+        `<li><a href="${base}playground/?example=${name}"><img src="/${basename(assets)}/${name}.svg" alt="" loading="lazy" />${text.names[name]}</a></li>`,
+    )
+    const maps = `## ${text.gallery}\n\n${text.galleryText}\n\n<ul class="gallery">\n${cards.join('\n')}\n</ul>`
     const file = join(pages, locale === 'en' ? '' : locale, 'index.md')
-    writeFileSync(file, `---\n${JSON.stringify(frontmatter)}\n---\n\n${example}\n\n${body}`)
+    writeFileSync(
+      file,
+      `---\n${JSON.stringify(frontmatter)}\n---\n\n${example}\n\n${maps}\n\n## ${text.features}\n\n${body}`,
+    )
   }
 }
