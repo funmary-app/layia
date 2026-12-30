@@ -5,7 +5,7 @@
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[markdown-it](https://github.com/markdown-it/markdown-it) で Markdown の中に描きます。VitePress でも使えます。
 
 ```sh
-npm install @layia/markdown-it-plugin
+npm install layia @layia/markdown-it-plugin
 ```
 
 言語が `layia` のコードブロックが、図に変わります。

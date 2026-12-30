@@ -5,7 +5,7 @@
 Import maps of buildings in the [Layia](https://github.com/funmary-app/layia) format. The files are read during the build, so the parser is not part of your website. Rollup and Rolldown can use the plugin as well.
 
 ```sh
-npm install --save-dev @layia/vite-plugin
+npm install --save-dev layia @layia/vite-plugin
 ```
 
 ```js

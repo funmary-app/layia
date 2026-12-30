@@ -4,14 +4,14 @@
 Import maps of buildings in the [Layia](https://github.com/funmary-app/layia) format. The files are read during the build, so the parser is not part of your website. Rollup and Rolldown can use the plugin as well.
 
 ```sh
-npm install --save-dev @layia/vite-plugin
+npm install --save-dev layia @layia/vite-plugin
 ```
 :::
 :::kiritan{locale=ja}
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を import できるようにします。ファイルはビルドのときに読むので、サイトにはパーサーが入りません。Rollup と Rolldown でも使えます。
 
 ```sh
-npm install --save-dev @layia/vite-plugin
+npm install --save-dev layia @layia/vite-plugin
 ```
 :::
 

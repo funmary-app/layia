@@ -5,7 +5,7 @@
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[Prettier](https://prettier.io) で整形します。Markdown の `layia` のコードブロックも整形します。
 
 ```sh
-npm install --save-dev prettier @layia/prettier-plugin
+npm install --save-dev prettier layia @layia/prettier-plugin
 ```
 
 Prettier の設定に、プラグインの名前を書きます。

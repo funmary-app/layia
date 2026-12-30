@@ -44,11 +44,14 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "layia": "workspace:^",
     "@types/mdast": "^4.0.4",
     "vfile": "^6.0.3"
   },
+  "peerDependencies": {
+    "layia": "workspace:*"
+  },
   "devDependencies": {
+    "layia": "workspace:*",
     "markdown-it": "^15.3.0",
     "rehype-stringify": "^10.0.1",
     "remark-mdx": "^3.1.1",

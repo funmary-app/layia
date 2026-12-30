@@ -40,13 +40,12 @@
   "scripts": {
     "build": "tsdown"
   },
-  "dependencies": {
-    "layia": "workspace:^"
-  },
   "peerDependencies": {
+    "layia": "workspace:*",
     "markdown-it": ">=13"
   },
   "devDependencies": {
+    "layia": "workspace:*",
     "markdown-it": "^15.3.0"
   }
 }

@@ -5,7 +5,7 @@
 Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown and MDX with [remark](https://github.com/remarkjs/remark).
 
 ```sh
-npm install @layia/remark-plugin
+npm install layia @layia/remark-plugin
 ```
 
 A code block with the language `layia` becomes the map itself:

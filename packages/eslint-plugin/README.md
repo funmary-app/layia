@@ -5,7 +5,7 @@
 Find mistakes in maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [ESLint](https://eslint.org) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 
 ```sh
-npm install --save-dev @layia/eslint-plugin
+npm install --save-dev layia @layia/eslint-plugin
 ```
 
 ## ESLint

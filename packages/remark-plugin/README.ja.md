@@ -5,7 +5,7 @@
 [Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[remark](https://github.com/remarkjs/remark) で Markdown と MDX の中に描きます。
 
 ```sh
-npm install @layia/remark-plugin
+npm install layia @layia/remark-plugin
 ```
 
 言語が `layia` のコードブロックが、図に変わります。
