@@ -9,7 +9,7 @@ import { BlockError, drawBlock, isDrawn } from './draw-block'
  * A mistake in a map stops the processing with its place in the Markdown file. Warnings become messages of the file.
  *
  * @example
- * import remarkLayia from '@layia/markdown/remark'
+ * import remarkLayia from '@layia/remark-plugin'
  * import remarkParse from 'remark-parse'
  * import { unified } from 'unified'
  *

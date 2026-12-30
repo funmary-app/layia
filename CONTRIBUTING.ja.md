@@ -27,8 +27,9 @@ pnpm install
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
-| `packages/markdown/` | remark と markdown-it のプラグイン |
+| `packages/markdown-it-plugin/` | markdown-it のプラグイン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
+| `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |

@@ -1,5 +1,5 @@
 import { dirname } from 'node:path'
-import { BlockError, drawBlock, type Element, isDrawn } from './draw-block'
+import { BlockError, drawBlock, type Element, isDrawn } from '../../remark-plugin/src/draw-block'
 
 type Token = { info: string; content: string; map: [start: number, end: number] | null }
 
@@ -45,7 +45,7 @@ const toHtml = ({ tagName, properties, children }: Element): string => {
  * Paths in a map start from the folder of `env.path`, which VitePress sets, or from the current folder. A mistake in a map throws an error, and warnings appear on the console.
  *
  * @example
- * import markdownItLayia from '@layia/markdown/markdown-it'
+ * import markdownItLayia from '@layia/markdown-it-plugin'
  * import markdownIt from 'markdown-it'
  *
  * markdownIt().use(markdownItLayia).render(text)

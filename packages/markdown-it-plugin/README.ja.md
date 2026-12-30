@@ -1,10 +1,14 @@
-# @layia/markdown
+# @layia/markdown-it-plugin
 
-[Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、Markdown の中に描きます。`layia` のコードブロックが、地図の絵に変わります。Astro、Docusaurus、MDX が使っている [remark](https://github.com/remarkjs/remark) 用と、VitePress が使っている [markdown-it](https://github.com/markdown-it/markdown-it) 用のプラグインがあります。
+[English](README.md) | **日本語**
+
+[Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[markdown-it](https://github.com/markdown-it/markdown-it) で Markdown の中に描きます。VitePress でも使えます。
 
 ```sh
-npm install @layia/markdown
+npm install @layia/markdown-it-plugin
 ```
+
+言語が `layia` のコードブロックが、地図の絵に変わります。
 
 ````markdown
 ```layia
@@ -16,38 +20,29 @@ floor 1 [Entrance] {
 ```
 ````
 
-## remark
+## 設定
 
-プラグインは `remark-rehype` より前に入れます。remark を内蔵したツールには、Docusaurus の `remarkPlugins` のように、プラグインを足す設定があります。
+markdown-it にプラグインを足します。
 
 ```js
-import remarkLayia from '@layia/markdown/remark'
-import rehypeStringify from 'rehype-stringify'
-import remarkParse from 'remark-parse'
-import remarkRehype from 'remark-rehype'
-import { unified } from 'unified'
+import markdownItLayia from '@layia/markdown-it-plugin'
+import markdownIt from 'markdown-it'
 
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkLayia)
-  .use(remarkRehype)
-  .use(rehypeStringify)
+const html = markdownIt().use(markdownItLayia).render(text)
 ```
 
-## markdown-it
-
-[English](README.md) | **日本語**
-
-VitePress では、`markdown.config` でプラグインを入れます。
+VitePress では `markdown.config` に入れます。
 
 ```js
 // .vitepress/config.js
-import markdownItLayia from '@layia/markdown/markdown-it'
+import markdownItLayia from '@layia/markdown-it-plugin'
 
 export default {
   markdown: { config: (md) => md.use(markdownItLayia) },
 }
 ```
+
+Docusaurus、Astro、MDX では [`@layia/remark-plugin`](https://github.com/funmary-app/layia/blob/main/packages/remark-plugin/README.ja.md) を使います。
 
 ## コードブロック
 
@@ -55,7 +50,7 @@ export default {
 - `floor` を書かずに、部屋だけを書くこともできます。
 - 地図が見えない人のためのテキストは、建物と階の名前から作ります。`floor` がないときは、部屋の名前から作ります。`alt="図書館への行き方"` と書くと、そのテキストを使います。
 - 言語の後ろに `code` と書くと、コードのまま残します。
-- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーから数えます。
+- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーから数えます。VitePress 以外では、`render` に `{ path }` でページのパスを渡します。渡さないと、現在のフォルダーから数えます。
 
 地図に間違いがあると、Markdown のファイルでの行番号を表示してビルドを止めます。警告では止まりません。
 

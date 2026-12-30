@@ -234,7 +234,27 @@ importers:
 
   packages/layia: {}
 
-  packages/markdown:
+  packages/markdown-it-plugin:
+    dependencies:
+      layia:
+        specifier: workspace:^
+        version: link:../layia
+    devDependencies:
+      markdown-it:
+        specifier: ^15.3.0
+        version: 15.3.0
+
+  packages/prettier-plugin:
+    dependencies:
+      layia:
+        specifier: workspace:^
+        version: link:../layia
+    devDependencies:
+      prettier:
+        specifier: ^3.10.3
+        version: 3.10.3
+
+  packages/remark-plugin:
     dependencies:
       '@types/mdast':
         specifier: ^4.0.4
@@ -264,16 +284,6 @@ importers:
       unified:
         specifier: ^11.0.5
         version: 11.0.5
-
-  packages/prettier-plugin:
-    dependencies:
-      layia:
-        specifier: workspace:^
-        version: link:../layia
-    devDependencies:
-      prettier:
-        specifier: ^3.10.3
-        version: 3.10.3
 
   packages/shiki:
     devDependencies:

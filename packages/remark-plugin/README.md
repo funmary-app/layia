@@ -1,10 +1,14 @@
-# @layia/markdown
+# @layia/remark-plugin
 
-Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown. A `layia` code block becomes the map itself. There are plugins for [remark](https://github.com/remarkjs/remark), which Astro, Docusaurus, and MDX use, and for [markdown-it](https://github.com/markdown-it/markdown-it), which VitePress uses.
+**English** | [日本語](README.ja.md)
+
+Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown and MDX with [remark](https://github.com/remarkjs/remark).
 
 ```sh
-npm install @layia/markdown
+npm install @layia/remark-plugin
 ```
+
+A code block with the language `layia` becomes the map itself:
 
 ````markdown
 ```layia
@@ -16,12 +20,12 @@ floor 1 [Entrance] {
 ```
 ````
 
-## remark
+## Setup
 
-The plugin goes before `remark-rehype`. Tools that contain remark have an option for more plugins, such as `remarkPlugins` in Docusaurus.
+Put the plugin before `remark-rehype`:
 
 ```js
-import remarkLayia from '@layia/markdown/remark'
+import remarkLayia from '@layia/remark-plugin'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
@@ -34,20 +38,19 @@ const processor = unified()
   .use(rehypeStringify)
 ```
 
-## markdown-it
-
-**English** | [日本語](README.ja.md)
-
-In VitePress, the plugin goes into `markdown.config`:
+Docusaurus takes it in `remarkPlugins`. Astro 7 only uses remark with the `unified` processor, from the package `@astrojs/markdown-remark`:
 
 ```js
-// .vitepress/config.js
-import markdownItLayia from '@layia/markdown/markdown-it'
+// astro.config.mjs
+import { unified } from '@astrojs/markdown-remark'
+import remarkLayia from '@layia/remark-plugin'
 
 export default {
-  markdown: { config: (md) => md.use(markdownItLayia) },
+  markdown: { processor: unified({ remarkPlugins: [remarkLayia] }) },
 }
 ```
+
+For VitePress, there is [`@layia/markdown-it-plugin`](https://github.com/funmary-app/layia/blob/main/packages/markdown-it-plugin/README.md).
 
 ## Code blocks
 

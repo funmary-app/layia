@@ -11,6 +11,7 @@ import {
   wrappedFloor,
 } from 'layia'
 
+/** An element of HTML, in the form that both plugins can use. */
 export type Element = {
   type: 'element'
   tagName: 'div' | 'figure' | 'img' | 'figcaption'

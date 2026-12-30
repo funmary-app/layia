@@ -1,20 +1,22 @@
-:::kiritan{locale=en}
-# @layia/markdown
+# @layia/remark-plugin
 
-Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown. A `layia` code block becomes the map itself. There are plugins for [remark](https://github.com/remarkjs/remark), which Astro, Docusaurus, and MDX use, and for [markdown-it](https://github.com/markdown-it/markdown-it), which VitePress uses.
+:::kiritan{locale=en}
+Draw maps of buildings in the [Layia](https://github.com/funmary-app/layia) format in Markdown and MDX with [remark](https://github.com/remarkjs/remark).
 
 ```sh
-npm install @layia/markdown
+npm install @layia/remark-plugin
 ```
+
+A code block with the language `layia` becomes the map itself:
 :::
 :::kiritan{locale=ja}
-# @layia/markdown
-
-[Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、Markdown の中に描きます。`layia` のコードブロックが、地図の絵に変わります。Astro、Docusaurus、MDX が使っている [remark](https://github.com/remarkjs/remark) 用と、VitePress が使っている [markdown-it](https://github.com/markdown-it/markdown-it) 用のプラグインがあります。
+[Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[remark](https://github.com/remarkjs/remark) で Markdown と MDX の中に描きます。
 
 ```sh
-npm install @layia/markdown
+npm install @layia/remark-plugin
 ```
+
+言語が `layia` のコードブロックが、地図の絵に変わります。
 :::
 
 ````markdown
@@ -28,18 +30,18 @@ floor 1 [Entrance] {
 ````
 
 :::kiritan{locale=en}
-## remark
+## Setup
 
-The plugin goes before `remark-rehype`. Tools that contain remark have an option for more plugins, such as `remarkPlugins` in Docusaurus.
+Put the plugin before `remark-rehype`:
 :::
 :::kiritan{locale=ja}
-## remark
+## 設定
 
-プラグインは `remark-rehype` より前に入れます。remark を内蔵したツールには、Docusaurus の `remarkPlugins` のように、プラグインを足す設定があります。
+プラグインは `remark-rehype` より前に入れます。
 :::
 
 ```js
-import remarkLayia from '@layia/markdown/remark'
+import remarkLayia from '@layia/remark-plugin'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
@@ -52,23 +54,29 @@ const processor = unified()
   .use(rehypeStringify)
 ```
 
-## markdown-it
-
 :::kiritan{locale=en}
-In VitePress, the plugin goes into `markdown.config`:
+Docusaurus takes it in `remarkPlugins`. Astro 7 only uses remark with the `unified` processor, from the package `@astrojs/markdown-remark`:
 :::
 :::kiritan{locale=ja}
-VitePress では、`markdown.config` でプラグインを入れます。
+Docusaurus では `remarkPlugins` に入れます。Astro 7 が remark を使うのは、`@astrojs/markdown-remark` パッケージの `unified` を指定したときだけです。
 :::
 
 ```js
-// .vitepress/config.js
-import markdownItLayia from '@layia/markdown/markdown-it'
+// astro.config.mjs
+import { unified } from '@astrojs/markdown-remark'
+import remarkLayia from '@layia/remark-plugin'
 
 export default {
-  markdown: { config: (md) => md.use(markdownItLayia) },
+  markdown: { processor: unified({ remarkPlugins: [remarkLayia] }) },
 }
 ```
+
+:::kiritan{locale=en}
+For VitePress, there is [`@layia/markdown-it-plugin`](https://github.com/funmary-app/layia/blob/main/packages/markdown-it-plugin/README.md).
+:::
+:::kiritan{locale=ja}
+VitePress では [`@layia/markdown-it-plugin`](https://github.com/funmary-app/layia/blob/main/packages/markdown-it-plugin/README.ja.md) を使います。
+:::
 
 :::kiritan{locale=en}
 ## Code blocks

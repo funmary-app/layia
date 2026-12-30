@@ -55,8 +55,9 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
-| `packages/markdown/` | The plugins for remark and markdown-it |
+| `packages/markdown-it-plugin/` | The plugin for markdown-it |
 | `packages/prettier-plugin/` | The plugin for Prettier |
+| `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
@@ -81,8 +82,9 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
-| `packages/markdown/` | remark と markdown-it のプラグイン |
+| `packages/markdown-it-plugin/` | markdown-it のプラグイン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
+| `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |

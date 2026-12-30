@@ -9,8 +9,8 @@ import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { VFile } from 'vfile'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import markdownItLayia from './markdown-it'
-import remarkLayia from './remark'
+import markdownItLayia from '../../markdown-it-plugin/src'
+import remarkLayia from '.'
 
 let folder: string
 
