@@ -1,0 +1,21 @@
+building: "Main {floor}\"" // a comment
+// <- property
+//      ^ punctuation.delimiter
+//        ^ string
+//              ^ constant.builtin
+//                     ^ string.escape
+//                         ^ comment
+floor 3..5 [Ground] {
+// <- keyword
+//    ^ number
+//     ^ punctuation.delimiter
+//          ^ markup.heading
+//                  ^ punctuation.bracket
+  [Hall] #hall at 0,2 turn 30deg 8x4 .room
+//       ^ constant
+//             ^ keyword.operator
+//                ^ number
+//                           ^ number
+//                                ^ number
+//                                   ^ type
+}

@@ -34,6 +34,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
+| `packages/tree-sitter/` | The grammar for Tree-sitter, with queries for editors. It is not published to npm |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
@@ -56,6 +57,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
+| `pnpm run test:tree-sitter` | Generate the Tree-sitter parser from `grammar.js`, fail if it changed, and test the grammar. Needs a C compiler |
 | `pnpm run typecheck` | Type-check with `moon check` and `tsc --noEmit` |
 | `pnpm run format` | Format the code, writing the fixes (`moon fmt` and Biome) |
 | `pnpm run format:check` | Check formatting without writing (`moon fmt` and Biome) |

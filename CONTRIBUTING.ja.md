@@ -32,6 +32,7 @@ pnpm install
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
@@ -54,6 +55,7 @@ pnpm install
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
+| `pnpm run test:tree-sitter` | Tree-sitter のパーサーを `grammar.js` から作り直し、変わっていたら失敗する。続けて文法のテストを実行する。C のコンパイラーが要る |
 | `pnpm run typecheck` | `moon check` と `tsc --noEmit` で型を検査する |
 | `pnpm run format` | コードを整形して書き込む (`moon fmt` と Biome) |
 | `pnpm run format:check` | 書き込まずに整形を検査する (`moon fmt` と Biome) |

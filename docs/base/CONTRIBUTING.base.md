@@ -60,6 +60,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
+| `packages/tree-sitter/` | The grammar for Tree-sitter, with queries for editors. It is not published to npm |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
@@ -89,6 +90,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
@@ -113,6 +115,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
 | `pnpm run test` | Compile the MoonBit code and run the tests once (`pnpm run test:watch` to keep vitest running, without compiling again) |
 | `pnpm run test:coverage` | Run the tests with a coverage report |
+| `pnpm run test:tree-sitter` | Generate the Tree-sitter parser from `grammar.js`, fail if it changed, and test the grammar. Needs a C compiler |
 | `pnpm run typecheck` | Type-check with `moon check` and `tsc --noEmit` |
 | `pnpm run format` | Format the code, writing the fixes (`moon fmt` and Biome) |
 | `pnpm run format:check` | Check formatting without writing (`moon fmt` and Biome) |
@@ -140,6 +143,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
 | `pnpm run test:coverage` | テストを実行し、カバレッジのレポートを出す |
+| `pnpm run test:tree-sitter` | Tree-sitter のパーサーを `grammar.js` から作り直し、変わっていたら失敗する。続けて文法のテストを実行する。C のコンパイラーが要る |
 | `pnpm run typecheck` | `moon check` と `tsc --noEmit` で型を検査する |
 | `pnpm run format` | コードを整形して書き込む (`moon fmt` と Biome) |
 | `pnpm run format:check` | 書き込まずに整形を検査する (`moon fmt` と Biome) |

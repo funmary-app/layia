@@ -1,0 +1,25 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "layia",
+      "camelcase": "Layia",
+      "title": "Layia",
+      "scope": "source.layia",
+      "file-types": ["layia"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "injection-regex": "^layia$"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0-rc.0",
+    "license": "(BSD-3-Clause OR Apache-2.0)",
+    "description": "Layia grammar for Tree-sitter",
+    "links": {
+      "repository": "https://github.com/funmary-app/layia",
+      "homepage": "https://github.com/funmary-app/layia/tree/main/packages/tree-sitter#readme"
+    }
+  },
+  "bindings": {}
+}

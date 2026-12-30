@@ -4,3 +4,5 @@ packages:
   - '!packages/vscode'
 minimumReleaseAgeExclude:
   - markdown-it@15.3.0
+allowBuilds:
+  tree-sitter-cli: true

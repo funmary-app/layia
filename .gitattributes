@@ -7,3 +7,9 @@
 tests/core/crlf.layia -text
 tests/core/error-carriage-return.layia -text
 tests/styles/style-with-crlf.layia -text
+
+# The Tree-sitter CLI writes these files from grammar.js.
+packages/tree-sitter/src/grammar.json linguist-generated
+packages/tree-sitter/src/node-types.json linguist-generated
+packages/tree-sitter/src/parser.c linguist-generated
+packages/tree-sitter/src/tree_sitter/*.h linguist-generated

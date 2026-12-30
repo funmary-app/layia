@@ -23,6 +23,7 @@
     "docs:check": "kiritan verify && kiritan check",
     "licenses:build": "node scripts/third-party-licenses.js",
     "package:check": "node scripts/third-party-licenses.js --check && node scripts/check-package.js",
+    "test:tree-sitter": "node scripts/test-tree-sitter.js",
     "test:template": "node --test scripts/release/next-version.test.js scripts/readme-links.test.js",
     "release:version": "node scripts/release/next-version.js"
   },
@@ -33,6 +34,7 @@
     "@vitest/coverage-v8": "^5.1.0",
     "kiritan": "^0.7.1",
     "semver": "^7.8.6",
+    "tree-sitter-cli": "^0.27.3",
     "tsdown": "^0.23.7",
     "typescript": "^7.1.2",
     "vitest": "^5.1.0",

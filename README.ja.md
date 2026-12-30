@@ -251,6 +251,7 @@ repos:
 | VSCodium など、それを元にしたエディター | Open VSX の [`layia.layia`](https://open-vsx.org/extension/layia/layia) |
 | Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
 | Helix など、言語サーバーに対応したもの | [`@layia/language-server`](./packages/language-server/README.ja.md) |
+| Neovim や Helix など、Tree-sitter に対応したもの | 色分けと折りたたみに使う[文法](./packages/tree-sitter/README.ja.md) |
 
 Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
 

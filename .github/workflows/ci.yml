@@ -44,3 +44,7 @@ jobs:
         env:
           PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
         run: '"$PACKAGE_MANAGER" run test:template'
+      - if: matrix.node-version == 24
+        env:
+          PACKAGE_MANAGER: ${{ steps.install.outputs.manager }}
+        run: '"$PACKAGE_MANAGER" run test:tree-sitter'

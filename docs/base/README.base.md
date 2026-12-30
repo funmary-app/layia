@@ -403,6 +403,7 @@ All of these show errors and warnings, format files, highlight the syntax, and s
 | VSCodium and other editors based on it | [`layia.layia`](https://open-vsx.org/extension/layia/layia) from Open VSX |
 | Vim 9.1, Neovim 0.10, or newer | `funmary-app/layia` with a plugin manager |
 | Helix and others that support language servers | [`@layia/language-server`](./packages/language-server/README.md) |
+| Neovim, Helix, and others that support Tree-sitter | The [grammar](./packages/tree-sitter/README.md), for colors and folding |
 
 The plugin for Vim and Neovim is at the root of this repository, so no plugin manager needs more than its name:
 
@@ -431,6 +432,7 @@ It runs the command line, so install the `layia` package in your project or glob
 | VSCodium など、それを元にしたエディター | Open VSX の [`layia.layia`](https://open-vsx.org/extension/layia/layia) |
 | Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
 | Helix など、言語サーバーに対応したもの | [`@layia/language-server`](./packages/language-server/README.ja.md) |
+| Neovim や Helix など、Tree-sitter に対応したもの | 色分けと折りたたみに使う[文法](./packages/tree-sitter/README.ja.md) |
 
 Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
 

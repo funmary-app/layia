@@ -203,6 +203,9 @@ importers:
       semver:
         specifier: ^7.8.6
         version: 7.8.6
+      tree-sitter-cli:
+        specifier: ^0.27.3
+        version: 0.27.3
       tsdown:
         specifier: ^0.23.7
         version: 0.23.13(typescript@7.1.2)
@@ -1731,6 +1734,11 @@ packages:
   tinyrainbow@3.2.1:
     resolution: {integrity: sha512-r3yUlyWK2Y942xGPwo7OOb0Qsb6/XtFfcyZxbCbvHjhg5BsyjbWwaWIrubnOprzT22aJQo5JgC4ChRlg6AscgA==}
     engines: {node: '>=14.0.0'}
+
+  tree-sitter-cli@0.27.3:
+    resolution: {integrity: sha512-y3DOGnPU0zSEEyKRAr5gdJdmKxZ29l5tGjg0egOEt+Whcdsqdm2bEpDpEe3IEZspCXIYipu09dDpO+jMRH5RzQ==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
 
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
@@ -3390,6 +3398,8 @@ snapshots:
   tinyps@0.5.2: {}
 
   tinyrainbow@3.2.1: {}
+
+  tree-sitter-cli@0.27.3: {}
 
   trim-lines@3.0.1: {}
 
