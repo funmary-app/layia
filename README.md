@@ -21,6 +21,9 @@ Layia is pronounced /ˈleɪ.i.ə/.
 npm install layia
 ```
 
+> [!NOTE]
+> Version 1.0.0 is not published yet, and `npm install layia` installs an empty package until then. Install the release candidate with `npm install layia@rc`, and also add `@rc` to the names of [the other packages](#other-tools). `npx layia` works once this version is in your project.
+
 ## Usage
 
 Write the map as text:
@@ -252,6 +255,8 @@ All of these show errors and warnings, format files, highlight the syntax, and s
 | Vim 9.1, Neovim 0.10, or newer | `funmary-app/layia` with a plugin manager |
 | Helix and others that support language servers | [`@layia/language-server`](./packages/language-server/README.md) |
 | Neovim, Helix, and others that support Tree-sitter | The [grammar](./packages/tree-sitter/README.md), for colors and folding |
+
+The extension is not in the Marketplace or on Open VSX yet. Until then, download the `.vsix` file from the [newest release](https://github.com/funmary-app/layia/releases), and choose "Install from VSIX..." in the menu of the Extensions view.
 
 The plugin for Vim and Neovim is at the root of this repository, so no plugin manager needs more than its name:
 

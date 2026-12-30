@@ -42,6 +42,15 @@ npm install layia
 ```
 
 :::kiritan{locale=en}
+> [!NOTE]
+> Version 1.0.0 is not published yet, and `npm install layia` installs an empty package until then. Install the release candidate with `npm install layia@rc`, and also add `@rc` to the names of [the other packages](#other-tools). `npx layia` works once this version is in your project.
+:::
+:::kiritan{locale=ja}
+> [!NOTE]
+> 1.0.0 はまだ公開していないので、`npm install layia` では空のパッケージが入ります。それまでは `npm install layia@rc` で、公開前の確認用のバージョンを入れてください。[ほかのパッケージ](#ほかのツールで使う)の名前にも `@rc` を付けます。`npx layia` は、このバージョンをプロジェクトに入れると使えます。
+:::
+
+:::kiritan{locale=en}
 ## Usage
 :::
 :::kiritan{locale=ja}
@@ -405,6 +414,8 @@ All of these show errors and warnings, format files, highlight the syntax, and s
 | Helix and others that support language servers | [`@layia/language-server`](./packages/language-server/README.md) |
 | Neovim, Helix, and others that support Tree-sitter | The [grammar](./packages/tree-sitter/README.md), for colors and folding |
 
+The extension is not in the Marketplace or on Open VSX yet. Until then, download the `.vsix` file from the [newest release](https://github.com/funmary-app/layia/releases), and choose "Install from VSIX..." in the menu of the Extensions view.
+
 The plugin for Vim and Neovim is at the root of this repository, so no plugin manager needs more than its name:
 
 | Plugin manager | Editor | Install |
@@ -433,6 +444,8 @@ It runs the command line, so install the `layia` package in your project or glob
 | Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
 | Helix など、言語サーバーに対応したもの | [`@layia/language-server`](./packages/language-server/README.ja.md) |
 | Neovim や Helix など、Tree-sitter に対応したもの | 色分けと折りたたみに使う[文法](./packages/tree-sitter/README.ja.md) |
+
+拡張機能は、まだ Marketplace にも Open VSX にもありません。それまでは、[最新のリリース](https://github.com/funmary-app/layia/releases)から `.vsix` ファイルをダウンロードし、拡張機能のビューのメニューで「VSIX からのインストール...」を選んでください。
 
 Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
 

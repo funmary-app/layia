@@ -21,6 +21,9 @@ Layia は /ˈleɪ.i.ə/ と読みます。
 npm install layia
 ```
 
+> [!NOTE]
+> 1.0.0 はまだ公開していないので、`npm install layia` では空のパッケージが入ります。それまでは `npm install layia@rc` で、公開前の確認用のバージョンを入れてください。[ほかのパッケージ](#ほかのツールで使う)の名前にも `@rc` を付けます。`npx layia` は、このバージョンをプロジェクトに入れると使えます。
+
 ## 使い方
 
 地図をテキストで書きます。
@@ -252,6 +255,8 @@ repos:
 | Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
 | Helix など、言語サーバーに対応したもの | [`@layia/language-server`](./packages/language-server/README.ja.md) |
 | Neovim や Helix など、Tree-sitter に対応したもの | 色分けと折りたたみに使う[文法](./packages/tree-sitter/README.ja.md) |
+
+拡張機能は、まだ Marketplace にも Open VSX にもありません。それまでは、[最新のリリース](https://github.com/funmary-app/layia/releases)から `.vsix` ファイルをダウンロードし、拡張機能のビューのメニューで「VSIX からのインストール...」を選んでください。
 
 Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
 
