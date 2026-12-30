@@ -1,11 +1,11 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { build, createServer, type Rollup } from 'vite'
+import { build, createServer } from 'vite'
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import layia, { type Options } from './index'
+import layia from './index'
 
-let folder: string
+let folder
 
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'layia-vite-'))
@@ -15,15 +15,15 @@ afterEach(() => {
   rmSync(folder, { recursive: true, maxRetries: 5 })
 })
 
-const write = (files: Record<string, string>) => {
+const write = (files) => {
   for (const [path, text] of Object.entries(files)) writeFileSync(join(folder, path), text)
 }
 
 /** Builds a module that exports the import, and runs the result. */
-const importWith = async (specifier: string, options?: Options) => {
+const importWith = async (specifier, options) => {
   write({ 'main.js': `export { default } from '${specifier}'` })
-  const warnings: Rollup.RollupLog[] = []
-  const output = (await build({
+  const warnings = []
+  const output = await build({
     root: folder,
     configFile: false,
     logLevel: 'silent',
@@ -34,7 +34,7 @@ const importWith = async (specifier: string, options?: Options) => {
       lib: { entry: join(folder, 'main.js'), formats: ['es'] },
       rollupOptions: { onwarn: (warning) => warnings.push(warning) },
     },
-  })) as Rollup.RollupOutput[]
+  })
   const [chunk] = output[0]?.output ?? []
   if (!chunk) throw new Error('there is no output')
   const { default: value } = await import(

@@ -3,7 +3,7 @@ import { format } from 'prettier'
 import { expect, it } from 'vitest'
 import * as plugin from './index'
 
-const formatFile = (source: string, filepath = 'museum.layia', options = {}) =>
+const formatFile = (source, filepath = 'museum.layia', options = {}) =>
   format(source, { filepath, plugins: [plugin], ...options })
 
 const untidy = [

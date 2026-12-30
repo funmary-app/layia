@@ -12,7 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import markdownItLayia from '../../markdown-it-plugin/src'
 import remarkLayia from '.'
 
-let folder: string
+let folder
 
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'layia-markdown-'))
@@ -23,9 +23,9 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const block = (map: string, meta = '') => `Text\n\n\`\`\`layia ${meta}\n${map}\n\`\`\`\n`
+const block = (map, meta = '') => `Text\n\n\`\`\`layia ${meta}\n${map}\n\`\`\`\n`
 
-const remark = (text: string) => {
+const remark = (text) => {
   const file = new VFile({ path: join(folder, 'page.md'), value: text })
   const processor = unified()
     .use(remarkParse)
@@ -41,19 +41,19 @@ const remark = (text: string) => {
   return { html: String(file), warnings: file.messages.map(String) }
 }
 
-const markdownIt = (text: string) => {
+const markdownIt = (text) => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const html = new MarkdownIt().use(markdownItLayia).render(text, { path: join(folder, 'page.md') })
   return { html, warnings: warn.mock.calls.map(String) }
 }
 
 /** Returns what a reader sees or hears: the text of each image and each caption, in their order. */
-const describeHtml = (html: string) =>
+const describeHtml = (html) =>
   [...html.matchAll(/alt="([^"]*)"|<figcaption>(.*?)<\/figcaption>/g)].map(([, alt, caption]) =>
     alt === undefined ? `caption ${caption}` : `image ${alt}`,
   )
 
-const drawingsIn = (html: string) =>
+const drawingsIn = (html) =>
   [...html.matchAll(/src="data:image\/svg\+xml,([^"]*)"/g)].map(([, svg = '']) =>
     decodeURIComponent(svg),
   )

@@ -7,7 +7,7 @@ import textmate from 'vscode-textmate'
 const wasm = createRequire(import.meta.url).resolve('vscode-oniguruma/release/onig.wasm')
 await oniguruma.loadWASM(readFileSync(wasm))
 
-const readGrammar = (name: string) => {
+const readGrammar = (name) => {
   const url = new URL(`../syntaxes/${name}`, import.meta.url)
   return textmate.parseRawGrammar(readFileSync(url, 'utf8'), name)
 }
@@ -43,14 +43,14 @@ const registry = new textmate.Registry({
 const grammar = await registry.loadGrammar('source.layia')
 
 /** Returns the innermost scope of each part of a text that is not blank. */
-const scopesOf = (text: string) => {
+const scopesOf = (text) => {
   let state = textmate.INITIAL
   return text.split('\n').flatMap((line) => {
     const result = grammar?.tokenizeLine(line, state)
     if (!result) throw new Error('there is no grammar')
     state = result.ruleStack
     return result.tokens
-      .map(({ startIndex, endIndex, scopes }): [string, string] => [
+      .map(({ startIndex, endIndex, scopes }) => [
         line.slice(startIndex, endIndex).trim(),
         scopes.at(-1) ?? '',
       ])
@@ -58,7 +58,7 @@ const scopesOf = (text: string) => {
   })
 }
 
-const find = (text: string, part: string) =>
+const find = (text, part) =>
   scopesOf(text)
     .filter(([other]) => other === part)
     .map(([, scope]) => scope)

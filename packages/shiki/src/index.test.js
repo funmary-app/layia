@@ -2,11 +2,10 @@ import { createHighlighter } from 'shiki'
 import { describe, expect, it } from 'vitest'
 import layia from './index'
 
-const scopesOf = async (code: string, langs: Parameters<typeof createHighlighter>[0]['langs']) => {
+const scopesOf = async (code, langs) => {
   const highlighter = await createHighlighter({ langs, themes: ['github-light'] })
   const { tokens } = highlighter.codeToTokens(code, {
-    // The type only allows the languages that Shiki contains.
-    lang: 'layia' as 'css',
+    lang: 'layia',
     theme: 'github-light',
     includeExplanation: 'scopeName',
   })

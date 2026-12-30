@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { toCode } from './to-code'
 
-const evaluate = (code: string): unknown => new Function(`return ${code}`)()
+const evaluate = (code) => new Function(`return ${code}`)()
 
 it('keeps every kind of value in a building', () => {
   const value = {
@@ -15,7 +15,7 @@ it('keeps every kind of value in a building', () => {
 
 it('writes a key named __proto__ as an ordinary key', () => {
   const value = JSON.parse('{"__proto__":{"a":1}}')
-  expect(Object.keys(evaluate(toCode(value)) as object)).toEqual(['__proto__'])
+  expect(Object.keys(evaluate(toCode(value)))).toEqual(['__proto__'])
 })
 
 it.each([

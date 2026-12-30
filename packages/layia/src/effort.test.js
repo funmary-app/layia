@@ -4,9 +4,8 @@ import { draw } from './draw'
 import { parse } from './parse'
 
 const tooLong = 'the shapes in this file take too long to check'
-const inFloor = (labels: string, statements: string[]) =>
-  `floor ${labels} {\n${statements.join('\n')}\n}`
-const times = (count: number, statement: string) => Array.from({ length: count }, () => statement)
+const inFloor = (labels, statements) => `floor ${labels} {\n${statements.join('\n')}\n}`
+const times = (count, statement) => Array.from({ length: count }, () => statement)
 const door = 'door at 4,2'
 
 // CI is several times slower than a desktop computer.

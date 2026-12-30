@@ -4,22 +4,14 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import {
-  type CompletionItem,
-  createConnection,
-  createProtocolConnection,
-  type Diagnostic,
-  type DocumentSymbol,
-  type ProtocolConnection,
-  type PublishDiagnosticsParams,
-} from 'vscode-languageserver/node'
+import { createConnection, createProtocolConnection } from 'vscode-languageserver/node'
 import { serve } from './server'
 
-let folder: string
-let editor: ProtocolConnection
-let reports: PublishDiagnosticsParams[]
+let folder
+let editor
+let reports
 
-const uriOf = (file: string) => pathToFileURL(join(folder, file)).href
+const uriOf = (file) => pathToFileURL(join(folder, file)).href
 
 beforeEach(async () => {
   folder = mkdtempSync(join(tmpdir(), 'layia-server-'))
@@ -28,7 +20,7 @@ beforeEach(async () => {
   serve(createConnection(toServer, toEditor))
   editor = createProtocolConnection(toEditor, toServer)
   reports = []
-  editor.onNotification('textDocument/publishDiagnostics', (report: PublishDiagnosticsParams) => {
+  editor.onNotification('textDocument/publishDiagnostics', (report) => {
     reports.push(report)
   })
   editor.listen()
@@ -41,35 +33,35 @@ afterEach(() => {
   rmSync(folder, { recursive: true })
 })
 
-const open = (file: string, text: string) =>
+const open = (file, text) =>
   editor.sendNotification('textDocument/didOpen', {
     textDocument: { uri: uriOf(file), languageId: 'layia', version: 1, text },
   })
 
-const change = (file: string, version: number, text: string) =>
+const change = (file, version, text) =>
   editor.sendNotification('textDocument/didChange', {
     textDocument: { uri: uriOf(file), version },
     contentChanges: [{ text }],
   })
 
 /** Waits for the next report about a file. */
-const nextReport = async (file: string) =>
+const nextReport = async (file) =>
   expect
     .poll(() => reports.find(({ uri }) => uri === uriOf(file)), { timeout: 5000 })
     .toBeDefined()
-    .then((): Diagnostic[] => {
+    .then(() => {
       const report = reports.find(({ uri }) => uri === uriOf(file))
       reports = []
       return report?.diagnostics ?? []
     })
 
-const ask = <Result>(method: string, file: string, parameters = {}) =>
-  editor.sendRequest<Result>(`textDocument/${method}`, {
+const ask = (method, file, parameters = {}) =>
+  editor.sendRequest(`textDocument/${method}`, {
     textDocument: { uri: uriOf(file) },
     ...parameters,
   })
 
-const range = (line: number, start: number, end: number) => ({
+const range = (line, start, end) => ({
   start: { line, character: start },
   end: { line, character: end },
 })
@@ -135,9 +127,9 @@ it('completes kinds, IDs, and codes in a map, and the classes of a drawing in CS
     'style { .layia-r',
   ]
   await open('a.layia', lines.join('\n'))
-  const complete = async (line: number) => {
+  const complete = async (line) => {
     const position = { line, character: lines[line]?.length ?? 0 }
-    const items = await ask<CompletionItem[]>('completion', 'a.layia', { position })
+    const items = await ask('completion', 'a.layia', { position })
     return new Map(items.map(({ label, textEdit }) => [label, textEdit]))
   }
   expect((await complete(2)).get('quiet')).toEqual({ range: range(2, 18, 19), newText: 'quiet' })
@@ -158,7 +150,7 @@ it('lists the floors and rooms', async () => {
     'a.layia',
     'floor 1 [Entrance] {\n  [Hall] #hall at 0,0 8x8 {\n    [] at 0,0 2x2 .desk\n  }\n}',
   )
-  const [floor] = await ask<DocumentSymbol[]>('documentSymbol', 'a.layia')
+  const [floor] = await ask('documentSymbol', 'a.layia')
   expect(floor).toMatchObject({
     name: '1',
     detail: 'Entrance',
@@ -188,8 +180,7 @@ describe('definition', () => {
   it('finds the rooms that a route names', async () => {
     writeFileSync(join(folder, '2.layia'), '\n[Lift] #lift at 4,0 4x4')
     await open('a.layia', map)
-    const define = (character: number) =>
-      ask('definition', 'a.layia', { position: { line: 5, character } })
+    const define = (character) => ask('definition', 'a.layia', { position: { line: 5, character } })
     expect(await define(11)).toEqual([{ uri: uriOf('a.layia'), range: range(1, 2, 35) }])
     expect(await define(16)).toEqual([{ uri: uriOf('a.layia'), range: range(2, 2, 25) }])
     expect(await define(25)).toEqual([{ uri: uriOf('2.layia'), range: range(1, 0, 0) }])

@@ -3,7 +3,7 @@ import { draw } from 'layia'
 import { describe, expect, it } from 'vitest'
 import { completeMap, completeSelectors } from './completion'
 
-const namesOf = ({ items }: ReturnType<typeof completeMap>) => items.map(({ name }) => name)
+const namesOf = ({ items }) => items.map(({ name }) => name)
 
 describe('completeMap', () => {
   const text =

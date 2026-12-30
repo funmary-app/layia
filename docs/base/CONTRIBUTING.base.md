@@ -173,7 +173,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 - **MoonBit is formatted with `moon fmt`**, and `moon check` must not report a warning.
 - **TypeScript is formatted and linted with Biome** (`biome.json`) — single quotes, no semicolons, trailing commas, 100-column width.
   Running `pnpm run check` before you commit handles all of it.
-- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
+- **Tests of the TypeScript code live next to it** as `*.test.js` and run with vitest. They are plain JavaScript. Only `conformance.test.ts` has types, because it checks the types in `building.ts` against what the parser returns. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
 - **Code comments are in English** and kept brief.
 - **Type-only imports use `import type`** (`verbatimModuleSyntax` is on).
 :::
@@ -182,7 +182,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 - **MoonBit のコードは `moon fmt` で整形します。** `moon check` の警告も残さないでください。
 - **TypeScript の整形と lint には Biome を使います** (`biome.json`)。シングルクォート、セミコロンなし、末尾のカンマあり、1 行 100 文字までです。コミットの前に `pnpm run check` を実行すれば、すべて自動でそろいます。
-- **TypeScript のテストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。JavaScript 版と WebAssembly 版の両方で実行します。ほかのパーサーでも使えます。詳しくは[仕様](./docs/spec/ja/layia.md#適合テスト)にあります。
+- **TypeScript のコードのテストはコードの隣に置きます。** ファイル名は `*.test.js` とし、vitest で実行します。型のない JavaScript で書きます。`conformance.test.ts` だけは、`building.ts` の型をパーサーが返す値と照らし合わせるため、TypeScript で書きます。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。JavaScript 版と WebAssembly 版の両方で実行します。ほかのパーサーでも使えます。詳しくは[仕様](./docs/spec/ja/layia.md#適合テスト)にあります。
 - **コードのコメントは英語で**、短く書きます。
 - **型だけの import には `import type` を使います** (`verbatimModuleSyntax` を有効にしています)。
 :::

@@ -5,7 +5,7 @@ import { LayiaError } from './error'
 import { parse } from './parse'
 import { toPathData } from './path-data'
 
-const roomsOf = (contents: string) => parse(`floor 1 {\n${contents}\n}`).floors[0]?.rooms ?? []
+const roomsOf = (contents) => parse(`floor 1 {\n${contents}\n}`).floors[0]?.rooms ?? []
 
 describe('toPathData', () => {
   it.each([
@@ -26,7 +26,7 @@ describe('toPathData', () => {
   })
 
   it('returns what a drawing contains, up to the rounding', () => {
-    const numbers = (data: string) => data.match(/-?[\d.]+/g)?.map(Number) ?? []
+    const numbers = (data) => data.match(/-?[\d.]+/g)?.map(Number) ?? []
     let compared = 0
     for (const path of tests.filter((path) => path.startsWith('shapes/'))) {
       const source = readTest(path).toString()

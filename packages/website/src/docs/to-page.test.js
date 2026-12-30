@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { splitSections, toPage } from './to-page'
 
 const links = {
-  resolve: (target: string) =>
+  resolve: (target) =>
     ({ '../spec/layia.md': '/ja/specification/', '#gone': '/ja/tools/#gone' })[target],
 }
 

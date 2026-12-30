@@ -82,7 +82,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 - **MoonBit is formatted with `moon fmt`**, and `moon check` must not report a warning.
 - **TypeScript is formatted and linted with Biome** (`biome.json`) — single quotes, no semicolons, trailing commas, 100-column width.
   Running `pnpm run check` before you commit handles all of it.
-- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
+- **Tests of the TypeScript code live next to it** as `*.test.js` and run with vitest. They are plain JavaScript. Only `conformance.test.ts` has types, because it checks the types in `building.ts` against what the parser returns. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
 - **Code comments are in English** and kept brief.
 - **Type-only imports use `import type`** (`verbatimModuleSyntax` is on).
 

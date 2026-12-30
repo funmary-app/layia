@@ -1,13 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createParser, SupersededError, TimeLimitError } from './parser'
-import type { Request } from './worker'
 
 /** Answers after a moment, and never to a text with `slow`, which keeps it busy as in a browser. */
 const startWorker = () => {
-  const worker = new EventTarget() as EventTarget & {
-    postMessage(request: Request): void
-    terminate(): void
-  }
+  const worker = new EventTarget()
   let isBusy = false
   worker.postMessage = ({ id, source }) => {
     isBusy ||= source === 'slow'
@@ -16,7 +12,7 @@ const startWorker = () => {
     setTimeout(() => worker.dispatchEvent(new MessageEvent('message', { data })), 10)
   }
   worker.terminate = () => {}
-  return worker as unknown as Worker
+  return worker
 }
 
 beforeEach(() => {
