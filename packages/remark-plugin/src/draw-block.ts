@@ -41,8 +41,6 @@ const readOptions = (meta: string) => ({
   alt: /(?:^|\s)alt="([^"]*)"/.exec(meta)?.[1],
 })
 
-const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
-
 const placeOf = ({
   file,
   line,
@@ -51,8 +49,8 @@ const placeOf = ({
   file?: string | undefined
 }) =>
   file === undefined || file === wrappedFloor
-    ? { line, message: withoutLine(message) }
-    : { line: 0, message: `${file}:${line}: ${withoutLine(message)}` }
+    ? { line, message }
+    : { line: 0, message: `${file}:${line}: ${message}` }
 
 // The specification makes other encodings an error.
 const decoder = new TextDecoder('utf-8', { fatal: true })
@@ -113,7 +111,8 @@ export const drawBlock = (code: string, meta: string, folder: string) => {
     }
   } catch (error) {
     if (!(error instanceof LayiaError)) throw error
-    const { line, message } = placeOf(error)
+    const { file, reason } = error
+    const { line, message } = placeOf({ file, line: error.line, message: reason })
     throw new BlockError(line, message)
   }
 }

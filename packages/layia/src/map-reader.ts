@@ -135,10 +135,8 @@ export const createMapReader = (readStandardInput: () => Uint8Array, standardInp
       return { ...error.place, severity: 'error', message: error.message }
     }
     if (!(error instanceof LayiaError)) throw error
-    const { file, line } = error
-    // The line is already a value of its own.
-    const message = error.message.replace(/^line .*?: /, '')
-    return { file: placeOf(pathOf(argument), file), line, severity: 'error', message }
+    const { file, line, reason } = error
+    return { file: placeOf(pathOf(argument), file), line, severity: 'error', message: reason }
   }
 
   return { pathOf, placeOf, read, readMap, toProblem }

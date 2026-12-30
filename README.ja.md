@@ -247,7 +247,7 @@ repos:
 
 ## プログラムで使う
 
-`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
+`parse` に地図のテキストを渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。行番号を除いた文は `reason` に入っています。
 
 ```ts
 import { readFileSync } from 'node:fs'

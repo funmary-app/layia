@@ -8,10 +8,13 @@ export class LayiaError extends Error {
   readonly file: string | undefined
   /** Counted from 1. */
   readonly line: number
+  /** The message without the line and the file, for programs that show them in their own way. */
+  readonly reason: string
 
   constructor({ file, line, message }: Mistake) {
     super(file === undefined ? `line ${line}: ${message}` : `line ${line} of ${file}: ${message}`)
     this.file = file
     this.line = line
+    this.reason = message
   }
 }

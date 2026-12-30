@@ -6,7 +6,7 @@ class PrettierError extends SyntaxError {
   readonly loc: { start: { line: number; column: number } }
 
   constructor(cause: LayiaError) {
-    super(cause.message.replace(/^line .*?: /, ''), { cause })
+    super(cause.reason, { cause })
     this.loc = { start: { line: cause.line, column: 1 } }
   }
 }

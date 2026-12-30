@@ -83,6 +83,15 @@ describe('error messages', () => {
     )
   })
 
+  it('have a reason without the line and the file', () => {
+    const { line, message, reason } = errorOf('floor 1 {')
+    expect(message).toBe(`line ${line}: ${reason}`)
+
+    const files = new Map([['1.layia', '[A]at 0,0']])
+    const inFloor = errorOf('floor 1 from "1.layia"', files)
+    expect(inFloor.message).toBe(`line 1 of 1.layia: ${inFloor.reason}`)
+  })
+
   it('show how to write a floor without a level', () => {
     const { message } = errorOf('floor 1F')
     expect(message).toContain('floor 1F { level: ')

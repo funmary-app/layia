@@ -33,8 +33,6 @@ const readText = async (path: string) => {
   }
 }
 
-const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
-
 /**
  * Imports `.layia` files as JavaScript. The parser only runs during the build.
  *
@@ -74,7 +72,7 @@ export default function layia({ denyWarnings = false, transform }: Options = {})
           line: number
           message: string
         }) => ({
-          message: withoutLine(message),
+          message,
           id: pathOf(file),
           loc: { file: pathOf(file), line, column: 0 },
         })
@@ -97,7 +95,8 @@ export default function layia({ denyWarnings = false, transform }: Options = {})
           return `export default ${toCode(transform ? transform(building, { path }) : building)}`
         } catch (error) {
           if (!(error instanceof LayiaError)) throw error
-          this.error(toLog(error))
+          const { file, line, reason } = error
+          this.error(toLog({ file, line, message: reason }))
         }
       },
     },
