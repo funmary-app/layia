@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["packages/**", "!packages/*/README*.md", "scripts/**", "*.ts", "*.json"]
+    "includes": [
+      "packages/**",
+      "!packages/*/README*.md",
+      "!packages/tree-sitter/src",
+      "scripts/**",
+      "*.ts",
+      "*.json"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -32,6 +32,7 @@ pnpm install
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |

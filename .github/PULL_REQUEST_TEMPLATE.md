@@ -32,6 +32,7 @@ closes
 - [ ] Run `pnpm run typecheck` (types)
 - [ ] Run `pnpm run test` (functions test)
 - [ ] Run `pnpm run build`
+- [ ] Run `pnpm run test:tree-sitter` if the syntax has changed (needs a C compiler)
 - [ ] Run `pnpm run package:check` after the build (contents of the npm packages and the extension)
 - [ ] Run `pnpm run docs:check` (generated documents)
 - [ ] (optional) Run `pnpm run test:coverage` and check nothing new went uncovered

@@ -1,0 +1,43 @@
+====================
+Two statements on one line
+:error
+====================
+
+floor 1 { [A] at 0,0 door at 1,1 }
+
+---
+
+
+
+====================
+A size with a space
+:error
+====================
+
+floor 1 { [A] at 0,0 4 x3 }
+
+---
+
+
+
+====================
+A brace that is not closed
+:error
+====================
+
+floor 1 {
+
+---
+
+
+
+====================
+CSS that is not closed
+:error
+====================
+
+style { .a { }
+
+---
+
+

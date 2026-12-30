@@ -60,6 +60,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
+| `packages/tree-sitter/` | The grammar for Tree-sitter, with queries for editors. It is not published to npm |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
@@ -89,6 +90,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
+| `packages/tree-sitter/` | Tree-sitter の文法と、エディター用のクエリ。npm には公開しない |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |

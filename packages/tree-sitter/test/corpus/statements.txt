@@ -1,0 +1,274 @@
+====================
+A building with every kind of statement
+====================
+
+language: "ja"  // the header
+unit: "1m"
+x-year: 1998
+style { .hall { fill: "}" } /* } */ }
+style from "map.css"
+
+floor 3,5..7 [{floor}F] {
+  level: -1.5
+  outline at 0,0 40x24 { cut at 16,8 8x8 round }
+  [Hall] #hall at 0,0 turn 30deg 8x4 .hall .large {
+    alias: "Lobby", 'Foyer'
+    link: "main.layia" 3#bridge
+    elevation 0 at 1,0 to 0.5 at 1,10
+    name at 1,1 6x2
+    add at 8,0 shape 0,0 ~2,1 0,2
+  }
+  row at 0,10 each 3x5 .room { [101..108]; skip to 30; [A] [B] #b 4x5 }
+  ring at 20,20 10x10 inner 4x4 each 30deg { [X]; skip to 90deg; [Y] 45deg }
+  door at 4,4 to 5,4 .automatic
+  [Entrance] at 0,12
+}
+floor B1 from "B1.layia"
+route [Tour] 3#hall #b .short
+
+---
+
+(source_file
+  (property
+    (word)
+    (string))
+  (comment)
+  (property
+    (word)
+    (string))
+  (property
+    (word)
+    (number))
+  (style
+    (css))
+  (style
+    (string))
+  (floor
+    (labels
+      (label)
+      (label)
+      (label))
+    (name
+      (placeholder))
+    (block
+      (property
+        (word)
+        (number))
+      (outline
+        (point
+          (number)
+          (number))
+        (size
+          (number)
+          (number))
+        (block
+          (piece
+            (point
+              (number)
+              (number))
+            (size
+              (number)
+              (number)))))
+      (room
+        (name)
+        (id)
+        (point
+          (number)
+          (number))
+        (angle
+          (number))
+        (size
+          (number)
+          (number))
+        (kind)
+        (kind)
+        (block
+          (property
+            (word)
+            (string)
+            (string))
+          (property
+            (word)
+            (string)
+            (stop
+              (label)
+              (id)))
+          (elevation
+            (number)
+            (point
+              (number)
+              (number))
+            (number)
+            (point
+              (number)
+              (number)))
+          (name_place
+            (point
+              (number)
+              (number))
+            (size
+              (number)
+              (number)))
+          (piece
+            (point
+              (number)
+              (number))
+            (polygon
+              (point
+                (number)
+                (number))
+              (curve_point
+                (number)
+                (number))
+              (point
+                (number)
+                (number))))))
+      (run
+        (point
+          (number)
+          (number))
+        (size
+          (number)
+          (number))
+        (kind)
+        (block
+          (room
+            (name))
+          (skip
+            (number))
+          (room
+            (name)
+            (name)
+            (id)
+            (size
+              (number)
+              (number)))))
+      (ring
+        (point
+          (number)
+          (number))
+        (size
+          (number)
+          (number))
+        (size
+          (number)
+          (number))
+        (angle
+          (number))
+        (block
+          (room
+            (name))
+          (skip
+            (angle
+              (number)))
+          (room
+            (name)
+            (angle
+              (number)))))
+      (opening
+        (point
+          (number)
+          (number))
+        (point
+          (number)
+          (number))
+        (kind))
+      (room
+        (name)
+        (point
+          (number)
+          (number)))))
+  (floor
+    (labels
+      (label))
+    (string))
+  (route
+    (name)
+    (stop
+      (label)
+      (id))
+    (stop
+      (id))
+    (kind)))
+
+====================
+Text with everything that is special elsewhere
+====================
+
+floor 1 {
+  [ a // b; } \] \{ {wrap}c ] at 0,0 { alt: "\" [ // ' }" }
+}
+
+---
+
+(source_file
+  (floor
+    (labels
+      (label))
+    (block
+      (room
+        (name
+          (escape)
+          (escape)
+          (placeholder))
+        (point
+          (number)
+          (number))
+        (block
+          (property
+            (word)
+            (string
+              (escape))))))))
+
+====================
+Separators
+====================
+
+ 
+
+floor 1 { [A] at 0,0; [B] at 1,1; }; floor 2 {
+  // only a comment
+}
+
+---
+
+(source_file
+  (floor
+    (labels
+      (label))
+    (block
+      (room
+        (name)
+        (point
+          (number)
+          (number)))
+      (room
+        (name)
+        (point
+          (number)
+          (number)))))
+  (floor
+    (labels
+      (label))
+    (block
+      (comment))))
+
+====================
+CSS with braces in strings, comments, and blocks
+====================
+
+style {
+  @media print { .a::after { content: "\"}" } }
+  /* } " */
+  .b\} { fill: '}'; background: url(a/b) }
+}
+floor 1
+
+---
+
+(source_file
+  (style
+    (css))
+  (floor
+    (labels
+      (label))))
