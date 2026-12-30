@@ -7,6 +7,8 @@ const scopesOf = async (code, langs) => {
   const { tokens } = highlighter.codeToTokens(code, {
     lang: 'layia',
     theme: 'github-light',
+    // On a busy computer, the default limit can stop before the end of a line.
+    tokenizeTimeLimit: 0,
     includeExplanation: 'scopeName',
   })
   highlighter.dispose()
