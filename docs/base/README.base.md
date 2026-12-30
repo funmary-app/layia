@@ -338,12 +338,16 @@ npx layia draw --output drawings museum.layia
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
+An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
+
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 :::
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
+
+まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
 
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 :::
@@ -450,7 +454,7 @@ The plugin for Vim and Neovim is at the root of this repository, so no plugin ma
 | [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim, Neovim | `Jetpack 'funmary-app/layia'` |
 | None (`:help packages`) | Vim, Neovim | `git clone` into `~/.vim/pack/plugins/start/` |
 
-It runs the command line, so install the `layia` package in your project or globally as well. `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview` are its commands, and [`:help layia`](./doc/layia.txt) explains the settings.
+It runs the command line, so install the `layia` package in your project or globally as well. Its commands are `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview`, which opens the map in the browser and changes it while you type. [`:help layia`](./doc/layia.txt) explains the settings.
 :::
 :::kiritan{locale=ja}
 ### エディターで使う
@@ -481,7 +485,7 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 | [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim、Neovim | `Jetpack 'funmary-app/layia'` |
 | なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
 
-このプラグインは `layia` コマンドを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+このプラグインは `layia` コマンドを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` の 3 つです。`:LayiaPreview` は地図をブラウザーで開き、入力に合わせて図を更新します。設定は [`:help layia`](./doc/layia.txt) で説明しています。
 :::
 
 :::kiritan{locale=en}

@@ -25,6 +25,7 @@ augroup layia_buffer
   autocmd! * <buffer>
   autocmd BufWritePre <buffer> if get(g:, 'layia_format_on_save', 0) | call layia#format() | endif
   autocmd BufWritePost <buffer> call layia#written()
+  autocmd TextChanged,TextChangedI,TextChangedP <buffer> call layia#changed()
 augroup END
 
 let b:undo_ftplugin = 'setlocal commentstring< comments< expandtab< shiftwidth< softtabstop< iskeyword<'

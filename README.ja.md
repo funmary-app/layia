@@ -211,6 +211,8 @@ npx layia draw --output drawings museum.layia
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前のプロパティで出力します。ほかの使い方は `layia --help` で表示できます。
 
+まだ保存していないテキストは、標準入力で渡せます。エディターから呼び出すときに使います。`layia check --stdin-path museum.layia -` は、渡されたテキストを `museum.layia` の内容として調べます。`layia draw --json --stdin-path museum.layia -` は、ファイルを作らずに図を JSON で出力します。
+
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 
 ### Git のフックで使う
@@ -282,7 +284,7 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 | [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim、Neovim | `Jetpack 'funmary-app/layia'` |
 | なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
 
-このプラグインは `layia` コマンドを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+このプラグインは `layia` コマンドを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` の 3 つです。`:LayiaPreview` は地図をブラウザーで開き、入力に合わせて図を更新します。設定は [`:help layia`](./doc/layia.txt) で説明しています。
 
 ### コーディングエージェントで使う
 

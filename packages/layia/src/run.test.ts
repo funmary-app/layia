@@ -305,6 +305,50 @@ describe('layia draw', () => {
     expect(runWith(['draw', '-'], 'floor 1').output).toBe('map-1.svg: drawn\n')
     expect(existsSync('map-1.svg')).toBe(true)
   })
+
+  it('prints the drawings of every file as one JSON list with --json, and writes nothing', () => {
+    writeFileSync('main.layia', 'floor 2 [Upper]\nfloor 1\n')
+    writeFileSync('ground.layia', '[Lobby] at 0,0 9x9\n')
+    const before = readdirSync('.')
+    const { output } = runWith(['draw', '--json', 'main.layia', 'ground.layia'])
+    expect(JSON.parse(output)).toEqual([
+      { file: 'main.layia', label: '2', name: 'Upper', svg: expect.stringContaining('<svg') },
+      { file: 'main.layia', label: '1', svg: expect.stringContaining('<svg') },
+      { file: 'ground.layia', svg: expect.stringContaining('Lobby') },
+    ])
+    expect(readdirSync('.')).toEqual(before)
+  })
+
+  it('keeps the output valid JSON if a file has a mistake', () => {
+    writeFileSync('main.layia', broken)
+    const { output, errors, hasProblem } = runWith(['draw', '--json', 'main.layia'])
+    expect(JSON.parse(output)).toEqual([])
+    expect(errors).toMatch(/^main\.layia:2: error: /)
+    expect(hasProblem).toBe(true)
+  })
+})
+
+describe('--stdin-path', () => {
+  it('finds the other files next to the path, which does not have to exist', () => {
+    writeFileSync('floors/1.layia', '[Lobby] at 0,0 9x9\n')
+    const { output } = runWith(
+      ['draw', '--json', '--stdin-path', 'floors/new.layia', '-'],
+      'floor 1 from "1.layia"',
+    )
+    expect(JSON.parse(output)).toEqual([
+      { file: 'floors/new.layia', label: '1', svg: expect.stringContaining('Lobby') },
+    ])
+  })
+
+  it('names the drawings after the path', () => {
+    const { output } = runWith(['draw', '--stdin-path', 'floors/new.layia', '-'], 'floor 1')
+    expect(output).toBe('new-1.svg: drawn\n')
+  })
+
+  it.each(['check', 'draw'])('names the path in the errors of %s', (command) => {
+    const { output, errors } = runWith([command, '--stdin-path', 'floors/new.layia', '-'], broken)
+    expect(output + errors).toMatch(/^floors\/new\.layia:2: error: /)
+  })
 })
 
 describe('layia', () => {
@@ -322,6 +366,9 @@ describe('layia', () => {
     ['an option of another command', ['check', '--check', 'main.layia']],
     ['the standard input twice', ['check', '-', '-']],
     ['an empty folder', ['draw', '--output=', 'main.layia']],
+    ['a folder for drawings that are printed', ['draw', '--json', '--output', 'out', 'main.layia']],
+    ['a path without the standard input', ['draw', '--stdin-path', 'a.layia', 'main.layia']],
+    ['an empty path', ['check', '--stdin-path=', '-']],
   ])('rejects %s', (_, args) => {
     expect(() => runWith(args)).toThrow(UsageError)
   })

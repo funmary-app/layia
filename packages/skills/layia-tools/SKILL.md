@@ -33,6 +33,7 @@ layia draw --output drawings museum.layia
 
 - `check` and `draw` take the file of the building, and read the files of its floors and its CSS by themselves. `format` only changes the files that you name.
 - In CI, use the first two commands. Each problem is one line, `FILE:LINE: error: MESSAGE`. `--json` prints a list of `{ file, line, severity, code, message }`.
+- `layia draw --json` prints a list of `{ file, label, name, svg }` and writes no files. With `--stdin-path PATH -`, `check` and `draw` read the standard input as if it were in `PATH`.
 - The exit status is 1 for problems in a file and 2 for a wrong command.
 
 ## Functions

@@ -100,15 +100,54 @@ function! s:test_check() abort
   call assert_equal([], getloclist(0))
 endfunction
 
+" Waits until the page of the preview gets a text.
+function! s:wait_for_preview(folder, pattern) abort
+  let l:file = a:folder . '/drawings.js'
+  for l:attempt in range(500)
+    if filereadable(l:file) && join(readfile(l:file), "\n") =~# a:pattern
+      break
+    endif
+    sleep 20m
+  endfor
+  call assert_match(a:pattern, join(readfile(l:file), "\n"))
+endfunction
+
 function! s:test_preview() abort
   let g:layia_browser = 'no-such-browser'
-  call s:open('map.layia', ['// A map', 'floor 2', 'floor 1'])
+  call writefile(['[Lobby] at 0,0 8x4'], s:folder . '/floors/1.layia')
+  call s:open('map.layia', ['// A map', 'floor 2 [Upper]', 'floor 1 from "floors/1.layia"'])
   LayiaPreview
-  let l:floors = b:layia_preview.folder . '/floors.js'
-  call assert_match('\["map-2.svg", *"map-1.svg"\]', readfile(l:floors)[0])
+  let l:folder = b:layia_preview.folder
+  call assert_true(filereadable(l:folder . '/index.html'))
+  call s:wait_for_preview(l:folder, '"label": "2",\_s*"name": "Upper"\_.*"label": "1"\_.*Lobby')
+
+  " Tests do not wait for keys, so the editor does not notice the change by itself.
+  call setline(2, 'floor 3')
+  doautocmd TextChanged
+  call s:wait_for_preview(l:folder, '"label": "3"')
+  call assert_equal('floor 2 [Upper]', readfile(expand('%:p'))[1])
+
   call setline(3, 'floor')
+  doautocmd TextChanged
+  call s:wait_for_preview(l:folder, 'map\.layia:3: error: ')
+  silent undo
   write
-  call assert_match(':3: error: ', readfile(l:floors)[0])
+  call s:wait_for_preview(l:folder, 'Lobby')
+
+  split
+  execute 'edit' fnameescape(s:folder . '/floors/1.layia')
+  call setline(1, '[Library] at 0,0 8x4')
+  write
+  call s:wait_for_preview(l:folder, 'Library')
+  only!
+endfunction
+
+function! s:test_preview_without_a_name() abort
+  enew!
+  setfiletype layia
+  call setline(1, 'floor 7')
+  LayiaPreview
+  call s:wait_for_preview(b:layia_preview.folder, '"label": "7"')
 endfunction
 
 function! s:test_completion() abort
@@ -132,7 +171,7 @@ function! s:test_completion() abort
   call assert_true(index(s:complete(3, '  .hall { fill-op'), 'fill-opacity: ') >= 0 || !empty(s:complete(3, '  .hall { col')))
 endfunction
 
-for s:test in ['syntax', 'indent', 'format', 'check', 'preview', 'completion']
+for s:test in ['syntax', 'indent', 'format', 'check', 'preview', 'preview_without_a_name', 'completion']
   try
     call call('s:test_' . s:test, [])
   catch
