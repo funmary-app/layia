@@ -56,6 +56,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/prettier-plugin/` | The plugin for Prettier |
+| `packages/shiki/` | The language for Shiki, from the grammar of the extension |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
@@ -80,6 +81,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
+| `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |

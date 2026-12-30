@@ -220,6 +220,7 @@ repos:
 | --- | --- |
 | [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
+| [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
 | [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
 | [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
 

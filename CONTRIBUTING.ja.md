@@ -28,6 +28,7 @@ pnpm install
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
+| `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
