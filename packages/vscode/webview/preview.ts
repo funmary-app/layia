@@ -121,18 +121,18 @@ const showMap = (next: PreviewFloor[]) => {
   showFloor()
 }
 
-let title = ''
+let building = ''
 
 window.addEventListener('message', ({ data }: MessageEvent<ToPreview>) => {
   problem.hidden = data.type !== 'problem' && (data.type !== 'select' || problem.hidden)
   if (data.type === 'problem') problem.textContent = data.message
   if (data.type === 'select') select(data.selection)
   if (data.type === 'map') {
-    if (data.title !== title) {
+    if (data.building !== building) {
       views.clear()
       shownSvg = undefined
     }
-    title = data.title
+    building = data.building
     showMap(data.floors)
     if (data.selection) select(data.selection)
   }
@@ -182,21 +182,23 @@ map.addEventListener('keydown', (event) => {
   action()
 })
 
+let pressed: { x: number; y: number } | undefined
 let grabbed: { x: number; y: number } | undefined
 let hasMoved = false
 
 map.addEventListener('pointerdown', (event) => {
   const svg = drawing()
   if (!svg || event.button !== 0) return
+  pressed = { x: event.clientX, y: event.clientY }
   grabbed = pointOf(svg, event)
   hasMoved = false
 })
 
 map.addEventListener('pointermove', (event) => {
   const svg = drawing()
-  if (!svg || !grabbed) return
+  if (!svg || !pressed || !grabbed) return
   // A click with an unsteady hand is still a click.
-  if (!hasMoved && Math.hypot(event.movementX, event.movementY) < 3) return
+  if (!hasMoved && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) < 3) return
   hasMoved = true
   map.setPointerCapture(event.pointerId)
   const { x, y } = pointOf(svg, event)

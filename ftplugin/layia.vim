@@ -14,7 +14,8 @@ setlocal iskeyword+=-
 setlocal suffixesadd=.layia
 setlocal omnifunc=layia#complete
 setlocal indentexpr=layia#indent(v:lnum) indentkeys=0},o,O
-let &l:makeprg = join(map(layia#command() + ['check'], 'shellescape(v:val)')) . ' %:S'
+" :make replaces a % or a # in the path of the command.
+let &l:makeprg = escape(join(map(layia#command() + ['check'], 'shellescape(v:val)')), '%#') . ' %:S'
 let &l:errorformat = layia#errorformat()
 
 command! -buffer -bar LayiaFormat call layia#format()

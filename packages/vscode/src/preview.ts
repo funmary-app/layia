@@ -2,7 +2,7 @@ import * as vscode from 'vscode'
 import { readSources, toProblem } from '../../language-server/src/problems'
 import { draw, parse } from '../../layia/src'
 import { wrappedFloor } from '../../layia/src/floor-file'
-import { findBuildingsOf, isLayia, readerFor, readText, resolvePath } from './documents'
+import { findBuildingsOf, isLayia, readerFor, readText, resolvePath, watchFiles } from './documents'
 import type { FromPreview, Selection, ToPreview } from './preview-messages'
 
 const delay = 150
@@ -68,6 +68,9 @@ class Preview implements vscode.Disposable {
       vscode.workspace.onDidSaveTextDocument(({ uri }) => {
         if (this.belongs(uri)) this.schedule()
       }),
+      watchFiles((uri) => {
+        if (this.belongs(uri)) this.schedule()
+      }),
       vscode.window.onDidChangeActiveTextEditor((editor) => {
         if (editor && isLayia(editor.document)) void this.show(editor.document.uri)
       }),
@@ -80,6 +83,8 @@ class Preview implements vscode.Disposable {
 
   dispose() {
     clearTimeout(this.timer)
+    // An update that is still reading files must not change the closed panel.
+    this.updates += 1
     for (const subscription of this.subscriptions) subscription.dispose()
   }
 
@@ -132,7 +137,12 @@ class Preview implements vscode.Disposable {
       })
       const editor = vscode.window.activeTextEditor
       const selection = editor && this.selectionIn(editor)
-      this.post({ type: 'map', title, floors: drawings, ...(selection && { selection }) })
+      this.post({
+        type: 'map',
+        building: building.toString(),
+        floors: drawings,
+        ...(selection && { selection }),
+      })
     } catch (error) {
       const { file, line, message } = toProblem(error)
       const place = file === undefined || file === wrappedFloor ? title : file

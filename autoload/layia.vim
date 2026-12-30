@@ -8,9 +8,28 @@ function! layia#command() abort
   if exists('g:layia_command')
     return type(g:layia_command) == type([]) ? copy(g:layia_command) : [g:layia_command]
   endif
-  let l:name = 'node_modules/.bin/layia' . (s:is_windows ? '.cmd' : '')
-  let l:local = findfile(l:name, fnameescape(expand('%:p:h')) . ';')
-  return [l:local ==# '' ? 'layia' : fnamemodify(l:local, ':p')]
+  let l:command = s:find_in_project()
+  return empty(l:command) ? s:without_shim('layia', fnamemodify(exepath('layia'), ':h')) : l:command
+endfunction
+
+function! s:find_in_project() abort
+  let l:shim = '/node_modules/.bin/layia' . (s:is_windows ? '.cmd' : '')
+  let l:folder = expand('%:p:h')
+  " findfile() cannot search in a folder with a character such as a comma in its name.
+  while !filereadable(l:folder . l:shim)
+    let l:parent = fnamemodify(l:folder, ':h')
+    if l:parent ==# l:folder
+      return []
+    endif
+    let l:folder = l:parent
+  endwhile
+  return s:without_shim(l:folder . l:shim, l:folder)
+endfunction
+
+" On Windows, the shim is a batch file. It cannot be started with arguments if its path contains a space or an &.
+function! s:without_shim(shim, folder) abort
+  let l:script = a:folder . '/node_modules/layia/dist/cli.mjs'
+  return s:is_windows && filereadable(l:script) ? ['node', l:script] : [a:shim]
 endfunction
 
 function! layia#errorformat() abort
@@ -86,7 +105,7 @@ function! s:check() abort
   let l:lines = filter(s:run(['check', expand('%:p')]), 'v:val !=# ""')
   call setloclist(0, [], ' ', {'title': 'layia check', 'lines': l:lines, 'efm': layia#errorformat()})
   if has('nvim')
-    call luaeval('require("layia").show(_A)', getloclist(0))
+    call luaeval('require("layia").show(_A[1], _A[2])', [bufnr('%'), getloclist(0)])
   endif
 endfunction
 
@@ -156,6 +175,16 @@ function! s:draw(buffer) abort
   call s:start(l:command, l:text, {output, errors -> s:show(a:buffer, fnamemodify(l:path, ':t'), output, errors)})
 endfunction
 
+" The shell of Windows reports its errors in another encoding, which json_encode() refuses.
+function! s:to_utf8(text) abort
+  try
+    call json_encode(a:text)
+    return a:text
+  catch /^Vim\%((\a\+)\)\=:E474:/
+    return substitute(a:text, '[^\x01-\x7f]', '?', 'g')
+  endtry
+endfunction
+
 function! s:show(buffer, title, drawings, errors) abort
   let l:preview = getbufvar(a:buffer, 'layia_preview')
   if type(l:preview) != type({})
@@ -164,7 +193,7 @@ function! s:show(buffer, title, drawings, errors) abort
   let l:preview.is_drawing = 0
   let l:preview.version += 1
   let l:has_drawings = a:drawings =~# '^\['
-  let l:problem = l:has_drawings || a:errors !=# '' ? a:errors : 'layia printed nothing'
+  let l:problem = l:has_drawings || a:errors !=# '' ? s:to_utf8(a:errors) : 'layia printed nothing'
   let l:state = json_encode({'version': l:preview.version, 'title': a:title, 'problem': l:problem})
   let l:script = 'show({ ...' . l:state . ', drawings: ' . (l:has_drawings ? a:drawings : '[]') . ' })'
   call writefile(split(l:script, "\n"), l:preview.folder . '/drawings.js')

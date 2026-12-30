@@ -158,8 +158,40 @@ const createCommands = (readStandardInput: () => Uint8Array, standardInputPath =
     const text = read(argument)
     const floor = wrapFloorFile(text)
     if (floor) return { text, ...floor, isFloor: true }
-    const files = new Map(listFiles(text).map((file) => [file, readPart(path, file)]))
+    const files = new Map<string, string>()
+    const failures = new Map<string, FileError>()
+    for (const file of listFiles(text)) {
+      try {
+        files.set(file, readPart(path, file))
+      } catch (error) {
+        if (!(error instanceof FileError)) throw error
+        failures.set(file, error)
+      }
+    }
+    if (failures.size > 0) throw locateFailure(path, text, files, failures)
     return { text, source: text, files, isFloor: false }
+  }
+
+  /** Returns the failure at the statement that names its file, or else the first failure as it is. */
+  const locateFailure = (
+    path: string,
+    text: string,
+    files: Map<string, string>,
+    failures: Map<string, FileError>,
+  ) => {
+    const [first] = failures.values()
+    try {
+      draw(text, files)
+    } catch (error) {
+      if (!(error instanceof LayiaError)) throw error
+      const { file, line, message } = error
+      const missing = [...failures].find(([name]) => message.includes(`"${name}" is missing`))
+      // A failure with a line is a mistake inside of the other file.
+      if (missing && file === undefined && missing[1].place.line === undefined) {
+        return new FileError({ file: path, line }, missing[1].message, { cause: missing[1] })
+      }
+    }
+    return first
   }
 
   const placeOf = (path: string, file: string | undefined) =>
