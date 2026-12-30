@@ -3,7 +3,7 @@ packages:
   # The extension has the same name as the npm package, and it is not published to npm.
   - '!packages/vscode'
 minimumReleaseAgeExclude:
-  - markdown-it@15.3.0
+  - markdown-it
 allowBuilds:
   tree-sitter-cli: true
   # Only `cf dev` runs it, and the website needs no more than an upload.
