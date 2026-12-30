@@ -26,7 +26,7 @@ if (readGenerated().some((text, index) => text !== before[index])) {
 run('test')
 
 // Every file that the other parser accepts has to be free of errors here too.
-const valid = ['tests', 'docs/examples'].flatMap((root) =>
+const valid = ['tests', 'examples'].flatMap((root) =>
   readdirSync(root, { recursive: true, encoding: 'utf8' })
     .map((path) => path.replaceAll('\\', '/'))
     .filter((path) => path.endsWith('.layia') && !/(?:^|\/)error-/.test(path))

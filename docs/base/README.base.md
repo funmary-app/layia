@@ -158,8 +158,8 @@ style {
 `npx layia draw aquarium.layia` turns it into one SVG file for each floor:
 
 <p>
-  <img src="./docs/examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
-  <img src="./docs/examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
+  <img src="./examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
+  <img src="./examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
 </p>
 
 The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
@@ -170,8 +170,8 @@ Your files keep working with later versions: [the format grows](./docs/spec/en/l
 `npx layia draw aquarium.layia` を実行すると、階ごとの SVG ファイルができます。
 
 <p>
-  <img src="./docs/examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
-  <img src="./docs/examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
+  <img src="./examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
+  <img src="./examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
 </p>
 
 [プレイグラウンド](https://layia.funmary.app/ja/playground/)と[エディター](#エディターで使う)では、書きながら図を確かめられます。

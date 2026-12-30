@@ -1,8 +1,8 @@
-import aquarium from '../../../../docs/examples/aquarium.layia?raw'
-import home from '../../examples/home.layia?raw'
-import museum from '../../examples/museum.layia?raw'
-import office from '../../examples/office.layia?raw'
-import station from '../../examples/station.layia?raw'
+import aquarium from '../../../../examples/aquarium.layia?raw'
+import home from '../../../../examples/home.layia?raw'
+import museum from '../../../../examples/museum.layia?raw'
+import office from '../../../../examples/office.layia?raw'
+import station from '../../../../examples/station.layia?raw'
 import type { Language } from './texts'
 
 type Example = { id: string; names: Record<Language, string>; text: string }

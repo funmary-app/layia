@@ -45,7 +45,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftplugin/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
-| `docs/examples/` | The example in the README, and its drawings |
+| `examples/` | Example maps. The README, the website, and the playground show them |
 | `docs/assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
 A change to the result needs the same change in `src/plain/` and in `packages/layia/src/building.ts` or `packages/layia/src/warning.ts`, because the types are written by hand.
