@@ -1,6 +1,7 @@
 import { type Building, LayiaError, parse, type Room, type Style } from 'layia'
 import { describe, expect, it } from 'vitest'
 import { readTest, tests } from '../../layia/src/conformance-tests'
+import { findLinks, lineOfFiles } from './links'
 import { scan } from './scan'
 
 const cssOf = (text: string) =>
@@ -60,4 +61,19 @@ describe('scan', () => {
       expect(words.indexOf(word)).toBe(text.indexOf(word))
     expect(words).not.toMatch(/\.b|\.no|\.css|#s/)
   })
+})
+
+it('can read text with an emoji at any place', () => {
+  const text =
+    'floor 1😀 from😀 {\n[😀] #a .b😀 { alt: "\\😀" } // 😀\nstyle { a😀 { b: "\\😀" } }\n}'
+  expect(scan(text).words).toHaveLength(text.length)
+  expect(lineOfFiles(text)).toBe(1)
+  expect(findLinks(`link:😀"a" 😀from "😀.layia"`).map(({ path }) => path)).toEqual(['😀.layia'])
+})
+
+it('can read text with half of a character', () => {
+  const text = 'floor\ude00 from\ude00 "a"\n.hall\ude00 #a\ude00 { style\ude00 { \\\ud83d'
+  expect(scan(text).words).toHaveLength(text.length)
+  expect(lineOfFiles(text)).toBe(1)
+  expect(findLinks(text)).toEqual([])
 })

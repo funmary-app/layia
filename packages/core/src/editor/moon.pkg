@@ -1,0 +1,5 @@
+import {
+  "funmary/layia",
+}
+
+warnings = "+missing_doc+unnecessary_view_op"

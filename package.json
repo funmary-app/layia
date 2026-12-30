@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build:moonbit": "moon build --release --target js packages/core/src/js && moon build --release --target wasm packages/core/src/wasm",
+    "build:moonbit": "moon build --release --target js packages/core/src/js packages/core/src/editor/js && moon build --release --target wasm packages/core/src/wasm",
     "build": "npm run build:moonbit && pnpm --recursive run build && tsdown --config packages/vscode/tsdown.config.mts && node scripts/build-npm-packages.js && node scripts/build-vscode-extension.js",
     "test": "npm run build:moonbit && moon test && vitest run",
     "test:watch": "vitest",
