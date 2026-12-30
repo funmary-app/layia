@@ -47,8 +47,8 @@ const theme = EditorView.theme({
   '.cm-tooltip': { backgroundColor: 'var(--paper)', borderColor: 'var(--line)' },
 })
 
-export const createEditor = (parent: HTMLElement, onChange: () => void) => {
-  const stateOf = (doc: string, label: string) =>
+export const createEditor = (parent: HTMLElement, labelId: string, onChange: () => void) => {
+  const stateOf = (doc: string) =>
     EditorState.create({
       doc,
       extensions: [
@@ -66,7 +66,7 @@ export const createEditor = (parent: HTMLElement, onChange: () => void) => {
         // Tab stays free, so that the keyboard can leave the editor.
         keymap.of([...defaultKeymap, ...historyKeymap, ...lintKeymap]),
         EditorView.lineWrapping,
-        EditorView.contentAttributes.of({ 'aria-label': label }),
+        EditorView.contentAttributes.of({ 'aria-labelledby': labelId }),
         EditorView.updateListener.of(({ docChanged }) => {
           if (docChanged) onChange()
         }),
@@ -79,7 +79,7 @@ export const createEditor = (parent: HTMLElement, onChange: () => void) => {
   return {
     text: () => view.state.doc.toString(),
     /** Starts again with another text, without the history of the last one. */
-    open: (text: string, label: string) => view.setState(stateOf(text, label)),
+    open: (text: string) => view.setState(stateOf(text)),
     /** Changes the text in a way that can be undone. */
     replace: (text: string) => {
       const { doc, selection } = view.state

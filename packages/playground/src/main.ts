@@ -130,7 +130,7 @@ const read = async () => {
 }
 
 let readTimer: ReturnType<typeof setTimeout> | undefined
-const editor = createEditor(find('editor'), () => {
+const editor = createEditor(find('editor'), 'text-heading', () => {
   exampleChooser.value = OWN_MAP
   optional(() =>
     sessionStorage.setItem('map', JSON.stringify({ link: location.hash, text: editor.text() })),
@@ -160,7 +160,7 @@ const open = (text: string, chosen: string) => {
   floors = []
   label = ''
   showPicture()
-  editor.open(text, texts[language].map)
+  editor.open(text)
   return read()
 }
 
