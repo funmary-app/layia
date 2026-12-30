@@ -1,5 +1,4 @@
-import { check, LayiaError, listFiles, parse } from '../../layia/src'
-import { wrapFloorFile, wrappedFloor } from '../../layia/src/floor-file'
+import { check, LayiaError, listFiles, parse, wrapFloorFile, wrappedFloor } from 'layia'
 
 export type Problem = {
   /** The path of another file, relative to the checked one. */

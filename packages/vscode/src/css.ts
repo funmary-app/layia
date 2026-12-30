@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
-import { findBuildingsOf, isLayia, listFilesOf, readText } from './documents'
-import { scan } from './scan'
-import { drawingClasses, drawingVariables, findKindsAndIds, findVariables } from './words'
+import { completeSelectors, isInCss, readCss } from '../../language-server/src/completion'
+import { scan } from '../../language-server/src/scan'
+import { findBuildingsOf, isLayia, listFilesOf, readText, toItems } from './documents'
 
 const scheme = 'layia-css'
 
@@ -17,72 +17,15 @@ const openCss = async (document: vscode.TextDocument) => {
   return uri
 }
 
-const readCss = (text: string) => {
-  let css = ''
-  for (const { start, end } of scan(text).styles) {
-    css += text.slice(css.length, start).replace(/[^\n]/g, ' ') + text.slice(start, end)
-  }
-  return css
-}
-
-const isInCss = (document: vscode.TextDocument, position: vscode.Position) => {
-  const offset = document.offsetAt(position)
-  return scan(document.getText()).styles.some(({ start, end }) => start <= offset && offset <= end)
-}
-
-const toItems = (
-  names: Iterable<string>,
-  kind: vscode.CompletionItemKind,
-  range: vscode.Range,
-  details: Record<string, string> = {},
-) =>
-  [...new Set(names)].map((name) => {
-    const item = new vscode.CompletionItem(name, kind)
-    item.range = range
-    item.sortText = `0${name}`
-    if (details[name]) item.detail = details[name]
-    return item
-  })
-
-/** Suggests the kinds, IDs, and variables of buildings in a style sheet for them. */
-const completeSelectors = (
-  document: vscode.TextDocument,
-  position: vscode.Position,
-  buildings: string[],
-  css: string,
-) => {
-  const { Class, Constant, Variable } = vscode.CompletionItemKind
-  const before = document.lineAt(position).text.slice(0, position.character)
-  const [, mark = '', word = ''] = before.match(/([.#]|(?<![\w-])(?=--))([\w-]*)$/) ?? []
-  const range = new vscode.Range(position.translate(0, -word.length), position)
-  const words = buildings.map((text) => findKindsAndIds(scan(text)))
-  if (word.startsWith('--') || /var\(\s*[\w-]*$/.test(before)) {
-    const start = before.match(/[\w-]*$/)?.[0].length ?? 0
-    const names = [...Object.keys(drawingVariables), ...findVariables(css)]
-    const place = new vscode.Range(position.translate(0, -start), position)
-    return toItems(names, Variable, place, drawingVariables)
-  }
-  // A value can contain a color or a decimal number, which start with # and . too.
-  const isValue = /^\s*[\w-]+\s*:/.test(before.split(/[{};]/).at(-1) ?? '')
-  if (isValue) return []
-  if (mark === '.') {
-    const names = [...words.flatMap(({ kinds }) => kinds), ...Object.keys(drawingClasses)]
-    return toItems(names, Class, range, drawingClasses)
-  }
-  if (mark === '#')
-    return toItems(
-      words.flatMap(({ ids }) => ids),
-      Constant,
-      range,
-    )
-  return []
-}
+const isPositionInCss = (document: vscode.TextDocument, position: vscode.Position) =>
+  isInCss(scan(document.getText()), document.offsetAt(position))
 
 const embedded: vscode.CompletionItemProvider = {
   provideCompletionItems: async (document, position, _, { triggerCharacter }) => {
-    if (!isInCss(document, position)) return []
+    if (!isPositionInCss(document, position)) return []
     const text = document.getText()
-    const own = completeSelectors(document, position, [text], readCss(text))
+    const before = document.lineAt(position).text.slice(0, position.character)
+    const own = toItems(completeSelectors([text], readCss(text), before), position)
     const list = await vscode.commands.executeCommand<vscode.CompletionList>(
       'vscode.executeCompletionItemProvider',
       await openCss(document),
@@ -109,13 +52,13 @@ const imported: vscode.CompletionItemProvider = {
       }),
     )
     const known = texts.flat().filter((text) => text !== undefined)
-    return completeSelectors(document, position, known, document.getText())
+    return toItems(completeSelectors(known, document.getText(), before), position)
   },
 }
 
 const hover: vscode.HoverProvider = {
   provideHover: async (document, position) => {
-    if (!isInCss(document, position)) return undefined
+    if (!isPositionInCss(document, position)) return undefined
     const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
       'vscode.executeHoverProvider',
       await openCss(document),

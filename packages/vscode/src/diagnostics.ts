@@ -1,6 +1,7 @@
 import * as vscode from 'vscode'
+import { lineOfFiles } from '../../language-server/src/links'
+import { findProblems, type Problem } from '../../language-server/src/problems'
 import { isLayia, lineRange, listFilesOf, readerFor, resolvePath } from './documents'
-import { findProblems, type Problem } from './problems'
 
 const delay = 250
 
@@ -22,8 +23,7 @@ const report = async (document: vscode.TextDocument, collection: vscode.Diagnost
       const { file, line } = problem
       if (file === undefined) return toDiagnostic(lineRange(document, line), problem)
       // The mistake is in another file, so it is shown at the first floor here, with a link.
-      const floor = Math.max(document.getText().search(/^[ \t]*floor\b.*\bfrom\b/m), 0)
-      const range = lineRange(document, document.positionAt(floor).line + 1)
+      const range = lineRange(document, lineOfFiles(document.getText()))
       const diagnostic = toDiagnostic(range, {
         ...problem,
         message: `${file}:${line}: ${problem.message}`,

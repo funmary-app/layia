@@ -1,0 +1,46 @@
+{
+  "name": "@layia/language-server",
+  "version": "1.0.0-rc.0",
+  "description": "Language server for maps of buildings in the Layia format: errors and warnings, formatting, completion, outline, and links",
+  "keywords": [
+    "layia",
+    "floor-plan",
+    "indoor-map",
+    "language-server",
+    "language-server-protocol",
+    "lsp",
+    "neovim",
+    "helix"
+  ],
+  "homepage": "https://github.com/funmary-app/layia/tree/main/packages/language-server#readme",
+  "bugs": {
+    "url": "https://github.com/funmary-app/layia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funmary-app/layia.git",
+    "directory": "packages/language-server"
+  },
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "author": "funmary (https://github.com/funmary-app)",
+  "type": "module",
+  "bin": {
+    "layia-language-server": "dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE-APACHE",
+    "LICENSE-BSD-3-CLAUSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "layia": "workspace:^",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  }
+}

@@ -28,6 +28,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
+| `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/markdown-it-plugin/` | The plugin for markdown-it |
 | `packages/prettier-plugin/` | The plugin for Prettier |

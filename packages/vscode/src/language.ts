@@ -1,9 +1,12 @@
 import * as vscode from 'vscode'
-import { format, LayiaError, parse, type Room } from '../../layia/src'
-import { lineRange, readerFor, resolvePath } from './documents'
-import { readSources } from './problems'
-import { type Scan, scan } from './scan'
-import { findKindsAndIds, warningCodes } from './words'
+import { completeMap, isInCss } from '../../language-server/src/completion'
+import { findDefinition } from '../../language-server/src/definition'
+import { findLinks } from '../../language-server/src/links'
+import { type Entry, findOutline } from '../../language-server/src/outline'
+import { readSources } from '../../language-server/src/problems'
+import { scan } from '../../language-server/src/scan'
+import { format, LayiaError, parse } from '../../layia/src'
+import { lineRange, readerFor, resolvePath, toItems } from './documents'
 
 /** The file has a mistake while someone is typing, which the diagnostics already show. */
 const ignoreMistake = (error: unknown) => {
@@ -39,89 +42,54 @@ const formatter: vscode.DocumentFormattingEditProvider = {
 
 const completion: vscode.CompletionItemProvider = {
   provideCompletionItems: (document, position) => {
-    const text = document.getText()
-    const found = scan(text)
-    const offset = document.offsetAt(position)
-    if (found.styles.some(({ start, end }) => start <= offset && offset <= end)) return []
+    const found = scan(document.getText())
+    if (isInCss(found, document.offsetAt(position))) return []
     const before = document.lineAt(position).text.slice(0, position.character)
-    const { Class, Constant, EnumMember } = vscode.CompletionItemKind
-    const toItem = (kind: vscode.CompletionItemKind) => (name: string) =>
-      new vscode.CompletionItem(name, kind)
-    if (/\ballow:[^{};]*["'][a-z-]*$/.test(before)) {
-      return Object.entries(warningCodes).map(([code, detail]) => {
-        const item = new vscode.CompletionItem(code, EnumMember)
-        item.detail = detail
-        return item
-      })
-    }
-    const { kinds, ids } = findKindsAndIds(found)
-    if (/\s\.[a-z0-9-]*$/.test(before)) return kinds.map(toItem(Class))
-    if (/\s[A-Za-z0-9-]*#[a-z0-9-]*$/.test(before)) return ids.map(toItem(Constant))
-    return []
+    return toItems(completeMap(found, before), position)
   },
 }
 
 const links: vscode.DocumentLinkProvider = {
   provideDocumentLinks: (document) =>
-    [...document.getText().matchAll(/\b(?:from\s+|link:\s*)(["'])([^"'{}\\\n]+)\1/g)].map(
-      (match) => {
-        const [whole, , path = ''] = match
-        const end = match.index + whole.length - 1
-        const range = new vscode.Range(
-          document.positionAt(end - path.length),
-          document.positionAt(end),
-        )
-        return new vscode.DocumentLink(range, resolvePath(document.uri, path))
-      },
+    findLinks(document.getText()).map(
+      ({ path, ...range }) =>
+        new vscode.DocumentLink(rangeOf(document, range), resolvePath(document.uri, path)),
     ),
 }
 
+const rangeOf = (document: vscode.TextDocument, { start, end }: { start: number; end: number }) =>
+  new vscode.Range(document.positionAt(start), document.positionAt(end))
+
 const symbols: vscode.DocumentSymbolProvider = {
   provideDocumentSymbols: async (document) => {
-    const { blocks } = scan(document.getText())
     const read = await readBuilding(document).catch(ignoreMistake)
     if (!read) return []
-    const { floors } = read.building
-    const rooms = (all: Room[], outer?: vscode.Range): vscode.DocumentSymbol[] =>
-      all.map(({ name, id, kinds, line, rooms: inner }) => {
-        const range = blockRange(document, blocks, line, outer)
-        const label = name || (id ? `#${id}` : kinds.map((kind) => `.${kind}`).join(' ')) || '[]'
-        const symbol = new vscode.DocumentSymbol(
-          label,
-          name && id ? `#${id}` : '',
-          vscode.SymbolKind.Field,
-          range,
-          lineRange(document, line).intersection(range) ?? range,
-        )
-        symbol.children = rooms(inner, range)
-        return symbol
-      })
-    if (read.isFloorFile) return rooms(floors[0]?.rooms ?? [])
-    return floors.map(({ label, name, line, file, rooms: inner }) => {
-      const range = blockRange(document, blocks, line)
-      const selection = lineRange(document, line).intersection(range) ?? range
-      const { Namespace } = vscode.SymbolKind
-      const symbol = new vscode.DocumentSymbol(label, name ?? '', Namespace, range, selection)
-      // The rooms in the file of a floor have no place in this document.
-      if (file === undefined) symbol.children = rooms(inner, range)
+    const toSymbol = ({ type, name, detail, selection, children, ...range }: Entry) => {
+      const symbol = new vscode.DocumentSymbol(
+        name,
+        detail,
+        vscode.SymbolKind[type === 'floor' ? 'Namespace' : 'Field'],
+        rangeOf(document, range),
+        rangeOf(document, selection),
+      )
+      symbol.children = children.map(toSymbol)
       return symbol
-    })
+    }
+    return findOutline(document.getText(), read.building, read.isFloorFile).map(toSymbol)
   },
 }
 
-/** Returns the range from the start of a line to the end of the block that starts on it. */
-const blockRange = (
-  document: vscode.TextDocument,
-  blocks: Scan['blocks'],
-  line: number,
-  outer?: vscode.Range,
-) => {
-  const own = lineRange(document, line)
-  const from = document.offsetAt(own.start)
-  const to = document.offsetAt(own.end)
-  const block = blocks.findLast(({ start }) => from <= start && start <= to)
-  const range = block ? own.with({ end: document.positionAt(block.end) }) : own
-  return outer?.intersection(range) ?? range
+const definition: vscode.DefinitionProvider = {
+  provideDefinition: async (document, position) => {
+    const read = await readBuilding(document).catch(ignoreMistake)
+    if (!read) return []
+    const offset = document.offsetAt(position)
+    return findDefinition(document.getText(), offset, read.building).map(({ file, line }) =>
+      file === undefined || read.isFloorFile
+        ? new vscode.Location(document.uri, lineRange(document, line))
+        : new vscode.Location(resolvePath(document.uri, file), new vscode.Position(line - 1, 0)),
+    )
+  },
 }
 
 export const registerLanguage = (): vscode.Disposable =>
@@ -129,5 +97,6 @@ export const registerLanguage = (): vscode.Disposable =>
     vscode.languages.registerDocumentFormattingEditProvider('layia', formatter),
     vscode.languages.registerCompletionItemProvider('layia', completion, '.', '#', '"'),
     vscode.languages.registerDocumentLinkProvider('layia', links),
+    vscode.languages.registerDefinitionProvider('layia', definition),
     vscode.languages.registerDocumentSymbolProvider('layia', symbols),
   )

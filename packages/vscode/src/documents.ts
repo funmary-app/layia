@@ -1,6 +1,7 @@
 import * as vscode from 'vscode'
+import type { Suggestion, Suggestions } from '../../language-server/src/completion'
+import type { ReadFile } from '../../language-server/src/problems'
 import { LayiaError, listFiles } from '../../layia/src'
-import type { ReadFile } from './problems'
 
 export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'
 
@@ -50,3 +51,20 @@ export const lineRange = (document: vscode.TextDocument, line: number) => {
   )
   return range.with(range.start.with({ character: firstNonWhitespaceCharacterIndex }))
 }
+
+const itemKinds: Record<Suggestion['type'], keyof typeof vscode.CompletionItemKind> = {
+  kind: 'Class',
+  id: 'Constant',
+  variable: 'Variable',
+  warning: 'EnumMember',
+}
+
+export const toItems = ({ length, items }: Suggestions, position: vscode.Position) =>
+  items.map(({ name, type, detail }) => {
+    const item = new vscode.CompletionItem(name, vscode.CompletionItemKind[itemKinds[type]])
+    item.range = new vscode.Range(position.translate(0, -length), position)
+    // The names of the map come before those that the editor suggests for all CSS.
+    item.sortText = `0${name}`
+    if (detail) item.detail = detail
+    return item
+  })

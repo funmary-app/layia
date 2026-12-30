@@ -219,6 +219,7 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 | Package | Use |
 | --- | --- |
 | [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
+| [`@layia/language-server`](./packages/language-server/README.md) | Errors, formatting, completion, and more in every editor with the Language Server Protocol |
 | [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
 | [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
@@ -237,6 +238,7 @@ All of these show errors and warnings, format files, highlight the syntax, and s
 | Visual Studio Code | [`layia.layia`](https://marketplace.visualstudio.com/items?itemName=layia.layia) from the Marketplace |
 | VSCodium and other editors based on it | [`layia.layia`](https://open-vsx.org/extension/layia/layia) from Open VSX |
 | Vim 9.1, Neovim 0.10, or newer | `funmary-app/layia` with a plugin manager |
+| Helix and others that support language servers | [`@layia/language-server`](./packages/language-server/README.md) |
 
 The plugin for Vim and Neovim is at the root of this repository, so no plugin manager needs more than its name:
 
