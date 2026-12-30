@@ -27,6 +27,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/vite-plugin/` | The plugin for Vite |

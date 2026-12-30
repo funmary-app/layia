@@ -25,6 +25,7 @@ pnpm install
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/vite-plugin/` | Vite のプラグイン |

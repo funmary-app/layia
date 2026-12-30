@@ -218,6 +218,7 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 
 | Package | Use |
 | --- | --- |
+| [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
 | [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
 | [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
