@@ -223,3 +223,7 @@ describe('the file of a conformance test', () => {
     timeout,
   )
 })
+
+it.each(['', '\n', ' \n\n'])('leaves nothing of a file that only has blank lines: %j', (source) => {
+  expect(format(source)).toBe('')
+})

@@ -28,9 +28,10 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
-| `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
+| `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
