@@ -144,8 +144,10 @@ fn Effort::plan(self : Effort, floor : Floor) -> Plan raise LayiaError {
   })
   let shapes = self.measure_shapes(floor.rooms)
   let (points, marks) = collect_marks(floor)
+  let name_places = self.measure_name_places(floor.rooms)
   let around = [
     ..outlines.map(outline => outline.bounds),
+    ..name_places,
     ..shapes.map(shape => shape.region.bounds),
     ..points.map(room => room.at.bounds()),
   ]
@@ -187,6 +189,22 @@ fn Effort::measure_shapes(
 }
 
 ///|
+/// Returns the bounds of the places for names, which can be outside of their rooms.
+fn Effort::measure_name_places(
+  self : Effort,
+  rooms : Array[Room],
+) -> Array[Bounds] raise LayiaError {
+  let all = []
+  for room in rooms {
+    if room.name_place is Some(place) {
+      all.push(self.measure(place).bounds)
+    }
+    all.append(self.measure_name_places(room.rooms))
+  }
+  all
+}
+
+///|
 fn Effort::finish_shapes(
   self : Effort,
   rooms : Array[Room],
@@ -198,7 +216,9 @@ fn Effort::finish_shapes(
     let { region, inner, .. } = shape
     self.line = room.line
     shape.data = self.path_data([region], precision)
-    if room.name != "" {
+    if room.name_place is Some(place) {
+      shape.places = self.free_places(self.measure_region([place], []), [])
+    } else if room.name != "" {
       shape.places = self.free_places(region, inner.map(shape => shape.region))
     }
     self.finish_shapes(room.rooms, inner, precision)

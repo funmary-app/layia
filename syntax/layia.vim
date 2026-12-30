@@ -13,7 +13,7 @@ syntax sync fromstart
 
 syntax cluster layiaStatement contains=layiaComment,layiaStyle,layiaBlock,layiaKeyword,layiaProperty,layiaOperator,layiaName,layiaString,layiaId,layiaKind,layiaNumber
 
-syntax match layiaKeyword /\%(\%(^\|[{;]\)\s*\)\@<=\%(floor\|outline\|door\|window\|row\|column\|ring\|add\|cut\|skip\|elevation\|route\|style\)\ze\%(\s\|$\)/
+syntax match layiaKeyword /\%(\%(^\|[{;]\)\s*\)\@<=\%(floor\|outline\|door\|window\|row\|column\|ring\|add\|cut\|skip\|elevation\|name\|route\|style\)\ze\%(\s\|$\)/
 syntax match layiaProperty /\%(\%(^\|[{;]\)\s*\)\@<=[a-z][a-z0-9-]*\ze:/
 syntax match layiaOperator /\s\@1<=\%(at\|to\|turn\|each\|inner\|from\|shape\|round\)\ze\%([ \t{;]\|$\)/
 syntax match layiaNumber /[[:alnum:]_.#-]\@1<!-\?\d\+\%(\.\d\+\)\?\%([x,]-\?\d\+\%(\.\d\+\)\?\)\?\%(deg\)\?\ze\%([^[:alnum:]_.]\|$\)/

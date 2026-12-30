@@ -146,6 +146,8 @@ pub(all) struct Room {
   link : Link?
   /// Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next.
   elevations : Array[Elevation]
+  /// A rectangle for the name, if the file says where it goes.
+  name_place : Path?
   /// Counted from the origin of the floor, like every position in a building.
   at : Point
   /// For a point, the places that it is in or next to. Empty for other rooms.

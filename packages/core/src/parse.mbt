@@ -224,6 +224,7 @@ fn Scope::read_contents_of_room(
   let doors = []
   let windows = []
   let mut elevations = []
+  let mut name_place = None
   for inner in others {
     match inner.keyword() {
       "add" => parts.push(read_inner_piece(inner, frame))
@@ -238,6 +239,15 @@ fn Scope::read_contents_of_room(
           )
         }
         elevations = read_elevations(inner, frame)
+      }
+      "name" => {
+        if name_place is Some(_) {
+          reject(inner.line, "the name of a room can only have one place")
+        }
+        if name == "" {
+          reject(inner.line, "this room has no name that could be placed")
+        }
+        name_place = Some(read_name_place(inner, frame))
       }
       _ => self.read_rooms(inner, frame, rooms)
     }
@@ -257,6 +267,7 @@ fn Scope::read_contents_of_room(
     pass,
     link,
     elevations,
+    name_place,
     at,
     between: [],
     parts,

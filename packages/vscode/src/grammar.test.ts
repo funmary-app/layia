@@ -74,7 +74,7 @@ describe('the syntax highlighting', () => {
     expect(scopes.get('// big')).toMatch(/^comment/)
   })
 
-  it.each(['floor', 'outline', 'door', 'row', 'route', 'elevation'])(
+  it.each(['floor', 'outline', 'door', 'row', 'route', 'elevation', 'name'])(
     'sees %s as a keyword only at the start of a statement',
     (word) => {
       expect(find(`${word} 1`, word)[0]).toMatch(/^keyword/)

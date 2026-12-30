@@ -130,7 +130,7 @@ fn Statement::reject_misplaced_block(self : Statement) -> Unit raise LayiaError 
     reject(self.line, "\{key} cannot have a block")
   }
   match self.keyword() {
-    "add" | "cut" | "elevation" | "skip" as keyword =>
+    "add" | "cut" | "elevation" | "name" | "skip" as keyword =>
       reject(self.line, "\{keyword} cannot have a block")
     "floor" if self.tokens.last() is Some(Quoted(_)) =>
       reject(self.line, "a floor with a file cannot have a block")

@@ -108,6 +108,8 @@ export type Room = Area & {
   link?: Link
   /** Empty if the file does not say it. If there are several, the elevation changes evenly from each place to the next. */
   elevations: Elevation[]
+  /** A rectangle for the name, if the file says where it goes. */
+  namePlace?: Path
   at: Point
   /** For a point, the places that it is in or next to. Empty for other rooms. */
   between: Place[]

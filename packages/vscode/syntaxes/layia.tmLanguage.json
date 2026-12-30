@@ -94,7 +94,7 @@
     "keyword": {
       "patterns": [
         {
-          "match": "(?:^|(?<=[{;]))[ \\t]*(floor|outline|door|window|row|column|ring|add|cut|skip|elevation|route|style)(?=[ \\t]|$)",
+          "match": "(?:^|(?<=[{;]))[ \\t]*(floor|outline|door|window|row|column|ring|add|cut|skip|elevation|name|route|style)(?=[ \\t]|$)",
           "captures": {
             "1": {
               "name": "keyword.control.$1.layia"

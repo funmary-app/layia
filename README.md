@@ -145,7 +145,7 @@ for (const room of building.floors[0].rooms) {
 }
 ```
 
-A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap).
+A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap). If the name is in a bad place, `name at 1,6 3x4` in the block of the room [gives it another one](./docs/spec/en/layia.md#places-for-names).
 
 A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
 
