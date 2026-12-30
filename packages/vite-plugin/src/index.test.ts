@@ -93,6 +93,13 @@ it('stops at a mistake, with the file and the line of a floor', async () => {
   })
 })
 
+it('refuses a file that is not UTF-8, and names it', async () => {
+  write({ 'museum.layia': 'floor 1 from "1.layia"' })
+  writeFileSync(join(folder, '1.layia'), Buffer.from('[é] at 0,0 4x4', 'latin1'))
+  await expect(importWith('./museum.layia')).rejects.toThrow(/1\.layia.*not valid UTF-8/)
+  await expect(importWith('./1.layia')).rejects.toThrow(/1\.layia.*not valid UTF-8/)
+})
+
 it('shows warnings, and stops at them with denyWarnings', async () => {
   write({ 'museum.layia': overlap })
   const { warnings } = await importWith('./museum.layia')

@@ -96,6 +96,16 @@ describe.each([
     expect(describeHtml(render(block(oneFloor, 'alt="Way in"')).html)).toEqual(['image Way in'])
   })
 
+  it('does not look for options in the text of alt', () => {
+    const { html } = render(block(oneFloor, 'alt="The code room, floor=9"'))
+    expect(describeHtml(html)).toEqual(['image The code room, floor=9'])
+  })
+
+  it('refuses a file that is not UTF-8', () => {
+    writeFileSync(join(folder, '1.layia'), Buffer.from('[é] at 0,0 4x4', 'latin1'))
+    expect(() => render(block('floor 1 from "1.layia"'))).toThrow('1.layia cannot be read')
+  })
+
   it('leaves other code blocks alone', () => {
     expect(render(block(oneFloor, 'code')).html).toMatch(/<code class="language-layia">building/)
     expect(render('```js\n1\n```').html).toMatch(/<code class="language-js">1/)
