@@ -1,10 +1,10 @@
+**English** | [日本語](README.ja.md)
+
 # Tree-sitter grammar for Layia
 
 The grammar of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/). It gives an editor the structure of a map for colors, folding, and selections, and colors the CSS in a `style` as CSS. The generated parser is in this folder, so an editor only needs a C compiler to build it.
 
 ## Neovim
-
-**English** | [日本語](README.ja.md)
 
 With the `main` branch of [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter), add this to your configuration, and run `:TSInstall layia`:
 

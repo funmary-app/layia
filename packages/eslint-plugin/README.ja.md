@@ -19,9 +19,9 @@ import layia from '@layia/eslint-plugin'
 export default [layia.configs.recommended]
 ```
 
-見つかる問題は `layia check` と同じです。地図を読み込めない間違いは、構文エラーになります。警告は、[警告のコード](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#警告)を名前にした `layia/rooms-overlap` のようなルールになるので、設定で無効にできます。1 つの部屋だけで許すときは、地図に `allow` を書きます。`eslint-disable` などの ESLint のコメントは、地図の中では使えません。
+見つかる問題は `layia check` と同じです。地図を読み込めなくなるような間違いは、構文エラーになります。警告は、[警告のコード](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#警告)を名前にした `layia/rooms-overlap` のようなルールになるので、設定で無効にできます。1 つの部屋だけ警告を止めるときは、地図に `allow` を書きます。`eslint-disable` などの ESLint のコメントは、地図の中では使えません。
 
-階のファイルも調べます。名前のない階に `name-ja` を書いたときのように、建物全体を読まないと分からない間違いは、建物のファイルで、そのファイルを指定した `floor` の行に表示します。
+階のファイルも調べます。名前のない階に `name-ja` を書いたときのように、建物全体を読まないと分からない間違いは、建物のファイルにある、その階のファイルを指定した `floor` の行に表示します。
 
 ## JavaScript からの import
 

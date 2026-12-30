@@ -27,7 +27,7 @@ Prettier の設定に、プラグインの名前を書きます。
 The result is the same as that of `layia format`. Layia has one [canonical style](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md#canonical-style), so only `endOfLine` has an effect, and options such as `tabWidth`, `useTabs`, and `singleQuote` have none. The CSS in `style { }` stays as it is. There is no comment that keeps a part of a file from being formatted. To leave out whole files, use `.prettierignore`.
 :::
 :::kiritan{locale=ja}
-結果は `layia format` と同じです。Layia には[標準の書き方](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#標準の書き方)が 1 つだけあるので、`tabWidth`、`useTabs`、`singleQuote` などのオプションを変えても結果は変わりません。使えるのは `endOfLine` だけです。`style { }` の中の CSS はそのまま残します。ファイルの一部だけを整形しないようにするコメントはありません。ファイルごと除くときは、`.prettierignore` を使ってください。
+結果は `layia format` と同じです。Layia には[標準の書き方](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#標準の書き方)が 1 つだけあるので、`tabWidth`、`useTabs`、`singleQuote` などのオプションを変えても結果は変わりません。使えるのは `endOfLine` だけです。`style { }` の中の CSS はそのまま残します。ファイルの一部だけを整形しないようにするコメントはありません。ファイルごと整形の対象から外すときは、`.prettierignore` を使ってください。
 :::
 
 :::kiritan{locale=en}

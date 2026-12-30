@@ -14,7 +14,7 @@ Prettier の設定に、プラグインの名前を書きます。
 { "plugins": ["@layia/prettier-plugin"] }
 ```
 
-結果は `layia format` と同じです。Layia には[標準の書き方](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#標準の書き方)が 1 つだけあるので、`tabWidth`、`useTabs`、`singleQuote` などのオプションを変えても結果は変わりません。使えるのは `endOfLine` だけです。`style { }` の中の CSS はそのまま残します。ファイルの一部だけを整形しないようにするコメントはありません。ファイルごと除くときは、`.prettierignore` を使ってください。
+結果は `layia format` と同じです。Layia には[標準の書き方](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md#標準の書き方)が 1 つだけあるので、`tabWidth`、`useTabs`、`singleQuote` などのオプションを変えても結果は変わりません。使えるのは `endOfLine` だけです。`style { }` の中の CSS はそのまま残します。ファイルの一部だけを整形しないようにするコメントはありません。ファイルごと整形の対象から外すときは、`.prettierignore` を使ってください。
 
 ## ライセンス
 

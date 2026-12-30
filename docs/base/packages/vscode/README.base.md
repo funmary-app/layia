@@ -24,16 +24,16 @@ A building whose floors are in files of their own works too. The preview of such
 Save this as `library.layia`, and open the preview:
 :::
 :::kiritan{locale=ja}
-建物の案内図をテキストで書きながら、隣で地図を確かめられます。Visual Studio Code と、それを元にしたエディターで、案内図のテキスト形式 [Layia](https://github.com/funmary-app/layia) を扱うための拡張機能です。
+建物の地図をテキストで書きながら、隣で図を確かめられます。Visual Studio Code と、それを元にしたエディターで、地図のテキスト形式 [Layia](https://github.com/funmary-app/layia) を扱うための拡張機能です。
 
 ![左がテキストで書いた地図、右がそのプレビュー](https://raw.githubusercontent.com/funmary-app/layia/main/packages/vscode/images/preview.png)
 
 ## できること
 
-- **プレビュー:** エディターの右上のアイコンか、`Ctrl+K V` (macOS では `Cmd+K V`) で開きます。書いている間も地図が変わります。部屋をクリックするとその行に移り、カーソルのある行の部屋は強調されます。拡大と縮小はホイールで、移動はドラッグでできます。
+- **プレビュー:** エディターの右上のアイコンか、`Ctrl+K V` (macOS では `Cmd+K V`) で開きます。書いている間も図が更新されます。部屋をクリックするとその行に移り、カーソルのある行の部屋は強調されます。拡大と縮小はホイールで、移動はドラッグでできます。
 - **エラーと警告:** ほかの部屋と重なった部屋や、壁の上にない扉などに、書いている間に下線が付きます。
 - **整形:** 「ドキュメントのフォーマット」で、標準の書き方に整えます。保存のたびに整えるには、`editor.formatOnSave` を有効にしてください。
-- **CSS:** `style { }` の中の CSS でも、色の表示、入力候補、説明の表示が使えます。候補には、地図で使っている種類と ID、図の変数も出ます。地図から使っている CSS ファイルでも同じです。
+- **CSS:** `style { }` の中の CSS でも、色の表示、入力候補、説明の表示が使えます。候補には、地図で使っている種類と ID、図の CSS 変数も出ます。地図が参照する CSS ファイルでも同じです。
 - **そのほか:** 色付け (Markdown のコードブロックの中も)、入力候補、スニペット、階と部屋のアウトライン、ほかのファイルへのリンク、`.layia` ファイルのアイコンがあります。
 
 パーサーは拡張機能に入っているので、ほかに入れるものはありません。[vscode.dev](https://vscode.dev) でも動きます。
