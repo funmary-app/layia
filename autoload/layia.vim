@@ -97,82 +97,124 @@ function! layia#written() abort
   if get(g:, 'layia_check_on_save', 1)
     call s:check()
   endif
-  if exists('b:layia_preview')
-    call s:draw()
-  endif
+  call s:draw_all()
 endfunction
 
-" The page asks for new drawings by loading this script again, because a page from a file cannot read other files.
-let s:page = [
-      \ '<!doctype html>',
-      \ '<html lang="en">',
-      \ '<meta charset="utf-8">',
-      \ '<meta name="viewport" content="width=device-width">',
-      \ '<title>Layia preview</title>',
-      \ '<style>',
-      \ ':root { color-scheme: light dark }',
-      \ 'body { margin: 16px; font-family: system-ui, sans-serif }',
-      \ 'img { display: block; width: 100%; max-height: 90vh; margin-bottom: 24px }',
-      \ '#problem { padding: 8px 12px; border-left: 4px solid #c0392b; white-space: pre-wrap }',
-      \ '</style>',
-      \ '<p id="problem" role="status" hidden></p>',
-      \ '<main></main>',
-      \ '<script>',
-      \ 'let shown',
-      \ 'const show = ({ version, floors, problem }) => {',
-      \ '  if (version === shown) return',
-      \ '  shown = version',
-      \ '  const place = document.querySelector("#problem")',
-      \ '  place.hidden = problem === ""',
-      \ '  place.textContent = problem',
-      \ '  if (problem !== "") return',
-      \ '  document.querySelector("main").replaceChildren(...floors.map((name) => {',
-      \ '    const image = new Image()',
-      \ '    image.src = `${encodeURIComponent(name)}?${version}`',
-      \ '    image.alt = name.replace(/\.svg$/, "")',
-      \ '    return image',
-      \ '  }))',
-      \ '}',
-      \ 'const load = () => {',
-      \ '  const script = document.createElement("script")',
-      \ '  script.src = `floors.js?${Date.now()}`',
-      \ '  script.onload = script.onerror = () => { script.remove(); setTimeout(load, 500) }',
-      \ '  document.head.append(script)',
-      \ '}',
-      \ 'load()',
-      \ '</script>',
-      \ '</html>',
-      \ ]
+let s:page = expand('<sfile>:p:h') . '/layia/preview.html'
 
-" Shows the drawings of the saved file in the browser. They change when the file is saved.
+" Shows the drawings of the buffer in the browser. They change with its text.
 function! layia#preview() abort
   if !s:require_command()
-    return
-  endif
-  if !filereadable(expand('%:p'))
-    call s:warn('save the file first')
     return
   endif
   if !exists('b:layia_preview')
     let l:folder = tempname()
     call mkdir(l:folder, 'p')
-    let b:layia_preview = {'folder': l:folder, 'version': 0}
-    call writefile(s:page, l:folder . '/index.html')
+    call writefile(readfile(s:page), l:folder . '/index.html')
+    let b:layia_preview = {'folder': l:folder, 'version': 0, 'timer': -1, 'is_drawing': 0, 'is_outdated': 0}
+    " The buffer may not be the current one when it is drawn again, so its command is looked up now.
+    let b:layia_preview.command = layia#command()
   endif
-  call s:draw()
+  call s:draw(bufnr('%'))
   call s:open(b:layia_preview.folder . '/index.html')
 endfunction
 
-function! s:draw() abort
-  let l:preview = b:layia_preview
+" Draws the current buffer after a pause in the typing if it has a preview.
+function! layia#changed() abort
+  if !exists('b:layia_preview')
+    return
+  endif
+  let l:buffer = bufnr('%')
+  call timer_stop(b:layia_preview.timer)
+  let b:layia_preview.timer = timer_start(150, {-> s:draw(l:buffer)})
+endfunction
+
+" A file that belongs to a building changes the preview of the building when it is saved.
+function! s:draw_all() abort
+  for l:buffer in getbufinfo({'bufloaded': 1})
+    if has_key(l:buffer.variables, 'layia_preview')
+      call s:draw(l:buffer.bufnr)
+    endif
+  endfor
+endfunction
+
+" Draws the text of the buffer without waiting for the result, so that typing stays smooth.
+function! s:draw(buffer) abort
+  let l:preview = getbufvar(a:buffer, 'layia_preview')
+  if type(l:preview) != type({}) || !bufloaded(a:buffer)
+    return
+  endif
+  if l:preview.is_drawing
+    let l:preview.is_outdated = 1
+    return
+  endif
+  let l:preview.is_drawing = 1
+  let l:name = bufname(a:buffer)
+  let l:path = l:name ==# '' ? getcwd() . '/map.layia' : fnamemodify(l:name, ':p')
+  let l:command = l:preview.command + ['draw', '--json', '--stdin-path', l:path, '-']
+  let l:text = join(getbufline(a:buffer, 1, '$'), "\n") . "\n"
+  call s:start(l:command, l:text, {output, errors -> s:show(a:buffer, fnamemodify(l:path, ':t'), output, errors)})
+endfunction
+
+function! s:show(buffer, title, drawings, errors) abort
+  let l:preview = getbufvar(a:buffer, 'layia_preview')
+  if type(l:preview) != type({})
+    return
+  endif
+  let l:preview.is_drawing = 0
   let l:preview.version += 1
-  let l:output = s:run(['draw', '--output', l:preview.folder, expand('%:p')])
-  let l:problem = v:shell_error ? join(l:output, "\n") : ''
-  " The command prints the names of the drawings in the order of the floors.
-  let l:drawn = filter(l:output, 'v:val =~# ": drawn$"')
-  let l:floors = map(l:drawn, 'matchstr(v:val, "[^\\/]*\\ze: drawn$")')
-  let l:state = {'version': l:preview.version, 'floors': l:floors, 'problem': l:problem}
-  call writefile(['show(' . json_encode(l:state) . ')'], l:preview.folder . '/floors.js')
+  let l:has_drawings = a:drawings =~# '^\['
+  let l:problem = l:has_drawings || a:errors !=# '' ? a:errors : 'layia printed nothing'
+  let l:state = json_encode({'version': l:preview.version, 'title': a:title, 'problem': l:problem})
+  let l:script = 'show({ ...' . l:state . ', drawings: ' . (l:has_drawings ? a:drawings : '[]') . ' })'
+  call writefile(split(l:script, "\n"), l:preview.folder . '/drawings.js')
+  " The page loads the drawings after this, so they have to be complete.
+  call writefile(['announce(' . l:preview.version . ')'], l:preview.folder . '/version.js')
+  if l:preview.is_outdated
+    let l:preview.is_outdated = 0
+    call s:draw(a:buffer)
+  endif
+endfunction
+
+" Runs a command with a text as its input, and calls Done with its output and its errors.
+function! s:start(command, input, Done) abort
+  if has('nvim')
+    let l:job = jobstart(a:command, {
+          \ 'stdout_buffered': 1,
+          \ 'stderr_buffered': 1,
+          \ 'on_stdout': {id, lines -> extend(s:results[id], {'output': join(lines, "\n")})},
+          \ 'on_stderr': {id, lines -> extend(s:results[id], {'errors': join(lines, "\n")})},
+          \ 'on_exit': {id -> s:finish(id, a:Done)},
+          \ })
+    if l:job <= 0
+      call a:Done('', 'cannot run ' . a:command[0])
+      return
+    endif
+    let s:results[l:job] = {'output': '', 'errors': ''}
+    call chansend(l:job, a:input)
+    call chanclose(l:job, 'stdin')
+    return
+  endif
+  let l:result = {'output': '', 'errors': ''}
+  let l:job = job_start(a:command, {
+        \ 'mode': 'raw',
+        \ 'out_cb': {_, text -> extend(l:result, {'output': l:result.output . text})},
+        \ 'err_cb': {_, text -> extend(l:result, {'errors': l:result.errors . text})},
+        \ 'close_cb': {_ -> a:Done(l:result.output, l:result.errors)},
+        \ })
+  if job_status(l:job) ==# 'fail'
+    call a:Done('', 'cannot run ' . a:command[0])
+    return
+  endif
+  call ch_sendraw(l:job, a:input)
+  call ch_close_in(l:job)
+endfunction
+
+let s:results = {}
+
+function! s:finish(job, Done) abort
+  let l:result = remove(s:results, a:job)
+  call a:Done(l:result.output, l:result.errors)
 endfunction
 
 function! s:open(path) abort

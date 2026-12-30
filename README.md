@@ -211,6 +211,8 @@ npx layia draw --output drawings museum.layia
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
+An editor can pass a text that is not saved yet through the standard input. `layia check --stdin-path museum.layia -` reads it as if it were in `museum.layia`, and `layia draw --json --stdin-path museum.layia -` prints the drawings instead of writing files.
+
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 
 ### Git hooks
@@ -282,7 +284,7 @@ The plugin for Vim and Neovim is at the root of this repository, so no plugin ma
 | [vim-jetpack](https://github.com/tani/vim-jetpack) | Vim, Neovim | `Jetpack 'funmary-app/layia'` |
 | None (`:help packages`) | Vim, Neovim | `git clone` into `~/.vim/pack/plugins/start/` |
 
-It runs the command line, so install the `layia` package in your project or globally as well. `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview` are its commands, and [`:help layia`](./doc/layia.txt) explains the settings.
+It runs the command line, so install the `layia` package in your project or globally as well. Its commands are `:LayiaFormat`, `:LayiaCheck`, and `:LayiaPreview`, which opens the map in the browser and changes it while you type. [`:help layia`](./doc/layia.txt) explains the settings.
 
 ### Coding agents
 

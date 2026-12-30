@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Layia preview</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif }
+  body { display: flex; flex-direction: column; height: 100dvh; margin: 0 }
+  [hidden] { display: none !important }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #8886 }
+  h1 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap }
+  button, select { min-width: 32px; min-height: 32px; font: inherit }
+  select { max-width: 60vw }
+  #problem { max-height: 30vh; margin: 0; padding: 8px 16px; overflow: auto; border-inline-start: 4px solid #c0392b; font: 0.875rem ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+  #map { flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none }
+  #map:active { cursor: grabbing }
+  #map:focus-visible { outline: 2px solid Highlight; outline-offset: -2px }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; user-select: none }
+</style>
+<header>
+  <h1 id="title">Layia</h1>
+  <label>Floor <select id="floor" disabled></select></label>
+  <button type="button" id="out" aria-label="Zoom out">−</button>
+  <button type="button" id="fit">Fit</button>
+  <button type="button" id="in" aria-label="Zoom in">+</button>
+</header>
+<p id="problem" role="status" hidden></p>
+<div id="map" tabindex="0" role="group" aria-label="Map: zoom with + and -, move with the arrow keys, and fit with 0">
+  <img id="picture" alt="" draggable="false" hidden>
+</div>
+<script>
+  const find = (id) => document.getElementById(id)
+  const chooser = find('floor')
+  const map = find('map')
+  const picture = find('picture')
+  const views = new Map()
+  let floors = []
+  let current = 0
+  let pictureUrl = ''
+
+  const view = () => views.get(floors[current]?.label) ?? { x: 0, y: 0, scale: 1 }
+
+  const setView = (next) => {
+    views.set(floors[current]?.label, next)
+    picture.style.transform = `translate(${next.x}px, ${next.y}px) scale(${next.scale})`
+  }
+
+  const nameOf = ({ label, name }) => (name ? `${label}: ${name}` : (label ?? 'This floor'))
+
+  const showFloor = () => {
+    const floor = floors[current]
+    URL.revokeObjectURL(pictureUrl)
+    picture.hidden = !floor
+    if (!floor) return
+    // A map can contain CSS from a stranger. In an image, it reaches neither this page nor the network.
+    pictureUrl = URL.createObjectURL(new Blob([floor.svg], { type: 'image/svg+xml' }))
+    picture.src = pictureUrl
+    picture.alt = `Map of ${nameOf(floor)}`
+    setView(view())
+  }
+
+  const zoom = (factor, x = map.clientWidth / 2, y = map.clientHeight / 2) => {
+    const last = view()
+    const scale = Math.min(Math.max(last.scale * factor, 0.1), 100)
+    const change = scale / last.scale
+    setView({ x: x - (x - last.x) * change, y: y - (y - last.y) * change, scale })
+  }
+
+  const pan = (x, y) => {
+    const last = view()
+    setView({ ...last, x: last.x + x, y: last.y + y })
+  }
+
+  const fit = () => setView({ x: 0, y: 0, scale: 1 })
+
+  let shown
+  let wanted
+
+  /** Called by drawings.js. */
+  const show = ({ version, title, problem, drawings }) => {
+    shown = version
+    find('title').textContent = title
+    document.title = `${title} - Layia preview`
+    find('problem').hidden = problem === ''
+    if (find('problem').textContent !== problem) find('problem').textContent = problem
+    // While the text has a mistake, the last drawing helps to find it.
+    if (problem !== '') return
+    const label = floors[current]?.label
+    floors = drawings
+    current = Math.max(
+      floors.findIndex((floor) => floor.label === label),
+      0,
+    )
+    chooser.replaceChildren(...floors.map((floor, index) => new Option(nameOf(floor), index)))
+    chooser.selectedIndex = current
+    chooser.disabled = floors.length < 2
+    showFloor()
+  }
+
+  /** Called by version.js. */
+  const announce = (version) => {
+    wanted = version
+  }
+
+  // A page from a file cannot read other files, but it can load them as scripts.
+  const load = (name) =>
+    new Promise((resolve) => {
+      const script = document.createElement('script')
+      script.src = `${name}?${Date.now()}`
+      script.onload = script.onerror = () => {
+        script.remove()
+        resolve()
+      }
+      document.head.append(script)
+    })
+
+  const watch = async () => {
+    // The drawings can be large, so they are only loaded after a change.
+    await load('version.js')
+    if (wanted !== shown) await load('drawings.js')
+    setTimeout(watch, 200)
+  }
+
+  chooser.addEventListener('change', () => {
+    current = chooser.selectedIndex
+    showFloor()
+  })
+  find('in').addEventListener('click', () => zoom(1.4))
+  find('out').addEventListener('click', () => zoom(1 / 1.4))
+  find('fit').addEventListener('click', fit)
+
+  map.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault()
+      const { left, top } = map.getBoundingClientRect()
+      const lines = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 33 : 1
+      zoom(1.0015 ** (-event.deltaY * lines), event.clientX - left, event.clientY - top)
+    },
+    { passive: false },
+  )
+
+  map.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    const actions = {
+      '+': () => zoom(1.4),
+      '-': () => zoom(1 / 1.4),
+      0: fit,
+      ArrowLeft: () => pan(50, 0),
+      ArrowRight: () => pan(-50, 0),
+      ArrowUp: () => pan(0, 50),
+      ArrowDown: () => pan(0, -50),
+    }
+    const action = actions[event.key]
+    if (!action) return
+    event.preventDefault()
+    action()
+  })
+
+  map.addEventListener('pointerdown', (event) => {
+    if (event.button === 0) map.setPointerCapture(event.pointerId)
+  })
+  map.addEventListener('pointermove', (event) => {
+    if (map.hasPointerCapture(event.pointerId)) pan(event.movementX, event.movementY)
+  })
+
+  watch()
+</script>
+</html>

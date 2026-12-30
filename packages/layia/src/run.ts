@@ -3,7 +3,7 @@ import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { type ParseArgsOptionsConfig, parseArgs } from 'node:util'
 import { version } from '../package.json'
 import { check } from './check'
-import { draw } from './draw'
+import { type Drawing, draw } from './draw'
 import { LayiaError } from './error'
 import { wrapFloorFile, wrappedFloor } from './floor-file'
 import { format } from './format'
@@ -11,10 +11,10 @@ import { listFiles } from './list-files'
 import { parse } from './parse'
 import type { WarningCode } from './warning'
 
-const help = `Usage: layia check [--deny-warnings] [--json] FILE...
+const help = `Usage: layia check [--deny-warnings] [--json] [--stdin-path PATH] FILE...
        layia format [--check] FILE...
        layia migrate FILE...
-       layia draw [--output FOLDER] FILE...
+       layia draw [--output FOLDER | --json] [--stdin-path PATH] FILE...
 
 Commands:
   check    Report errors and warnings in the files of buildings. The files of
@@ -30,15 +30,21 @@ A command also takes the file of a single floor. It then only looks at this floo
 
 Options:
   --deny-warnings  Exit with 1 if there is a warning, not only for errors
-  --json           Print errors and warnings as JSON for other programs
+  --json           Print the result as JSON for other programs: the errors and
+                   warnings of check, or the drawings of draw, which then
+                   writes no files
   --check          Only list the files that are not formatted, and exit with 1
                    if there are any
   --output FOLDER  Where to write the SVG files, instead of the current folder
+  --stdin-path PATH
+                   Where the text of the standard input belongs. It is read as
+                   if it were in this file, which does not have to exist
   -h, --help       Show this text
   -v, --version    Show the version
 
 FILE can be - for the standard input. format and migrate then write to the
-standard output, and draw starts the names of its files with map.
+standard output, and draw starts the names of its files with map if there is no
+--stdin-path.
 
 Exit status: 0 without problems, 1 with problems in a file, 2 if the command is
 written wrong.
@@ -69,7 +75,7 @@ class FileError extends Error {
 const toText = ({ file, line, severity, code, message }: Problem) =>
   `${file}:${line === undefined ? '' : `${line}:`} ${severity}: ${message}${code ? ` (${code})` : ''}\n`
 
-const toJson = (problems: Problem[]) => `${JSON.stringify(problems, null, 2)}\n`
+const toJson = (list: unknown[]) => `${JSON.stringify(list, null, 2)}\n`
 
 type Outcome = { output: string; errors: string; hasProblem: boolean }
 
@@ -126,12 +132,14 @@ const parseOptions = <T extends ParseArgsOptionsConfig>(args: string[], options:
   }
 }
 
-const createCommands = (readStandardInput: () => Uint8Array) => {
-  const read = (path: string) =>
-    decode(
-      path,
-      attempt(path, () => (path === '-' ? readStandardInput() : readFileSync(path))),
-    )
+const createCommands = (readStandardInput: () => Uint8Array, standardInputPath = '-') => {
+  const pathOf = (argument: string) => (argument === '-' ? standardInputPath : argument)
+
+  const read = (argument: string) => {
+    const path = pathOf(argument)
+    const access = () => (argument === '-' ? readStandardInput() : readFileSync(argument))
+    return decode(path, attempt(path, access))
+  }
 
   const readPart = (path: string, file: string) => {
     const part = join(dirname(path), file)
@@ -145,8 +153,9 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
   }
 
   /** Reads a building with all files that belong to it, or the file of a single floor. */
-  const readMap = (path: string) => {
-    const text = read(path)
+  const readMap = (argument: string) => {
+    const path = pathOf(argument)
+    const text = read(argument)
     const floor = wrapFloorFile(text)
     if (floor) return { text, ...floor, isFloor: true }
     const files = new Map(listFiles(text).map((file) => [file, readPart(path, file)]))
@@ -156,7 +165,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
   const placeOf = (path: string, file: string | undefined) =>
     file === undefined || file === wrappedFloor ? path : join(dirname(path), file)
 
-  const toProblem = (path: string, error: unknown): Problem => {
+  const toProblem = (argument: string, error: unknown): Problem => {
     if (error instanceof FileError) {
       return { ...error.place, severity: 'error', message: error.message }
     }
@@ -164,7 +173,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
     const { file, line } = error
     // The line is already a value of its own.
     const message = error.message.replace(/^line .*?: /, '')
-    return { file: placeOf(path, file), line, severity: 'error', message }
+    return { file: placeOf(pathOf(argument), file), line, severity: 'error', message }
   }
 
   const refuseWrongFiles = (files: string[]) => {
@@ -201,7 +210,7 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
         try {
           const { source, files } = readMap(path)
           return check(source, files).map(({ file, line, code, message }) => ({
-            file: placeOf(path, file),
+            file: placeOf(pathOf(path), file),
             line,
             severity: 'warning',
             code,
@@ -239,21 +248,36 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
         return { ...success, output: path === '-' ? text : `${path}: nothing to migrate\n` }
       }),
 
-    draw: (paths: string[], { folder }: { folder: string }) => {
+    draw: (paths: string[], { folder, asJson }: { folder: string; asJson: boolean }) => {
+      if (asJson) {
+        const drawn: ({ file: string } & Partial<Drawing>)[] = []
+        const outcome = forEachFile(paths, (path) => {
+          const { source, files, isFloor } = readMap(path)
+          for (const drawing of draw(source, files)) {
+            // Only the file of the building knows the label and the name of this floor.
+            drawn.push({ file: pathOf(path), ...(isFloor ? { svg: drawing.svg } : drawing) })
+          }
+          return success
+        })
+        return { ...outcome, output: toJson(drawn) }
+      }
       // Windows and macOS see names that only differ in their case as the same file.
       const written = new Set<string>()
       return forEachFile(paths, (path) => {
         const { source, files, isFloor } = readMap(path)
-        const name = path === '-' ? 'map' : basename(path, '.layia')
+        const name = pathOf(path) === '-' ? 'map' : basename(pathOf(path), '.layia')
         const drawings = draw(source, files).map(({ label, svg }) => {
           const target = join(folder, isFloor ? `${name}.svg` : `${name}-${label}.svg`)
           if (written.has(target.toLowerCase())) {
-            throw new FileError({ file: path }, `two drawings would be written to ${target}`)
+            throw new FileError(
+              { file: pathOf(path) },
+              `two drawings would be written to ${target}`,
+            )
           }
           written.add(target.toLowerCase())
           return { target, svg }
         })
-        attempt(path, () => {
+        attempt(pathOf(path), () => {
           mkdirSync(folder, { recursive: true })
           for (const { target, svg } of drawings) writeFileSync(target, svg)
         })
@@ -263,22 +287,34 @@ const createCommands = (readStandardInput: () => Uint8Array) => {
   }
 }
 
+/** Returns the value of `--stdin-path`, or throws a {@link UsageError} if it cannot be used. */
+const checkStandardInputPath = (path: string | undefined, paths: string[]) => {
+  if (path === '') throw new UsageError('name a file after --stdin-path')
+  if (path !== undefined && !paths.includes('-')) {
+    throw new UsageError('--stdin-path needs the standard input, which is written as -')
+  }
+  return path
+}
+
 /**
  * Runs the command line with the arguments after `layia`.
  *
  * Throws a {@link UsageError} if they are wrong.
  */
 export const run = ([command, ...args]: string[], readStandardInput: () => Uint8Array): Outcome => {
-  const commands = createCommands(readStandardInput)
+  const commandsWith = (standardInputPath?: string) =>
+    createCommands(readStandardInput, standardInputPath)
   const showHelp = { ...success, output: help }
   switch (command) {
     case 'check': {
       const { values, positionals } = parseOptions(args, {
         'deny-warnings': { type: 'boolean' },
         json: { type: 'boolean' },
+        'stdin-path': { type: 'string' },
       })
       if (values.help) return showHelp
-      return commands.check(positionals, {
+      const standardInputPath = checkStandardInputPath(values['stdin-path'], positionals)
+      return commandsWith(standardInputPath).check(positionals, {
         deniesWarnings: values['deny-warnings'] === true,
         asJson: values.json === true,
       })
@@ -286,18 +322,29 @@ export const run = ([command, ...args]: string[], readStandardInput: () => Uint8
     case 'format': {
       const { values, positionals } = parseOptions(args, { check: { type: 'boolean' } })
       if (values.help) return showHelp
-      return commands.format(positionals, { onlyChecks: values.check === true })
+      return commandsWith().format(positionals, { onlyChecks: values.check === true })
     }
     case 'migrate': {
       const { values, positionals } = parseOptions(args, {})
       if (values.help) return showHelp
-      return commands.migrate(positionals)
+      return commandsWith().migrate(positionals)
     }
     case 'draw': {
-      const { values, positionals } = parseOptions(args, { output: { type: 'string' } })
+      const { values, positionals } = parseOptions(args, {
+        output: { type: 'string' },
+        json: { type: 'boolean' },
+        'stdin-path': { type: 'string' },
+      })
       if (values.help) return showHelp
       if (values.output === '') throw new UsageError('name a folder after --output')
-      return commands.draw(positionals, { folder: values.output ?? '.' })
+      if (values.json && values.output !== undefined) {
+        throw new UsageError('--json writes no files, so it does not go with --output')
+      }
+      const standardInputPath = checkStandardInputPath(values['stdin-path'], positionals)
+      return commandsWith(standardInputPath).draw(positionals, {
+        folder: values.output ?? '.',
+        asJson: values.json === true,
+      })
     }
     case '-h':
     case '--help':
