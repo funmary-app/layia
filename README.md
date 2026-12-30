@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
+  <img src="./docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
 </div>
 
 # Layia
@@ -89,8 +89,8 @@ route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an
 `draw` turns it into one SVG file for each floor:
 
 <p>
-  <img src="./examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
-  <img src="./examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
+  <img src="./docs/examples/aquarium-1.svg" alt="The ground floor: a ring of tanks around the ocean tank, and a penguin beach behind a round wall" width="49%" />
+  <img src="./docs/examples/aquarium-2.svg" alt="The upper floor: two classrooms, stairs, and a café around the opening above the great hall" width="49%" />
 </p>
 
 To use the map in a program, `parse` takes the text of the file and returns the building. It throws a `LayiaError` with a line number if there is a mistake.
@@ -292,4 +292,4 @@ Licensed under either of the following, at your option:
 
 The npm packages also contain compiled code of the MoonBit standard library, which is under the Apache License, Version 2.0. Its license and notices are in [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt).
 
-The logo and the icons in [`assets/`](./assets) are not under these two licenses. You can use them unmodified to introduce Layia or to show that your software supports it, for example as the icon of `.layia` files. Other uses need permission. See [LICENSE-ASSETS](./LICENSE-ASSETS).
+The logo and the icons in [`docs/assets/`](./docs/assets) are not under these two licenses. You can use them unmodified to introduce Layia or to show that your software supports it, for example as the icon of `.layia` files. Other uses need permission. See [LICENSE-ASSETS](./LICENSE-ASSETS).

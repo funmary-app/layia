@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
+  <img src="./docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="360" />
 </div>
 
 # Layia
@@ -89,8 +89,8 @@ route [Highlights] 1#lobby #hall #penguins #stairs 2#cafe { alt: "Takes about an
 `draw` で、階ごとの SVG になります。
 
 <p>
-  <img src="./examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
-  <img src="./examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
+  <img src="./docs/examples/aquarium-1.svg" alt="1 階の地図。大水槽を扇形の水槽が囲み、丸い壁の側にペンギンの浜辺がある" width="49%" />
+  <img src="./docs/examples/aquarium-2.svg" alt="2 階の地図。吹き抜けのまわりに、教室が 2 つと、階段と、カフェがある" width="49%" />
 </p>
 
 書いたテキストを `parse` に渡すと、建物の情報が返ります。間違いがあれば、行番号の付いた `LayiaError` を投げます。
@@ -294,4 +294,4 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 
 npm パッケージには、MoonBit の標準ライブラリをコンパイルしたコードも入っています。このライブラリのライセンスは Apache License, Version 2.0 です。ライセンス文と著作権の表示は、[THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt) にあります。
 
-[`assets/`](./assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。Layia を紹介するときや、`.layia` ファイルのアイコンのように Layia への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。
+[`docs/assets/`](./docs/assets) のロゴとアイコンは、この 2 つのライセンスの対象外です。Layia を紹介するときや、`.layia` ファイルのアイコンのように Layia への対応を示すときは、改変せずに使えます。それ以外の使い方には許可が要ります。詳しくは [LICENSE-ASSETS](./LICENSE-ASSETS) を見てください。

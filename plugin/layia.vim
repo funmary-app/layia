@@ -3,6 +3,11 @@ if exists('g:loaded_layia')
 endif
 let g:loaded_layia = 1
 
+augroup layia_filetype
+  autocmd!
+  autocmd BufNewFile,BufRead *.layia setfiletype layia
+augroup END
+
 " vim-devicons reads this variable. The icon is a flower from Nerd Fonts.
 if !exists('g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols')
   let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols = {}

@@ -13,6 +13,7 @@ setlocal expandtab shiftwidth=2 softtabstop=2
 setlocal iskeyword+=-
 setlocal suffixesadd=.layia
 setlocal omnifunc=layia#complete
+setlocal indentexpr=layia#indent(v:lnum) indentkeys=0},o,O
 let &l:makeprg = join(map(layia#command() + ['check'], 'shellescape(v:val)')) . ' %:S'
 let &l:errorformat = layia#errorformat()
 
@@ -27,7 +28,7 @@ augroup layia_buffer
 augroup END
 
 let b:undo_ftplugin = 'setlocal commentstring< comments< expandtab< shiftwidth< softtabstop< iskeyword<'
-      \ . ' suffixesadd< omnifunc< makeprg< errorformat<'
+      \ . ' indentexpr< indentkeys< suffixesadd< omnifunc< makeprg< errorformat<'
       \ . '| delcommand LayiaFormat | delcommand LayiaCheck | delcommand LayiaPreview'
       \ . '| execute "autocmd! layia_buffer * <buffer>"'
 

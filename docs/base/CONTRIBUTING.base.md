@@ -50,9 +50,9 @@ One parser is published in two forms, JavaScript and WebAssembly.
 
 | Folder | Contents |
 | --- | --- |
-| `src/` | The parser, in MoonBit |
-| `src/plain/` | The form of the result that both builds share |
-| `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
+| `packages/core/src/` | The parser, in MoonBit |
+| `packages/core/src/plain/` | The form of the result that both builds share |
+| `packages/core/src/js/`, `packages/core/src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
@@ -61,13 +61,14 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
 | `packages/vite-plugin/` | The plugin for Vite |
-| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
+| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
-| `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
+| `autoload/`, `doc/`, `ftplugin/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
-| `assets/` | The logo and the icons. The PNG files are made from the SVG files |
+| `docs/examples/` | The example in the README, and its drawings |
+| `docs/assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
 A change to the result needs the same change in `src/plain/` and in `packages/layia/src/building.ts` or `packages/layia/src/warning.ts`, because the types are written by hand.
 :::
@@ -78,9 +79,9 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 
 | フォルダー | 内容 |
 | --- | --- |
-| `src/` | MoonBit で書いたパーサー |
-| `src/plain/` | 2 つのビルドに共通する、結果の形 |
-| `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
+| `packages/core/src/` | MoonBit で書いたパーサー |
+| `packages/core/src/plain/` | 2 つのビルドに共通する、結果の形 |
+| `packages/core/src/js/`、`packages/core/src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
@@ -89,13 +90,14 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
 | `packages/vite-plugin/` | Vite のプラグイン |
-| `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
+| `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
-| `autoload/`、`doc/`、`ftdetect/`、`ftplugin/`、`indent/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
+| `autoload/`、`doc/`、`ftplugin/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
 | `tests/` | 形式の適合テスト |
-| `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
+| `docs/examples/` | README の例と、その絵 |
+| `docs/assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
 型は手で書いているので、結果の形を変えるときは `src/plain/` と、`packages/layia/src/building.ts` か `packages/layia/src/warning.ts` の両方を直してください。
 :::

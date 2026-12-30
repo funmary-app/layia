@@ -28,8 +28,8 @@ const readme = readFileSync(`${source}/README.md`, 'utf8')
 const translation = `${repositoryUrl}/blob/main/${source}/README.ja.md`
 writeFileSync(`${folder}/README.md`, readme.replace('(README.ja.md)', `(${translation})`))
 copyFileSync(`${source}/webview/preview.css`, `${folder}/dist/preview.css`)
-copyFileSync('assets/icon/png/icon-rounded.png', `${folder}/icon.png`)
-copyFileSync('assets/icon/svg/icon-transparent.svg', `${folder}/file-icon.svg`)
+copyFileSync('docs/assets/icon/png/icon-rounded.png', `${folder}/icon.png`)
+copyFileSync('docs/assets/icon/svg/icon-transparent.svg', `${folder}/file-icon.svg`)
 // The registries show a file with this name as the license of the extension.
 writeFileSync(
   `${folder}/LICENSE.md`,

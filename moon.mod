@@ -6,6 +6,6 @@ license = "BSD-3-Clause OR Apache-2.0"
 
 repository = "https://github.com/funmary-app/layia"
 
-source = "src"
+source = "packages/core/src"
 
 preferred_target = "wasm"
