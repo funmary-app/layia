@@ -102,7 +102,7 @@ README、このガイド、[仕様](./docs/spec/ja/layia.md)、RFC には、英�
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で、拡張機能を除く `packages/` のパッケージをすべて npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `packages/layia/package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で、拡張機能を除く `packages/` のパッケージをすべて npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia-<バージョン>.vsix` を添付します。バージョンはどれも `packages/layia/package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
 
 拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は GitHub Release に添付するだけです。
 
