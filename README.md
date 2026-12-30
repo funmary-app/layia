@@ -40,9 +40,6 @@ Layia needs Node.js 22 or newer.
 npm install layia
 ```
 
-> [!NOTE]
-> Version 1.0.0 is not published yet, and `npm install layia` installs an empty package until then. Install the release candidate with `npm install layia@rc`, and also add `@rc` to the names of [the other packages](#other-tools). `npx layia` works once this version is in your project.
-
 ## Write a map
 
 Save the map as text, for example as `aquarium.layia`. The [specification](./docs/spec/en/layia.md) describes everything that the file can contain.
@@ -117,8 +114,7 @@ style {
 
 The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
 
-> [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
+Your files keep working with later versions: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 
 ### Names and colors
 
@@ -234,13 +230,13 @@ repos:
       - id: layia-format
         name: layia format
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia format
         files: \.layia$
       - id: layia-check
         name: layia check
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia check --deny-warnings
         files: \.layia$
 ```

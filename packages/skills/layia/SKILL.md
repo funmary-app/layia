@@ -58,7 +58,7 @@ style {
    npx layia draw --output drawings map.layia
    ```
 
-   If `layia` is not in the project, use `npx layia@rc`. Until 1.0.0 is published, plain `npx layia` runs an empty package. In a pnpm workspace, `pnpm exec layia` is more reliable than `npx`.
+   If `layia` is not in the project, `npx` downloads it. In a pnpm workspace, `pnpm exec layia` is more reliable than `npx`.
 5. **Look at the drawing.** `check` cannot know that a room is on the wrong side. Open the SVG in a browser, or convert it to PNG if you can only view that, and compare it with the source. If you cannot view it, say so instead of claiming that the map looks right.
 
 A map is done when `check` prints nothing. An error has to be fixed. A warning is usually a mistake too: fix its cause, and write `allow: "rooms-overlap"` (or another code) in the block only if the author really means it.
@@ -89,6 +89,6 @@ A map is done when `check` prints nothing. An error has to be fixed. A warning i
 
 ## Fixing messages
 
-Errors and warnings name the line and mostly say what to write. If the cause is unclear, reduce the file to that line and its blocks. If a tool rejects `{wrap}` or `name at`, it is older than 1.0.0-rc.1. The complete rules are in the [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md).
+Errors and warnings name the line and mostly say what to write. If the cause is unclear, reduce the file to that line and its blocks. If a tool rejects `{wrap}` or `name at`, it is older than 1.0.0. The complete rules are in the [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md).
 
 To use a map in a program, a website, or CI, see the `layia-tools` skill from the same repository, if it is installed.

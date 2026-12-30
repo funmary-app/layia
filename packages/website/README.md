@@ -1,6 +1,13 @@
-**English** | [日本語](README.ja.md)
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
 
 # The website of Layia
+
+**English** | [日本語](README.ja.md)
+
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
 
 [layia.funmary.app](https://layia.funmary.app) has the documentation of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, and a [playground](https://layia.funmary.app/playground/) to try it. The playground shows the drawing, the errors, and the warnings while you write a map, and it can format the text, download the drawing, and copy a link to the map.
 

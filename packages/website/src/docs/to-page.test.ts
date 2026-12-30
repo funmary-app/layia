@@ -17,6 +17,12 @@ describe('toPage', () => {
     expect(toPage(text, links).body).toBe('本文\n')
   })
 
+  it('leaves out the logo and the badges, but keeps other images', () => {
+    const badge = '[![npm](https://img.shields.io/npm/v/a)](https://www.npmjs.com/package/a)\n'
+    const text = `<div>\n  <img src="logo.svg" />\n</div>\n\n# A\n\n${badge}${badge}\nText.\n\n![Map](https://example.com/map.svg)\n`
+    expect(toPage(text, links).body).toBe('Text.\n\n![Map](https://example.com/map.svg)\n')
+  })
+
   it('replaces the links that lead somewhere else on the website, but not in code', () => {
     const text =
       '# A\n\n[a](../spec/layia.md) [b](#gone) [c](#here)\n\n```sh\n[a](../spec/layia.md)\n```\n'

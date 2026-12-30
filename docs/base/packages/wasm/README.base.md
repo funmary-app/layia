@@ -1,4 +1,21 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 # @layia/wasm
+
+::kiritan{switcher}
+
+:::kiritan{locale=en}
+[![npm](https://img.shields.io/npm/v/@layia/wasm)](https://www.npmjs.com/package/@layia/wasm)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
+:::
+:::kiritan{locale=ja}
+[![npm](https://img.shields.io/npm/v/@layia/wasm)](https://www.npmjs.com/package/@layia/wasm)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
+:::
 
 :::kiritan{locale=en}
 The parser of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, as a WebAssembly module. It finds mistakes, draws maps, and formats files in Go, Python, Rust, and any other language with a WebAssembly runtime.

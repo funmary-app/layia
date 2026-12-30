@@ -2,6 +2,8 @@ const codeBlock = /^(`{3,})([^\n]*)\n[\s\S]*?^\1`*$/gm
 const link = /(\]\(|\s(?:src|href)=")([^)"\s]+)(?=[)"])/g
 const languageLinks =
   /^(?:\*\*English\*\* \| \[日本語\]|\[English\]\([^)]*\) \| \*\*日本語\*\*).*\n+/m
+/** The badges below the title, which are for GitHub and the registries. */
+const badges = /^(?:\[!\[[^\n]+\]\(https:\/\/img\.shields\.io\/[^\n]+\n)+\n*/m
 const alert = /^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\n((?:>.*\n?)+)/gm
 
 const asides: Record<string, string> = {
@@ -47,7 +49,10 @@ export const toPage = (
   const [, title] = text.match(/^#+ (.+)$/m) ?? []
   if (title === undefined) throw new Error('a document has no heading')
   const body = mapText(
-    text.replace(/^[\s\S]*?^#+ .+\n+/m, '').replace(languageLinks, ''),
+    text
+      .replace(/^[\s\S]*?^#+ .+\n+/m, '')
+      .replace(languageLinks, '')
+      .replace(badges, ''),
     (part) =>
       part
         .replace(link, (_, start: string, target: string) => start + (resolve(target) ?? target))

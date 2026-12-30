@@ -1,6 +1,14 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 # @layia/eslint-plugin
 
 **English** | [日本語](README.ja.md)
+
+[![npm](https://img.shields.io/npm/v/@layia/eslint-plugin)](https://www.npmjs.com/package/@layia/eslint-plugin)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
 
 Find mistakes in maps of buildings in the [Layia](https://github.com/funmary-app/layia) format with [ESLint](https://eslint.org) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 

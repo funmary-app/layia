@@ -131,12 +131,12 @@ The files are in [`tests/extensions/`](../../../tests/extensions). They cover th
 :::kiritan{locale=en}
 ## Compatibility
 
-There is no release yet whose files have to keep working. Files with the line `format: 0` from earlier versions of these RFCs are errors, and work again without the line.
+The rules above apply to every release from 1.0.0 on. Files with the line `format: 0`, which earlier versions of these RFCs had, are errors, and work again without the line.
 :::
 :::kiritan{locale=ja}
 ## 互換性
 
-ファイルを使えるままにしなければならないリリースは、まだありません。これらの RFC の前の版に従って `format: 0` と書いたファイルは、エラーになります。その行を消せば読めます。
+ここまでの決まりは、1.0.0 以降のすべてのリリースに当てはまります。これらの RFC の前の版に従って `format: 0` と書いたファイルは、エラーになります。その行を消せば読めます。
 :::
 
 :::kiritan{locale=en}

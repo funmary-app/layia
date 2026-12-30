@@ -83,15 +83,6 @@ npm install layia
 ```
 
 :::kiritan{locale=en}
-> [!NOTE]
-> Version 1.0.0 is not published yet, and `npm install layia` installs an empty package until then. Install the release candidate with `npm install layia@rc`, and also add `@rc` to the names of [the other packages](#other-tools). `npx layia` works once this version is in your project.
-:::
-:::kiritan{locale=ja}
-> [!NOTE]
-> 1.0.0 はまだ公開していないので、`npm install layia` では空のパッケージが入ります。それまでは `npm install layia@rc` で、公開前の確認用のバージョンを入れてください。[ほかのパッケージ](#ほかのツールで使う)の名前にも `@rc` を付けます。`npx layia` は、このバージョンをプロジェクトに入れると使えます。
-:::
-
-:::kiritan{locale=en}
 ## Write a map
 
 Save the map as text, for example as `aquarium.layia`. The [specification](./docs/spec/en/layia.md) describes everything that the file can contain.
@@ -173,8 +164,7 @@ style {
 
 The [playground](https://layia.funmary.app/playground/) and the [editors](#editors) show the drawing while you write.
 
-> [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
+Your files keep working with later versions: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 :::
 :::kiritan{locale=ja}
 `npx layia draw aquarium.layia` を実行すると、階ごとの SVG ファイルができます。
@@ -186,8 +176,7 @@ The [playground](https://layia.funmary.app/playground/) and the [editors](#edito
 
 [プレイグラウンド](https://layia.funmary.app/ja/playground/)と[エディター](#エディターで使う)では、書きながら図を確かめられます。
 
-> [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+書いたファイルは、あとのバージョンでも使えます。形式は[新しい書き方を足す形で変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 :::
 
 :::kiritan{locale=en}
@@ -420,13 +409,13 @@ repos:
       - id: layia-format
         name: layia format
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia format
         files: \.layia$
       - id: layia-check
         name: layia check
         language: node
-        additional_dependencies: ["layia@1.0.0-rc.1"]
+        additional_dependencies: ["layia@1.0.0"]
         entry: layia check --deny-warnings
         files: \.layia$
 ```

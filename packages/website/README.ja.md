@@ -1,6 +1,13 @@
-[English](README.md) | **日本語**
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
 
 # Layia の Web サイト
+
+[English](README.md) | **日本語**
+
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
 
 [layia.funmary.app](https://layia.funmary.app/ja/) は、建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) の Web サイトです。説明の文書と、形式を試せる[プレイグラウンド](https://layia.funmary.app/ja/playground/)があります。プレイグラウンドで地図を書くと、図、エラー、警告がすぐに表示されます。テキストの整形、図のダウンロード、地図へのリンクのコピーもできます。
 

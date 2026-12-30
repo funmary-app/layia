@@ -1,6 +1,15 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/funmary-app/layia/main/docs/assets/logo/png/logo-transparent.png" alt="Layia" width="280" />
+</div>
+
 # Layia
 
 [English](README.md) | **日本語**
+
+[![Visual Studio Marketplace](https://img.shields.io/badge/Visual%20Studio%20Marketplace-layia.layia-blue)](https://marketplace.visualstudio.com/items?itemName=layia.layia)
+[![Open VSX](https://img.shields.io/open-vsx/v/layia/layia)](https://open-vsx.org/extension/layia/layia)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
 
 建物の地図をテキストで書きながら、隣で図を確かめられます。Visual Studio Code と、それを元にしたエディターで、地図のテキスト形式 [Layia](https://github.com/funmary-app/layia) を扱うための拡張機能です。
 
@@ -34,8 +43,6 @@ style {
 ```
 
 ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
-
-バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
 
 ## 質問と不具合
 

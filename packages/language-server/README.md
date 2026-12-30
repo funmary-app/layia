@@ -1,6 +1,14 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 # @layia/language-server
 
 **English** | [日本語](README.ja.md)
+
+[![npm](https://img.shields.io/npm/v/@layia/language-server)](https://www.npmjs.com/package/@layia/language-server)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
 
 A server for the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) that helps to write maps of buildings in the [Layia](https://github.com/funmary-app/layia) format, in Neovim, Helix, and any other editor with a client for this protocol.
 

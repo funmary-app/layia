@@ -2,7 +2,7 @@
 
 **English** | [日本語](../ja/layia.md)
 
-This is the specification of Layia. Until version 1.0.0 of the `layia` package, it may change in incompatible ways. [Changes to the format](#changes-to-the-format) says how it changes after that.
+This is the specification of Layia. [Changes to the format](#changes-to-the-format) says how it can change.
 
 If this document and its Japanese version disagree, this document is correct.
 
