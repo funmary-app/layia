@@ -1,5 +1,5 @@
+import { LayiaError, parse } from 'layia'
 import { describe, expect, it } from 'vitest'
-import { LayiaError, parse } from '../../layia/src'
 import { readTest, tests } from '../../layia/src/conformance-tests'
 import { scan } from './scan'
 

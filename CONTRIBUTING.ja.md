@@ -26,6 +26,7 @@ pnpm install
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
+| `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/markdown-it-plugin/` | markdown-it のプラグイン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |

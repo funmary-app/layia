@@ -1,9 +1,9 @@
 import * as vscode from 'vscode'
+import { readSources, toProblem } from '../../language-server/src/problems'
 import { draw, parse } from '../../layia/src'
 import { wrappedFloor } from '../../layia/src/floor-file'
 import { findBuildingsOf, isLayia, readerFor, readText, resolvePath } from './documents'
 import type { FromPreview, Selection, ToPreview } from './preview-messages'
-import { readSources, toProblem } from './problems'
 
 const delay = 150
 

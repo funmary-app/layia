@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { draw } from 'layia'
 import { expect, it } from 'vitest'
-import { draw } from '../../layia/src'
 import { scan } from './scan'
 import { drawingClasses, drawingVariables, findKindsAndIds, findVariables } from './words'
 

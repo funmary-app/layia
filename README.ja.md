@@ -219,6 +219,7 @@ repos:
 | パッケージ | 用途 |
 | --- | --- |
 | [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
+| [`@layia/language-server`](./packages/language-server/README.ja.md) | エラーの表示、整形、補完などを、Language Server Protocol に対応したエディターで使う |
 | [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
 | [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
@@ -237,6 +238,7 @@ repos:
 | Visual Studio Code | Marketplace の [`layia.layia`](https://marketplace.visualstudio.com/items?itemName=layia.layia) |
 | VSCodium など、それを元にしたエディター | Open VSX の [`layia.layia`](https://open-vsx.org/extension/layia/layia) |
 | Vim 9.1 以上、Neovim 0.10 以上 | プラグイン管理ツールで `funmary-app/layia` |
+| Helix など、言語サーバーに対応したもの | [`@layia/language-server`](./packages/language-server/README.ja.md) |
 
 Vim と Neovim のプラグインは、このリポジトリの直下にあります。どの管理ツールでも、名前を書くだけで入ります。
 

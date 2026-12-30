@@ -54,6 +54,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
 | `packages/eslint-plugin/` | The plugin for ESLint and Oxlint |
+| `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/markdown-it-plugin/` | The plugin for markdown-it |
 | `packages/prettier-plugin/` | The plugin for Prettier |
@@ -81,6 +82,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/eslint-plugin/` | ESLint と Oxlint のプラグイン |
+| `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/markdown-it-plugin/` | markdown-it のプラグイン |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
