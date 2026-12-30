@@ -54,7 +54,7 @@ The files are in [`tests/extensions/`](../../../tests/extensions). They cover th
 
 ## Compatibility
 
-There is no release yet whose files have to keep working. Files with the line `format: 0` from earlier versions of these RFCs are errors, and work again without the line.
+The rules above apply to every release from 1.0.0 on. Files with the line `format: 0`, which earlier versions of these RFCs had, are errors, and work again without the line.
 
 ## Drawbacks
 
