@@ -1,66 +1,54 @@
 ---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
+import { examples } from './examples'
 import './style.css'
-import type { Language } from './texts'
+import { type Language, OWN_MAP, texts } from './texts'
 
 type Props = { lang: Language }
 const { lang } = Astro.props
+const text = texts[lang]
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Write a map of a building as text, and see the drawing at once." />
-    <title>Layia playground</title>
-    <link rel="icon" href="/favicon.svg" />
-  </head>
-  <body>
-    <header>
-      <h1><img src="/favicon.svg" alt="" width="28" height="28" /> <span data-text="title">Layia playground</span></h1>
-      <div class="controls">
-        <label><span data-text="example">Example</span> <select id="example"></select></label>
-        <button type="button" id="format" data-text="format">Format</button>
-        <button type="button" id="share" class="primary" data-text="share">Copy link</button>
-      </div>
-      <div class="controls quiet">
-        <label>
-          <span data-text="language">Language</span>
-          <select id="language">
-            <option value="en" lang="en">English</option>
-            <option value="ja" lang="ja">日本語</option>
-          </select>
-        </label>
-        <a id="about" href="/" data-text="about">About Layia</a>
-      </div>
-    </header>
-    <main>
-      <section class="text" aria-labelledby="text-heading">
-        <h2 id="text-heading" data-text="map">Map as text</h2>
-        <div id="editor"></div>
-        <div class="problems">
-          <p id="summary" role="status"></p>
-          <ol id="problems"></ol>
-        </div>
-      </section>
-      <section class="drawing" aria-labelledby="drawing-heading">
+<StarlightPage
+  frontmatter={{ title: text.title, description: text.description, tableOfContents: false, editUrl: false }}
+>
+  <div class="playground not-content">
+    <div class="bar">
+      <label>{text.example}
+        <select id="example">
+          {examples.map(({ id, names }) => <option value={id}>{names[lang]}</option>)}
+          <option value={OWN_MAP}>{text.ownMap}</option>
+        </select>
+      </label>
+      <button type="button" id="format">{text.format}</button>
+      <button type="button" id="share" class="primary">{text.share}</button>
+    </div>
+    <div class="panes">
+      <section aria-labelledby="text-heading">
         <div class="bar">
-          <h2 id="drawing-heading" data-text="drawing">Drawing</h2>
-          <label><span data-text="floor">Floor</span> <select id="floor"></select></label>
-          <a id="download" href="#drawing-heading" data-text="download">Download SVG</a>
+          <h2 id="text-heading">{text.map}</h2>
         </div>
-        <p id="outdated" data-text="outdated" hidden>The text has an error. This is the last drawing without one.</p>
+        <div id="editor"></div>
+      </section>
+      <section aria-labelledby="drawing-heading">
+        <div class="bar">
+          <h2 id="drawing-heading">{text.drawing}</h2>
+          <label>{text.floor} <select id="floor"></select></label>
+          <a id="download" href="#drawing-heading">{text.download}</a>
+        </div>
         <div class="paper"><img id="picture" alt="" hidden /></div>
       </section>
-    </main>
-    <footer>
-      <p><span data-text="privacy">Your map stays in this browser. A link contains the whole text of its map.</span> <a href="/licenses.md" data-text="licenses">Licenses</a></p>
-    </footer>
+    </div>
+    <div class="problems">
+      <p id="outdated" class="error" hidden>{text.outdated}</p>
+      <p id="summary" role="status"></p>
+      <ol id="problems"></ol>
+    </div>
+    <p class="about">{text.privacy} <a href="/licenses.md">{text.licenses}</a></p>
     <p id="notice" role="status"></p>
-    <script>
-      import './main'
-    </script>
-    <noscript>This page needs JavaScript.</noscript>
-  </body>
-</html>
+    <noscript>{text.noScript}</noscript>
+  </div>
+  <script>
+    import './main'
+  </script>
+</StarlightPage>

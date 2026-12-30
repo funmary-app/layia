@@ -22,11 +22,11 @@ The pages are made from the documents of the repository during the build, so the
 
 ## Publishing
 
-The website is a Worker on Cloudflare without code of its own, which `cloudflare.config.ts` describes. After every change on `main`, the workflow `website.yml` publishes it if the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN`. To publish it from your computer, sign in with `cf auth login`, build it, and run `pnpm --filter @layia/website run deploy`.
+The website is a Worker on Cloudflare without code of its own, which `cloudflare.config.ts` describes. After every change on `main`, [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) builds it with `scripts/build-website.sh` and publishes it. To publish it from your computer, sign in with `cf auth login`, build it, and run `pnpm --filter @layia/website run deploy`.
 
 ## Privacy and safety
 
-- The playground sends the maps to no server. A content security policy, which is in `public/_headers`, stops the page from contacting any.
+- The playground sends the maps to no server. A content security policy, which is in `public/_headers`, stops the page from contacting other servers and from running other scripts.
 - A link contains the whole text of the map in its fragment, the part after `#`, which browsers do not send to the server. Everyone who has the link can read the map.
 - A link from a stranger can contain any map. The parser runs in a worker, which is replaced after ten seconds without an answer, and the drawing is in an `<img>` element, where its CSS cannot change the page.
 

@@ -1,0 +1,25 @@
+building: "Riverside Library"
+unit: "1m"
+
+style {
+  .books { fill: #dcebf5 }
+  .kids { fill: #fbe6cd }
+  .garden { fill: #dfeed8 }
+}
+
+floor 1 {
+  outline at 0,0 shape 0,0 26,0 ~34,8 26,16 0,16
+  column at 0,0 each 7x5 {
+    [Picture books] .kids { door at 7,2.5 }
+    [Lobby] #lobby 7x6 {
+      door at 0,2 to 0,4 .entrance
+      door at 7,3
+    }
+    [Café] .kids { door at 7,2.5 }
+  }
+  ring at 9,1 14x14 inner 8x8 each 90deg .books { [Art] [Science] [History] [Travel] }
+  [Garden] at 12,4 8x8 round .garden
+  [Reading room] #reading at 26,0 shape 0,0 ~8,8 0,16 .books { door at 0,7 to 0,9 }
+}
+
+route [To the books] 1#lobby #reading

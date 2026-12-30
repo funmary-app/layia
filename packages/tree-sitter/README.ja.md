@@ -1,10 +1,10 @@
+[English](README.md) | **日本語**
+
 # Layia の Tree-sitter の文法
 
-建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) を、[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) で読むための文法です。エディターが地図の構造を理解して、色分け、折りたたみ、選択に使えます。`style` の中の CSS も、CSS として色分けします。生成済みのパーサーもこのフォルダーにあるので、エディターに組み込むときに要るのは C のコンパイラーだけです。
+建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) を、[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) で読むための文法です。この文法を入れたエディターは、地図の構造に合わせて色分け、折りたたみ、選択ができます。`style` の中の CSS も、CSS として色分けします。生成済みのパーサーもこのフォルダーにあるので、エディターに組み込むときに要るのは C のコンパイラーだけです。
 
 ## Neovim
-
-[English](README.md) | **日本語**
 
 [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) の `main` ブランチを使っているときは、設定に次の内容を足して `:TSInstall layia` を実行します。
 
@@ -58,7 +58,7 @@ source = { git = "https://github.com/funmary-app/layia", rev = "COMMIT", subpath
 pnpm run test:tree-sitter
 ```
 
-このコマンドは適合テストもすべて読み、正しいファイルにエラーを見つけると失敗します。実行には C のコンパイラーが要ります。この文法で分かるのは構文だけなので、エラーなく読めたファイルにも、ほかの間違いが残っていることがあります。
+このコマンドは適合テストの地図もすべて読み込み、正しい地図でエラーが出ると失敗します。実行には C のコンパイラーが要ります。この文法で分かるのは構文だけなので、エラーなく読めたファイルにも、ほかの間違いが残っていることがあります。
 
 ## ライセンス
 

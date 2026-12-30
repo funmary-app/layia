@@ -17,7 +17,7 @@ To run it on your computer, use these commands in the root of the repository, wh
 :::kiritan{locale=ja}
 ## 起動
 
-手元で動かすときは、[MoonBit](https://www.moonbitlang.com/download/) と [pnpm](https://pnpm.io) を入れて、リポジトリの一番上のフォルダーで次のコマンドを実行します。
+手元で動かすときは、[MoonBit](https://www.moonbitlang.com/download/) と [pnpm](https://pnpm.io) を入れて、リポジトリの直下で次のコマンドを実行します。
 :::
 
 ```sh
@@ -35,11 +35,11 @@ The pages are made from the documents of the repository during the build, so the
 
 ## Publishing
 
-The website is a Worker on Cloudflare without code of its own, which `cloudflare.config.ts` describes. After every change on `main`, the workflow `website.yml` publishes it if the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN`. To publish it from your computer, sign in with `cf auth login`, build it, and run `pnpm --filter @layia/website run deploy`.
+The website is a Worker on Cloudflare without code of its own, which `cloudflare.config.ts` describes. After every change on `main`, [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) builds it with `scripts/build-website.sh` and publishes it. To publish it from your computer, sign in with `cf auth login`, build it, and run `pnpm --filter @layia/website run deploy`.
 
 ## Privacy and safety
 
-- The playground sends the maps to no server. A content security policy, which is in `public/_headers`, stops the page from contacting any.
+- The playground sends the maps to no server. A content security policy, which is in `public/_headers`, stops the page from contacting other servers and from running other scripts.
 - A link contains the whole text of the map in its fragment, the part after `#`, which browsers do not send to the server. Everyone who has the link can read the map.
 - A link from a stranger can contain any map. The parser runs in a worker, which is replaced after ten seconds without an answer, and the drawing is in an `<img>` element, where its CSS cannot change the page.
 :::
@@ -52,13 +52,13 @@ The website is a Worker on Cloudflare without code of its own, which `cloudflare
 
 ## 公開
 
-サイトは、自分のコードを持たない Cloudflare の Worker として公開します。設定は `cloudflare.config.ts` にあります。リポジトリに変数 `CLOUDFLARE_ACCOUNT_ID` と secret の `CLOUDFLARE_API_TOKEN` があれば、`main` が変わるたびにワークフロー `website.yml` が公開します。手元から公開するときは、`cf auth login` でログインし、ビルドしてから `pnpm --filter @layia/website run deploy` を実行します。
+サイトは、サーバー側のコードを持たない Cloudflare の Worker として公開します。設定は `cloudflare.config.ts` にあります。`main` が変わるたびに、[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) が `scripts/build-website.sh` でビルドして公開します。手元から公開するときは、`cf auth login` でログインし、ビルドしてから `pnpm --filter @layia/website run deploy` を実行します。
 
 ## プライバシーと安全
 
-- プレイグラウンドは、地図をサーバーに送りません。ページからの通信は、`public/_headers` に書いた Content Security Policy で止めています。
+- プレイグラウンドは、地図をサーバーに送りません。ほかのサーバーとの通信と、サイトのもの以外のスクリプトは、`public/_headers` に書いた Content Security Policy で止めています。
 - リンクの `#` より後ろには、地図のテキスト全体が入ります。この部分をブラウザーがサーバーに送ることはありませんが、リンクを知っている人は誰でも地図を読めます。
-- 知らない人のリンクには、どんな地図が入っているか分かりません。そのため、パーサーは Worker で動かし、10 秒たっても終わらなければ作り直します。図は `<img>` で表示するので、図の中の CSS がページの見た目を変えることはありません。
+- 知らない人から受け取ったリンクには、どんな地図が入っているか分かりません。そのため、パーサーは Web Worker で動かし、10 秒たっても終わらなければ作り直します。図は `<img>` で表示するので、図の中の CSS がページの見た目を変えることはありません。
 :::
 
 :::kiritan{locale=en}

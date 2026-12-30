@@ -1,11 +1,11 @@
 const en = {
-  title: 'Layia playground',
+  title: 'Playground',
+  description: 'Write a map of a building as text, and see the drawing at once.',
+  noScript: 'The playground needs JavaScript.',
   example: 'Example',
   ownMap: 'Your own map',
   format: 'Format',
   share: 'Copy link',
-  language: 'Language',
-  about: 'About Layia',
   map: 'Map as text',
   drawing: 'Drawing',
   floor: 'Floor',
@@ -27,13 +27,13 @@ const en = {
 export type TextName = keyof typeof en
 
 const ja: Record<TextName, string> = {
-  title: 'Layia プレイグラウンド',
+  title: 'プレイグラウンド',
+  description: '建物の地図をテキストで書くと、すぐに図で確かめられます。',
+  noScript: 'プレイグラウンドを使うには JavaScript が必要です。',
   example: '見本',
   ownMap: '自分の地図',
   format: '整形',
   share: 'リンクをコピー',
-  language: '言語',
-  about: 'Layia について',
   map: '地図のテキスト',
   drawing: '図',
   floor: '階',
@@ -56,7 +56,8 @@ export const texts = { en, ja }
 
 export type Language = keyof typeof texts
 
-export const isLanguage = (tag: unknown): tag is Language => tag === 'en' || tag === 'ja'
+/** The value of the example chooser when the text is not an example. */
+export const OWN_MAP = 'own'
 
 export const lineText = {
   en: (line: number) => `Line ${line}`,
