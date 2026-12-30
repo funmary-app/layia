@@ -106,6 +106,8 @@ fn Scope::read_floor(
     Some(written) => Some(self.resolve_name(written, line))
     None => None
   }
+  let wrap = name.map_or([], name => name.pieces)
+  let name = name.map(name => name.text)
   if name is Some("") {
     reject(line, "the name of a floor cannot be empty")
   }
@@ -136,6 +138,7 @@ fn Scope::read_floor(
     )
   }
   in_file(file, () => {
+    let wraps = names.pieces()
     let names = names.finish(name, self.language)
     let outlines = []
     let rooms = []
@@ -156,6 +159,8 @@ fn Scope::read_floor(
       level,
       name,
       names,
+      wrap,
+      wraps,
       outlines,
       rooms,
       doors,

@@ -159,6 +159,19 @@ describe('the names in a drawing', () => {
     expect(drawFloor('[Corridor] at 0,0 2x40')).toMatch(/transform="rotate\(-90 1 20\)"/)
   })
 
+  it.each([
+    ['[心理学{wrap}実験室] at 0,0 3x5', ['心理学', '実験室']],
+    ['[サーバー{wrap}コンピュータ室] at 0,0 5x4', ['サーバー', 'コンピュータ室']],
+    ['[Read{wrap}ing room] at 0,0 4x4', ['Read', 'ing room']],
+    ['[Reading{wrap} room] at 0,0 3x4', ['Reading', 'room']],
+  ])('only end a line where %s says', (room, lines) => {
+    expect(namesOf(drawFloor(`outline at 0,0 48x61\n${room}`))[0]?.lines).toEqual(lines)
+  })
+
+  it('stay on one line if there is enough room for it', () => {
+    expect(namesOf(drawFloor('[Great{wrap}hall] at 0,0 40x4'))[0]?.lines).toEqual(['Greathall'])
+  })
+
   it('are not drawn for rooms without a name', () => {
     expect(namesOf(drawFloor('[] at 0,0 4x4\n[] at 9,9'))).toEqual([])
   })

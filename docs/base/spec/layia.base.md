@@ -140,7 +140,7 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 
 - In a name, `]` and `\` are written as `\]` and `\\`.
 - In a string, the quotation mark that surrounds it and `\` are written with a `\` before them.
-- In both, `{` is written as `\{`. A `{` without a `\` can only be part of [`{floor}`](#several-floors-with-the-same-plan), and is an error anywhere else.
+- In both, `{` is written as `\{`. A `{` without a `\` can only be part of [`{floor}`](#several-floors-with-the-same-plan) or [`{wrap}`](#places-where-a-name-can-wrap), and is an error anywhere else.
 - In a name, two dots in a row are written as `\.\.`. Two dots without a `\` form a [range](#ranges), and are an error anywhere else.
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
@@ -163,7 +163,7 @@ Names, strings, and words are case-sensitive and are compared character by chara
 
 - 名前の中の `]` と `\` は、`\]`、`\\` と書きます。
 - 文字列の中では、その文字列を囲む引用符と `\` の前に `\` を書きます。
-- どちらの中でも、`{` は `\{` と書きます。`\` のない `{` は [`{floor}`](#同じ間取りの階) の一部としてだけ書けて、ほかの場所ではエラーです。
+- どちらの中でも、`{` は `\{` と書きます。`\` のない `{` は [`{floor}`](#同じ間取りの階) と [`{wrap}`](#名前を折り返す場所) の一部としてだけ書けて、ほかの場所ではエラーです。
 - 名前の中で続く 2 つの点は `\.\.` と書きます。`\` のない `..` は[連番](#連番)を表し、連番でないところに書くとエラーです。
 
 `//`、`;`、`}` は、名前や文字列の中でも `\` なしで書けます。
@@ -171,6 +171,37 @@ Names, strings, and words are case-sensitive and are compared character by chara
 計算には、64 ビットの浮動小数点数 (IEEE 754) を使ってかまいません。`-0` は `0` と同じ意味です。
 
 名前、文字列、単語では大文字と小文字を区別します。Unicode の正規化はせずに、文字ごとに比べます。
+:::
+
+:::kiritan{locale=en}
+### Places where a name can wrap
+
+```text
+[心理学{wrap}実験室] at 0,0 3x5 { name-en: "Psychology {wrap}laboratory" }
+```
+
+`{wrap}` marks a place where a line of the name can end. It is not a part of the name, so this room is called 心理学実験室.
+
+- It can be written in the name of a floor, a room, or a route, and in its translations with `name-LANGUAGE`. Anywhere else, it is an error.
+- There has to be something other than spaces and tabs before the first `{wrap}`, after the last one, and between two of them.
+- A name can stay on one line. If a program breaks a name that has a `{wrap}` into lines, it SHOULD only do so at these places, and it leaves out the spaces at both ends of each line.
+- Without a `{wrap}`, the program decides where a line ends.
+- In a [range](#ranges), `{wrap}` is ordinary text, so it has to be in both ends.
+:::
+:::kiritan{locale=ja}
+### 名前を折り返す場所
+
+```text
+[心理学{wrap}実験室] at 0,0 3x5 { name-en: "Psychology {wrap}laboratory" }
+```
+
+`{wrap}` は、名前を複数の行に分けるときに、折り返してよい場所を表します。名前には含まれないので、この部屋の名前は「心理学実験室」です。
+
+- 階、部屋、経路の名前と、その翻訳の `name-言語` に書けます。ほかの場所に書くとエラーです。
+- 最初の `{wrap}` の前、最後の `{wrap}` の後ろ、2 つの `{wrap}` の間には、空白とタブのほかに文字が要ります。
+- 名前は 1 行のままでもかまいません。`{wrap}` のある名前をプログラムが複数の行に分けるときは、この場所だけで分けるべきです (SHOULD)。それぞれの行の両端の空白は取り除きます。
+- `{wrap}` がなければ、どこで折り返すかはプログラムが決めます。
+- [連番](#連番)の中の `{wrap}` は、普通の文字と同じように扱います。両端に同じように書いてください。
 :::
 
 :::kiritan{locale=en}
@@ -267,7 +298,7 @@ A list of labels stands for several floors with the same name and block. This ex
 
 - The labels are separated by `,` without spaces. `5..7` is a [range](#ranges).
 - In a name or a string, `{floor}` stands for the label of the floor. It also works in the name of the floor itself, and in a floor that is written alone. Outside a floor it is an error.
-- There is no other placeholder. `\{floor}` is the text `{floor}`.
+- `\{floor}` is the text `{floor}`.
 - `{floor}` is ordinary text for a range. The example creates `[301]` to `[308]` on floor 3, because both ends start with the same text `{floor}`.
 - The block of several floors cannot have a `level`, so each of their labels has to be one that needs none.
 - An ID in the block is on every one of the floors, so it stands for one thing that continues across them.
@@ -311,7 +342,7 @@ floor 3,5..7 [{floor}F] {
 
 - 記号は `,` で区切り、空白は入れません。`5..7` は[連番](#連番)です。
 - 名前と文字列の中の `{floor}` は、その階の記号に置き換わります。階の名前の中でも、1 つだけで書いた階の中でも使えます。階の外に書くとエラーです。
-- ほかの置き換えはありません。`{floor}` という文字そのものは `\{floor}` と書きます。
+- `{floor}` という文字そのものは `\{floor}` と書きます。
 - 連番の中の `{floor}` は、普通の文字と同じように扱います。上の例では、両端とも数字の前が `{floor}` で同じなので、3 階に `[301]` から `[308]` までができます。
 - まとめて書いた階のブロックには、`level` を書けません。そのため、並べる記号は、どれも `level` の要らないものにします。
 - ブロックの中の ID は、まとめて書いたすべての階に付きます。そのため、それらの階にまたがる 1 つのものを表します。
@@ -916,7 +947,7 @@ These rules apply:
 - A language tag has the form of [BCP 47](https://www.rfc-editor.org/info/bcp47), such as `en`, `zh-hant`, or `pt-br`, and is written in lowercase: two or three letters, then any number of parts that start with `-` and have one to eight letters and digits. A parser does not check whether the language exists.
 - A translation needs the text that it translates, so `name-en` is an error for a room with an empty name or a floor without one, and `alt-en` is an error without `alt`.
 - A translation into the language of the file is an error. It is also an error if a translation is empty or contains only spaces and tabs.
-- `{floor}` works as in other strings.
+- `{floor}` works as in other strings, and [`{wrap}`](#places-where-a-name-can-wrap) in `name-en` as in the name itself.
 - If a text is not available in the language that a person wants, a program SHOULD look for a translation with a shorter tag, such as `pt` for `pt-br`, and otherwise use the text without a tag.
 
 `alias` has no translations. It can contain words in any language.
@@ -1117,7 +1148,7 @@ floor 1 [1階] {
 - 言語タグは、`en`、`zh-hant`、`pt-br` のような [BCP 47](https://www.rfc-editor.org/info/bcp47) の形で、小文字で書きます。2 文字か 3 文字の英字の後ろに、`-` と 1 文字から 8 文字の英数字の組をいくつでも続けられます。その言語が実際にあるかは、パーサーは調べません。
 - 翻訳には、元の文字が要ります。名前が空の部屋や、名前のない階に `name-en` を書くとエラーです。`alt` がないのに `alt-en` を書いてもエラーです。
 - ファイルの言語への翻訳はエラーです。空の翻訳や、空白とタブだけの翻訳もエラーです。
-- `{floor}` は、ほかの文字列と同じように使えます。
+- `{floor}` は、ほかの文字列と同じように使えます。`name-en` では、名前と同じように [`{wrap}`](#名前を折り返す場所) も使えます。
 - 利用者の言語の翻訳がないとき、プログラムは、`pt-br` に対する `pt` のような短いタグの翻訳を探すべきです。それもなければ、タグの付かない名前や説明を使うべきです (SHOULD)。
 
 `alias` には翻訳がありません。どの言語の言葉でも、そのまま書けます。
@@ -1437,6 +1468,8 @@ In a result, a key that is missing means that the file does not say anything abo
 | `elevations` | Room | A list with the places in its `elevation`, such as `{ "at": [5, 2], "elevation": 0.6 }`. If the elevation is only a number, `at` is the position of the room |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room, route | The name. It is `""` for a room without a name |
+| `wrap` | Floor, room, route | The pieces of the name before, between, and after the places marked with `{wrap}`, such as `["心理学", "実験室"]`. Together, they are `name`. Only present if the name has such a place |
+| `wraps` | Floor, room, route | The same for the translations in `names` that have such a place: `{ "en": ["Psychology ", "laboratory"] }` |
 | `id`, `alias` | Room | A string and a list |
 | `kinds`, `alt` | Room, door, window, route | A list and a string |
 | `pass` | Room, door | For a room, a list of the values, with `"up"` before `"down"`. For a door, a string |
@@ -1512,6 +1545,8 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `elevations` | 部屋 | `elevation` に書いた場所の並び。`{ "at": [5, 2], "elevation": 0.6 }` のように書く。`elevation` が数だけなら、`at` は部屋の位置になる |
 | `doors`、`windows` | 階、部屋 | そのブロックに書いた扉と窓。ファイルに書かれた順 |
 | `name` | 部屋、経路 | 名前。名前のない部屋では `""` |
+| `wrap` | 階、部屋、経路 | 名前を `{wrap}` の場所で分けた並び。`["心理学", "実験室"]` のように、つなげると `name` になる。名前に `{wrap}` があるときだけある |
+| `wraps` | 階、部屋、経路 | `names` の翻訳のうち、`{wrap}` のあるものを同じように分けたもの。`{ "en": ["Psychology ", "laboratory"] }` のように書く |
 | `id`、`alias` | 部屋 | 順に、文字列、並び |
 | `kinds`、`alt` | 部屋、扉、窓、経路 | 順に、並び、文字列 |
 | `pass` | 部屋、扉 | 部屋では値の並びで、`"up"` を `"down"` より先に入れる。扉では文字列 |
@@ -1600,12 +1635,12 @@ css-comment = "/*" *(WSP / newline / %x21-7E / non-ascii) "*/"
                                           ; ends at the first "*/"
 css-escape = "\" (newline / WSP / %x21-7E / non-ascii)
 
-name       = "[" *(name-char / escape / floor-label) "]"
+name       = "[" *(name-char / escape / placeholder) "]"
 name-char  = WSP / %x21-5B / %x5E-7A / %x7C-7E / non-ascii
-string     = DQUOTE *("'" / text-char / escape / floor-label) DQUOTE
-           / "'" *(DQUOTE / text-char / escape / floor-label) "'"
+string     = DQUOTE *("'" / text-char / escape / placeholder) DQUOTE
+           / "'" *(DQUOTE / text-char / escape / placeholder) "'"
 text-char  = WSP / %x21 / %x23-26 / %x28-5B / %x5D-7A / %x7C-7E / non-ascii
-floor-label = %s"{floor}"
+placeholder = %s"{floor}" / %s"{wrap}"
 escape     = "\" (%x21-2F / %x3A-40 / %x5B-60 / %x7B-7E)
 
 word       = lower *(lower / DIGIT / "-")

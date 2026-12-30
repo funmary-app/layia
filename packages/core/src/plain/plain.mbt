@@ -100,6 +100,23 @@ fn warning(warning : @layia.Warning) -> Plain {
 }
 
 ///|
+/// Returns the places where a line of a name can end, if the file says any.
+fn wraps(
+  wrap : Array[String],
+  wraps : Array[(String, Array[String])],
+) -> Array[(String, Plain)] {
+  let entries = []
+  if !wrap.is_empty() {
+    entries.push(("wrap", texts(wrap)))
+  }
+  if !wraps.is_empty() {
+    let pieces = wraps.map(entry => (entry.0, texts(entry.1)))
+    entries.push(("wraps", Dictionary(pieces)))
+  }
+  entries
+}
+
+///|
 fn building(building : @layia.Building) -> Plain {
   Record(
     [
@@ -135,6 +152,7 @@ fn floor(floor : @layia.Floor) -> Plain {
       ("level", Number(floor.level)),
       ..optional("name", floor.name),
       ("names", translations(floor.names)),
+      ..wraps(floor.wrap, floor.wraps),
       (
         "outlines",
         List(
@@ -164,6 +182,7 @@ fn route(route : @layia.Route) -> Plain {
     [
       ("name", Text(route.name)),
       ("names", translations(route.names)),
+      ..wraps(route.wrap, route.wraps),
       (
         "stops",
         List(
@@ -191,6 +210,7 @@ fn room(self : @layia.Room) -> Plain {
     [
       ("name", Text(self.name)),
       ("names", translations(self.names)),
+      ..wraps(self.wrap, self.wraps),
       ..optional("id", self.id),
       ("kinds", texts(self.kinds)),
       ..optional("alt", self.alt),

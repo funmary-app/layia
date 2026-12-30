@@ -129,6 +129,10 @@ pub(all) struct Room {
   name : String
   /// The name in other languages, each with its language tag.
   names : Array[(String, String)]
+  /// The pieces of the name if the file says where a line of it can end. Together, they are the name.
+  wrap : Array[String]
+  /// The same for `names`, only with the names that have such places.
+  wraps : Array[(String, Array[String])]
   id : String?
   kinds : Array[String]
   alt : String?
@@ -164,6 +168,10 @@ pub(all) struct Floor {
   name : String?
   /// The name in other languages, each with its language tag.
   names : Array[(String, String)]
+  /// The pieces of the name if the file says where a line of it can end. Together, they are the name.
+  wrap : Array[String]
+  /// The same for `names`, only with the names that have such places.
+  wraps : Array[(String, Array[String])]
   /// The shape of the floor itself. Outlines that overlap form one shape.
   outlines : Array[Outline]
   rooms : Array[Room]
@@ -191,6 +199,10 @@ pub(all) struct Route {
   name : String
   /// The name in other languages, each with its language tag.
   names : Array[(String, String)]
+  /// The pieces of the name if the file says where a line of it can end. Together, they are the name.
+  wrap : Array[String]
+  /// The same for `names`, only with the names that have such places.
+  wraps : Array[(String, Array[String])]
   /// At least two.
   stops : Array[Stop]
   kinds : Array[String]

@@ -94,9 +94,9 @@ describe('format', () => {
     ],
     [
       'removes each \\ that is not needed',
-      String.raw`floor 1 { [A\-\.b \] \\ \{floor\} {floor}] at 0,0 { alt: "\[\]\.\. \\ \{" } }`,
+      String.raw`floor 1 { [A\-\.b \] \\ \{floor\} {floor} \{wrap\}{wrap}] at 0,0 { alt: "\[\]\.\. \\ \{" } }`,
       String.raw`floor 1 {
-  [A-.b \] \\ \{floor} {floor}] at 0,0 { alt: "[].. \\ \{" }
+  [A-.b \] \\ \{floor} {floor} \{wrap}{wrap}] at 0,0 { alt: "[].. \\ \{" }
 }
 `,
     ],

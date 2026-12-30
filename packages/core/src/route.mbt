@@ -13,7 +13,7 @@ fn Scope::read_route(
   guard elements.take_name() is Some(written) else {
     reject(line, "write a name after route, such as route [Tour] 1#hall 2#cafe")
   }
-  let name = self.resolve_name(written, line)
+  let { text: name, pieces: wrap, } = self.resolve_name(written, line)
   if name.is_empty() {
     reject(line, "the name of a route cannot be empty")
   }
@@ -68,9 +68,10 @@ fn Scope::read_route(
   if others is [inner, ..] {
     reject(inner.line, "a route can only contain properties")
   }
+  let wraps = names.pieces()
   let names = names.finish(Some(name), self.language)
   let alts = alts.finish(alt, self.language)
-  { name, names, stops, kinds, alt, alts, allow, custom, line, }
+  { name, names, wrap, wraps, stops, kinds, alt, alts, allow, custom, line, }
 }
 
 ///|

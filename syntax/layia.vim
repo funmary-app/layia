@@ -20,7 +20,7 @@ syntax match layiaNumber /[[:alnum:]_.#-]\@1<!-\?\d\+\%(\.\d\+\)\?\%([x,]-\?\d\+
 syntax match layiaId /\s\@1<=[A-Za-z0-9-]*#[a-z][a-z0-9-]*/
 syntax match layiaKind /\s\@1<=\.[a-z][a-z0-9-]*/
 syntax match layiaEscape /\\./ contained
-syntax match layiaPlaceholder /{floor}/ contained
+syntax match layiaPlaceholder /{\%(floor\|wrap\)}/ contained
 syntax region layiaName matchgroup=Delimiter start=/\[/ skip=/\\./ end=/\]/ oneline contains=layiaEscape,layiaPlaceholder
 syntax region layiaString start=/"/ skip=/\\./ end=/"/ oneline contains=layiaEscape,layiaPlaceholder
 syntax match layiaComment /\/\/.*$/ contains=@Spell,layiaTodo

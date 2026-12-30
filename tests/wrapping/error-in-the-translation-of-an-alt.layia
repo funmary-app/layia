@@ -1,0 +1,3 @@
+floor 1 {
+  [Hall] at 0,0 { alt: "Hall"; alt-de: "Große{wrap}Halle" }
+}

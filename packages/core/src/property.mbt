@@ -23,6 +23,16 @@ fn Property::text(self : Property) -> String raise LayiaError {
 }
 
 ///|
+fn Property::wrapped_text(self : Property) -> WrappedText raise LayiaError {
+  guard self.value is [Quoted(written)] else {
+    reject(self.line, "\{self.key} takes one string in quotation marks")
+  }
+  let wrapped = self.scope.resolve_wrapped_text(written, self.line)
+  self.reject_empty(wrapped.text)
+  wrapped
+}
+
+///|
 fn Property::filled_text(self : Property) -> String raise LayiaError {
   let text = self.text()
   self.reject_empty(text)
