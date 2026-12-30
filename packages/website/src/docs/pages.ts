@@ -48,6 +48,18 @@ const home = {
     start: 'Get started',
     playground: 'Try it in the browser',
     alt: 'A library with a lobby, a round garden with books around it, and a reading room with a round wall',
+    about: 'What is Layia?',
+    aboutText: `Layia is a format for writing the guide map of a building in a plain-text file: its floors, its rooms, and the doors and routes between them. Programs can read the same file, so it can become a drawing, a list of rooms, or a map in an app.
+
+The name is short for **Layout Annotation for Yards, Interiors and Areas**, and is pronounced /ˈleɪ.i.ə/.
+
+- **L**ayout: where the rooms are
+- **A**nnotation: notes in text, which also say what a room is for and what else it is called
+- **Y**ards: courtyards, and other places outdoors
+- **I**nteriors: rooms and corridors
+- **A**reas: wings, sections, and the outline of a floor
+
+*Layia* is also a genus of flowers from the west of North America. The format is not named after them, but the flower in the logo is a nod to the shared name.`,
     features: 'Features',
     gallery: 'More maps',
     galleryText: 'Each of them opens in the playground, where you can change it.',
@@ -60,6 +72,18 @@ const home = {
     start: '使ってみる',
     playground: 'ブラウザーで試す',
     alt: '左にロビー、中央に本棚で囲まれた丸い庭、右に壁が丸い閲覧室がある図書館の図',
+    about: 'Layia とは',
+    aboutText: `Layia は、建物の案内図をテキストファイルに書くための形式です。階、部屋、扉、経路を書けます。同じファイルをプログラムでも読めるので、図にするほか、部屋の一覧やアプリの地図にも使えます。
+
+正式名称は **Layout Annotation for Yards, Interiors and Areas** で、「庭、室内、区画の配置を書く記法」という意味です。Layia は /ˈleɪ.i.ə/ と読みます。
+
+- **L**ayout: 部屋の配置
+- **A**nnotation: テキストで書く注記。部屋の種類や別名も含みます
+- **Y**ards: 中庭や屋外
+- **I**nteriors: 部屋や廊下などの室内
+- **A**reas: 棟や区画、階の外形
+
+*Layia* は、北アメリカ西部に咲く花の属の名前でもあります。花から付けた名前ではありませんが、同じ名前にちなんでロゴを花の形にしました。`,
     features: '特徴',
     gallery: 'ほかの地図',
     galleryText: '選ぶとプレイグラウンドで開き、その場で書き換えられます。',
@@ -243,7 +267,7 @@ export const writePages = ({
     const file = join(pages, locale === 'en' ? '' : locale, 'index.md')
     writeFileSync(
       file,
-      `---\n${JSON.stringify(frontmatter)}\n---\n\n${example}\n\n${maps}\n\n## ${text.features}\n\n${body}`,
+      `---\n${JSON.stringify(frontmatter)}\n---\n\n${example}\n\n## ${text.about}\n\n${text.aboutText}\n\n${maps}\n\n## ${text.features}\n\n${body}`,
     )
   }
 }
