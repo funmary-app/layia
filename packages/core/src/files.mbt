@@ -21,41 +21,31 @@ pub fn list_files(source : StringView) -> Array[String] raise LayiaError {
   let scope = Scope::new(Map([]))
   let paths = []
   let seen = Map([])
+  let add = path => if is_new(seen, path) { paths.push(path) }
   for statement in read_statements(source).0 {
-    if statement.keyword() == "style" {
-      if scope.read_style(statement).source is File(path) && is_new(seen, path) {
-        paths.push(path)
-      }
-      continue
-    }
-    if statement.keyword() != "floor" {
-      continue
-    }
-    let { labels, path, .. } = scope.read_floor_header(statement)
-    guard path is Some(path) else {
-      let named = []
-      collect_css_files(statement, named)
-      if !named.is_empty() {
+    match statement.keyword() {
+      "style" =>
+        if scope.read_style(statement).source is File(path) {
+          add(path)
+        }
+      "floor" => {
+        let { labels, path, .. } = scope.read_floor_header(statement)
+        let styles = []
+        collect_css_files(statement, styles)
         for label in labels {
           let scope = scope.on_floor(label)
-          for style in named {
+          if path is Some(path) {
+            add(scope.resolve_path(path, ".layia", statement.line))
+          }
+          for style in styles {
             scope.enter(style)
-            if scope.read_style(style).source is File(path) &&
-              is_new(seen, path) {
-              paths.push(path)
+            if scope.read_style(style).source is File(path) {
+              add(path)
             }
           }
         }
       }
-      continue
-    }
-    for label in labels {
-      let path = scope
-        .on_floor(label)
-        .resolve_path(path, ".layia", statement.line)
-      if is_new(seen, path) {
-        paths.push(path)
-      }
+      _ => ()
     }
   }
   paths
