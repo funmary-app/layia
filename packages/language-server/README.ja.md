@@ -1,6 +1,14 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 # @layia/language-server
 
 [English](README.md) | **日本語**
+
+[![npm](https://img.shields.io/npm/v/@layia/language-server)](https://www.npmjs.com/package/@layia/language-server)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
 
 建物の地図を [Layia](https://github.com/funmary-app/layia) の形式で書くのを助ける、[Language Server Protocol](https://microsoft.github.io/language-server-protocol/) のサーバーです。Neovim、Helix など、このプロトコルに対応したエディターで使えます。
 

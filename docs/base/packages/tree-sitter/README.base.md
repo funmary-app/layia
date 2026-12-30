@@ -1,11 +1,29 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 :::kiritan{locale=en}
 # Tree-sitter grammar for Layia
-
-The grammar of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/). It gives an editor the structure of a map for colors, folding, and selections, and colors the CSS in a `style` as CSS. The generated parser is in this folder, so an editor only needs a C compiler to build it.
 :::
 :::kiritan{locale=ja}
 # Layia の Tree-sitter の文法
+:::
 
+::kiritan{switcher}
+
+:::kiritan{locale=en}
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
+:::
+:::kiritan{locale=ja}
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
+:::
+
+:::kiritan{locale=en}
+The grammar of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/). It gives an editor the structure of a map for colors, folding, and selections, and colors the CSS in a `style` as CSS. The generated parser is in this folder, so an editor only needs a C compiler to build it.
+:::
+:::kiritan{locale=ja}
 建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) を、[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) で読むための文法です。この文法を入れたエディターは、地図の構造に合わせて色分け、折りたたみ、選択ができます。`style` の中の CSS も、CSS として色分けします。生成済みのパーサーもこのフォルダーにあるので、エディターに組み込むときに要るのは C のコンパイラーだけです。
 :::
 

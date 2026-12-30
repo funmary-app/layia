@@ -1,11 +1,29 @@
+<div align="center">
+  <img src="../../docs/assets/logo/svg/logo-transparent.svg" alt="Layia" width="280" />
+</div>
+
 :::kiritan{locale=en}
 # The website of Layia
-
-[layia.funmary.app](https://layia.funmary.app) has the documentation of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, and a [playground](https://layia.funmary.app/playground/) to try it. The playground shows the drawing, the errors, and the warnings while you write a map, and it can format the text, download the drawing, and copy a link to the map.
 :::
 :::kiritan{locale=ja}
 # Layia の Web サイト
+:::
 
+::kiritan{switcher}
+
+:::kiritan{locale=en}
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
+:::
+:::kiritan{locale=ja}
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
+:::
+
+:::kiritan{locale=en}
+[layia.funmary.app](https://layia.funmary.app) has the documentation of [Layia](https://github.com/funmary-app/layia), a plain-text format for building guide maps, and a [playground](https://layia.funmary.app/playground/) to try it. The playground shows the drawing, the errors, and the warnings while you write a map, and it can format the text, download the drawing, and copy a link to the map.
+:::
+:::kiritan{locale=ja}
 [layia.funmary.app](https://layia.funmary.app/ja/) は、建物の地図をテキストで書く形式 [Layia](https://github.com/funmary-app/layia) の Web サイトです。説明の文書と、形式を試せる[プレイグラウンド](https://layia.funmary.app/ja/playground/)があります。プレイグラウンドで地図を書くと、図、エラー、警告がすぐに表示されます。テキストの整形、図のダウンロード、地図へのリンクのコピーもできます。
 :::
 

@@ -1,6 +1,23 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/funmary-app/layia/main/docs/assets/logo/png/logo-transparent.png" alt="Layia" width="280" />
+</div>
+
 # Layia
 
 ::kiritan{switcher}
+
+:::kiritan{locale=en}
+[![Visual Studio Marketplace](https://img.shields.io/badge/Visual%20Studio%20Marketplace-layia.layia-blue)](https://marketplace.visualstudio.com/items?itemName=layia.layia)
+[![Open VSX](https://img.shields.io/open-vsx/v/layia/layia)](https://open-vsx.org/extension/layia/layia)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)
+:::
+:::kiritan{locale=ja}
+[![Visual Studio Marketplace](https://img.shields.io/badge/Visual%20Studio%20Marketplace-layia.layia-blue)](https://marketplace.visualstudio.com/items?itemName=layia.layia)
+[![Open VSX](https://img.shields.io/open-vsx/v/layia/layia)](https://open-vsx.org/extension/layia/layia)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#ライセンス)
+:::
 
 :::kiritan{locale=en}
 Write guide maps of buildings as text, and see the map next to it. This extension adds support for [Layia](https://github.com/funmary-app/layia), a plain-text format for such maps, to Visual Studio Code and to editors that are based on it.
