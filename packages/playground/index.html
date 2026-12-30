@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Write a map of a building as text, and see the drawing at once." />
+    <title>Layia playground</title>
+    <link rel="icon" href="./icon.svg" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="./icon.svg" alt="" width="28" height="28" /> <span data-text="title">Layia playground</span></h1>
+      <div class="controls">
+        <label><span data-text="example">Example</span> <select id="example"></select></label>
+        <button type="button" id="format" data-text="format">Format</button>
+        <button type="button" id="share" class="primary" data-text="share">Copy link</button>
+      </div>
+      <div class="controls quiet">
+        <label>
+          <span data-text="language">Language</span>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="ja" lang="ja">日本語</option>
+          </select>
+        </label>
+        <a href="https://github.com/funmary-app/layia" data-text="about">About Layia</a>
+      </div>
+    </header>
+    <main>
+      <section class="text" aria-labelledby="text-heading">
+        <h2 id="text-heading" data-text="map">Map as text</h2>
+        <div id="editor"></div>
+        <div class="problems">
+          <p id="summary" role="status"></p>
+          <ol id="problems"></ol>
+        </div>
+      </section>
+      <section class="drawing" aria-labelledby="drawing-heading">
+        <div class="bar">
+          <h2 id="drawing-heading" data-text="drawing">Drawing</h2>
+          <label><span data-text="floor">Floor</span> <select id="floor"></select></label>
+          <a id="download" href="#drawing-heading" data-text="download">Download SVG</a>
+        </div>
+        <p id="outdated" data-text="outdated" hidden>The text has an error. This is the last drawing without one.</p>
+        <div class="paper"><img id="picture" alt="" hidden /></div>
+      </section>
+    </main>
+    <footer>
+      <p><span data-text="privacy">Your map stays in this browser. A link contains the whole text of its map.</span> <a href="./licenses.md" data-text="licenses">Licenses</a></p>
+    </footer>
+    <p id="notice" role="status"></p>
+    <noscript>This page needs JavaScript.</noscript>
+  </body>
+</html>
