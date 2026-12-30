@@ -316,14 +316,14 @@ npx layia draw --output drawings museum.layia
 :::kiritan{locale=en}
 `check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. In GitHub Actions, `layia check --reporter github` shows each error and warning at its line in a pull request. `--reporter json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 :::
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
-CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。GitHub Actions で `layia check --reporter github` を使うと、エラーと警告が PR の該当する行に出ます。`--reporter json` は、ほかのプログラムが読めるように、`Warning` と同じ名前の値で出力します。ほかの使い方は `layia --help` で表示できます。
+CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。エラーと警告は、多くのエディターや CI が読み取れる `ファイル:行: error: 内容` の形で 1 行ずつ出ます。`--json` を付けると、ほかのプログラムで使えるように、`Warning` と同じ名前の値で出力します。ほかの使い方は `layia --help` で表示できます。
 
 `migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 :::

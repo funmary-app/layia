@@ -199,7 +199,7 @@ npx layia draw --output drawings museum.layia
 
 `check` and `draw` read the files of the floors and the CSS files by themselves. `format` only changes the files that you name.
 
-In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. In GitHub Actions, `layia check --reporter github` shows each error and warning at its line in a pull request. `--reporter json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
+In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. Each error and warning is printed as `FILE:LINE: error: MESSAGE`, which many editors and CI services can read. `--json` prints them for other programs, with the same names as `Warning`. `layia --help` shows everything else.
 
 `migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 
