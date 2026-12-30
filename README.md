@@ -135,6 +135,16 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 }
 ```
 
+To draw a map in your own way, `toPathData` returns the shape of a room, or of the `outlines` of a floor, as the `d` of an SVG path. Every `add` and `cut` is worked out in it:
+
+```ts
+import { toPathData } from 'layia'
+
+for (const room of building.floors[0].rooms) {
+  console.log(`<path fill-rule="evenodd" d="${toPathData(room)}"/>`)
+}
+```
+
 A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
 
 ```text

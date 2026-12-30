@@ -54,6 +54,12 @@ pub fn draw(source : StringView, files : Map[String, String]) -> Plain {
 }
 
 ///|
+/// Returns `{ data }` or `{ error }`.
+pub fn path_data(areas : Array[@layia.Outline]) -> Plain {
+  outcome("data", () => Text(@layia.path_data(areas)))
+}
+
+///|
 fn drawing(drawing : @layia.Drawing) -> Plain {
   Record(
     [
