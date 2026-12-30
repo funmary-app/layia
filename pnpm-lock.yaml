@@ -221,6 +221,16 @@ importers:
 
   packages/layia: {}
 
+  packages/vite-plugin:
+    dependencies:
+      layia:
+        specifier: workspace:^
+        version: link:../layia
+    devDependencies:
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)
+
   packages/wasm: {}
 
 packages:

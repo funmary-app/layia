@@ -333,6 +333,27 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 :::
 
 :::kiritan{locale=en}
+### Other tools
+
+| Package | Use |
+| --- | --- |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
+| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
+
+All packages have the same version as `layia`.
+:::
+:::kiritan{locale=ja}
+### ほかのツールで使う
+
+| パッケージ | 用途 |
+| --- | --- |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
+| [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |
+
+どのパッケージも、`layia` と同じバージョンで公開します。
+:::
+
+:::kiritan{locale=en}
 ### Editors
 
 All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.

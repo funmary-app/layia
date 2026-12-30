@@ -27,6 +27,7 @@ pnpm install
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
+| `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
@@ -40,8 +41,8 @@ pnpm install
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | 2 つの npm パッケージと拡張機能を作る。`layia` は `packages/layia/` に、`@layia/wasm` は `packages/wasm/` に、Visual Studio Code の拡張機能は `packages/vscode/build/` に出力する |
-| `pnpm run package:check` | 2 つの npm パッケージと拡張機能に必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
+| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に作る |
+| `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
 | `pnpm run test` | MoonBit のコードをコンパイルし、テストを 1 回実行する (`pnpm run test:watch` なら vitest を実行し続ける。コンパイルはし直さない) |
@@ -90,7 +91,7 @@ README、このガイド、[仕様](./docs/spec/ja/layia.md)、RFC には、英�
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `packages/layia/package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で、拡張機能を除く `packages/` のパッケージをすべて npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `packages/layia/package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
 
 拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は GitHub Release に添付するだけです。
 

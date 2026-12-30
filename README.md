@@ -214,6 +214,15 @@ With [lint-staged](https://github.com/lint-staged/lint-staged), use `"*.layia": 
 
 Both only pass the files that changed. If that is the file of a floor, `check` looks at this floor alone and does not find mistakes that involve other floors, so check the building in CI too.
 
+### Other tools
+
+| Package | Use |
+| --- | --- |
+| [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
+| [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
+
+All packages have the same version as `layia`.
+
 ### Editors
 
 All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.

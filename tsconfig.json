@@ -16,7 +16,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": { "layia": ["./packages/layia/src/index.ts"] }
   },
   "include": ["packages/*/src", "packages/*/tsdown.config.*", "vitest.config.ts"]
 }
