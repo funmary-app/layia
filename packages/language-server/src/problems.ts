@@ -1,14 +1,5 @@
-import {
-  type Building,
-  check,
-  LayiaError,
-  listFiles,
-  parse,
-  type Room,
-  type Style,
-  wrapFloorFile,
-  wrappedFloor,
-} from 'layia'
+import { check, LayiaError, listFiles, parse, wrapFloorFile, wrappedFloor } from 'layia'
+import { findMissingStyles } from './missing-styles'
 
 export type Problem = {
   /** The path of another file, relative to the checked one. */
@@ -42,32 +33,13 @@ export const readSources = async (text: string, readFile: ReadFile): Promise<Sou
   return { source: text, files, isFloorFile: false }
 }
 
-const stylesInRooms = (rooms: Room[]): Style[] =>
-  rooms.flatMap((room) => [...room.styles, ...stylesInRooms(room.rooms)])
-
-/** Returns the lines that name a CSS file that is missing, each of them once. */
-const findMissingStyles = ({ styles, floors }: Building, files: Map<string, string>) => {
-  const all = [
-    ...styles,
-    ...floors.flatMap((floor) => [...floor.styles, ...stylesInRooms(floor.rooms)]),
-  ]
-  // Floors with the same plan and rooms in a row share their styles.
-  const problems = new Map<string, Problem>()
-  for (const style of all) {
-    if (!('file' in style) || files.has(style.file)) continue
-    const { file, line } = style
-    problems.set(`${line} ${file}`, { line, message: `"${file}" cannot be read` })
-  }
-  return [...problems.values()]
-}
-
 /** Finds the errors and warnings of a file and of the files that belong to it. */
 export const findProblems = async (text: string, readFile: ReadFile): Promise<Problem[]> => {
   try {
     const { source, files, isFloorFile } = await readSources(text, readFile)
     const warnings = check(source, files)
     const missing = findMissingStyles(parse(source, files), files)
-    const problems = [...missing, ...warnings]
+    const problems: Problem[] = [...missing, ...warnings]
     if (!isFloorFile) return problems
     return problems.map(({ file, ...problem }) => problem)
   } catch (error) {

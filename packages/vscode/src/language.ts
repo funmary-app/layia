@@ -1,33 +1,10 @@
 import * as vscode from 'vscode'
 import { completeMap, isInCss } from '../../language-server/src/completion'
 import { findDefinition } from '../../language-server/src/definition'
+import { tryToFormat, tryToRead } from '../../language-server/src/incomplete'
 import { findLinks } from '../../language-server/src/links'
 import { type Entry, findOutline } from '../../language-server/src/outline'
-import { readSources } from '../../language-server/src/problems'
-import { format, LayiaError, parse } from '../../layia/src'
 import { lineRange, readerFor, resolvePath, toItems } from './documents'
-
-/** The file has a mistake while someone is typing, which the diagnostics already show. */
-const ignoreMistake = (error: unknown) => {
-  if (!(error instanceof LayiaError)) throw error
-  return undefined
-}
-
-const tryToFormat = (text: string) => {
-  try {
-    return format(text)
-  } catch (error) {
-    return ignoreMistake(error)
-  }
-}
-
-const readBuilding = async (document: vscode.TextDocument) => {
-  const { source, files, isFloorFile } = await readSources(
-    document.getText(),
-    readerFor(document.uri),
-  )
-  return { building: parse(source, files), isFloorFile }
-}
 
 const formatter: vscode.DocumentFormattingEditProvider = {
   provideDocumentFormattingEdits: (document) => {
@@ -61,7 +38,7 @@ const rangeOf = (document: vscode.TextDocument, { start, end }: { start: number;
 
 const symbols: vscode.DocumentSymbolProvider = {
   provideDocumentSymbols: async (document) => {
-    const read = await readBuilding(document).catch(ignoreMistake)
+    const read = await tryToRead(document.getText(), readerFor(document.uri))
     if (!read) return []
     const toSymbol = ({ type, name, detail, selection, children, ...range }: Entry) => {
       const symbol = new vscode.DocumentSymbol(
@@ -80,7 +57,7 @@ const symbols: vscode.DocumentSymbolProvider = {
 
 const definition: vscode.DefinitionProvider = {
   provideDefinition: async (document, position) => {
-    const read = await readBuilding(document).catch(ignoreMistake)
+    const read = await tryToRead(document.getText(), readerFor(document.uri))
     if (!read) return []
     const offset = document.offsetAt(position)
     return findDefinition(document.getText(), offset, read.building).map(({ file, line }) =>
