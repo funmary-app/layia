@@ -11,7 +11,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { version } from '../package.json'
-import { run, UsageError } from './run'
+import { run } from './run'
+import { UsageError } from './usage-error'
 
 const start = process.cwd()
 const folder = mkdtempSync(join(tmpdir(), 'layia-'))

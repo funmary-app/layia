@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
 import type { Suggestion, Suggestions } from '../../language-server/src/completion'
+import { tryToListFiles } from '../../language-server/src/incomplete'
 import type { ReadFile } from '../../language-server/src/problems'
-import { LayiaError, listFiles } from '../../layia/src'
 
 export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'
 
@@ -34,14 +34,8 @@ export const readerFor =
   (path) =>
     readText(resolvePath(uri, path))
 
-export const listFilesOf = (uri: vscode.Uri, text: string) => {
-  try {
-    return listFiles(text).map((path) => ({ path, uri: resolvePath(uri, path) }))
-  } catch (error) {
-    if (error instanceof LayiaError) return []
-    throw error
-  }
-}
+export const listFilesOf = (uri: vscode.Uri, text: string) =>
+  tryToListFiles(text).map((path) => ({ path, uri: resolvePath(uri, path) }))
 
 /** Finds the buildings in the workspace that a file belongs to. */
 export const findBuildingsOf = async (file: vscode.Uri) => {

@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { format, LayiaError, listFiles, parse } from 'layia'
 import {
   type CompletionItem,
   CompletionItemKind,
@@ -17,17 +16,13 @@ import { TextDocument } from 'vscode-languageserver-textdocument'
 import { version } from '../package.json'
 import { completeMap, completeSelectors, isInCss, readCss, type Suggestion } from './completion'
 import { findDefinition } from './definition'
+import { tryToFormat, tryToListFiles, tryToRead } from './incomplete'
 import { findLinks, lineOfFiles } from './links'
 import { type Entry, findOutline } from './outline'
-import { findProblems, type Problem, readSources } from './problems'
+import { findProblems, type Problem } from './problems'
 
 /** How long the server waits after a change, so that it does not check a file for every letter. */
 const delay = 200
-
-const ignoreMistake = (error: unknown) => {
-  if (!(error instanceof LayiaError)) throw error
-  return undefined
-}
 
 const resolvePath = (uri: string, path: string) => {
   const relative = path.split('/').map(encodeURIComponent).join('/')
@@ -70,14 +65,6 @@ export const serve = (connection: Connection) => {
     ({ uri }: TextDocument) =>
     (path: string) =>
       readText(resolvePath(uri, path))
-
-  const readBuilding = async (document: TextDocument) => {
-    const { source, files, isFloorFile } = await readSources(
-      document.getText(),
-      readerFor(document),
-    )
-    return { building: parse(source, files), isFloorFile }
-  }
 
   const rangeOf = (document: TextDocument, { start, end }: { start: number; end: number }) => ({
     start: document.positionAt(start),
@@ -220,7 +207,7 @@ export const serve = (connection: Connection) => {
 
   connection.onDocumentSymbol(async ({ textDocument }) => {
     const document = documents.get(textDocument.uri)
-    const read = document && (await readBuilding(document).catch(ignoreMistake))
+    const read = document && (await tryToRead(document.getText(), readerFor(document)))
     if (!read) return null
     const toSymbol = ({
       type,
@@ -242,7 +229,7 @@ export const serve = (connection: Connection) => {
 
   connection.onDefinition(async ({ textDocument, position }) => {
     const document = documents.get(textDocument.uri)
-    const read = document && (await readBuilding(document).catch(ignoreMistake))
+    const read = document && (await tryToRead(document.getText(), readerFor(document)))
     if (!read) return null
     const offset = document.offsetAt(position)
     return findDefinition(document.getText(), offset, read.building).map(({ file, line }) => {
@@ -257,20 +244,4 @@ export const serve = (connection: Connection) => {
 
   documents.listen(connection)
   connection.listen()
-}
-
-const tryToFormat = (text: string) => {
-  try {
-    return format(text)
-  } catch (error) {
-    return ignoreMistake(error)
-  }
-}
-
-const tryToListFiles = (text: string) => {
-  try {
-    return listFiles(text)
-  } catch (error) {
-    return ignoreMistake(error) ?? []
-  }
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs'
-import { run, UsageError } from './run'
+import { run } from './run'
+import { UsageError } from './usage-error'
 
 // A program such as head closes the pipe as soon as it has enough lines.
 process.stdout.on('error', (error: NodeJS.ErrnoException) => {

@@ -1,18 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import {
-  type Building,
   check,
   LayiaError,
   listFiles,
   parse,
-  type Room,
-  type Style,
   type Warning,
   type WarningCode,
   wrapFloorFile,
   wrappedFloor,
 } from 'layia'
+import { findMissingStyles } from '../../language-server/src/missing-styles'
 
 export type Problem = {
   /** The absolute path of another file. Missing for the checked one. */
@@ -36,25 +34,6 @@ export const tryToRead = (path: string) => {
 }
 
 const withoutLine = (message: string) => message.replace(/^line .*?: /, '')
-
-const stylesInRooms = (rooms: Room[]): Style[] =>
-  rooms.flatMap((room) => [...room.styles, ...stylesInRooms(room.rooms)])
-
-/** Returns the lines that name a CSS file that is missing, each of them once. */
-const findMissingStyles = ({ styles, floors }: Building, files: Map<string, string>) => {
-  const all = [
-    ...styles,
-    ...floors.flatMap((floor) => [...floor.styles, ...stylesInRooms(floor.rooms)]),
-  ]
-  // Floors with the same plan and rooms in a row share their styles.
-  const problems = new Map<string, Problem>()
-  for (const style of all) {
-    if (!('file' in style) || files.has(style.file)) continue
-    const { file, line } = style
-    problems.set(`${line} ${file}`, { line, message: `"${file}" cannot be read` })
-  }
-  return [...problems.values()]
-}
 
 /** Finds the errors and warnings of a building or of a single floor, and of the files that belong to it. */
 export const findProblems = (path: string, text: string): Problem[] => {
