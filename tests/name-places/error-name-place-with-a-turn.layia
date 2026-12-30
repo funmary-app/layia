@@ -1,0 +1,5 @@
+floor 1 {
+  [Hall] at 0,0 8x4 {
+    name at 1,1 turn 30deg 3x2
+  }
+}

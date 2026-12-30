@@ -1,0 +1,3 @@
+floor 1 {
+  outline at 0,0 8x4 { name at 1,1 3x2 }
+}

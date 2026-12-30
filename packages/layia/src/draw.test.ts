@@ -172,6 +172,29 @@ describe('the names in a drawing', () => {
     expect(namesOf(drawFloor('[Great{wrap}hall] at 0,0 40x4'))[0]?.lines).toEqual(['Greathall'])
   })
 
+  it('are in the middle of the place that the file names', () => {
+    const svg = drawFloor('[Hall] at 0,0 100x60 { name at 60,40 30x10 }')
+    expect(placeOf(svg, 'Hall')).toEqual([75, 45])
+  })
+
+  it('fit in a small place', () => {
+    const [text] = namesOf(drawFloor('[Hall] at 0,0 100x60 { name at 0,0 2x1 }'))
+    expect(text?.size).toBeLessThan(1)
+  })
+
+  it('stay inside a place that is turned with its room', () => {
+    const svg = drawFloor('[Hall] at 0,0 turn 45deg 20x20 { name at 0,0 20x20 }')
+    const [x = Number.NaN, y = Number.NaN] = placeOf(svg, 'Hall')
+    expect(x).toBeCloseTo(0, 1)
+    expect(y).toBeCloseTo(14.14, 0)
+  })
+
+  it('are inside the drawing if their place is outside of the room', () => {
+    const svg = drawFloor('[Lift] at 100,0 10x10 { name at -100,0 50x10 }')
+    const [left = Number.NaN] = /viewBox="([^"]*)"/.exec(svg)?.[1]?.split(' ').map(Number) ?? []
+    expect(left).toBeLessThanOrEqual(0)
+  })
+
   it('are not drawn for rooms without a name', () => {
     expect(namesOf(drawFloor('[] at 0,0 4x4\n[] at 9,9'))).toEqual([])
   })

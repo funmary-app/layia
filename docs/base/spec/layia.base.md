@@ -611,6 +611,22 @@ floor 1 {
 
 The distance between two floors is not part of a file. If a ramp is on several floors, its elevation on each of them counts from that floor.
 
+## Places for names
+
+```text
+[Delta vista] at 10,0 shape 0,0 2,0 4,11 0,11 {
+  name at 0.5,6 2.5x4
+}
+```
+
+`name` in the block of a room gives a rectangle for the name of the room. The position is counted from the position of the room, and the rectangle turns with the room.
+
+- A program that writes the name on the map SHOULD keep it inside this rectangle. It chooses the size of the text and the number of lines.
+- Without `name`, the program chooses the place.
+- The rectangle can be partly or completely outside of the room. It does not change the shape of the room.
+- A room has at most one `name`. A room without a name, a point, and a floor have none.
+- `name` has no `turn`, `round`, kind, or block.
+
 ## Doors and windows
 
 ```text
@@ -706,6 +722,22 @@ The rooms of a run belong to the floor or room whose block contains the run, in 
 - `elevation` のない部屋は、それを書いたブロックの部屋の、同じ場所の高さになります。部屋のブロックの中になければ、高さは 0 です。
 
 階と階の間の高さは、ファイルに書けません。スロープが複数の階にあるときは、どの階でも、その階の床から数えます。
+
+## 名前を置く場所
+
+```text
+[デルタビスタ] at 10,0 shape 0,0 2,0 4,11 0,11 {
+  name at 0.5,6 2.5x4
+}
+```
+
+部屋のブロックに `name` を書くと、部屋の名前を書き込む場所を長方形で決められます。位置は部屋の位置から数えます。長方形は部屋と一緒に回ります。
+
+- 地図に名前を書くプログラムは、名前をこの長方形の中に収めるべきです (SHOULD)。文字の大きさと行の数は、プログラムが決めます。
+- `name` がなければ、場所はプログラムが決めます。
+- 長方形は、部屋からはみ出していても、部屋の外にあってもかまいません。部屋の形は変わりません。
+- `name` は、1 つの部屋に 1 つだけ書けます。名前のない部屋、点、階には書けません。
+- `name` には、`turn`、`round`、種類、ブロックを付けられません。
 
 ## 扉と窓
 
@@ -1466,6 +1498,7 @@ In a result, a key that is missing means that the file does not say anything abo
 | `routes` | File | The routes, in the order of the file |
 | `rooms` | Floor, room | The rooms, in the order of the file |
 | `elevations` | Room | A list with the places in its `elevation`, such as `{ "at": [5, 2], "elevation": 0.6 }`. If the elevation is only a number, `at` is the position of the room |
+| `namePlace` | Room | The rectangle in its `name`, as a shape like those in `parts`. Only present if there is a `name` |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room, route | The name. It is `""` for a room without a name |
 | `wrap` | Floor, room, route | The pieces of the name before, between, and after the places marked with `{wrap}`, such as `["心理学", "実験室"]`. Together, they are `name`. Only present if the name has such a place |
@@ -1543,6 +1576,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 | `routes` | ファイル | 経路。ファイルに書かれた順 |
 | `rooms` | 階、部屋 | 部屋。ファイルに書かれた順 |
 | `elevations` | 部屋 | `elevation` に書いた場所の並び。`{ "at": [5, 2], "elevation": 0.6 }` のように書く。`elevation` が数だけなら、`at` は部屋の位置になる |
+| `namePlace` | 部屋 | `name` に書いた長方形。`parts` の中の形と同じ書き方をする。`name` があるときだけある |
 | `doors`、`windows` | 階、部屋 | そのブロックに書いた扉と窓。ファイルに書かれた順 |
 | `name` | 部屋、経路 | 名前。名前のない部屋では `""` |
 | `wrap` | 階、部屋、経路 | 名前を `{wrap}` の場所で分けた並び。`["心理学", "実験室"]` のように、つなげると `name` になる。名前に `{wrap}` があるときだけある |
@@ -1591,7 +1625,7 @@ comment    = "//" *(WSP / %x21-7E / non-ascii)
 newline    = LF / CRLF
 
 statement  = property / floor / outline / room / piece / opening / elevation
-           / run / ring / run-room / skip / route / style
+           / run / ring / run-room / skip / route / style / name-place
 property   = word ":" *WSP (number / string *(*WSP "," *WSP string)
            / string 1*WSP [label] "#" word)
 floor      = %s"floor" 1*WSP labels [1*WSP name]
@@ -1605,6 +1639,7 @@ opening    = (%s"door" / %s"window") 1*WSP %s"at" 1*WSP point
 elevation  = %s"elevation" 1*WSP number
              [1*WSP %s"at" 1*WSP point
              1*(1*WSP %s"to" 1*WSP number 1*WSP %s"at" 1*WSP point)]
+name-place = %s"name" 1*WSP %s"at" 1*WSP point 1*WSP extent
 run        = (%s"row" / %s"column") 1*WSP %s"at" 1*WSP point
              [1*WSP %s"each" 1*WSP size] *(1*WSP "." word) [*WSP block]
 ring       = %s"ring" 1*WSP %s"at" 1*WSP point 1*WSP extent

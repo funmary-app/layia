@@ -216,7 +216,7 @@ for (const room of building.floors[0].rooms) {
 ```
 
 :::kiritan{locale=en}
-A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap).
+A long name gets several lines in a small room. `[心理学{wrap}実験室]` says where a line can end, which helps in languages that are written without spaces. See [the specification](./docs/spec/en/layia.md#places-where-a-name-can-wrap). If the name is in a bad place, `name at 1,6 3x4` in the block of the room [gives it another one](./docs/spec/en/layia.md#places-for-names).
 
 A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
 
@@ -235,7 +235,7 @@ If the CSS is in a file of its own, name it in the map with `style from "map.css
 The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
 :::
 :::kiritan{locale=ja}
-小さい部屋では、長い名前が何行かに分かれます。`[心理学{wrap}実験室]` のように書くと、折り返してよい場所を決められます。詳しくは、仕様の「[名前を折り返す場所](./docs/spec/ja/layia.md#名前を折り返す場所)」にあります。
+小さい部屋では、長い名前が何行かに分かれます。`[心理学{wrap}実験室]` のように書くと、折り返してよい場所を決められます。詳しくは、仕様の「[名前を折り返す場所](./docs/spec/ja/layia.md#名前を折り返す場所)」にあります。名前の位置がよくないときは、部屋のブロックに `name at 1,6 3x4` のように書くと、[名前を置く場所](./docs/spec/ja/layia.md#名前を置く場所)を決められます。
 
 ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
 

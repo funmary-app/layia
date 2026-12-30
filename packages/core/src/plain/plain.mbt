@@ -245,6 +245,10 @@ fn room(self : @layia.Room) -> Plain {
           }),
         ),
       ),
+      ..match self.name_place {
+        Some(place) => [("namePlace", path(place))]
+        None => []
+      },
       ("at", point(self.at)),
       ("between", List(self.between.map(place))),
       ("parts", paths(self.parts)),
@@ -290,15 +294,16 @@ fn place(place : @layia.Place) -> Plain {
 
 ///|
 fn paths(paths : Array[@layia.Path]) -> Plain {
-  List(
-    paths.map(path => {
-      Record([
-        ("start", point(path.start)),
-        ("sides", List(path.sides.map(side))),
-        ("line", int(path.line)),
-      ])
-    }),
-  )
+  List(paths.map(path))
+}
+
+///|
+fn path(path : @layia.Path) -> Plain {
+  Record([
+    ("start", point(path.start)),
+    ("sides", List(path.sides.map(side))),
+    ("line", int(path.line)),
+  ])
 }
 
 ///|
