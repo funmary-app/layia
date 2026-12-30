@@ -2,3 +2,5 @@ packages:
   - packages/*
   # The extension has the same name as the npm package, and it is not published to npm.
   - '!packages/vscode'
+minimumReleaseAgeExclude:
+  - markdown-it@15.3.0
