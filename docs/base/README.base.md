@@ -338,7 +338,9 @@ Both only pass the files that changed. If that is the file of a floor, `check` l
 | Package | Use |
 | --- | --- |
 | [`@layia/eslint-plugin`](./packages/eslint-plugin/README.md) | Find mistakes in `.layia` files with ESLint, and in the maps that JavaScript imports with ESLint or Oxlint |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown with markdown-it, for example in VitePress |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.md) | Format maps with Prettier |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.md) | Draw the maps in `layia` code blocks in Markdown and MDX with remark, for example in Docusaurus and Astro |
 | [`@layia/shiki`](./packages/shiki/README.md) | Highlight Layia code on websites with [Shiki](https://shiki.style) |
 | [`@layia/vite-plugin`](./packages/vite-plugin/README.md) | Import maps with Vite, Rollup, and Rolldown |
 | [`@layia/wasm`](./packages/wasm/README.md) | Read maps in Go, Python, Rust, and other languages |
@@ -351,7 +353,9 @@ All packages have the same version as `layia`.
 | パッケージ | 用途 |
 | --- | --- |
 | [`@layia/eslint-plugin`](./packages/eslint-plugin/README.ja.md) | `.layia` ファイルの間違いを ESLint で見つける。JavaScript から import した地図は Oxlint でも調べられる |
+| [`@layia/markdown-it-plugin`](./packages/markdown-it-plugin/README.ja.md) | Markdown の `layia` のコードブロックにある地図を markdown-it で描く。VitePress で使える |
 | [`@layia/prettier-plugin`](./packages/prettier-plugin/README.ja.md) | Prettier で地図を整形する |
+| [`@layia/remark-plugin`](./packages/remark-plugin/README.ja.md) | Markdown と MDX の `layia` のコードブロックにある地図を remark で描く。Docusaurus や Astro で使える |
 | [`@layia/shiki`](./packages/shiki/README.ja.md) | Web サイトのコードを [Shiki](https://shiki.style) で色分けする |
 | [`@layia/vite-plugin`](./packages/vite-plugin/README.ja.md) | Vite、Rollup、Rolldown で地図を import する |
 | [`@layia/wasm`](./packages/wasm/README.ja.md) | Go、Python、Rust などから地図を読む |

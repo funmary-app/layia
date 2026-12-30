@@ -1,0 +1,63 @@
+# @layia/markdown-it-plugin
+
+[English](README.md) | **日本語**
+
+[Layia](https://github.com/funmary-app/layia) の形式で書いた建物の地図を、[markdown-it](https://github.com/markdown-it/markdown-it) で Markdown の中に描きます。VitePress でも使えます。
+
+```sh
+npm install @layia/markdown-it-plugin
+```
+
+言語が `layia` のコードブロックが、地図の絵に変わります。
+
+````markdown
+```layia
+building: "Museum"
+
+floor 1 [Entrance] {
+  [Lobby] at 0,0 8x6 { door at 4,6 }
+}
+```
+````
+
+## 設定
+
+markdown-it にプラグインを足します。
+
+```js
+import markdownItLayia from '@layia/markdown-it-plugin'
+import markdownIt from 'markdown-it'
+
+const html = markdownIt().use(markdownItLayia).render(text)
+```
+
+VitePress では `markdown.config` に入れます。
+
+```js
+// .vitepress/config.js
+import markdownItLayia from '@layia/markdown-it-plugin'
+
+export default {
+  markdown: { config: (md) => md.use(markdownItLayia) },
+}
+```
+
+Docusaurus、Astro、MDX では [`@layia/remark-plugin`](https://github.com/funmary-app/layia/blob/main/packages/remark-plugin/README.ja.md) を使います。
+
+## コードブロック
+
+- 建物は、階ごとに 1 つの画像になります。階が 2 つ以上あるときは、画像の下に階の名前が付きます。言語の後ろに `floor=2` と書くと、ラベルが `2` の階だけを描きます。
+- `floor` を書かずに、部屋だけを書くこともできます。
+- 地図が見えない人のためのテキストは、建物と階の名前から作ります。`floor` がないときは、部屋の名前から作ります。`alt="図書館への行き方"` と書くと、そのテキストを使います。
+- 言語の後ろに `code` と書くと、コードのまま残します。
+- `floor 1 from "1.layia"` のようなパスは、ページのあるフォルダーから数えます。VitePress 以外では、`render` に `{ path }` でページのパスを渡します。渡さないと、現在のフォルダーから数えます。
+
+地図に間違いがあると、Markdown のファイルでの行番号を表示してビルドを止めます。警告では止まりません。
+
+## スタイル
+
+地図は `<img>` 要素なので、地図の CSS はページの見た目を変えず、ページの CSS も地図の見た目を変えません。色は地図に書きます。`style from "map.css"` と書けば、同じファイルをすべての地図で使えます。この CSS では `@media (prefers-color-scheme: dark)` が使えるので、ダークテーマの色も書けます。画像は `<div class="layia">` の中に、階ごとの `<figure>` として入ります。この部分の見た目は、ページの CSS で変えられます。
+
+## ライセンス
+
+[BSD 3-Clause License](https://github.com/funmary-app/layia/blob/main/LICENSE-BSD-3-CLAUSE) と [Apache License, Version 2.0](https://github.com/funmary-app/layia/blob/main/LICENSE-APACHE) のうち、好きなほうを選んで使えます。
