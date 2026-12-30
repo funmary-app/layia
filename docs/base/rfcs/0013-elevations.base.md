@@ -115,12 +115,12 @@ This RFC adds the section "Elevations" to the [specification](../../spec/en/layi
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/elevations/`](../../tests/elevations).
+The files are in [`tests/elevations/`](../../../tests/elevations).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/elevations/`](../../tests/elevations) にあります。
+[`tests/elevations/`](../../../tests/elevations) にあります。
 :::
 
 :::kiritan{locale=en}

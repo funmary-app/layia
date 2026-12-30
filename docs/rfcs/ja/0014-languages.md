@@ -49,7 +49,7 @@ floor 3..10 [{floor}階] {
 
 ### テストケース
 
-[`tests/languages/`](../../tests/languages) にあります。
+[`tests/languages/`](../../../tests/languages) にあります。
 
 ## 目標との関係
 

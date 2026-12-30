@@ -53,14 +53,16 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
-| `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
-| `wasm/` | The README of the `@layia/wasm` package |
-| `extensions/vscode/` | The extension for Visual Studio Code. It uses the code in `npm/` |
+| `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
+| `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
+| `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
+| `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
 | `assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
-A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
+A change to the result needs the same change in `src/plain/` and in `packages/layia/src/building.ts` or `packages/layia/src/warning.ts`, because the types are written by hand.
 :::
 :::kiritan{locale=ja}
 ## プロジェクトの構成
@@ -72,14 +74,16 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `src/` | MoonBit で書いたパーサー |
 | `src/plain/` | 2 つのビルドに共通する、結果の形 |
 | `src/js/`、`src/wasm/` | JavaScript 版と WebAssembly 版がエクスポートする関数 |
-| `npm/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
-| `wasm/` | `@layia/wasm` パッケージの README |
-| `extensions/vscode/` | Visual Studio Code の拡張機能。`npm/` のコードを使う |
+| `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
+| `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
+| `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` のコードを使う |
+| `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
+| `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
 | `autoload/`、`doc/`、`ftdetect/`、`ftplugin/`、`indent/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
 | `tests/` | 形式の適合テスト |
 | `assets/` | ロゴとアイコン。PNG は SVG から作ったもの |
 
-型は手で書いているので、結果の形を変えるときは `src/plain/` と、`npm/building.ts` か `npm/warning.ts` の両方を直してください。
+型は手で書いているので、結果の形を変えるときは `src/plain/` と、`packages/layia/src/building.ts` か `packages/layia/src/warning.ts` の両方を直してください。
 :::
 
 :::kiritan{locale=en}
@@ -87,7 +91,7 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build both npm packages and the extension: `layia` in `dist/`, `@layia/wasm` in `dist-wasm/`, and the extension for Visual Studio Code in `dist-vscode/` |
+| `pnpm run build` | Build both npm packages and the extension: `layia` in `packages/layia/`, `@layia/wasm` in `packages/wasm/`, and the extension for Visual Studio Code in `packages/vscode/build/` |
 | `pnpm run package:check` | Check that both npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
@@ -100,8 +104,8 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `pnpm run lint:fix` | Lint the TypeScript code, writing the fixes (Biome) |
 | `pnpm run check` | Lint, format and organize imports, writing the fixes (`moon fmt` and Biome) |
 | `pnpm run ci` | The same checks without writing — what CI runs |
-| `pnpm run docs:build` | Build the English and Japanese documents from `base/` (kiritan) |
-| `pnpm run docs:check` | Check that the documents match `base/` and that each one exists in both languages (kiritan) |
+| `pnpm run docs:build` | Build the English and Japanese documents from `docs/base/` (kiritan) |
+| `pnpm run docs:check` | Check that the documents match `docs/base/` and that each one exists in both languages (kiritan) |
 
 Before opening a pull request, make sure the full set passes:
 
@@ -114,7 +118,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | 2 つの npm パッケージと拡張機能を作る。`layia` は `dist/` に、`@layia/wasm` は `dist-wasm/` に、Visual Studio Code の拡張機能は `dist-vscode/` に出力する |
+| `pnpm run build` | 2 つの npm パッケージと拡張機能を作る。`layia` は `packages/layia/` に、`@layia/wasm` は `packages/wasm/` に、Visual Studio Code の拡張機能は `packages/vscode/build/` に出力する |
 | `pnpm run package:check` | 2 つの npm パッケージと拡張機能に必要なファイルがそろうか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |
@@ -127,8 +131,8 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 | `pnpm run lint:fix` | TypeScript の lint を実行し、修正を書き込む (Biome) |
 | `pnpm run check` | lint、整形、import の整理を実行し、修正を書き込む (`moon fmt` と Biome) |
 | `pnpm run ci` | 同じ検査を、書き込まずに実行する。CI が使う |
-| `pnpm run docs:build` | `base/` から英語と日本語の文書を作る (kiritan) |
-| `pnpm run docs:check` | 文書が `base/` と一致し、両方の言語がそろっているかを検査する (kiritan) |
+| `pnpm run docs:build` | `docs/base/` から英語と日本語の文書を作る (kiritan) |
+| `pnpm run docs:check` | 文書が `docs/base/` と一致し、両方の言語がそろっているかを検査する (kiritan) |
 
 PR を出す前に、次の検査がすべて通ることを確かめてください。
 
@@ -143,7 +147,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 - **MoonBit is formatted with `moon fmt`**, and `moon check` must not report a warning.
 - **TypeScript is formatted and linted with Biome** (`biome.json`) — single quotes, no semicolons, trailing commas, 100-column width.
   Running `pnpm run check` before you commit handles all of it.
-- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./spec/en/layia.md#conformance-tests) explains them.
+- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
 - **Code comments are in English** and kept brief.
 - **Type-only imports use `import type`** (`verbatimModuleSyntax` is on).
 :::
@@ -152,7 +156,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 - **MoonBit のコードは `moon fmt` で整形します。** `moon check` の警告も残さないでください。
 - **TypeScript の整形と lint には Biome を使います** (`biome.json`)。シングルクォート、セミコロンなし、末尾のカンマあり、1 行 100 文字までです。コミットの前に `pnpm run check` を実行すれば、すべて自動でそろいます。
-- **TypeScript のテストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。JavaScript 版と WebAssembly 版の両方で実行します。ほかのパーサーでも使えます。詳しくは[仕様](./spec/ja/layia.md#適合テスト)にあります。
+- **TypeScript のテストはコードの隣に置きます。** ファイル名は `*.test.ts` とし、vitest で実行します。形式そのもののテストは、[`tests/`](./tests) に入力と期待する結果の組で置きます。JavaScript 版と WebAssembly 版の両方で実行します。ほかのパーサーでも使えます。詳しくは[仕様](./docs/spec/ja/layia.md#適合テスト)にあります。
 - **コードのコメントは英語で**、短く書きます。
 - **型だけの import には `import type` を使います** (`verbatimModuleSyntax` を有効にしています)。
 :::
@@ -160,18 +164,18 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 :::kiritan{locale=en}
 ## Documents
 
-The READMEs, this guide, the [specification](./spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
+The READMEs, this guide, the [specification](./docs/spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
 
-Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `base/`. Edit the file in `base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
+Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `docs/base/`. Edit the file in `docs/base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
 
 You can open a pull request even if you only write one of the two languages. Say so in the pull request, and the maintainer adds the other one before merging. `pnpm run docs:check` fails when a whole document lacks one language, but it does not notice a single section that is missing or out of date.
 :::
 :::kiritan{locale=ja}
 ## 文書
 
-README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版と日本語版があります。2 つの内容が食い違うときは、英語版が正しいものとします。
+README、このガイド、[仕様](./docs/spec/ja/layia.md)、RFC には、英語版と日本語版があります。2 つの内容が食い違うときは、英語版が正しいものとします。
 
-どちらも、`base/` にある 1 つのファイルから [kiritan](https://github.com/otnc/kiritan) で作っています。`base/` のファイルを編集して `pnpm run docs:build` を実行し、作られたファイルと一緒にコミットしてください。`README.md` や `README.ja.md` のような作られたファイルを直接編集すると、次に文書を作ったときに変更が消えます。
+どちらも、`docs/base/` にある 1 つのファイルから [kiritan](https://github.com/otnc/kiritan) で作っています。`docs/base/` のファイルを編集して `pnpm run docs:build` を実行し、作られたファイルと一緒にコミットしてください。`README.md` や `README.ja.md` のような作られたファイルを直接編集すると、次に文書を作ったときに変更が消えます。
 
 片方の言語が書けなくても、PR を出してかまいません。そのことを PR に書いてください。もう片方は、マージの前にメンテナーが書きます。`pnpm run docs:check` は、文書に片方の言語がまったくなければ失敗しますが、1 つの章だけ訳が抜けていたり古かったりしても検出しません。
 :::
@@ -181,7 +185,7 @@ README、このガイド、[仕様](./spec/ja/layia.md)、RFC には、英語版
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./spec/en/layia.md#changes-to-the-format).
+Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./docs/rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./docs/spec/en/layia.md#changes-to-the-format).
 
 On your first pull request, a comment asks you to log in with GitHub and agree to the [license terms](./.github/license-agreement.md). This also applies to maintainers. You only need to do it once, unless the text changes. [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) explains how it works.
 :::
@@ -190,7 +194,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 1 つの PR では 1 つのことだけを変え、新しい動作にはテストを足してください。
 
-文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./spec/ja/layia.md#形式の変更)は、仕様で定めています。
+文法やエラーなど、Layia の形式そのものを変えるときは、RFC を出します。RFC が要る場合と提案のしかたは、[RFC 0001](./docs/rfcs/ja/0001-rfc-process.md) にあります。バージョン 1.0.0 からは、正しいファイルが使えなくなる変更はできません。[非推奨にして削除する手順](./docs/spec/ja/layia.md#形式の変更)は、仕様で定めています。
 
 初めて PR を出すと、[ライセンスの条件](./.github/license-agreement.md)への同意を求めるコメントが付きます。リンクから GitHub でログインし、同意してください。メンテナーも対象です。文面が変わらない限り、同意は 1 回で済みます。仕組みは [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) にあります。
 :::
@@ -200,7 +204,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `packages/layia/package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
 
 The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Neither registry accepts a version such as `1.0.0-rc.0`, so the extension of a prerelease is only attached to the GitHub Release.
 
@@ -213,7 +217,7 @@ To resume after the tag was pushed, dispatch the workflow with the latest tag as
 
 `main` で `release` ワークフローを実行します。上げ方 (`patch`、`minor`、`major`、`prerelease`) か、`1.2.0` や `v1.2.0-rc.0` のようなバージョンを指定します。`minor` と `preid=rc` を指定すると、次のマイナーバージョンのプレリリースが `rc.0` から始まります。`1.2.0-rc` のように番号を省くと、その系列の次の番号になります。
 
-ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
+ワークフローは、選んだバージョンを検査してビルドし、バージョンのコミットとタグを一緒に push します。そのあと trusted publishing で `layia` と `@layia/wasm` を npm に公開し、GitHub Release を作り、最後に拡張機能を Visual Studio Marketplace と Open VSX に公開します。GitHub Release には `layia.wasm`、`THIRD-PARTY-LICENSES.txt`、`layia.vsix` を添付します。バージョンはどれも `packages/layia/package.json` のものです。Vim と Neovim のプラグインは、プラグイン管理ツールがこのリポジトリから直接入れるので、リリースの作業は要りません。trusted publisher は、npmjs.com の **Settings → Publishing access → Trusted publishers → GitHub** でパッケージごとに設定します。ワークフローのファイルには `release.yml` を指定し、最初は許可されていない `npm publish` を許可してください。新しい trusted publisher は、2 日以内に一度も公開しないと失効します。
 
 拡張機能の公開に使うトークンは、secret の `VSIX_KEY` (Visual Studio Marketplace) と `OVSX_KEY` (Open VSX) に置きます。トークンがなければ、ワークフローは trusted publishing で公開します。この場合は、先に公開先での設定が必要です。`1.0.0-rc.0` のようなプレリリースのバージョンはどちらの公開先も受け付けないので、拡張機能は GitHub Release に添付するだけです。
 

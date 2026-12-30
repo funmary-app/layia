@@ -1,0 +1,35 @@
+{
+  "name": "@layia/wasm",
+  "version": "1.0.0-rc.0",
+  "description": "Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps (parser as a WebAssembly module)",
+  "keywords": [
+    "layia",
+    "floor-plan",
+    "indoor-map",
+    "building",
+    "parser",
+    "plain-text",
+    "wasm",
+    "webassembly"
+  ],
+  "homepage": "https://github.com/funmary-app/layia/tree/main/packages/wasm#readme",
+  "bugs": {
+    "url": "https://github.com/funmary-app/layia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funmary-app/layia.git",
+    "directory": "packages/wasm"
+  },
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "author": "funmary (https://github.com/funmary-app)",
+  "exports": {
+    "./layia.wasm": "./layia.wasm"
+  },
+  "files": [
+    "layia.wasm",
+    "LICENSE-APACHE",
+    "LICENSE-BSD-3-CLAUSE",
+    "THIRD-PARTY-LICENSES.txt"
+  ]
+}

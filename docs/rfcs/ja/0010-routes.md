@@ -59,7 +59,7 @@ route [見どころ] 1#lobby #sculptures #stairs 2#stairs #paintings .tour
 
 ### テストケース
 
-[`tests/routes/`](../../tests/routes) にあります。どこを通れるかは、[`tests/warnings/`](../../tests/warnings) で `route-broken` が出るかどうかによって確かめます。
+[`tests/routes/`](../../../tests/routes) にあります。どこを通れるかは、[`tests/warnings/`](../../../tests/warnings) で `route-broken` が出るかどうかによって確かめます。
 
 ## 目標との関係
 

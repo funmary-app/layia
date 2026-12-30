@@ -149,12 +149,12 @@ It also adds this item to the list in [RFC 0002](0002-goals-and-scope.md) of wha
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/floor-files/`](../../tests/floor-files), with a folder for each test. `main.layia` is the file of the building.
+The files are in [`tests/floor-files/`](../../../tests/floor-files), with a folder for each test. `main.layia` is the file of the building.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/floor-files/`](../../tests/floor-files) に、テストごとのフォルダーがあります。`main.layia` が建物のファイルです。
+[`tests/floor-files/`](../../../tests/floor-files) に、テストごとのフォルダーがあります。`main.layia` が建物のファイルです。
 :::
 
 :::kiritan{locale=en}

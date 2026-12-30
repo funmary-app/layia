@@ -5,7 +5,7 @@
 :::kiritan{locale=en}
 Write guide maps of buildings as text, and see the map next to it. This extension adds support for [Layia](https://github.com/funmary-app/layia), a plain-text format for such maps, to Visual Studio Code and to editors that are based on it.
 
-![A map as text on the left, and its preview on the right](https://raw.githubusercontent.com/funmary-app/layia/main/extensions/vscode/images/preview.png)
+![A map as text on the left, and its preview on the right](https://raw.githubusercontent.com/funmary-app/layia/main/packages/vscode/images/preview.png)
 
 ## Features
 
@@ -26,7 +26,7 @@ Save this as `library.layia`, and open the preview:
 :::kiritan{locale=ja}
 建物の案内図をテキストで書きながら、隣で地図を確かめられます。Visual Studio Code と、それを元にしたエディターで、案内図のテキスト形式 [Layia](https://github.com/funmary-app/layia) を扱うための拡張機能です。
 
-![左がテキストで書いた地図、右がそのプレビュー](https://raw.githubusercontent.com/funmary-app/layia/main/extensions/vscode/images/preview.png)
+![左がテキストで書いた地図、右がそのプレビュー](https://raw.githubusercontent.com/funmary-app/layia/main/packages/vscode/images/preview.png)
 
 ## できること
 
@@ -57,7 +57,7 @@ floor 1 [Ground floor] {
 ```
 
 :::kiritan{locale=en}
-The [specification](https://github.com/funmary-app/layia/blob/main/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
+The [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
 
 Until version 1.0.0, the format can still change, and a later release may not be able to read files without changes.
 
@@ -70,7 +70,7 @@ Open an [issue on GitHub](https://github.com/funmary-app/layia/issues).
 [BSD 3-Clause License](https://github.com/funmary-app/layia/blob/main/LICENSE-BSD-3-CLAUSE) or [Apache License, Version 2.0](https://github.com/funmary-app/layia/blob/main/LICENSE-APACHE), at your option. The icons are under the terms of [LICENSE-ASSETS](https://github.com/funmary-app/layia/blob/main/LICENSE-ASSETS).
 :::
 :::kiritan{locale=ja}
-ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
+ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
 
 バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
 

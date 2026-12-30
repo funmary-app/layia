@@ -133,12 +133,12 @@ This RFC adds the sections "Warnings" and "Conformance" to the [specification](.
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/warnings/`](../../tests/warnings). The expected outcome of a valid file lists the warnings instead of the contents, except in one test that shows `allow` in a result.
+The files are in [`tests/warnings/`](../../../tests/warnings). The expected outcome of a valid file lists the warnings instead of the contents, except in one test that shows `allow` in a result.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/warnings/`](../../tests/warnings) にあります。正しいファイルの期待する結果には、内容の代わりに警告を書きます。`allow` が結果にどう表れるかを示すテストだけは、内容を書きます。
+[`tests/warnings/`](../../../tests/warnings) にあります。正しいファイルの期待する結果には、内容の代わりに警告を書きます。`allow` が結果にどう表れるかを示すテストだけは、内容を書きます。
 :::
 
 :::kiritan{locale=en}

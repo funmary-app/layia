@@ -4,7 +4,7 @@
 
 Write guide maps of buildings as text, and see the map next to it. This extension adds support for [Layia](https://github.com/funmary-app/layia), a plain-text format for such maps, to Visual Studio Code and to editors that are based on it.
 
-![A map as text on the left, and its preview on the right](https://raw.githubusercontent.com/funmary-app/layia/main/extensions/vscode/images/preview.png)
+![A map as text on the left, and its preview on the right](https://raw.githubusercontent.com/funmary-app/layia/main/packages/vscode/images/preview.png)
 
 ## Features
 
@@ -33,7 +33,7 @@ floor 1 [Ground floor] {
 }
 ```
 
-The [specification](https://github.com/funmary-app/layia/blob/main/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
+The [specification](https://github.com/funmary-app/layia/blob/main/docs/spec/en/layia.md) describes everything that a file can contain. For Vim, Neovim, and the command line, see the [README of Layia](https://github.com/funmary-app/layia#readme).
 
 Until version 1.0.0, the format can still change, and a later release may not be able to read files without changes.
 

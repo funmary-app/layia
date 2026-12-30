@@ -1413,7 +1413,7 @@ A parser MUST NOT accept any other addition to the format, not even as an option
 
 ## Conformance tests
 
-[`tests/`](../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one. A `.layia` file without a `.json` file is a floor file of a test, which refers to it with a path.
+[`tests/`](../../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one. A `.layia` file without a `.json` file is a floor file of a test, which refers to it with a path.
 
 - `{ "error": { "line": 4 } }` means that the parser reports an error on that line. If the line is in a floor file, there is also a `file` with its path, as in `{ "file": "1.layia", "line": 4 }`. Warnings have it in the same way.
 - `{ "result": ... }` means that the file is valid and has these contents. The shape of this JSON is only for the tests. A parser can offer its results in any form.
@@ -1488,7 +1488,7 @@ Numbers in a result are correct if they differ from the expected ones by less th
 
 ## 適合テスト
 
-[`tests/`](../../tests) には、同じ名前のファイルの組があります。`.layia` が入力で、`.json` が期待する結果です。エラーになる入力には、間違いが 1 つだけあります。`.json` のない `.layia` は、テストの階のファイルです。入力の中のパスが、このファイルを指しています。
+[`tests/`](../../../tests) には、同じ名前のファイルの組があります。`.layia` が入力で、`.json` が期待する結果です。エラーになる入力には、間違いが 1 つだけあります。`.json` のない `.layia` は、テストの階のファイルです。入力の中のパスが、このファイルを指しています。
 
 - `{ "error": { "line": 4 } }` は、パーサーがその行のエラーを知らせることを表します。階のファイルの行なら、`{ "file": "1.layia", "line": 4 }` のように、そのパスが `file` に入ります。警告でも同じです。
 - `{ "result": ... }` は、ファイルが正しく、その内容を持つことを表します。この JSON の形はテストだけのもので、パーサーはどんな形で結果を返してもかまいません。

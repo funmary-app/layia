@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { draw } from '../../../npm'
+import { draw } from '../../layia/src'
 import { scan } from './scan'
 import { drawingClasses, drawingVariables, findKindsAndIds, findVariables } from './words'
 
@@ -16,7 +16,7 @@ it('finds the variables that CSS gives a value to', () => {
 })
 
 it('knows the classes and variables of a drawing, as the specification lists them', () => {
-  const specification = readFileSync('spec/en/layia.md', 'utf8')
+  const specification = readFileSync('docs/spec/en/layia.md', 'utf8')
   const listed = specification.match(/`(?:\.layia[a-z-]*|--layia-[a-z]+)`/g) ?? []
   expect(new Set(listed)).toEqual(
     new Set([

@@ -25,12 +25,12 @@
 :::kiritan{locale=en}
 ## Summary
 
-This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
 :::
 :::kiritan{locale=ja}
 ## 概要
 
-Layia のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、形式を変えるときの決まりは、それぞれ別の RFC で定めます。
+Layia のファイルの書き方を定めます。対象は、文、波括弧のブロック、コメント、引用符で囲む文字、情報、階、そして長方形か点で表す部屋です。[`spec/`](../../spec/ja/layia.md) と [`tests/`](../../../tests) も、この RFC で作ります。ほかの形、部屋の並び、同じ間取りの階、警告、形式を変えるときの決まりは、それぞれ別の RFC で定めます。
 :::
 
 :::kiritan{locale=en}
@@ -135,12 +135,12 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/core/`](../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
+The files are in [`tests/core/`](../../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/core/`](../../tests/core) にあります。上のそれぞれの決まりについて、正しいファイルと、間違いが 1 つだけあるファイルを用意しました。
+[`tests/core/`](../../../tests/core) にあります。上のそれぞれの決まりについて、正しいファイルと、間違いが 1 つだけあるファイルを用意しました。
 :::
 
 :::kiritan{locale=en}

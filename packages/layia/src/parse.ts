@@ -1,4 +1,4 @@
-import { parse as parseToOutcome } from '../_build/js/release/build/js/js.js'
+import { parse as parseToOutcome } from '../../../_build/js/release/build/js/js.js'
 import type { Building } from './building'
 import { callParser } from './call-parser'
 

@@ -1,4 +1,4 @@
-import { check as checkToOutcome } from '../_build/js/release/build/js/js.js'
+import { check as checkToOutcome } from '../../../_build/js/release/build/js/js.js'
 import { callParser } from './call-parser'
 import type { Warning } from './warning'
 

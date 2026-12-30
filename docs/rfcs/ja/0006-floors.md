@@ -50,7 +50,7 @@ floor 3,5..10 [{floor}F] {
 
 ### テストケース
 
-[`tests/floors/`](../../tests/floors) にあります。`tests/` のすべての結果に、階の `level` を加えます。
+[`tests/floors/`](../../../tests/floors) にあります。`tests/` のすべての結果に、階の `level` を加えます。
 
 ## 目標との関係
 

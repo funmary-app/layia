@@ -55,7 +55,7 @@ This RFC adds the section "Doors and windows" to the [specification](../../spec/
 
 ### Test cases
 
-The files are in [`tests/openings/`](../../tests/openings), and those for the warnings are in [`tests/warnings/`](../../tests/warnings).
+The files are in [`tests/openings/`](../../../tests/openings), and those for the warnings are in [`tests/warnings/`](../../../tests/warnings).
 
 ## Design goals
 

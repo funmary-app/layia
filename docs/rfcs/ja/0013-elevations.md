@@ -49,7 +49,7 @@
 
 ### テストケース
 
-[`tests/elevations/`](../../tests/elevations) にあります。
+[`tests/elevations/`](../../../tests/elevations) にあります。
 
 ## 目標との関係
 

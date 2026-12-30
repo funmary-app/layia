@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LayiaError, parse } from '../../../npm'
-import { readTest, tests } from '../../../npm/conformance-tests'
+import { LayiaError, parse } from '../../layia/src'
+import { readTest, tests } from '../../layia/src/conformance-tests'
 import { scan } from './scan'
 
 const cssOf = (text: string) =>

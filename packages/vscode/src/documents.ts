@@ -1,5 +1,5 @@
 import * as vscode from 'vscode'
-import { LayiaError, listFiles } from '../../../npm'
+import { LayiaError, listFiles } from '../../layia/src'
 import type { ReadFile } from './problems'
 
 export const isLayia = ({ languageId }: vscode.TextDocument) => languageId === 'layia'

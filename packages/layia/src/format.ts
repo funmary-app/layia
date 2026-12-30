@@ -1,4 +1,4 @@
-import { format as formatToOutcome } from '../_build/js/release/build/js/js.js'
+import { format as formatToOutcome } from '../../../_build/js/release/build/js/js.js'
 import { callParser } from './call-parser'
 
 /**

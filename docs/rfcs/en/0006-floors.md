@@ -50,7 +50,7 @@ It changes the limit of RFC 0005. That RFC counts properties, floors, rooms, and
 
 ### Test cases
 
-The files are in [`tests/floors/`](../../tests/floors). All results in `tests/` now contain the `level` of each floor.
+The files are in [`tests/floors/`](../../../tests/floors). All results in `tests/` now contain the `level` of each floor.
 
 ## Design goals
 

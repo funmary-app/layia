@@ -50,7 +50,7 @@ This RFC adds the section "Links to other buildings" to the [specification](../.
 
 ### Test cases
 
-The files are in [`tests/links/`](../../tests/links).
+The files are in [`tests/links/`](../../../tests/links).
 
 ## Design goals
 

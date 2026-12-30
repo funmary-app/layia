@@ -42,7 +42,7 @@ A curve with one `~` would be the same arc as before, so the rules for a single 
 
 ### Test cases
 
-The files are in [`tests/shapes/`](../../tests/shapes). Their names contain `curve`.
+The files are in [`tests/shapes/`](../../../tests/shapes). Their names contain `curve`.
 
 ## Design goals
 

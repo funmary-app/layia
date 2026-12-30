@@ -49,7 +49,7 @@ This RFC adds the section "Elevations" to the [specification](../../spec/en/layi
 
 ### Test cases
 
-The files are in [`tests/elevations/`](../../tests/elevations).
+The files are in [`tests/elevations/`](../../../tests/elevations).
 
 ## Design goals
 

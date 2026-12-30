@@ -53,8 +53,8 @@ Layia は、1 つの形式であり続けることを目指しています。JSO
 
 | Location | Role |
 | --- | --- |
-| `spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
-| `rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
+| `docs/spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
+| `docs/rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
 | `tests/` | Conformance tests: inputs paired with their expected results. |
 
 These directories are created when the first RFC needs them. If an accepted RFC and the specification disagree, the specification is correct.
@@ -66,8 +66,8 @@ These documents are not IETF RFCs. Refer to them as "Layia RFC 0002", not "RFC 0
 
 | 場所 | 役割 |
 | --- | --- |
-| `spec/` | 現在の仕様。これだけを読めば、Layia を書くことも、パーサーを作ることもできる。 |
-| `rfcs/` | 変更の提案、その理由、決定の記録。 |
+| `docs/spec/` | 現在の仕様。これだけを読めば、Layia を書くことも、パーサーを作ることもできる。 |
+| `docs/rfcs/` | 変更の提案、その理由、決定の記録。 |
 | `tests/` | 適合テスト。入力と期待する結果の組。 |
 
 これらのディレクトリは、最初に必要とする RFC と一緒に作ります。採用した RFC と仕様の内容が食い違うときは、仕様が正しいものとします。
@@ -116,12 +116,12 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 ## Process
 
 1. Optionally, open an issue to find out whether the idea fits Layia before writing a full proposal.
-2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
-3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
-4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
+2. Copy [`docs/base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `docs/base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
+3. Run `pnpm run docs:build` to create the documents in `docs/rfcs/en/` and `docs/rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
+4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `docs/spec/` and `tests/` to the same pull request.
 5. The maintainer decides, and states the reason on the pull request.
 
-An accepted RFC is merged with the status Accepted. A rejected RFC is merged with the status Rejected and the reason for the decision, without its changes to `spec/` and `tests/`, when the record is likely to help with later proposals. Otherwise, the pull request is closed. An author who withdraws a proposal closes the pull request.
+An accepted RFC is merged with the status Accepted. A rejected RFC is merged with the status Rejected and the reason for the decision, without its changes to `docs/spec/` and `tests/`, when the record is likely to help with later proposals. Otherwise, the pull request is closed. An author who withdraws a proposal closes the pull request.
 
 The maintainer is [otoneko.](https://github.com/otnc) There is no fixed discussion period.
 
@@ -131,12 +131,12 @@ RFCs are published in English and Japanese. If the two disagree, the English ver
 ## 進め方
 
 1. 提案を書き上げる前に、Layia に合う考えかどうかを Issue で確かめてもかまいません。
-2. [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) を `base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
-3. `pnpm run docs:build` で `rfcs/en/` と `rfcs/ja/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
-4. RFC を採用する前に、「未解決の問題」のすべてに答えを出します。形式を変える RFC なら、`spec/` と `tests/` の変更も同じ PR に入れます。
+2. [`docs/base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) を `docs/base/rfcs/NNNN-short-title.base.md` にコピーします。番号は 4 桁で、まだ使われていない次の番号を使います。一度使った番号は再利用しません。開いている 2 つの PR の番号が重なったら、あとにマージするほうが番号を変えます。
+3. `pnpm run docs:build` で `docs/rfcs/en/` と `docs/rfcs/ja/` の文書を作り、RFC の PR を開きます。書いている途中は下書きの PR にします。議論は PR で行います。
+4. RFC を採用する前に、「未解決の問題」のすべてに答えを出します。形式を変える RFC なら、`docs/spec/` と `tests/` の変更も同じ PR に入れます。
 5. メンテナーが採否を決め、理由を PR に書きます。
 
-採用した RFC は、状態を Accepted にしてマージします。採用しなかった RFC は、あとの提案の参考になりそうなら、状態を Rejected にし、決定の理由を書いて、`spec/` と `tests/` の変更を除いてマージします。そうでなければ PR を閉じます。作者が提案を取り下げるときも、PR を閉じます。
+採用した RFC は、状態を Accepted にしてマージします。採用しなかった RFC は、あとの提案の参考になりそうなら、状態を Rejected にし、決定の理由を書いて、`docs/spec/` と `tests/` の変更を除いてマージします。そうでなければ PR を閉じます。作者が提案を取り下げるときも、PR を閉じます。
 
 メンテナーは [otoneko.](https://github.com/otnc) です。議論の期間は決めていません。
 
@@ -173,7 +173,7 @@ An RFC that does not change the format, such as this one, stays Accepted.
 :::kiritan{locale=en}
 ## Changing an accepted RFC
 
-Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
+Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `docs/spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
 
 Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and broken links change. Anything else needs a new RFC. An RFC that stays Accepted because it does not change the format follows the same rule from the time it is accepted.
 
@@ -182,7 +182,7 @@ Until this repository is public, there is one exception: the maintainer may edit
 :::kiritan{locale=ja}
 ## 採用した RFC の変更
 
-提案を実装すると、間違いが見つかることがよくあります。Accepted の RFC は、Implemented になるまでは PR で訂正できます。その PR では `spec/` と `tests/` も直し、何が間違っていたのかを説明します。RFC の中心となる考えを変えるときは、新しい RFC を出します。
+提案を実装すると、間違いが見つかることがよくあります。Accepted の RFC は、Implemented になるまでは PR で訂正できます。その PR では `docs/spec/` と `tests/` も直し、何が間違っていたのかを説明します。RFC の中心となる考えを変えるときは、新しい RFC を出します。
 
 Implemented、Rejected、Superseded になった RFC では、冒頭の情報、誤字、切れたリンクだけを直します。それ以外の変更には新しい RFC が必要です。形式を変えないために Accepted のままになる RFC には、採用した時点から同じ決まりを当てはめます。
 

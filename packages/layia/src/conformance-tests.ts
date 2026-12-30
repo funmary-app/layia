@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { LayiaError } from './error'
 import { listFiles } from './list-files'
 
-const root = new URL('../tests/', import.meta.url)
+const root = new URL('../../../tests/', import.meta.url)
 
 const resultOf = (path: string) => new URL(path.replace(/layia$/, 'json'), root)
 

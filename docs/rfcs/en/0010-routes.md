@@ -59,7 +59,7 @@ This RFC adds the section "Routes" to the [specification](../../spec/en/layia.md
 
 ### Test cases
 
-The files are in [`tests/routes/`](../../tests/routes). Which ways there are is tested by `route-broken`, in [`tests/warnings/`](../../tests/warnings).
+The files are in [`tests/routes/`](../../../tests/routes). Which ways there are is tested by `route-broken`, in [`tests/warnings/`](../../../tests/warnings).
 
 ## Design goals
 

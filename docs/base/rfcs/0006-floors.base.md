@@ -117,12 +117,12 @@ It changes the limit of RFC 0005. That RFC counts properties, floors, rooms, and
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/floors/`](../../tests/floors). All results in `tests/` now contain the `level` of each floor.
+The files are in [`tests/floors/`](../../../tests/floors). All results in `tests/` now contain the `level` of each floor.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/floors/`](../../tests/floors) にあります。`tests/` のすべての結果に、階の `level` を加えます。
+[`tests/floors/`](../../../tests/floors) にあります。`tests/` のすべての結果に、階の `level` を加えます。
 :::
 
 :::kiritan{locale=en}

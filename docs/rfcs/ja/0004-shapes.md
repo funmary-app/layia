@@ -69,7 +69,7 @@ floor 1 {
 
 ### テストケース
 
-[`tests/shapes/`](../../tests/shapes) にあります。
+[`tests/shapes/`](../../../tests/shapes) にあります。
 
 ## 目標との関係
 

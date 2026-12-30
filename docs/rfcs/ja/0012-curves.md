@@ -42,7 +42,7 @@
 
 ### テストケース
 
-[`tests/shapes/`](../../tests/shapes) にある、名前に `curve` が入ったファイルです。
+[`tests/shapes/`](../../../tests/shapes) にある、名前に `curve` が入ったファイルです。
 
 ## 目標との関係
 

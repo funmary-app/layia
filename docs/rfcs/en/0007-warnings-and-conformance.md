@@ -58,7 +58,7 @@ This RFC adds the sections "Warnings" and "Conformance" to the [specification](.
 
 ### Test cases
 
-The files are in [`tests/warnings/`](../../tests/warnings). The expected outcome of a valid file lists the warnings instead of the contents, except in one test that shows `allow` in a result.
+The files are in [`tests/warnings/`](../../../tests/warnings). The expected outcome of a valid file lists the warnings instead of the contents, except in one test that shows `allow` in a result.
 
 ## Design goals
 

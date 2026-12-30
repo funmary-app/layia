@@ -117,12 +117,12 @@ This RFC adds the section "Links to other buildings" to the [specification](../.
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/links/`](../../tests/links).
+The files are in [`tests/links/`](../../../tests/links).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/links/`](../../tests/links) にあります。
+[`tests/links/`](../../../tests/links) にあります。
 :::
 
 :::kiritan{locale=en}

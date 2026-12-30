@@ -155,12 +155,12 @@ This RFC adds the sections "Shapes", "Adding and cutting", and "Outlines" to the
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/shapes/`](../../tests/shapes).
+The files are in [`tests/shapes/`](../../../tests/shapes).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/shapes/`](../../tests/shapes) にあります。
+[`tests/shapes/`](../../../tests/shapes) にあります。
 :::
 
 :::kiritan{locale=en}

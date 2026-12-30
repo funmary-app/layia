@@ -25,7 +25,7 @@ declare const WebAssembly: {
   instantiate: (file: Uint8Array) => Promise<{ instance: { exports: unknown } }>
 }
 
-const file = new URL('../_build/wasm/release/build/wasm/wasm.wasm', import.meta.url)
+const file = new URL('../../../_build/wasm/release/build/wasm/wasm.wasm', import.meta.url)
 const { instance } = await WebAssembly.instantiate(readFileSync(file))
 const wasm = instance.exports as Exports
 

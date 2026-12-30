@@ -1,8 +1,12 @@
 .private/
 node_modules/
 dist/
-dist-wasm/
-dist-vscode/
+packages/vscode/build/
+packages/wasm/layia.wasm
+# The build copies these from the root.
+packages/layia/README*.md
+packages/*/LICENSE-*
+packages/*/THIRD-PARTY-LICENSES.txt
 *.vsix
 doc/tags
 _build/

@@ -66,7 +66,7 @@ It also adds this item to the list in [RFC 0002](0002-goals-and-scope.md) of wha
 
 ### Test cases
 
-The files are in [`tests/floor-files/`](../../tests/floor-files), with a folder for each test. `main.layia` is the file of the building.
+The files are in [`tests/floor-files/`](../../../tests/floor-files), with a folder for each test. `main.layia` is the file of the building.
 
 ## Design goals
 

@@ -219,6 +219,10 @@ importers:
         specifier: ^9.4.1
         version: 9.4.1
 
+  packages/layia: {}
+
+  packages/wasm: {}
+
 packages:
 
   '@babel/helper-string-parser@7.29.20':

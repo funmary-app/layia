@@ -22,8 +22,8 @@ The reasons behind a decision matter as much as the decision. Without a record, 
 
 | Location | Role |
 | --- | --- |
-| `spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
-| `rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
+| `docs/spec/` | The current specification. Reading it is enough to write Layia or implement a parser. |
+| `docs/rfcs/` | Proposed changes, the reasons for them, and the decisions made. |
 | `tests/` | Conformance tests: inputs paired with their expected results. |
 
 These directories are created when the first RFC needs them. If an accepted RFC and the specification disagree, the specification is correct.
@@ -50,12 +50,12 @@ Use an ordinary issue or pull request for these. If it is unclear which case app
 ## Process
 
 1. Optionally, open an issue to find out whether the idea fits Layia before writing a full proposal.
-2. Copy [`base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
-3. Run `pnpm run docs:build` to create the documents in `rfcs/en/` and `rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
-4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `spec/` and `tests/` to the same pull request.
+2. Copy [`docs/base/rfcs/0000-template.base.md`](../../base/rfcs/0000-template.base.md) to `docs/base/rfcs/NNNN-short-title.base.md`, using the next unused number. Numbers have four digits and are never reused. If two open pull requests take the same number, the one merged later changes its number.
+3. Run `pnpm run docs:build` to create the documents in `docs/rfcs/en/` and `docs/rfcs/ja/`, and open a pull request with the RFC. Use a draft pull request while it is still being written. Discussion takes place on the pull request.
+4. Before the RFC is accepted, answer everything under "Unresolved questions". If the RFC changes the format, add the changes to `docs/spec/` and `tests/` to the same pull request.
 5. The maintainer decides, and states the reason on the pull request.
 
-An accepted RFC is merged with the status Accepted. A rejected RFC is merged with the status Rejected and the reason for the decision, without its changes to `spec/` and `tests/`, when the record is likely to help with later proposals. Otherwise, the pull request is closed. An author who withdraws a proposal closes the pull request.
+An accepted RFC is merged with the status Accepted. A rejected RFC is merged with the status Rejected and the reason for the decision, without its changes to `docs/spec/` and `tests/`, when the record is likely to help with later proposals. Otherwise, the pull request is closed. An author who withdraws a proposal closes the pull request.
 
 The maintainer is [otoneko.](https://github.com/otnc) There is no fixed discussion period.
 
@@ -75,7 +75,7 @@ An RFC that does not change the format, such as this one, stays Accepted.
 
 ## Changing an accepted RFC
 
-Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
+Implementing a proposal often reveals mistakes in it. While an RFC is Accepted and not yet Implemented, a pull request may correct it, provided that the same pull request updates `docs/spec/` and `tests/` and explains what was wrong. A change that replaces the central idea of the RFC needs a new RFC.
 
 Once an RFC is Implemented, Rejected, or Superseded, only its header, typos, and broken links change. Anything else needs a new RFC. An RFC that stays Accepted because it does not change the format follows the same rule from the time it is accepted.
 

@@ -135,12 +135,12 @@ This RFC adds the section "Routes" to the [specification](../../spec/en/layia.md
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/routes/`](../../tests/routes). Which ways there are is tested by `route-broken`, in [`tests/warnings/`](../../tests/warnings).
+The files are in [`tests/routes/`](../../../tests/routes). Which ways there are is tested by `route-broken`, in [`tests/warnings/`](../../../tests/warnings).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/routes/`](../../tests/routes) にあります。どこを通れるかは、[`tests/warnings/`](../../tests/warnings) で `route-broken` が出るかどうかによって確かめます。
+[`tests/routes/`](../../../tests/routes) にあります。どこを通れるかは、[`tests/warnings/`](../../../tests/warnings) で `route-broken` が出るかどうかによって確かめます。
 :::
 
 :::kiritan{locale=en}

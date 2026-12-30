@@ -115,12 +115,12 @@ This RFC adds the section "Languages" to the [specification](../../spec/en/layia
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/languages/`](../../tests/languages).
+The files are in [`tests/languages/`](../../../tests/languages).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/languages/`](../../tests/languages) にあります。
+[`tests/languages/`](../../../tests/languages) にあります。
 :::
 
 :::kiritan{locale=en}

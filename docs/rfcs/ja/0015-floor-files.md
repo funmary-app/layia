@@ -66,7 +66,7 @@ const building = parse(source, files)
 
 ### テストケース
 
-[`tests/floor-files/`](../../tests/floor-files) に、テストごとのフォルダーがあります。`main.layia` が建物のファイルです。
+[`tests/floor-files/`](../../../tests/floor-files) に、テストごとのフォルダーがあります。`main.layia` が建物のファイルです。
 
 ## 目標との関係
 

@@ -10,7 +10,7 @@
 
 ## Summary
 
-This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
+This RFC defines how a Layia file is written: statements, blocks in braces, comments, text in quotation marks, properties, floors, and rooms that are rectangles or points. It also creates [`spec/`](../../spec/en/layia.md) and [`tests/`](../../../tests). Other shapes, runs of rooms, floors that share a plan, warnings, and the rules for changes to the format each get an RFC of their own.
 
 ## Motivation
 
@@ -59,7 +59,7 @@ The full rules are in the [specification](../../spec/en/layia.md), which this RF
 
 ### Test cases
 
-The files are in [`tests/core/`](../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
+The files are in [`tests/core/`](../../../tests/core). They cover each rule above with valid files and with files that have one mistake each.
 
 ## Design goals
 

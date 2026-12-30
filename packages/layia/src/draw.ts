@@ -1,4 +1,4 @@
-import { draw as drawToOutcome } from '../_build/js/release/build/js/js.js'
+import { draw as drawToOutcome } from '../../../_build/js/release/build/js/js.js'
 import { callParser } from './call-parser'
 
 /** The map of one floor. */

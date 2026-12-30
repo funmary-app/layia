@@ -79,7 +79,7 @@ It also changes two places in [RFC 0002](0002-goals-and-scope.md): the list of w
 
 ### Test cases
 
-The files are in [`tests/styles/`](../../tests/styles).
+The files are in [`tests/styles/`](../../../tests/styles).
 
 ## Design goals
 

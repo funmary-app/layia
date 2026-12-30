@@ -50,7 +50,7 @@ floor 1..5 {
 
 ### テストケース
 
-[`tests/links/`](../../tests/links) にあります。
+[`tests/links/`](../../../tests/links) にあります。
 
 ## 目標との関係
 

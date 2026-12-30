@@ -79,7 +79,7 @@ style {
 
 ### テストケース
 
-[`tests/styles/`](../../tests/styles) にあります。
+[`tests/styles/`](../../../tests/styles) にあります。
 
 ## 目標との関係
 

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode'
-import { format, LayiaError, parse, type Room } from '../../../npm'
+import { format, LayiaError, parse, type Room } from '../../layia/src'
 import { lineRange, readerFor, resolvePath } from './documents'
 import { readSources } from './problems'
 import { type Scan, scan } from './scan'

@@ -27,20 +27,22 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `src/` | The parser, in MoonBit |
 | `src/plain/` | The form of the result that both builds share |
 | `src/js/`, `src/wasm/` | What the JavaScript and the WebAssembly build export |
-| `npm/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
-| `wasm/` | The README of the `@layia/wasm` package |
-| `extensions/vscode/` | The extension for Visual Studio Code. It uses the code in `npm/` |
+| `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
+| `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` |
+| `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
+| `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftdetect/`, `ftplugin/`, `indent/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
 | `tests/` | The conformance tests of the format |
 | `assets/` | The logo and the icons. The PNG files are made from the SVG files |
 
-A change to the result needs the same change in `src/plain/` and in `npm/building.ts` or `npm/warning.ts`, because the types are written by hand.
+A change to the result needs the same change in `src/plain/` and in `packages/layia/src/building.ts` or `packages/layia/src/warning.ts`, because the types are written by hand.
 
 ## Scripts
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build both npm packages and the extension: `layia` in `dist/`, `@layia/wasm` in `dist-wasm/`, and the extension for Visual Studio Code in `dist-vscode/` |
+| `pnpm run build` | Build both npm packages and the extension: `layia` in `packages/layia/`, `@layia/wasm` in `packages/wasm/`, and the extension for Visual Studio Code in `packages/vscode/build/` |
 | `pnpm run package:check` | Check that both npm packages and the extension contain every file they need, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
@@ -53,8 +55,8 @@ A change to the result needs the same change in `src/plain/` and in `npm/buildin
 | `pnpm run lint:fix` | Lint the TypeScript code, writing the fixes (Biome) |
 | `pnpm run check` | Lint, format and organize imports, writing the fixes (`moon fmt` and Biome) |
 | `pnpm run ci` | The same checks without writing — what CI runs |
-| `pnpm run docs:build` | Build the English and Japanese documents from `base/` (kiritan) |
-| `pnpm run docs:check` | Check that the documents match `base/` and that each one exists in both languages (kiritan) |
+| `pnpm run docs:build` | Build the English and Japanese documents from `docs/base/` (kiritan) |
+| `pnpm run docs:check` | Check that the documents match `docs/base/` and that each one exists in both languages (kiritan) |
 
 Before opening a pull request, make sure the full set passes:
 
@@ -67,15 +69,15 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 - **MoonBit is formatted with `moon fmt`**, and `moon check` must not report a warning.
 - **TypeScript is formatted and linted with Biome** (`biome.json`) — single quotes, no semicolons, trailing commas, 100-column width.
   Running `pnpm run check` before you commit handles all of it.
-- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./spec/en/layia.md#conformance-tests) explains them.
+- **TypeScript tests live next to the code** as `*.test.ts` and run with vitest. Tests of the format itself are pairs of files in [`tests/`](./tests), which run against both builds. Other parsers can use them too. The [specification](./docs/spec/en/layia.md#conformance-tests) explains them.
 - **Code comments are in English** and kept brief.
 - **Type-only imports use `import type`** (`verbatimModuleSyntax` is on).
 
 ## Documents
 
-The READMEs, this guide, the [specification](./spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
+The READMEs, this guide, the [specification](./docs/spec/en/layia.md), and the RFCs are available in English and Japanese. If the two disagree, the English version is correct.
 
-Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `base/`. Edit the file in `base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
+Both are built with [kiritan](https://github.com/otnc/kiritan) from a single file in `docs/base/`. Edit the file in `docs/base/`, run `pnpm run docs:build`, and commit the generated files together with it. Changes made directly to a generated file, such as `README.md` or `README.ja.md`, are lost the next time the documents are built.
 
 You can open a pull request even if you only write one of the two languages. Say so in the pull request, and the maintainer adds the other one before merging. `pnpm run docs:check` fails when a whole document lacks one language, but it does not notice a single section that is missing or out of date.
 
@@ -83,7 +85,7 @@ You can open a pull request even if you only write one of the two languages. Say
 
 Keep each change focused and add tests for any new behaviour.
 
-Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./spec/en/layia.md#changes-to-the-format).
+Changes to the Layia format itself, such as its syntax or its errors, go through an RFC. [RFC 0001](./docs/rfcs/en/0001-rfc-process.md) explains when one is needed and how to propose it. From version 1.0.0 on, a change must not break valid files. The specification says [how to deprecate and remove something](./docs/spec/en/layia.md#changes-to-the-format).
 
 On your first pull request, a comment asks you to log in with GitHub and agree to the [license terms](./.github/license-agreement.md). This also applies to maintainers. You only need to do it once, unless the text changes. [funmary-app/license-agreement](https://github.com/funmary-app/license-agreement) explains how it works.
 
@@ -91,7 +93,7 @@ On your first pull request, a comment asks you to log in with GitHub and agree t
 
 Run the `release` workflow from `main`. Pass a bump (`patch`, `minor`, `major`, `prerelease`) or an explicit version such as `1.2.0` or `v1.2.0-rc.0`. A `minor` bump with `preid=rc` starts the next minor prerelease at `rc.0`. An abbreviated version such as `1.2.0-rc` picks the next number in that series.
 
-The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
+The workflow checks and builds the selected version, pushes the version commit and tag together, publishes `layia` and `@layia/wasm` to npm through trusted publishing, creates the GitHub Release with `layia.wasm`, `THIRD-PARTY-LICENSES.txt`, and `layia.vsix` attached, and then publishes the extension to the Visual Studio Marketplace and Open VSX. All of them get the version from `packages/layia/package.json`. The plugin for Vim and Neovim needs no release, because plugin managers install it from this repository. Configure a trusted publisher for each package on npmjs.com under **Settings → Publishing access → Trusted publishers → GitHub**. Set the workflow file to `release.yml`, and allow `npm publish`, which is off by default. A new trusted publisher expires if nothing is published with it within two days.
 
 The tokens for the extension are in the secrets `VSIX_KEY` (Visual Studio Marketplace) and `OVSX_KEY` (Open VSX). If one of them is missing, the workflow uses trusted publishing for that registry, which has to be set up there first. Neither registry accepts a version such as `1.0.0-rc.0`, so the extension of a prerelease is only attached to the GitHub Release.
 

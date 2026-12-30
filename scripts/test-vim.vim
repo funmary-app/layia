@@ -5,7 +5,7 @@ execute 'set runtimepath^=' . fnameescape(s:root)
 filetype plugin indent on
 syntax on
 runtime plugin/layia.vim
-let g:layia_command = ['node', s:root . '/dist/cli.mjs']
+let g:layia_command = ['node', s:root . '/packages/layia/dist/cli.mjs']
 
 let s:folder = tempname()
 call mkdir(s:folder . '/floors', 'p')

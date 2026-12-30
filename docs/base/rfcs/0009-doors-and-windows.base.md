@@ -127,12 +127,12 @@ This RFC adds the section "Doors and windows" to the [specification](../../spec/
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/openings/`](../../tests/openings), and those for the warnings are in [`tests/warnings/`](../../tests/warnings).
+The files are in [`tests/openings/`](../../../tests/openings), and those for the warnings are in [`tests/warnings/`](../../../tests/warnings).
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/openings/`](../../tests/openings) にあります。警告のテストは [`tests/warnings/`](../../tests/warnings) にあります。
+[`tests/openings/`](../../../tests/openings) にあります。警告のテストは [`tests/warnings/`](../../../tests/warnings) にあります。
 :::
 
 :::kiritan{locale=en}

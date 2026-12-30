@@ -703,7 +703,7 @@ A parser MUST NOT accept any other addition to the format, not even as an option
 
 ## Conformance tests
 
-[`tests/`](../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one. A `.layia` file without a `.json` file is a floor file of a test, which refers to it with a path.
+[`tests/`](../../../tests) contains pairs of files with the same name. The `.layia` file is the input, and the `.json` file is the expected outcome. Each input that has an error has only one. A `.layia` file without a `.json` file is a floor file of a test, which refers to it with a path.
 
 - `{ "error": { "line": 4 } }` means that the parser reports an error on that line. If the line is in a floor file, there is also a `file` with its path, as in `{ "file": "1.layia", "line": 4 }`. Warnings have it in the same way.
 - `{ "result": ... }` means that the file is valid and has these contents. The shape of this JSON is only for the tests. A parser can offer its results in any form.

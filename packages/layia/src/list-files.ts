@@ -1,4 +1,4 @@
-import { listFiles as listFilesToOutcome } from '../_build/js/release/build/js/js.js'
+import { listFiles as listFilesToOutcome } from '../../../_build/js/release/build/js/js.js'
 import { callParser } from './call-parser'
 
 /**

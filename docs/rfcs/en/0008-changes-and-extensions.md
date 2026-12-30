@@ -44,7 +44,7 @@ The command `layia migrate` exists from the start, but leaves every file as it i
 
 ### Test cases
 
-The files are in [`tests/extensions/`](../../tests/extensions). They cover the keys that start with `x-`. Tests of valid files stay the same in later releases, because additions do not change what these files mean.
+The files are in [`tests/extensions/`](../../../tests/extensions). They cover the keys that start with `x-`. Tests of valid files stay the same in later releases, because additions do not change what these files mean.
 
 ## Design goals
 

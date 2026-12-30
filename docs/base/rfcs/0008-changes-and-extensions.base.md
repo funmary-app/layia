@@ -105,12 +105,12 @@ The command `layia migrate` exists from the start, but leaves every file as it i
 :::kiritan{locale=en}
 ### Test cases
 
-The files are in [`tests/extensions/`](../../tests/extensions). They cover the keys that start with `x-`. Tests of valid files stay the same in later releases, because additions do not change what these files mean.
+The files are in [`tests/extensions/`](../../../tests/extensions). They cover the keys that start with `x-`. Tests of valid files stay the same in later releases, because additions do not change what these files mean.
 :::
 :::kiritan{locale=ja}
 ### テストケース
 
-[`tests/extensions/`](../../tests/extensions) にあります。`x-` で始まるキーを確かめます。書き方を足しても正しいファイルの意味は変わらないので、正しいファイルのテストは、あとのリリースでもそのまま残します。
+[`tests/extensions/`](../../../tests/extensions) にあります。`x-` で始まるキーを確かめます。書き方を足しても正しいファイルの意味は変わらないので、正しいファイルのテストは、あとのリリースでもそのまま残します。
 :::
 
 :::kiritan{locale=en}

@@ -157,17 +157,17 @@ for (const { line, message } of check(readFileSync('aquarium.layia', 'utf8'))) {
 ```
 
 :::kiritan{locale=en}
-If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./spec/en/layia.md#intended-warnings) in the specification.
+If a room overlaps another on purpose, `allow: "rooms-overlap"` in its block stops the warning. See [Intended warnings](./docs/spec/en/layia.md#intended-warnings) in the specification.
 :::
 :::kiritan{locale=ja}
-わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./spec/ja/layia.md#警告を止める)」にあります。
+わざと重ねた部屋では、ブロックに `allow: "rooms-overlap"` と書くと警告が止まります。詳しくは、仕様の「[警告を止める](./docs/spec/ja/layia.md#警告を止める)」にあります。
 :::
 
 :::kiritan{locale=en}
-`format` writes a file again in the [canonical style](./spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
+`format` writes a file again in the [canonical style](./docs/spec/en/layia.md#canonical-style), with two spaces for each block and `"` around strings. The contents and the comments stay the same:
 :::
 :::kiritan{locale=ja}
-`format` は、ファイルを[標準の書き方](./spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
+`format` は、ファイルを[標準の書き方](./docs/spec/ja/layia.md#標準の書き方)に整えます。ブロックごとに 2 つの空白で字下げし、文字列を `"` で囲む書き方です。内容とコメントは変わりません。
 :::
 
 ```ts
@@ -193,7 +193,7 @@ for (const { label, svg } of draw(readFileSync('aquarium.layia', 'utf8'))) {
 ```
 
 :::kiritan{locale=en}
-A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./spec/en/layia.md#what-the-css-applies-to):
+A `style` in the file contains CSS for the drawing. Kinds such as `.tank` are its classes, and IDs such as `#lobby` are its IDs. The specification lists [the other classes and the variables](./docs/spec/en/layia.md#what-the-css-applies-to):
 
 ```text
 style {
@@ -210,7 +210,7 @@ If the CSS is in a file of its own, name it in the map with `style from "map.css
 The floors of a large building can have files of their own too, as in `floor 1 from "1.layia"`. `listFiles` returns the paths of all these files, and `parse`, `check`, and `draw` take their texts:
 :::
 :::kiritan{locale=ja}
-ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
+ファイルに `style` を書くと、図に使う CSS を入れられます。`.tank` のような種類がクラスに、`#lobby` のような ID が ID になります。[ほかのクラスと変数](./docs/spec/ja/layia.md#css-が当たるもの)は、仕様に一覧があります。
 
 ```text
 style {
@@ -244,20 +244,20 @@ A path can lead out of the folder, as in `style from "../map.css"`. If you do no
 
 A file can be made to take a few seconds before it gives an error. If you read files from people you do not know in a browser, do it in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so that the page keeps responding.
 
-The [specification](./spec/en/layia.md) describes everything that a file can contain.
+The [specification](./docs/spec/en/layia.md) describes everything that a file can contain.
 
 > [!WARNING]
-> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
+> Until version 1.0.0, the format can still change. From then on, files keep working: [the format grows](./docs/spec/en/layia.md#changes-to-the-format), and anything that has to go is deprecated first.
 :::
 :::kiritan{locale=ja}
 `style from "../map.css"` のように、パスがフォルダーの外を指すこともあります。信頼できない人の地図では、`..` で始まるパスを読み込まないでください。
 
 わざと時間がかかるように作られたファイルでは、エラーになるまでに数秒かかることがあります。知らない人から受け取ったファイルをブラウザーで読むときは、ページが固まらないように [Web Worker](https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API) の中で読んでください。
 
-ファイルに書けるものは、すべて[仕様](./spec/ja/layia.md)にあります。
+ファイルに書けるものは、すべて[仕様](./docs/spec/ja/layia.md)にあります。
 
 > [!WARNING]
-> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
+> バージョン 1.0.0 までは、形式が変わることがあります。そのあとは、書いたファイルをずっと使えます。形式は[書き方を足すように変え](./docs/spec/ja/layia.md#形式の変更)、やむを得ず消すものは先に非推奨にします。
 :::
 
 :::kiritan{locale=en}
@@ -282,14 +282,14 @@ npx layia draw --output drawings museum.layia
 
 In CI, `layia check --deny-warnings` also fails if there is a warning, and `layia format --check` fails if a file is not formatted, without changing it. `layia --help` shows everything else.
 
-`migrate` replaces [deprecated](./spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
+`migrate` replaces [deprecated](./docs/spec/en/layia.md#changes-to-the-format) syntax in files. Nothing is deprecated yet, so for now it leaves every file as it is.
 :::
 :::kiritan{locale=ja}
 `check` と `draw` は、階のファイルと CSS ファイルも自動で読みます。`format` が書き換えるのは、名前を指定したファイルだけです。
 
 CI では、`layia check --deny-warnings` を使うと警告があるときにも失敗します。`layia format --check` は、整っていないファイルがあると、書き換えずに失敗します。ほかの使い方は `layia --help` で表示できます。
 
-`migrate` は、[非推奨になった](./spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
+`migrate` は、[非推奨になった](./docs/spec/ja/layia.md#形式の変更)書き方を新しい書き方に直します。非推奨のものはまだないので、今はどのファイルも変えません。
 :::
 
 :::kiritan{locale=en}
@@ -350,12 +350,12 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 :::kiritan{locale=en}
 ### Other languages
 
-[`@layia/wasm`](./wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
+[`@layia/wasm`](./packages/wasm/README.md) contains the same parser as a WebAssembly module, with examples for Go, Python, Rust, and JavaScript.
 :::
 :::kiritan{locale=ja}
 ### ほかの言語から使う
 
-[`@layia/wasm`](./wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
+[`@layia/wasm`](./packages/wasm/README.ja.md) に、同じパーサーの WebAssembly 版が入っています。Go、Python、Rust、JavaScript での例があります。
 :::
 
 :::kiritan{locale=en}

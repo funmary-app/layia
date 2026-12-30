@@ -4,7 +4,7 @@
 
 建物の案内図をテキストで書きながら、隣で地図を確かめられます。Visual Studio Code と、それを元にしたエディターで、案内図のテキスト形式 [Layia](https://github.com/funmary-app/layia) を扱うための拡張機能です。
 
-![左がテキストで書いた地図、右がそのプレビュー](https://raw.githubusercontent.com/funmary-app/layia/main/extensions/vscode/images/preview.png)
+![左がテキストで書いた地図、右がそのプレビュー](https://raw.githubusercontent.com/funmary-app/layia/main/packages/vscode/images/preview.png)
 
 ## できること
 
@@ -33,7 +33,7 @@ floor 1 [Ground floor] {
 }
 ```
 
-ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
+ファイルに書けるものは、すべて[仕様](https://github.com/funmary-app/layia/blob/main/docs/spec/ja/layia.md)にあります。Vim、Neovim、コマンドラインでの使い方は、[Layia の README](https://github.com/funmary-app/layia/blob/main/README.ja.md) を見てください。
 
 バージョン 1.0.0 までは、形式が変わることがあります。あとのリリースでは、ファイルを直さないと読めなくなる場合があります。
 

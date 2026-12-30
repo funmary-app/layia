@@ -55,7 +55,7 @@ row at 0,0 each 3x4 .guest-room {
 
 ### テストケース
 
-[`tests/openings/`](../../tests/openings) にあります。警告のテストは [`tests/warnings/`](../../tests/warnings) にあります。
+[`tests/openings/`](../../../tests/openings) にあります。警告のテストは [`tests/warnings/`](../../../tests/warnings) にあります。
 
 ## 目標との関係
 

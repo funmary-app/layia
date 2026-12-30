@@ -69,7 +69,7 @@ This RFC adds the sections "Shapes", "Adding and cutting", and "Outlines" to the
 
 ### Test cases
 
-The files are in [`tests/shapes/`](../../tests/shapes).
+The files are in [`tests/shapes/`](../../../tests/shapes).
 
 ## Design goals
 

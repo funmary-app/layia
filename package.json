@@ -1,0 +1,42 @@
+{
+  "private": true,
+  "license": "(BSD-3-Clause OR Apache-2.0)",
+  "packageManager": "pnpm@12.28.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:moonbit": "moon build --release --target js src/js && moon build --release --target wasm src/wasm",
+    "build": "npm run build:moonbit && tsdown --config packages/layia/tsdown.config.ts && tsdown --config packages/vscode/tsdown.config.mts && node scripts/build-npm-packages.js && node scripts/build-vscode-extension.js",
+    "test": "npm run build:moonbit && moon test && vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "npm run build:moonbit && vitest run --coverage",
+    "typecheck": "moon check --target js,wasm --deny-warn && npm run build:moonbit && tsc --noEmit && tsc --noEmit -p packages/vscode/webview",
+    "format": "moon fmt && biome format --write",
+    "format:check": "moon fmt --check && biome format",
+    "lint": "biome lint",
+    "lint:fix": "biome lint --write",
+    "check": "moon fmt && biome check --write",
+    "ci": "moon fmt --check && biome ci",
+    "docs:build": "kiritan build",
+    "docs:check": "kiritan verify && kiritan check",
+    "licenses:build": "node scripts/third-party-licenses.js",
+    "package:check": "node scripts/third-party-licenses.js --check && node scripts/check-package.js",
+    "test:template": "node --test scripts/release/next-version.test.js",
+    "release:version": "node scripts/release/next-version.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@types/node": "^22.20.5",
+    "@types/vscode": "~1.96.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "kiritan": "^0.7.1",
+    "semver": "^7.8.6",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}

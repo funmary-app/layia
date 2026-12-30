@@ -49,7 +49,7 @@ This RFC adds the section "Languages" to the [specification](../../spec/en/layia
 
 ### Test cases
 
-The files are in [`tests/languages/`](../../tests/languages).
+The files are in [`tests/languages/`](../../../tests/languages).
 
 ## Design goals
 
