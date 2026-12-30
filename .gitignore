@@ -17,3 +17,7 @@ coverage/
 .env
 .env.*
 !.env.example
+packages/website/.astro/
+packages/website/public/maps/
+packages/website/src/content/docs/
+.cloudflare/

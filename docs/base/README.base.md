@@ -10,11 +10,15 @@
 > Layout Annotation for Yards, Interiors and Areas: a plain-text format for building guide maps
 
 Layia is pronounced /ˈleɪ.i.ə/.
+
+[Documentation](https://layia.funmary.app) · [Playground](https://layia.funmary.app/playground/)
 :::
 :::kiritan{locale=ja}
 > Layout Annotation for Yards, Interiors and Areas: 建物の案内図を書くためのテキスト形式
 
 Layia は /ˈleɪ.i.ə/ と読みます。
+
+[ドキュメント](https://layia.funmary.app/ja/) · [プレイグラウンド](https://layia.funmary.app/ja/playground/)
 :::
 
 :::kiritan{locale=en}

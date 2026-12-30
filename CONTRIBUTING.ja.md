@@ -29,7 +29,6 @@ pnpm install
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/markdown-it-plugin/` | markdown-it のプラグイン |
-| `packages/playground/` | 形式を試すための Web サイト。npm には公開しない |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
@@ -38,6 +37,7 @@ pnpm install
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
+| `packages/website/` | 説明の文書とプレイグラウンドの Web サイト。ページはこのリポジトリの文書から作る。npm には公開しない |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
 | `autoload/`、`doc/`、`ftplugin/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
@@ -51,7 +51,7 @@ pnpm install
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に、プレイグラウンドを `packages/playground/dist/` に作る |
+| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に、Web サイトを `packages/website/dist/` に作る |
 | `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、README にリンク切れがないか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |

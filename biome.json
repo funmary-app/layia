@@ -11,7 +11,8 @@
       "packages/**",
       "!packages/*/README*.md",
       "!packages/tree-sitter/src",
-      "!packages/playground/public",
+      "!packages/website/public",
+      "!**/*.astro",
       "scripts/**",
       "*.ts",
       "*.json"

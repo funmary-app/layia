@@ -57,7 +57,6 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/language-server/` | The language server. Its logic is also in the extension |
 | `packages/layia/` | The entry point of the `layia` package, its types, and the command line, in TypeScript |
 | `packages/markdown-it-plugin/` | The plugin for markdown-it |
-| `packages/playground/` | The website for trying the format. It is not published to npm |
 | `packages/prettier-plugin/` | The plugin for Prettier |
 | `packages/remark-plugin/` | The plugin for remark, and the drawing of code blocks for both Markdown plugins |
 | `packages/shiki/` | The language for Shiki, from the grammar of the extension |
@@ -66,6 +65,7 @@ One parser is published in two forms, JavaScript and WebAssembly.
 | `packages/vite-plugin/` | The plugin for Vite |
 | `packages/vscode/` | The extension for Visual Studio Code. It uses the code in `packages/layia/` and `packages/language-server/` |
 | `packages/wasm/` | The manifest and the README of the `@layia/wasm` package |
+| `packages/website/` | The website with the documentation and the playground. Its pages are made from the documents in this repository. It is not published to npm |
 | `docs/spec/`, `docs/rfcs/` | The specification of the format, and the proposals that change it |
 | `docs/base/` | The files that all documents in English and Japanese are built from |
 | `autoload/`, `doc/`, `ftplugin/`, `lua/`, `plugin/`, `syntax/` | The plugin for Vim and Neovim, which runs the command line. These folders have to be at the root, because plugin managers look for them there |
@@ -89,7 +89,6 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/language-server/` | 言語サーバー。処理は拡張機能とも共有する |
 | `packages/layia/` | TypeScript で書いた、`layia` パッケージのエントリーポイント、型、コマンドライン |
 | `packages/markdown-it-plugin/` | markdown-it のプラグイン |
-| `packages/playground/` | 形式を試すための Web サイト。npm には公開しない |
 | `packages/prettier-plugin/` | Prettier のプラグイン |
 | `packages/remark-plugin/` | remark のプラグインと、2 つの Markdown のプラグインに共通の描画 |
 | `packages/shiki/` | 拡張機能の文法から作る、Shiki 用の言語の定義 |
@@ -98,6 +97,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 | `packages/vite-plugin/` | Vite のプラグイン |
 | `packages/vscode/` | Visual Studio Code の拡張機能。`packages/layia/` と `packages/language-server/` のコードを使う |
 | `packages/wasm/` | `@layia/wasm` パッケージの package.json と README |
+| `packages/website/` | 説明の文書とプレイグラウンドの Web サイト。ページはこのリポジトリの文書から作る。npm には公開しない |
 | `docs/spec/`、`docs/rfcs/` | 形式の仕様と、形式を変える提案 |
 | `docs/base/` | 英語と日本語のすべての文書の元になるファイル |
 | `autoload/`、`doc/`、`ftplugin/`、`lua/`、`plugin/`、`syntax/` | コマンドラインを呼び出す、Vim と Neovim のプラグイン。プラグイン管理ツールが直下から探すので、この場所に置く |
@@ -113,7 +113,7 @@ A change to the result needs the same change in `src/plain/` and in `packages/la
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Build all npm packages in their folders, the extension for Visual Studio Code in `packages/vscode/build/`, and the playground in `packages/playground/dist/` |
+| `pnpm run build` | Build all npm packages in their folders, the extension for Visual Studio Code in `packages/vscode/build/`, and the website in `packages/website/dist/` |
 | `pnpm run package:check` | Check that the npm packages and the extension contain every file they need, that no link in their README files is broken, that the command line starts, and that `THIRD-PARTY-LICENSES.txt` is up to date |
 | `pnpm run licenses:build` | Write `THIRD-PARTY-LICENSES.txt` again, which is needed after an update of MoonBit |
 | `pnpm run build:moonbit` | Only compile the MoonBit code to JavaScript and WebAssembly, in `_build/` |
@@ -141,7 +141,7 @@ pnpm run ci && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に、プレイグラウンドを `packages/playground/dist/` に作る |
+| `pnpm run build` | すべての npm パッケージをそれぞれのフォルダーに、Visual Studio Code の拡張機能を `packages/vscode/build/` に、Web サイトを `packages/website/dist/` に作る |
 | `pnpm run package:check` | npm パッケージと拡張機能に必要なファイルがそろうか、README にリンク切れがないか、コマンドラインが起動するか、`THIRD-PARTY-LICENSES.txt` が最新かを確かめる |
 | `pnpm run licenses:build` | `THIRD-PARTY-LICENSES.txt` を作り直す。MoonBit を更新したときに要る |
 | `pnpm run build:moonbit` | MoonBit のコードを JavaScript と WebAssembly にコンパイルするだけで、`_build/` に出力する |

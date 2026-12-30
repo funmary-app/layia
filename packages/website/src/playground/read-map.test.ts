@@ -28,7 +28,7 @@ describe('formatMap', () => {
 })
 
 describe('the examples', () => {
-  const folder = new URL('../examples/', import.meta.url)
+  const folder = new URL('../../examples/', import.meta.url)
   it.each(readdirSync(folder))('%s has no problems and is formatted', (name) => {
     const text = readFileSync(new URL(name, folder), 'utf8')
     expect(readMap(text).problems).toEqual([])

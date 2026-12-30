@@ -10,6 +10,8 @@
 
 Layia is pronounced /ˈleɪ.i.ə/.
 
+[Documentation](https://layia.funmary.app) · [Playground](https://layia.funmary.app/playground/)
+
 [![npm](https://img.shields.io/npm/v/layia)](https://www.npmjs.com/package/layia)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/funmary-app/layia/ci.yml?branch=main)](https://github.com/funmary-app/layia/actions)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause%20OR%20Apache--2.0-blue)](#license)

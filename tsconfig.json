@@ -20,5 +20,5 @@
     "paths": { "layia": ["./packages/layia/src/index.ts"] }
   },
   "include": ["packages/*/src", "packages/*/tsdown.config.*", "vitest.config.ts"],
-  "exclude": ["packages/playground"]
+  "exclude": ["packages/website"]
 }
