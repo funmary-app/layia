@@ -246,7 +246,7 @@ repos:
 
 ### エディターで使う
 
-どのエディターでも、エラーと警告の表示、整形、色付け、地図のプレビューができます。
+Visual Studio Code の拡張機能と、Vim と Neovim のプラグインでは、エラーと警告の表示、整形、色分け、地図のプレビューができます。言語サーバーと Tree-sitter の文法でできるのはその一部で、それぞれのページに書いてあります。
 
 | エディター | 入れ方 |
 | --- | --- |
@@ -273,6 +273,21 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 | なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
 
 このプラグインはコマンドラインを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+
+### コーディングエージェントで使う
+
+Claude Code や Codex などのエージェントに形式を教える skill が 2 つあります。
+
+```sh
+npx skills add funmary-app/layia
+```
+
+| skill | 内容 |
+| --- | --- |
+| [`layia`](./packages/skills/layia/SKILL.md) | 地図を書く、直す、検査する |
+| [`layia-tools`](./packages/skills/layia-tools/SKILL.md) | プログラム、Web サイト、CI で地図を使う |
+
+どちらを、どのエージェントに入れるかは、[skills CLI](https://github.com/vercel-labs/skills) の質問に答えて選びます。skill の本文は英語です。
 
 ### ほかの言語から使う
 

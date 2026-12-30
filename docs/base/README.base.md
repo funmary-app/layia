@@ -404,7 +404,7 @@ All packages have the same version as `layia`.
 :::kiritan{locale=en}
 ### Editors
 
-All of these show errors and warnings, format files, highlight the syntax, and show a preview of the map.
+The extension and the plugin for Vim and Neovim show errors and warnings, format files, highlight the syntax, and show a preview of the map. The other two do a part of this, which their pages describe.
 
 | Editor | Install |
 | --- | --- |
@@ -435,7 +435,7 @@ It runs the command line, so install the `layia` package in your project or glob
 :::kiritan{locale=ja}
 ### エディターで使う
 
-どのエディターでも、エラーと警告の表示、整形、色付け、地図のプレビューができます。
+Visual Studio Code の拡張機能と、Vim と Neovim のプラグインでは、エラーと警告の表示、整形、色分け、地図のプレビューができます。言語サーバーと Tree-sitter の文法でできるのはその一部で、それぞれのページに書いてあります。
 
 | エディター | 入れ方 |
 | --- | --- |
@@ -462,6 +462,39 @@ Vim と Neovim のプラグインは、このリポジトリの直下にあり�
 | なし (`:help packages`) | Vim、Neovim | `~/.vim/pack/plugins/start/` に `git clone` する |
 
 このプラグインはコマンドラインを呼び出します。`layia` パッケージも、プロジェクトかグローバルにインストールしてください。コマンドは `:LayiaFormat`、`:LayiaCheck`、`:LayiaPreview` です。設定は [`:help layia`](./doc/layia.txt) で説明しています。
+:::
+
+:::kiritan{locale=en}
+### Coding agents
+
+Claude Code, Codex, and other agents can learn the format from two skills:
+
+```sh
+npx skills add funmary-app/layia
+```
+
+| Skill | What it teaches |
+| --- | --- |
+| [`layia`](./packages/skills/layia/SKILL.md) | Writing, editing, and checking maps |
+| [`layia-tools`](./packages/skills/layia-tools/SKILL.md) | Using maps in programs, websites, and CI |
+
+The [skills CLI](https://github.com/vercel-labs/skills) asks which of them to install, and for which agents.
+:::
+:::kiritan{locale=ja}
+### コーディングエージェントで使う
+
+Claude Code や Codex などのエージェントに形式を教える skill が 2 つあります。
+
+```sh
+npx skills add funmary-app/layia
+```
+
+| skill | 内容 |
+| --- | --- |
+| [`layia`](./packages/skills/layia/SKILL.md) | 地図を書く、直す、検査する |
+| [`layia-tools`](./packages/skills/layia-tools/SKILL.md) | プログラム、Web サイト、CI で地図を使う |
+
+どちらを、どのエージェントに入れるかは、[skills CLI](https://github.com/vercel-labs/skills) の質問に答えて選びます。skill の本文は英語です。
 :::
 
 :::kiritan{locale=en}
