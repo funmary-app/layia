@@ -1,0 +1,1 @@
+{"result": {"floors": [{"label": "1", "level": 1, "rooms": [{"name": "ABC", "wrap": ["A", "B", "C"], "at": [0, 0], "between": ["floor"]}]}]}}

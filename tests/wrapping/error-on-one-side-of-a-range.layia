@@ -1,0 +1,3 @@
+floor 1 {
+  row at 0,0 each 1x1 { [Room {wrap}1..Room 2] }
+}

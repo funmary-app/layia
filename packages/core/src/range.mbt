@@ -50,16 +50,16 @@ fn Range::written_number(self : Range, number : Int32) -> String {
 fn Scope::expand_name(
   self : Scope,
   written : StringView,
-  names : Array[String],
+  names : Array[WrappedText],
   line : Int32,
 ) -> Unit raise LayiaError {
   guard find_dots(written) is Some(index) else {
-    self.count_further(1, names, line)
+    self.count_further(1, names.is_empty(), line)
     names.push(self.resolve_name(written, line))
     return
   }
   let range = read_range_at(index, written, line)
-  self.count_further(range.length(), names, line)
+  self.count_further(range.length(), names.is_empty(), line)
   self.count_text(range.length(), range.prefix.length(), line)
   for name in range.names() {
     names.push(self.resolve_name(name, line))
@@ -93,12 +93,12 @@ fn Scope::read_labels(
   let labels = []
   for part in written.split(",") {
     if label(part) is Some(label) {
-      self.count_further(1, labels, line)
+      self.count_further(1, labels.is_empty(), line)
       labels.push(label)
     } else if find_dots(part) is Some(index) &&
       label(part.exact_view(end=index)) is Some(first) &&
       read_range(first, part.exact_view(start=index + 2)) is Some(range) {
-      self.count_further(range.length(), labels, line)
+      self.count_further(range.length(), labels.is_empty(), line)
       self.count_text(range.length(), range.prefix.length(), line)
       labels.append(range.names())
     } else {
@@ -115,10 +115,10 @@ fn Scope::read_labels(
 fn Scope::count_further(
   self : Scope,
   amount : Int32,
-  before : Array[String],
+  is_first : Bool,
   line : Int32,
 ) -> Unit raise LayiaError {
-  self.count(if before.is_empty() { amount - 1 } else { amount }, line)
+  self.count(if is_first { amount - 1 } else { amount }, line)
 }
 
 ///|

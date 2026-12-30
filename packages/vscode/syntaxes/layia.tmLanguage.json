@@ -160,8 +160,8 @@
     "text": {
       "patterns": [
         {
-          "match": "\\{floor\\}",
-          "name": "variable.language.floor.layia"
+          "match": "\\{(floor|wrap)\\}",
+          "name": "variable.language.$1.layia"
         },
         {
           "match": "\\\\[!-/:-@\\[-`{-~]",

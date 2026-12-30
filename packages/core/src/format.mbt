@@ -248,7 +248,7 @@ fn unescape(
         characters.push({ value, is_escaped: true, })
         continue rest
       }
-      ['{', .. rest] if !rest.has_prefix("floor}") =>
+      ['{', .. rest] if !(rest is ([.. "floor}", ..] | [.. "wrap}", ..])) =>
         reject(line, UNKNOWN_PLACEHOLDER)
       [value, .. rest] => {
         characters.push({ value, is_escaped: false, })
@@ -259,7 +259,7 @@ fn unescape(
 }
 
 ///|
-/// A `{` without `\` starts `{floor}`.
+/// A `{` without `\` starts `{floor}` or `{wrap}`.
 fn Written::must_stay_escaped(self : Written) -> Bool {
   self.is_escaped && self.value is ('\\' | '{')
 }

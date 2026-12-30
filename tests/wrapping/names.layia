@@ -1,0 +1,11 @@
+floor 1 [North {wrap}wing] {
+  name-de: "Nord{wrap}flügel"
+  name-fr: "Aile nord"
+  [心理学{wrap}実験室] #lab at 0,0 3x5 {
+    name-en: "Psychology {wrap}laboratory"
+    name-fr: "Laboratoire"
+    [前室] at 0,0 1x1
+  }
+  [Way {wrap}in] #in at 9,9
+}
+route [Guided{wrap} tour] 1#in #lab { name-ja: "見学{wrap}コース" }

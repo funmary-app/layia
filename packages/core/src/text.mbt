@@ -1,5 +1,5 @@
 ///|
-const UNKNOWN_PLACEHOLDER = "write { as \\{; {floor} is the only placeholder"
+const UNKNOWN_PLACEHOLDER = "write { as \\{; only {floor} and {wrap} have a meaning"
 
 ///|
 /// Turns the written text of a string into what it stands for.
@@ -8,10 +8,58 @@ fn Scope::resolve_text(
   written : StringView,
   line : Int32,
 ) -> String raise LayiaError {
-  let text = StringBuilder()
+  guard self.resolve_pieces(written, line) is [text] else {
+    reject(
+      line, "{wrap} only has a meaning in the name of a floor, a room, or a route",
+    )
+  }
+  text
+}
+
+///|
+/// A name with the places where a line of it can end.
+priv struct WrappedText {
+  text : String
+  /// What is between the places, or empty if the file names none.
+  pieces : Array[String]
+}
+
+///|
+fn Scope::resolve_wrapped_text(
+  self : Scope,
+  written : StringView,
+  line : Int32,
+) -> WrappedText raise LayiaError {
+  let pieces = self.resolve_pieces(written, line)
+  if pieces is [text] {
+    return { text, pieces: [], }
+  }
+  if pieces.iter().any(piece => piece.trim_by(is_blank).is_empty()) {
+    reject(line, "write a part of the name before and after every {wrap}")
+  }
+  { text: pieces.join(""), pieces, }
+}
+
+///|
+/// Splits the text at every `{wrap}`, and replaces everything else that stands for something.
+fn Scope::resolve_pieces(
+  self : Scope,
+  written : StringView,
+  line : Int32,
+) -> Array[String] raise LayiaError {
+  let pieces = []
+  let mut text = StringBuilder()
   for rest = written {
     match rest {
-      [] => break text.to_string()
+      [] => {
+        pieces.push(text.to_string())
+        break pieces
+      }
+      [.. "{wrap}", .. rest] => {
+        pieces.push(text.to_string())
+        text = StringBuilder()
+        continue rest
+      }
       [.. "{floor}", .. rest] => {
         guard self.floor is Some(floor) else {
           reject(line, "{floor} only has a meaning inside a floor")
@@ -34,13 +82,13 @@ fn Scope::resolve_name(
   self : Scope,
   written : StringView,
   line : Int32,
-) -> String raise LayiaError {
+) -> WrappedText raise LayiaError {
   if find_dots(written) is Some(_) {
     reject(
       line, "a range such as [101..108] can only be used in a row, a column, or a ring; otherwise write .. as \\.\\.",
     )
   }
-  self.resolve_text(written.trim_by(is_blank), line)
+  self.resolve_wrapped_text(written.trim_by(is_blank), line)
 }
 
 ///|

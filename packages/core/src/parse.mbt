@@ -170,7 +170,7 @@ fn Scope::read_room(
 ///|
 /// The line of a room, after its position and shape are known.
 priv struct RoomHeader {
-  name : String
+  name : WrappedText
   id : String?
   kinds : Array[String]
   path : Path?
@@ -184,7 +184,7 @@ fn Scope::read_contents_of_room(
   header : RoomHeader,
 ) -> Room raise LayiaError {
   let line = statement.line
-  let { name, id, kinds, path, } = header
+  let { name: { text: name, pieces: wrap, }, id, kinds, path, } = header
   if id is Some(id) && !is_new(self.ids, id) {
     reject(line, "#\{id} is already used on this floor")
   }
@@ -246,6 +246,8 @@ fn Scope::read_contents_of_room(
   {
     name,
     names: names.finish(Some(name), self.language),
+    wrap,
+    wraps: names.pieces(),
     id,
     kinds,
     alt,

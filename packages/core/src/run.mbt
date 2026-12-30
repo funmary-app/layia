@@ -1,7 +1,7 @@
 ///|
 /// The parts of a statement in a run, such as `[A] [B] 3x4 .office`.
 priv struct RunRooms[T] {
-  names : Array[String]
+  names : Array[WrappedText]
   id : String?
   extent : T
   kinds : Array[String]

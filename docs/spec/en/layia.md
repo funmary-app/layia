@@ -80,7 +80,7 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 
 - In a name, `]` and `\` are written as `\]` and `\\`.
 - In a string, the quotation mark that surrounds it and `\` are written with a `\` before them.
-- In both, `{` is written as `\{`. A `{` without a `\` can only be part of [`{floor}`](#several-floors-with-the-same-plan), and is an error anywhere else.
+- In both, `{` is written as `\{`. A `{` without a `\` can only be part of [`{floor}`](#several-floors-with-the-same-plan) or [`{wrap}`](#places-where-a-name-can-wrap), and is an error anywhere else.
 - In a name, two dots in a row are written as `\.\.`. Two dots without a `\` form a [range](#ranges), and are an error anywhere else.
 
 `//`, `;`, and `}` need no `\` inside a name or a string.
@@ -88,6 +88,20 @@ In a name or a string, `\` followed by an ASCII punctuation character stands for
 Programs can calculate with 64-bit floating-point numbers (IEEE 754). `-0` means the same as `0`.
 
 Names, strings, and words are case-sensitive and are compared character by character, without Unicode normalization.
+
+### Places where a name can wrap
+
+```text
+[心理学{wrap}実験室] at 0,0 3x5 { name-en: "Psychology {wrap}laboratory" }
+```
+
+`{wrap}` marks a place where a line of the name can end. It is not a part of the name, so this room is called 心理学実験室.
+
+- It can be written in the name of a floor, a room, or a route, and in its translations with `name-LANGUAGE`. Anywhere else, it is an error.
+- There has to be something other than spaces and tabs before the first `{wrap}`, after the last one, and between two of them.
+- A name can stay on one line. If a program breaks a name that has a `{wrap}` into lines, it SHOULD only do so at these places, and it leaves out the spaces at both ends of each line.
+- Without a `{wrap}`, the program decides where a line ends.
+- In a [range](#ranges), `{wrap}` is ordinary text, so it has to be in both ends.
 
 ## Properties
 
@@ -152,7 +166,7 @@ A list of labels stands for several floors with the same name and block. This ex
 
 - The labels are separated by `,` without spaces. `5..7` is a [range](#ranges).
 - In a name or a string, `{floor}` stands for the label of the floor. It also works in the name of the floor itself, and in a floor that is written alone. Outside a floor it is an error.
-- There is no other placeholder. `\{floor}` is the text `{floor}`.
+- `\{floor}` is the text `{floor}`.
 - `{floor}` is ordinary text for a range. The example creates `[301]` to `[308]` on floor 3, because both ends start with the same text `{floor}`.
 - The block of several floors cannot have a `level`, so each of their labels has to be one that needs none.
 - An ID in the block is on every one of the floors, so it stands for one thing that continues across them.
@@ -499,7 +513,7 @@ These rules apply:
 - A language tag has the form of [BCP 47](https://www.rfc-editor.org/info/bcp47), such as `en`, `zh-hant`, or `pt-br`, and is written in lowercase: two or three letters, then any number of parts that start with `-` and have one to eight letters and digits. A parser does not check whether the language exists.
 - A translation needs the text that it translates, so `name-en` is an error for a room with an empty name or a floor without one, and `alt-en` is an error without `alt`.
 - A translation into the language of the file is an error. It is also an error if a translation is empty or contains only spaces and tabs.
-- `{floor}` works as in other strings.
+- `{floor}` works as in other strings, and [`{wrap}`](#places-where-a-name-can-wrap) in `name-en` as in the name itself.
 - If a text is not available in the language that a person wants, a program SHOULD look for a translation with a shorter tag, such as `pt` for `pt-br`, and otherwise use the text without a tag.
 
 `alias` has no translations. It can contain words in any language.
@@ -727,6 +741,8 @@ In a result, a key that is missing means that the file does not say anything abo
 | `elevations` | Room | A list with the places in its `elevation`, such as `{ "at": [5, 2], "elevation": 0.6 }`. If the elevation is only a number, `at` is the position of the room |
 | `doors`, `windows` | Floor, room | The doors and the windows in its block, in the order of the file |
 | `name` | Room, route | The name. It is `""` for a room without a name |
+| `wrap` | Floor, room, route | The pieces of the name before, between, and after the places marked with `{wrap}`, such as `["心理学", "実験室"]`. Together, they are `name`. Only present if the name has such a place |
+| `wraps` | Floor, room, route | The same for the translations in `names` that have such a place: `{ "en": ["Psychology ", "laboratory"] }` |
 | `id`, `alias` | Room | A string and a list |
 | `kinds`, `alt` | Room, door, window, route | A list and a string |
 | `pass` | Room, door | For a room, a list of the values, with `"up"` before `"down"`. For a door, a string |
@@ -807,12 +823,12 @@ css-comment = "/*" *(WSP / newline / %x21-7E / non-ascii) "*/"
                                           ; ends at the first "*/"
 css-escape = "\" (newline / WSP / %x21-7E / non-ascii)
 
-name       = "[" *(name-char / escape / floor-label) "]"
+name       = "[" *(name-char / escape / placeholder) "]"
 name-char  = WSP / %x21-5B / %x5E-7A / %x7C-7E / non-ascii
-string     = DQUOTE *("'" / text-char / escape / floor-label) DQUOTE
-           / "'" *(DQUOTE / text-char / escape / floor-label) "'"
+string     = DQUOTE *("'" / text-char / escape / placeholder) DQUOTE
+           / "'" *(DQUOTE / text-char / escape / placeholder) "'"
 text-char  = WSP / %x21 / %x23-26 / %x28-5B / %x5D-7A / %x7C-7E / non-ascii
-floor-label = %s"{floor}"
+placeholder = %s"{floor}" / %s"{wrap}"
 escape     = "\" (%x21-2F / %x3A-40 / %x5B-60 / %x7B-7E)
 
 word       = lower *(lower / DIGIT / "-")

@@ -85,6 +85,12 @@ export type Room = Area & {
   name: string
   /** The name in other languages, by language tag. */
   names: Map<string, string>
+  /**
+   * The pieces of the name, if the file says with `{wrap}` where a line of it can end. Together, they are the name.
+   */
+  wrap?: string[]
+  /** The same for `names`, by language tag, only with the names that have such places. */
+  wraps?: Map<string, string[]>
   id?: string
   kinds: string[]
   alt?: string
@@ -120,6 +126,12 @@ export type Floor = {
   name?: string
   /** The name in other languages, by language tag. */
   names: Map<string, string>
+  /**
+   * The pieces of the name, if the file says with `{wrap}` where a line of it can end. Together, they are the name.
+   */
+  wrap?: string[]
+  /** The same for `names`, by language tag, only with the names that have such places. */
+  wraps?: Map<string, string[]>
   /** The shape of the floor itself. Outlines that overlap form one shape. */
   outlines: Outline[]
   rooms: Room[]
@@ -140,6 +152,12 @@ export type Route = {
   name: string
   /** The name in other languages, by language tag. */
   names: Map<string, string>
+  /**
+   * The pieces of the name, if the file says with `{wrap}` where a line of it can end. Together, they are the name.
+   */
+  wrap?: string[]
+  /** The same for `names`, by language tag, only with the names that have such places. */
+  wraps?: Map<string, string[]>
   /** At least two. */
   stops: Stop[]
   kinds: string[]

@@ -412,6 +412,7 @@ fn Drawer::draw_rooms(
     if room.name != "" {
       let label = place_label(
         room.name,
+        room.wrap,
         places,
         region.bounds.center(),
         self.extent * NAME_SIZE,

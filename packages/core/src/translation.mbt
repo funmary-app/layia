@@ -10,6 +10,7 @@ priv struct Translations {
 priv struct Translation {
   language : String
   text : String
+  pieces : Array[String]
   line : Int32
 }
 
@@ -34,11 +35,12 @@ fn Translations::read(
       "write a language tag after \{self.text}-, such as \{self.text}-en, \{self.text}-ja, or \{self.text}-zh-hant",
     )
   }
-  self.found.push({
-    language: language.to_owned(),
-    text: property.filled_text(),
-    line,
-  })
+  let { text, pieces, } = if self.text == "name" {
+    property.wrapped_text()
+  } else {
+    { text: property.filled_text(), pieces: [], }
+  }
+  self.found.push({ language: language.to_owned(), text, pieces, line, })
   true
 }
 
@@ -50,7 +52,7 @@ fn Translations::finish(
   file_language : String?,
 ) -> Array[(String, String)] raise LayiaError {
   self.found.map(translation => {
-    let { language, text, line, } = translation
+    let { language, text, line, .. } = translation
     if original is (None | Some("")) {
       reject(
         line,
@@ -65,6 +67,14 @@ fn Translations::finish(
     }
     (language, text)
   })
+}
+
+///|
+/// Returns the pieces of every text with a `{wrap}`.
+fn Translations::pieces(self : Translations) -> Array[(String, Array[String])] {
+  self.found
+  .filter(translation => !translation.pieces.is_empty())
+  .map(translation => (translation.language, translation.pieces))
 }
 
 ///|

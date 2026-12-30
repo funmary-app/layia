@@ -47,6 +47,8 @@ const showRoom = (room: Room): unknown => ({
   at: room.at,
   ...compact({
     names: entriesOf(room.names),
+    wrap: room.wrap,
+    wraps: room.wraps && Object.fromEntries(room.wraps),
     id: room.id,
     kinds: room.kinds,
     alt: room.alt,
@@ -71,6 +73,8 @@ const showFloor = (floor: Floor) => ({
   ...compact({
     name: floor.name,
     names: entriesOf(floor.names),
+    wrap: floor.wrap,
+    wraps: floor.wraps && Object.fromEntries(floor.wraps),
     outlines: floor.outlines.map((outline) =>
       compact({ allow: outline.allow, ...showArea(outline) }),
     ),
@@ -87,6 +91,8 @@ const showRoute = (route: Route) => ({
   stops: route.stops,
   ...compact({
     names: entriesOf(route.names),
+    wrap: route.wrap,
+    wraps: route.wraps && Object.fromEntries(route.wraps),
     kinds: route.kinds,
     alt: route.alt,
     alts: entriesOf(route.alts),

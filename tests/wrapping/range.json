@@ -1,0 +1,1 @@
+{"result": {"floors": [{"label": "1", "level": 1, "rooms": [{"name": "Room 11", "wrap": ["Room ", "11"], "at": [0, 0], "parts": [[[0, 0], [1, 0], [1, 1], [0, 1]]]}, {"name": "Room 12", "wrap": ["Room ", "12"], "at": [1, 0], "parts": [[[1, 0], [2, 0], [2, 1], [1, 1]]]}]}]}}

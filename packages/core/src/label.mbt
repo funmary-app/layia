@@ -110,11 +110,12 @@ fn split_name(name : String, keeps_words : Bool) -> Array[String] {
 }
 
 ///|
-/// Returns the ways to write a name on one, two, and three lines, each with lines of similar width.
-fn wrap_name(name : String) -> Array[Wrapping] {
+/// Returns the ways to write a name on one, two, and three lines, each with lines of similar width. If there are `pieces`, a line only ends between them.
+fn wrap_name(name : String, pieces : Array[String]) -> Array[Wrapping] {
   let wrappings = []
-  for keeps_words in [true, false] {
-    let pieces = split_name(name, keeps_words)
+  let is_split = !pieces.is_empty()
+  for keeps_words in (if is_split { [true] } else { [true, false] }) {
+    let pieces = if is_split { pieces } else { split_name(name, keeps_words) }
     let widths = pieces.map(piece => width_of(piece))
     let total = widths.fold(init=0.0, (sum, width) => sum + width)
     let widest = widths.fold(init=0.0, (widest, width) => widest.max(width))
@@ -146,14 +147,14 @@ fn fill_lines(
   let mut width = 0.0
   for index, piece in pieces {
     if width > 0 && width + widths[index] > limit + TOLERANCE {
-      lines.push(line.to_string().trim_end().to_owned())
+      lines.push(line.to_string().trim().to_owned())
       line = StringBuilder()
       width = 0
     }
     line.write_string(piece)
     width += widths[index]
   }
-  lines.push(line.to_string().trim_end().to_owned())
+  lines.push(line.to_string().trim().to_owned())
   lines
 }
 
@@ -170,11 +171,12 @@ priv struct Candidate {
 /// Finds where the name is about as large as it can be. Among these places, it takes the one closest to the middle of the largest free place, which is the one closest to `middle` if there are several.
 fn place_label(
   name : String,
+  pieces : Array[String],
   places : Array[Bounds],
   middle : Point,
   max_size : Double,
 ) -> Label? {
-  let wrappings = wrap_name(name)
+  let wrappings = wrap_name(name, pieces)
   let distance_of = (place : Bounds) => place.center().minus(middle).length()
   guard places is [first, .. others] else { return None }
   let largest = others.fold(init=first, (best, place) => {
