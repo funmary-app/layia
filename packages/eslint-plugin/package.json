@@ -1,6 +1,6 @@
 {
   "name": "@layia/eslint-plugin",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "Find mistakes in maps of buildings in the Layia format with ESLint and Oxlint",
   "keywords": [
     "layia",

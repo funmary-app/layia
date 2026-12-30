@@ -1,6 +1,6 @@
 {
   "name": "@layia/language-server",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "Language server for maps of buildings in the Layia format: errors and warnings, formatting, completion, outline, and links",
   "keywords": [
     "layia",
